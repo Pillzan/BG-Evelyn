@@ -470,8 +470,8 @@ python3 -I "$REPO_DIR/tools/tests/interjections_check.py" "$T7" || FAILED=1
 # Every interjection is an I_C_T from EM#EVELJ with the chapter gate (chapter-gate.sh style).
 IJD="$REPO_DIR/EM_Evelyn/bg1/dlg/interjections.d"
 if [ -f "$IJD" ]; then
-  [ "$(grep -c '^I_C_T' "$IJD")" = 12 ] || fail "interjections.d does not hold exactly 12 I_C_T blocks"
-  [ "$(grep -c '== ~EM#EVELJ~ IF ~InParty("EM#EVELY") IsValidForPartyDialogue("EM#EVELY") GlobalLT("CHAPTER","GLOBAL",8) Global("SOD_fromimport","GLOBAL",0)~ THEN @' "$IJD")" = 12 ] \
+  [ "$(grep -c '^I_C_T2 ' "$IJD")" = 14 ] || fail "interjections.d does not hold exactly 14 I_C_T2 blocks"
+  [ "$(grep -c '== ~EM#EVELJ~ IF ~InParty("EM#EVELY") IsValidForPartyDialogue("EM#EVELY") GlobalLT("CHAPTER","GLOBAL",8) Global("SOD_fromimport","GLOBAL",0)~ THEN @' "$IJD")" = 14 ] \
     || fail "interjections.d: not every line carries InParty, IsValidForPartyDialogue and the chapter gates"
   if grep -E 'SAY[[:space:]]+~|THEN[[:space:]]+~' "$IJD" 2>/dev/null; then
     fail "interjections.d has text outside the .tra files"
@@ -479,7 +479,7 @@ if [ -f "$IJD" ]; then
 else
   fail "EM_Evelyn/bg1/dlg/interjections.d is missing"
 fi
-for r in $(seq 1000 1011); do
+for r in $(seq 1000 1012); do
   grep -q "^@$r = " "$REPO_DIR/EM_Evelyn/tra/english/bg1_interjections.tra" 2>/dev/null || fail "bg1_interjections.tra has no @$r"
 done
 

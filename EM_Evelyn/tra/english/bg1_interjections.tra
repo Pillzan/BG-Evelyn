@@ -17,7 +17,7 @@
 // Prism and his statue: delighted, then sad
 @1004 = ~(Her whole face lights up.) Look at her! Every line of the face, the way the head turns, and the eyes... he carved all of this alone, in a cave! (Slower.) And he gave up his shop, his name, everything he had to finish her. I can't decide whether to hug him or cry.~
 
-// Mulahey, yielding: no joke (section 5)
+// Mulahey, charmed, admits the poisoned iron (state 7): no joke (section 5)
 @1005 = ~You poisoned the iron? People's tools, their ploughs, their children's... (She stops. When she speaks again, she is not smiling.) No. No jokes. I just want you to know that I'm a very good shot, and I'm looking at you.~
 
 // Tranzig gives up: cheeky threat
@@ -37,3 +37,6 @@
 
 // Sarevok's speech: the protagonist is not his blood to her
 @1011 = ~(Low, so only you can hear.) He's your brother, by blood, and look what that bought anyone. I'm no kin of yours, and I'd still stand in front of an arrow for you. Blood is what you're handed. Staying is what you choose.~
+
+// Mulahey yields and hands over his letters (state 5): @1005 with another opening
+@1012 = ~Your letters, and the poisoned iron. People's tools, their ploughs, their children's... (She stops. When she speaks again, she is not smiling.) No. No jokes. I just want you to know that I'm a very good shot, and I'm looking at you.~

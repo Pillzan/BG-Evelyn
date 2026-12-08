@@ -27,19 +27,25 @@ import dlg_walk as W  # noqa: E402
 # (dialogue as named on EET, state, global suffix)
 TARGETS = [
     ("TARNES", "0", "Tarnesh"), ("BRAGE", "2", "Brage"), ("BASSIL", "2", "Bassilus"),
-    ("NEB_", "2", "Neb"), ("PRISM", "0", "Prism"), ("MULAHE", "3", "Mulahey"),
+    ("NEB_", "2", "Neb"), ("PRISM", "0", "Prism"), ("MULAHE", "7", "Mulahey"), ("MULAHE", "5", "Mulahey"),
     ("TRANZI", "7", "Tranzig"), ("TAZOK_", "5", "Tazok"), ("DAVAEO", "0", "Davaeorn"),
-    ("KOVERA", "3", "Koveras"), ("BELT", "11", "Belt"), ("SAREVO", "7", "Sarevok"),
+    ("KOVERA", "3", "Koveras"), ("KOVERA", "9", "Koveras"), ("BELT", "11", "Belt"), ("SAREVO", "7", "Sarevok"),
 ]
 HELPERS = {"EM#EVELJ", "ED#E2J", "IS#I2J"}
 sq = W.squash
 
 
-def chain_edges(states, start):
+HOSTILE = ("Enemy(", "Attack(", "EscapeArea", "DestroySelf", "LeaveParty", "SetGlobal(\"CDNoRepeat\"")
+
+
+def chain_edges(states, start, stop):
+    """Edges of the helper-dialogue chain from `start`, plus the states it hands back
+    to the target dialogue (INTERJECT_COPY_TRANS2 keeps the actions there), but not
+    the original state `stop` itself."""
     seen, todo, out = set(), [start], []
     while todo:
         node = todo.pop()
-        if node in seen or node not in states or node[0] not in HELPERS:
+        if node in seen or node not in states or node == stop:
             continue
         seen.add(node)
         for e in states[node]["edges"]:
@@ -74,15 +80,32 @@ def main():
                 err(f"{name} {label}: interjection lacks {need}")
         if sq(f'SetGlobal("EM#I{suffix}","GLOBAL",1)') not in mine[0]["act"]:
             err(f"{name} {label}: interjection does not set EM#I{suffix} to 1")
+        # Evelyn's own states never run a hostile or speaker-bound action.
+        mine_states = set()
+        todo = [mine[0]["to"]]
+        while todo:
+            n = todo.pop()
+            if n in mine_states or n not in states or n[0] != "EM#EVELJ":
+                continue
+            mine_states.add(n)
+            for e in states[n]["edges"]:
+                if any(sq(h) in e["act"] for h in HOSTILE):
+                    err(f"{name} {label}: an EM#EVELJ interjection transition runs {e['act'][:50]}")
+                if e["to"]:
+                    todo.append(e["to"])
         inter = [e for e in st["edges"] if e["to"] and e["to"][0] in HELPERS]
         orig = [e for e in st["edges"] if e not in inter]
         if not orig:
             err(f"{name} {label}: no original transition left")
         for e in inter:
-            ch = chain_edges(states, e["to"])
+            ch = chain_edges(states, e["to"], (name.upper(), label))
             who = e["to"][0]
             for o in orig:
-                if not any(c["act"] == o["act"] and c["to"] == o["to"] and c["reply"] == o["reply"] for c in ch):
+                # Plain I_C_T copies the action into the chain; I_C_T2 (Evelyn) moves it
+                # to the interjection transition, which the original speaker runs.
+                if not any(c["to"] == o["to"] and c["reply"] == o["reply"]
+                           and (c["act"] == o["act"] or (e in mine and o["act"] in e["act"] and not c["act"]))
+                           for c in ch):
                     err(f"{name} {label}: original transition (action '{o['act'][:40]}' -> {o['to']}) "
                         f"not reached from the {who} {e['to'][1]} chain")
     return bad
