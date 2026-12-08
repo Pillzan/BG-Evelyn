@@ -550,6 +550,7 @@ for r in $(seq 1000 1027); do
   grep -q "^@$r = " "$REPO_DIR/EM_Evelyn/tra/english/bg1_interjections.tra" 2>/dev/null || fail "bg1_interjections.tra has no @$r"
 done
 
+# --- Story quest "Tracks the Wrong Way" (v0.3.0) ---------------------------------
 # Task 3: step 1 in Beregost. Joram's script and dialogue are decompiled into $T3 next to
 # Evelyn's and Pell's (story_check.py check_step1 reads them), then the walks.
 for f in EM#JORAM.BCS EM#JORAM.DLG; do
@@ -588,7 +589,6 @@ done
 [ -f "$T3/EM#QFIST.d" ] || fail "could not decompile EM#QFIST.DLG"
 [ -s "$T3/EM#QFIST.baf" ] || fail "could not decompile EM#QFIST.BCS"
 [ -s "$T3/EM#TESSA.baf" ] || fail "could not decompile EM#TESSA.BCS"
-# --- Story quest "Tracks the Wrong Way" (v0.3.0) ---------------------------------
 # Task 1: quest creatures, items and points (tools/tests/story_check.py).
 python3 -I "$REPO_DIR/tools/tests/story_check.py" "$OV" "$GAME_DIR/lang/en_US/dialog.tlk" "$REPO_DIR/EM_Evelyn" "$T3" "$MODE" || FAILED=1
 # Tasks 2 and 3: the EM#QTalk driver in her script, the three quest start states in EM#EVELJ, component 1

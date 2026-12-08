@@ -37,12 +37,8 @@ A single sheet of cheap paper, folded small, in a quick and tidy hand.
 
 "Dell. The goods go to the cave off the South Beregost Road, as agreed. Take the farmer's cart there tonight and leave nothing at the farm. If the trapper's tracks lead hunters to the Tessans, finish what we started. I will be at the cave before the week is out. Burn this. J."~
 
-// --- Evelyn's quest talks (placeholders, replaced by the later tasks) ---
+// --- Evelyn's farm clue talk (EM#QTalk 1), her first line ---
 @2014 = ~Hold on a moment. Before we go anywhere, look at this. (She crouches by a print in the dust.) Boots. Heavy ones, nailed, with a long stride. A trapper walks in soft shoes, hide wrapped round the foot, so the deer do not hear him. I have never met one who clomps.~
-@2015 = ~Hold on a moment. I want a word about what we just did.~
-@2016 = ~Hold on a moment. There is something I should say about all this.~
-@2018 = ~I am listening.~
-@2019 = ~Say it, then.~
 
 // --- Step 1, Beregost (@2020-@2039): the journal, Joram's offer, declining, Pell's warning ---
 @2020 = ~Tracks the Wrong Way~
@@ -89,7 +85,7 @@ In Beregost a caravan captain called Joram told us that raiders hit the Tessan f
 @2051 = ~Me. The only one here. (She stands very straight and tries to look like someone who is used to being the only one.) Yes. Yes, of course. Larswood. I will find his camp, and you only have to follow my arrow. That sounded heroic, didn't it? I am going to say it again later.~
 @2052 = ~Tracks the Wrong Way
 
-The Tessan farm on the Coast Way was a looted camp more than a burned farm: raiders were still picking through the wreckage, and we fought them off. Evelyn read the ground and noticed three things: nailed boots, where a trapper wears soft shoes; cart ruts leading away from the road; and goods carried off rather than burned. Joram had an answer for each: hired men, a thief who sells his loot before he goes home, a thief who wants no attention. Evelyn is happy to believe him. He asked her to track Grath to his camp, and she was delighted. On to Larswood.~
+The Tessan farm on the Coast Way was a looted camp more than a burned farm: raiders were still picking through the wreckage, and we fought them off. Evelyn read the ground and noticed three things: nailed boots, where a trapper wears soft shoes; cart ruts running off along the road, away from Larswood; and goods carried off rather than burned. Joram had an answer for each: hired men, a thief who sells his loot before he goes home, a thief who wants no attention. Evelyn is happy to believe him. He asked her to track Grath to his camp, and she was delighted. On to Larswood.~
 
 // Joram, EM#Q 3: if he is clicked before he leaves the Coast Way. Nothing new.
 @2053 = ~The trail is Evelyn's to follow, friends, not mine. Find Grath. I shall be in Beregost when you do.~
@@ -219,6 +215,10 @@ Grath was an honest man, and we turned on him. Evelyn does not look away from th
 @2126 = ~(Aldo takes his hat off and turns it in his hands, and for a while he only looks at it.) I wanted to find you before you left town. Grath is dead, and I never thanked him properly, and now there is nobody to say it to. He sat up every night with that axe across his knees so that we could sleep, and his dogs lay across our feet. (He gulps.) You came into his camp, and you stood in front of my children when the men came. I will say his name at my table every night for as long as I live. That is all I have to give. It is yours as well, if you want it.~
 @2127 = ~(Her voice is steady, but only just.) Say it for both of us, Aldo. I led them to his door, and I will not be thanked for the part that was luck. I am sorry. I will go on being sorry, and I will go on, too. I think he would have wanted both.~
 @2128 = ~(He nods slowly and puts his hat on again.) He would have said the same, in fewer words. Go well, Evelyn Marlowe.~
+
+// The thanks when a child died at the camp: Aldo alone says it, short, and does not mention the children.
+@2162 = ~(Aldo has been waiting at the half-orc's elbow with his hat in his hands, and he steps forward before anyone can stop him.) No, let me, I have been rehearsing it all the way from the east road. I wanted you to hear it from me: you gave us back what that man took, and you stood by us when nobody else would. I will not forget the name Marlowe as long as I live.~
+@2163 = ~(Aldo takes his hat off and turns it in his hands, and for a while he only looks at it.) I wanted to find you before you left town. Grath is dead, and I never thanked him properly, and now there is nobody to say it to. He sat up every night with that axe across his knees so that we could sleep. You came into his camp, and you stood by us when the men came. I will say his name at my table every night for as long as I live. That is all I have to give. It is yours as well, if you want it.~
 // The Flaming Fist guard (EM#QJoram 2).
 @2129 = ~(A Flaming Fist officer in a red-trimmed tabard steps into your path, one hand raised, polite and very tired.) You are the ones who bound Joram in the cave off the South Beregost Road? Good. A patrol took him off the road, still tied as you left him, and brought him in last night with the farm's cart behind him and the grain still on it. He sits in the Fist's cells now, and he will stand before the magistrates. He has not said a word since. I thought you should hear that from us and not from the street.~
 @2130 = ~(She lets out a breath that she seems to have been holding for a very long time.) Thank you. For telling us, and for the cell. (Quietly.) Do not let him talk to anyone alone. He is very good at it.~

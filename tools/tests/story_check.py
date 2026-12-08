@@ -786,7 +786,7 @@ def check_step3(decomp, tlk, mod, ov):
         if len(over) != 1:
             err("EM#EVELY.baf has %d end-of-fight blocks (NumDeadGT EM#QF2 5), want 1" % len(over))
         for b in over:
-            for n in BG1 + (camp, 'InParty(Myself)', 'Global("EM#Q","GLOBAL",4)', 'Global("EM#QSp3R","GLOBAL",1)',
+            for n in BG1 + ('InParty(Myself)', 'Global("EM#Q","GLOBAL",4)', 'Global("EM#QSp3R","GLOBAL",1)',
                             'SetGlobal("EM#Q","GLOBAL",5)', 'SetGlobal("EM#QTalk","GLOBAL",2)'):
                 if n not in b:
                     err("the end-of-fight block lacks " + n)
@@ -1076,11 +1076,11 @@ def check_step45(decomp, tlk, mod, ov):
             if "OR(2)" not in b or '!Global("EM#Q","GLOBAL",6)' not in b or '!Global("EM#QSp4","GLOBAL",1)' not in b:
                 err("the before-the-cave death block needs OR(2) !Global(EM#Q,6) !Global(EM#QSp4,1)")
         # The early-kill fallback.
-        fb = blocks_with(blocks, 'Global("EM#QJoram","GLOBAL",3)', 'GlobalLT("EM#Q","GLOBAL",4)')
+        fb = blocks_with(blocks, 'Global("EM#QJoram","GLOBAL",3)', 'GlobalLT("EM#Q","GLOBAL",4)', 'SetGlobal("EM#Q","GLOBAL",6)')
         if len(fb) != 1:
             err("EM#EVELY.baf has %d early-kill fallback blocks, want 1" % len(fb))
         for b in fb:
-            for n in ('SetGlobal("EM#Q","GLOBAL",6)', 'SetGlobal("EM#QTalk","GLOBAL",0)', "AddJournalEntry(", "ReputationInc(-2)"):
+            for n in ('SetGlobal("EM#Q","GLOBAL",6)', 'SetGlobal("EM#QTalk","GLOBAL",0)', "AddJournalEntry(", 'GlobalGT("EM#Q","GLOBAL",1)'):
                 if n not in b:
                     err("the early-kill fallback lacks " + n)
             m = re.search(r"AddJournalEntry\(#?(\d+)", b)
@@ -1509,7 +1509,9 @@ def check_close(decomp, tlk, mod, ov):
             if n not in t:
                 err("Grath's close start state lacks " + n)
         for label, items, dead in (("with the bow", {"EM#BOW"}, ()), ("without the bow", (), ()),
-                                   ("with the farmer dead", {"EM#BOW"}, {"EM#TESSA"})):
+                                   ("with the farmer dead", {"EM#BOW"}, {"EM#TESSA"}),
+                                   ("with the son dead", {"EM#BOW"}, {"EM#TESS2"}),
+                                   ("with the daughter dead", (), {"EM#TESS3"})):
             w = world_of(items=items, dead=dead)
             paths = walk_world(states, gs[0], w, "Grath's close " + label)
             if len(paths) != 1:
@@ -1534,23 +1536,41 @@ def check_close(decomp, tlk, mod, ov):
                 if "I would have liked to see the old one. This is made the same way." not in text:
                     err("Grath's close %s has not his other line" % label)
             if "farmer dead" in label:
-                if "you gave us our lives" in text:
+                if "you gave us our lives" in text or "stood by us" in text:
                     err("the farmer thanks them in Grath's close although he is dead")
-            elif "you gave us our lives" not in text:
-                err("the farmer does not thank them in Grath's close %s" % label)
+            elif "dead" in label:
+                # A child died at the camp: the short thanks, nothing about the boy or the girl (@2162).
+                if "stood by us" not in text or "you gave us our lives" in text or "My boy is mending" in text or "My girl sleeps" in text:
+                    err("Grath's close %s: the farmer's thanks must be the short one without the children" % label)
+            elif "you gave us our lives" not in text or "My boy is mending" not in text or "stood by us" in text:
+                err("the farmer does not give the full thanks in Grath's close %s" % label)
     # The farmer's own thanks when Grath fell, and the Flaming Fist guard.
     fs = [k for k, v in states.items() if k[0] == "EM#TESSA" and 'Global("EM#QGrath","GLOBAL",3)' in v["trig"]]
-    if len(fs) != 1:
-        err("EM#TESSA has %d start states for EM#QGrath 3, want 1" % len(fs))
+    if len(fs) != 2:
+        err("EM#TESSA has %d start states for EM#QGrath 3, want 2 (the full thanks and the short one)" % len(fs))
     else:
-        t = states[fs[0]]["trig"]
-        for n in BG1 + ('OR(2)Global("EM#Q","GLOBAL",7)Global("EM#Q","GLOBAL",8)', 'Global("EM#QGClose","GLOBAL",0)', 'AreaCheck("BG3300")'):
-            if n not in t:
-                err("the farmer's close start state lacks " + n)
-        paths = walk_world(states, fs[0], world_of(EM__QGrath=3), "the farmer's close")
-        if not paths or any('SetGlobal("EM#QGClose","GLOBAL",1)' not in " ".join(a) for _n, a in paths) \
-                or not all("Grath" in path_text(n) for n, _a in paths):
-            err("the farmer's close does not name Grath and set EM#QGClose 1")
+        for k in fs:
+            t = states[k]["trig"]
+            for n in BG1 + ('OR(2)Global("EM#Q","GLOBAL",7)Global("EM#Q","GLOBAL",8)', 'Global("EM#QGClose","GLOBAL",0)', 'AreaCheck("BG3300")'):
+                if n not in t:
+                    err("the farmer's close start state lacks " + n)
+        for label, dead in (("all three alive", ()), ("the son dead", {"EM#TESS2"}), ("the daughter dead", {"EM#TESS3"}),
+                            ("both children dead", {"EM#TESS2", "EM#TESS3"})):
+            w = world_of(dead=dead, EM__QGrath=3)
+            mine = [k for k in fs if cond_true(states[k]["trig"], w)]
+            if len(mine) != 1:
+                err("the farmer's close with %s has %d start states that hold, want exactly 1" % (label, len(mine)))
+                continue
+            paths = walk_world(states, mine[0], w, "the farmer's close with " + label)
+            if not paths or any('SetGlobal("EM#QGClose","GLOBAL",1)' not in " ".join(a) for _n, a in paths) \
+                    or not all("Grath" in path_text(n) for n, _a in paths):
+                err("the farmer's close with %s does not name Grath and set EM#QGClose 1" % label)
+            text = " ".join(path_text(n) for n, _a in paths)
+            if dead:
+                if "children" in text.split("Say it for both")[0] or "stood by us" not in text:
+                    err("the farmer's close with %s must be the short thanks without the children" % label)
+            elif "my children" not in text:
+                err("the farmer's close with %s must be the full thanks" % label)
     fi = [k for k, v in states.items() if k[0] == "EM#QFIST"]
     starts = [k for k in fi if states[k]["trig"]]
     if len(starts) != 1:
@@ -1721,6 +1741,104 @@ def check_close(decomp, tlk, mod, ov):
             err("%s's close block sets no latch" % fname)
 
 
+def check_final(decomp, tlk, mod):
+    """The final whole-branch review fixes: the rewards, the order of Evelyn's story blocks, the early-kill ruling,
+    the camp end-of-fight block, the strings."""
+    get = tlk_loader(tlk)
+    tra = tra_loader(os.path.join(mod, "tra", "english", "bg1_story.tra"))
+    blocks = read_blocks(decomp, "EM#EVELY.baf")
+    if blocks is not None:
+        drivers = [i for i, b in enumerate(blocks) if 'GlobalGT("EM#QTalk","GLOBAL",0)' in b and "StartDialog" in b]
+        if len(drivers) != 1:
+            err("EM#EVELY.baf has %d EM#QTalk drivers, want 1" % len(drivers))
+        else:
+            di = drivers[0]
+            d = blocks[di]
+            # The driver is self-limiting for talk 1: only on the farm, only with Joram alive.
+            for n in ('OR(2)!Global("EM#QTalk","GLOBAL",1)AreaCheck("BG2800")', 'OR(2)!Global("EM#QTalk","GLOBAL",1)!Dead("EM#JORAM")'):
+                if n not in d:
+                    err("the EM#QTalk driver lacks " + n)
+            # Every block that only records state sits above the driver.
+            def idx(*needles, without=()):
+                return [i for i, b in enumerate(blocks) if all(n in b for n in needles) and not any(w in b for w in without)]
+            records = {
+                "Grath's fall (EM#QGrath 3)": idx('SetGlobal("EM#QGrath","GLOBAL",3)'),
+                "the reputation for killing Grath (EM#QRep)": idx('SetGlobal("EM#QRep","GLOBAL",1)'),
+                "the early-kill reputation (EM#QRepJ)": idx('SetGlobal("EM#QRepJ","GLOBAL",1)'),
+                "Joram's death in the cave": idx('SetGlobal("EM#QJoram","GLOBAL",1)', 'Dead("EM#JORAM")', without=("CreateCreature(",)),
+                "Joram's death before the cave": idx('SetGlobal("EM#QJoram","GLOBAL",3)', 'Dead("EM#JORAM")', without=("CreateCreature(",)),
+                "the early-kill fallback": idx('SetGlobal("EM#Q","GLOBAL",6)', 'Global("EM#QJoram","GLOBAL",3)'),
+                "the arrival in Beregost (EM#QArr)": idx('SetGlobal("EM#QArr","GLOBAL",1)'),
+                "Grath's skip": idx('Dead("EM#GRATH")', 'SetGlobal("EM#QGClose","GLOBAL",1)'),
+                "the farmer's skip": idx('Dead("EM#TESSA")', 'SetGlobal("EM#QGClose","GLOBAL",1)', without=("CreateCreature(",)),
+                "the Fist guard's skip": idx('Dead("EM#QFIST")', 'SetGlobal("EM#QFClose","GLOBAL",1)', without=("CreateCreature(",)),
+                "Pell's skip": idx('Dead("EM#PELL")', 'SetGlobal("EM#QPell","GLOBAL",1)'),
+            }
+            for what, hits in records.items():
+                if len(hits) < 1:
+                    err("no block records " + what)
+                for i in hits:
+                    if i > di:
+                        err("the block that records %s (number %d) is below the EM#QTalk driver (number %d)" % (what, i + 1, di + 1))
+            # The skips of the close come before every creation block of the close (the Tessans never spawn and flee).
+            made = idx('CreateCreature(', 'AreaCheck("BG3300")', 'Global("EM#Q","GLOBAL",7)')
+            skips = [i for w, hits in records.items() if "skip" in w for i in hits]
+            if made and skips and max(skips) > min(made):
+                err("a skip block of the close (number %d) is below a creation block of the close (number %d)" % (max(skips) + 1, min(made) + 1))
+        # The early kill: the rep applies below EM#Q 4 (also before the offer is accepted), the fallback only at EM#Q 2 or 3.
+        rep = [b for b in blocks if 'SetGlobal("EM#QRepJ","GLOBAL",1)' in b]
+        if len(rep) != 1 or "ReputationInc(-2)" not in rep[0] or 'Global("EM#QJoram","GLOBAL",3)' not in rep[0] \
+                or 'GlobalLT("EM#Q","GLOBAL",4)' not in rep[0] or 'Global("EM#QRepJ","GLOBAL",0)' not in rep[0] \
+                or 'GlobalGT("EM#Q","GLOBAL",1)' in rep[0]:
+            err("the early-kill reputation block (EM#QJoram 3, EM#Q below 4 with no lower bound, latch EM#QRepJ) is wrong")
+        fb = [b for b in blocks if 'SetGlobal("EM#Q","GLOBAL",6)' in b and 'Global("EM#QJoram","GLOBAL",3)' in b]
+        if len(fb) != 1 or 'GlobalGT("EM#Q","GLOBAL",1)' not in fb[0] or 'GlobalLT("EM#Q","GLOBAL",4)' not in fb[0] \
+                or "ReputationInc" in fb[0]:
+            err("the early-kill fallback must need EM#Q above 1 and below 4 and leave the reputation to its own block")
+        # The end of the camp fight: wherever Evelyn rejoins.
+        eof = [b for b in blocks if 'SetGlobal("EM#Q","GLOBAL",5)' in b and 'SetGlobal("EM#QTalk","GLOBAL",2)' in b]
+        if len(eof) != 1:
+            err("EM#EVELY.baf has %d end-of-camp-fight blocks, want 1" % len(eof))
+        else:
+            for n in BG1 + ("InParty(Myself)", 'Global("EM#Q","GLOBAL",4)', 'NumDeadGT("EM#QF2",5)'):
+                if n not in eof[0]:
+                    err("the end-of-camp-fight block lacks " + n)
+            if "AreaCheck(" in eof[0]:
+                err("the end-of-camp-fight block must not need the camp (the talk plays wherever she rejoins)")
+    # The early-kill start state of the clue talk needs Joram alive.
+    states = load_walk().load_dir(decomp)
+    t1 = [v for k, v in states.items() if k[0] == "EM#EVELJ" and 'Global("EM#QTalk","GLOBAL",1)' in v["trig"]]
+    if len(t1) != 1 or 'Exists("EM#JORAM")' not in t1[0]["trig"] or '!Dead("EM#JORAM")' not in t1[0]["trig"]:
+        err("the clue talk's start state needs Exists and !Dead of EM#JORAM")
+    # The rewards: every transition that ends the quest (EM#Q 8) gives 2500 XP to the party; reputation +1 exactly on
+    # the good ends (the close entries @2159 and @2160), none on the dark end (@2161).
+    good = {tra.get(2159), tra.get(2160)}
+    dark = tra.get(2161)
+    ends = [(k, e) for k, v in states.items() if k[0] == "EM#EVELJ" for e in v["edges"] if 'SetGlobal("EM#Q","GLOBAL",8)' in e["act"]]
+    if len(ends) != 6:
+        err("EM#EVELJ has %d transitions that set EM#Q 8, want 6" % len(ends))
+    for k, e in ends:
+        a = e["act"]
+        if "AddexperienceParty(2500)" not in a:
+            err("the transition of %s that sets EM#Q 8 gives no AddexperienceParty(2500)" % k[1])
+        m = re.search(r"AddJournalEntry\(#?(\d+)", a)
+        entry = get(int(m.group(1))) if m else None
+        if entry in good and "ReputationInc(1)" not in a:
+            err("the good end of %s gives no ReputationInc(1)" % k[1])
+        if entry == dark and "ReputationInc" in a:
+            err("the dark end of %s gives reputation" % k[1])
+        if entry not in good and entry != dark:
+            err("the transition of %s that sets EM#Q 8 has an unknown close entry" % k[1])
+    # The strings: no unused placeholder, the journal entry of the farm matches the clue talk.
+    for n in (2015, 2016, 2018, 2019):
+        if n in tra:
+            err("bg1_story.tra still has the unused string @%d" % n)
+    if "placeholder" in open(os.path.join(mod, "tra", "english", "bg1_story.tra"), encoding="utf-8").read().lower():
+        err("bg1_story.tra still talks about placeholders")
+    if "away from the road" in tra.get(2052, "") or "along the road" not in tra.get(2052, ""):
+        err("the farm journal entry (@2052) does not match the ruts of the clue talk (@2041)")
+
+
 def check_portraits(ov):
     """Task 7b: the four quest NPCs carry their own portraits (CRE 0x34 small, 0x3c large) and the
     BMPs are 24-bit, uncompressed, of the right size (L 210x330, S 54x84)."""
@@ -1755,6 +1873,7 @@ def main(argv):
         check_step3(argv[4], tlk, mod, ov)
         check_step45(argv[4], tlk, mod, ov)
         check_close(argv[4], tlk, mod, ov)
+        check_final(argv[4], tlk, mod)
     return 1 if bad else 0
 
 

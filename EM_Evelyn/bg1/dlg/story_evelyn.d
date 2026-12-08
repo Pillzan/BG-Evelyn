@@ -10,9 +10,9 @@
 // EM#QTalk once he has walked up to the party, EM#JORAM.baf) and answers each clue through CHAIN
 // lines. Evelyn reads the ground right; she accepts his answers because she wants to. Every path
 // ends in em_q_t1_end: EM#Q 3, EM#QTalk 0 and the journal entry. Text: @2014, @2040-@2053.
-// Exists("EM#JORAM"): the talk never opens without Joram to answer. If Joram dies at the farm,
+// Exists("EM#JORAM") !Dead("EM#JORAM"): the talk never opens without Joram alive to answer. If Joram dies at the farm,
 // EM#QTalk 1 stays set and EM#Q stays 2; Task 6's early-kill fallback clears it (EM#QTalk back to 0).
-CHAIN IF WEIGHT #-5 ~Global("EM#QTalk","GLOBAL",1) Exists("EM#JORAM") GlobalLT("CHAPTER","GLOBAL",8) Global("SOD_fromimport","GLOBAL",0)~ THEN EM#EVELJ em_q_talk1
+CHAIN IF WEIGHT #-5 ~Global("EM#QTalk","GLOBAL",1) Exists("EM#JORAM") !Dead("EM#JORAM") GlobalLT("CHAPTER","GLOBAL",8) Global("SOD_fromimport","GLOBAL",0)~ THEN EM#EVELJ em_q_talk1
   @2014
   == EM#JORAM @2040
   == EM#EVELJ @2041
@@ -215,27 +215,29 @@ IF ~~ THEN BEGIN em_q_t3_plan_dark
   IF ~~ THEN REPLY @2150 GOTO em_q_t3_ans_d
 END
 
-// Her answers end the quest: EM#Q 8, EM#QTalk 0, every open entry erased, the close entry of the outcome.
+// Her answers end the quest: EM#Q 8, EM#QTalk 0, every open entry erased, the close entry of the outcome, and the
+// reward: 2500 XP to the party on every end, and ReputationInc(1) on the good ends (Grath spared, alive or fallen: a, b);
+// the dark end (Grath killed: c, d) gives XP only.
 IF ~~ THEN BEGIN em_q_t3_ans_a
   SAY @2151
-  IF ~!Global("EM#QJoram","GLOBAL",2)~ THEN DO ~SetGlobal("EM#Q","GLOBAL",8) SetGlobal("EM#QTalk","GLOBAL",0) %em_q_erase% AddJournalEntry(@2159,QUEST_DONE)~ GOTO em_q_t3_tail1
-  IF ~Global("EM#QJoram","GLOBAL",2)~ THEN DO ~SetGlobal("EM#Q","GLOBAL",8) SetGlobal("EM#QTalk","GLOBAL",0) %em_q_erase% AddJournalEntry(@2160,QUEST_DONE)~ GOTO em_q_t3_tail1
+  IF ~!Global("EM#QJoram","GLOBAL",2)~ THEN DO ~SetGlobal("EM#Q","GLOBAL",8) AddexperienceParty(2500) ReputationInc(1) SetGlobal("EM#QTalk","GLOBAL",0) %em_q_erase% AddJournalEntry(@2159,QUEST_DONE)~ GOTO em_q_t3_tail1
+  IF ~Global("EM#QJoram","GLOBAL",2)~ THEN DO ~SetGlobal("EM#Q","GLOBAL",8) AddexperienceParty(2500) ReputationInc(1) SetGlobal("EM#QTalk","GLOBAL",0) %em_q_erase% AddJournalEntry(@2160,QUEST_DONE)~ GOTO em_q_t3_tail1
 END
 
 IF ~~ THEN BEGIN em_q_t3_ans_b
   SAY @2152
-  IF ~!Global("EM#QJoram","GLOBAL",2)~ THEN DO ~SetGlobal("EM#Q","GLOBAL",8) SetGlobal("EM#QTalk","GLOBAL",0) %em_q_erase% AddJournalEntry(@2159,QUEST_DONE)~ GOTO em_q_t3_tail1
-  IF ~Global("EM#QJoram","GLOBAL",2)~ THEN DO ~SetGlobal("EM#Q","GLOBAL",8) SetGlobal("EM#QTalk","GLOBAL",0) %em_q_erase% AddJournalEntry(@2160,QUEST_DONE)~ GOTO em_q_t3_tail1
+  IF ~!Global("EM#QJoram","GLOBAL",2)~ THEN DO ~SetGlobal("EM#Q","GLOBAL",8) AddexperienceParty(2500) ReputationInc(1) SetGlobal("EM#QTalk","GLOBAL",0) %em_q_erase% AddJournalEntry(@2159,QUEST_DONE)~ GOTO em_q_t3_tail1
+  IF ~Global("EM#QJoram","GLOBAL",2)~ THEN DO ~SetGlobal("EM#Q","GLOBAL",8) AddexperienceParty(2500) ReputationInc(1) SetGlobal("EM#QTalk","GLOBAL",0) %em_q_erase% AddJournalEntry(@2160,QUEST_DONE)~ GOTO em_q_t3_tail1
 END
 
 IF ~~ THEN BEGIN em_q_t3_ans_c
   SAY @2153
-  IF ~~ THEN DO ~SetGlobal("EM#Q","GLOBAL",8) SetGlobal("EM#QTalk","GLOBAL",0) %em_q_erase% AddJournalEntry(@2161,QUEST_DONE)~ GOTO em_q_t3_tail1
+  IF ~~ THEN DO ~SetGlobal("EM#Q","GLOBAL",8) AddexperienceParty(2500) SetGlobal("EM#QTalk","GLOBAL",0) %em_q_erase% AddJournalEntry(@2161,QUEST_DONE)~ GOTO em_q_t3_tail1
 END
 
 IF ~~ THEN BEGIN em_q_t3_ans_d
   SAY @2154
-  IF ~~ THEN DO ~SetGlobal("EM#Q","GLOBAL",8) SetGlobal("EM#QTalk","GLOBAL",0) %em_q_erase% AddJournalEntry(@2161,QUEST_DONE)~ GOTO em_q_t3_tail1
+  IF ~~ THEN DO ~SetGlobal("EM#Q","GLOBAL",8) AddexperienceParty(2500) SetGlobal("EM#QTalk","GLOBAL",0) %em_q_erase% AddJournalEntry(@2161,QUEST_DONE)~ GOTO em_q_t3_tail1
 END
 
 // The two shared closing states: Elara hooks the first, Isolde the second (story_elara.d, story_isolde.d).

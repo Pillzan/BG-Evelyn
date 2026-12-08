@@ -5,17 +5,196 @@
 // starts from Chapter 8. Task 1 only places the creatures' resources; there are
 // no blocks yet.
 
+// Step 3, Grath dies on the talking way (Joram's men kill him, or the party does): EM#QGrath 3, "spared but fell
+// in the fight". (2 stays "attacked or killed by the party".) The close (Task 7) knows there is no Grath to
+// restring the bow.
+IF
+  InParty(Myself)
+  GlobalLT("CHAPTER","GLOBAL",8)
+  Global("SOD_fromimport","GLOBAL",0)
+  GlobalGT("EM#Q","GLOBAL",3)
+  GlobalLT("EM#Q","GLOBAL",6)
+  Global("EM#QGrath","GLOBAL",1)
+  Dead("EM#GRATH")
+THEN
+  RESPONSE #100
+    SetGlobal("EM#QGrath","GLOBAL",3)
+END
+
+// Step 3, the attack way: killing Grath, who did nothing wrong, costs reputation, once (latch EM#QRep).
+IF
+  InParty(Myself)
+  GlobalLT("CHAPTER","GLOBAL",8)
+  Global("SOD_fromimport","GLOBAL",0)
+  GlobalGT("EM#Q","GLOBAL",3)
+  Global("EM#QGrath","GLOBAL",2)
+  Dead("EM#GRATH")
+  Global("EM#QRep","GLOBAL",0)
+THEN
+  RESPONSE #100
+    SetGlobal("EM#QRep","GLOBAL",1)
+    ReputationInc(-2)
+END
+
+// Joram's death. His script stops when he dies, so Evelyn's script writes it down, once (EM#QJoram is 0 until
+// then): in the cave (EM#Q 6 and the cave created, EM#QSp4 1) EM#QJoram 1; anywhere before it EM#QJoram 3 (the early kill, below).
+IF
+  InParty(Myself)
+  GlobalLT("CHAPTER","GLOBAL",8)
+  Global("SOD_fromimport","GLOBAL",0)
+  Dead("EM#JORAM")
+  Global("EM#QJoram","GLOBAL",0)
+  Global("EM#Q","GLOBAL",6)
+  Global("EM#QSp4","GLOBAL",1)
+THEN
+  RESPONSE #100
+    SetGlobal("EM#QJoram","GLOBAL",1)
+END
+
+IF
+  InParty(Myself)
+  GlobalLT("CHAPTER","GLOBAL",8)
+  Global("SOD_fromimport","GLOBAL",0)
+  Dead("EM#JORAM")
+  Global("EM#QJoram","GLOBAL",0)
+  OR(2)
+    !Global("EM#Q","GLOBAL",6)
+    !Global("EM#QSp4","GLOBAL",1)
+THEN
+  RESPONSE #100
+    SetGlobal("EM#QJoram","GLOBAL",3)
+END
+
+// The early-kill reputation (ruling): Joram was killed before the reveal (EM#QJoram 3, EM#Q below 4: before the offer was
+// accepted, in Beregost, on the Coast Way or on the way to Larswood). Killing an innocent costs reputation, once
+// (latch EM#QRepJ), also when the quest never started. It sits above the fallback below, which moves EM#Q out of that range.
+IF
+  InParty(Myself)
+  GlobalLT("CHAPTER","GLOBAL",8)
+  Global("SOD_fromimport","GLOBAL",0)
+  Global("EM#QJoram","GLOBAL",3)
+  GlobalLT("EM#Q","GLOBAL",4)
+  Global("EM#QRepJ","GLOBAL",0)
+THEN
+  RESPONSE #100
+    SetGlobal("EM#QRepJ","GLOBAL",1)
+    ReputationInc(-2)
+END
+
+// The early-kill fallback (Review Focus 3, ruling): Joram was killed after the offer was accepted but before the reveal
+// (EM#Q 2 or 3: on the Coast Way or on the way to Larswood). The quest goes straight to the cave, which his order (on his
+// body) names: EM#Q 6, and EM#QTalk back to 0 so that no clue talk waits for a Joram who is gone. If he is killed before
+// the offer is accepted (EM#Q 0 or 1) the quest never starts: this block does not fire, only the reputation above. If he
+// dies in Larswood (EM#Q 4 or 5) the quest goes on as normal and the cave is created without him.
+IF
+  InParty(Myself)
+  GlobalLT("CHAPTER","GLOBAL",8)
+  Global("SOD_fromimport","GLOBAL",0)
+  Global("EM#QJoram","GLOBAL",3)
+  GlobalGT("EM#Q","GLOBAL",1)
+  GlobalLT("EM#Q","GLOBAL",4)
+THEN
+  RESPONSE #100
+    SetGlobal("EM#Q","GLOBAL",6)
+    SetGlobal("EM#QTalk","GLOBAL",0)
+    AddJournalEntry(@2112,QUEST)
+END
+
+// Step 6 (Task 7), the close in Beregost. The party comes back to Beregost with the cave done (EM#Q 7).
+// First the arrival is written down (EM#QArr), so that leaving Beregost later raises the closing talk even if some
+// part of the close was never played.
+IF
+  InParty(Myself)
+  GlobalLT("CHAPTER","GLOBAL",8)
+  Global("SOD_fromimport","GLOBAL",0)
+  AreaCheck("%em_q_close_area%")
+  Global("EM#Q","GLOBAL",7)
+  Global("EM#QArr","GLOBAL",0)
+THEN
+  RESPONSE #100
+    SetGlobal("EM#QArr","GLOBAL",1)
+END
+
+// A part is skipped when the one who plays it is dead (killed by the party, or dead before): Grath (alive when the
+// party spared him, EM#QGrath 1), the farmer (when Grath fell, EM#QGrath 3: he has the thanks alone), the Fist guard,
+// Pell (or when he never met Evelyn: EM#Pell 0, or his warning never played: EM#QPellW below 2, so he was never right and has no gold or "told you so" to give). If Grath dies in Beregost the Tessans leave. Skipped means done: the latch is set, so the closing talk is not held back.
+IF
+  InParty(Myself)
+  GlobalLT("CHAPTER","GLOBAL",8)
+  Global("SOD_fromimport","GLOBAL",0)
+  Global("EM#Q","GLOBAL",7)
+  Global("EM#QGrath","GLOBAL",1)
+  Global("EM#QGClose","GLOBAL",0)
+  Dead("EM#GRATH")
+THEN
+  RESPONSE #100
+    SetGlobal("EM#QGClose","GLOBAL",1)
+    ActionOverride("EM#TESSA",EscapeAreaDestroy(30))
+    ActionOverride("EM#TESS2",EscapeAreaDestroy(30))
+    ActionOverride("EM#TESS3",EscapeAreaDestroy(30))
+END
+
+IF
+  InParty(Myself)
+  GlobalLT("CHAPTER","GLOBAL",8)
+  Global("SOD_fromimport","GLOBAL",0)
+  Global("EM#Q","GLOBAL",7)
+  Global("EM#QGrath","GLOBAL",3)
+  Global("EM#QGClose","GLOBAL",0)
+  Dead("EM#TESSA")
+THEN
+  RESPONSE #100
+    SetGlobal("EM#QGClose","GLOBAL",1)
+END
+
+IF
+  InParty(Myself)
+  GlobalLT("CHAPTER","GLOBAL",8)
+  Global("SOD_fromimport","GLOBAL",0)
+  Global("EM#Q","GLOBAL",7)
+  Global("EM#QJoram","GLOBAL",2)
+  Global("EM#QFClose","GLOBAL",0)
+  Dead("EM#QFIST")
+THEN
+  RESPONSE #100
+    SetGlobal("EM#QFClose","GLOBAL",1)
+END
+
+IF
+  InParty(Myself)
+  GlobalLT("CHAPTER","GLOBAL",8)
+  Global("SOD_fromimport","GLOBAL",0)
+  Global("EM#Q","GLOBAL",7)
+  Global("EM#QPell","GLOBAL",0)
+  OR(3)
+    Dead("EM#PELL")
+    Global("EM#Pell","GLOBAL",0)
+    !Global("EM#QPellW","GLOBAL",2)
+THEN
+  RESPONSE #100
+    SetGlobal("EM#QPell","GLOBAL",1)
+END
+
 // Quest talk driver (Task 2): a quest talk is ready (EM#QTalk 1 farm clues, 2 after
 // the camp fight, 3 closing talk) and it is safe to talk. Same conditions as the ordinary
 // talk start block (EM#EVELY.baf), without the EM#Talk9 wait: the dialogue states for
 // EM#QTalk (bg1/dlg/story_evelyn.d) come before talk 9's. The block is put at the top
 // of the script (lib/story.tpa), above the ordinary talk blocks, and component 1's blocks
 // wait for EM#QTalk 0 (em_mat_safe), so no joke or scene starts while a quest talk is ready.
+// Talk 1 (the farm clues) is self-limiting: the driver does not start it away from the farm or with Joram dead. The blocks that only
+// record state (Grath's fall, the reputation, Joram's death and the early kill, the arrival and skips of the close) sit above
+// it, so a ready quest talk never starves them.
 IF
   InParty(Myself)
   GlobalLT("CHAPTER","GLOBAL",8)
   Global("SOD_fromimport","GLOBAL",0)
   GlobalGT("EM#QTalk","GLOBAL",0)
+  OR(2)
+    !Global("EM#QTalk","GLOBAL",1)
+    AreaCheck("%em_q_farm_area%")
+  OR(2)
+    !Global("EM#QTalk","GLOBAL",1)
+    !Dead("EM#JORAM")
   OR(2)
     !Global("ED#ElaraTalk9","GLOBAL",1)
     !IsValidForPartyDialogue("ED#ELARA")
@@ -198,12 +377,11 @@ END
 
 // Step 3, the end of the fight: when all six camp raiders are dead (NumDeadGT on their shared script
 // name EM#QF2, as Elara's Ravine Road), the fight is over on both ways. EM#Q 5 and the after-fight
-// talk (EM#QTalk 2, Task 6) in one block, latched by EM#Q 4 -> 5. It does not wait for EM#QTalk to be 0.
+// talk (EM#QTalk 2, Task 6) in one block, latched by EM#Q 4 -> 5, wherever Evelyn rejoins (NumDeadGT is global). It does not wait for EM#QTalk to be 0.
 IF
   InParty(Myself)
   GlobalLT("CHAPTER","GLOBAL",8)
   Global("SOD_fromimport","GLOBAL",0)
-  AreaCheck("%em_q_camp_area%")
   Global("EM#Q","GLOBAL",4)
   Global("EM#QSp3R","GLOBAL",1)
   NumDeadGT("EM#QF2",5)
@@ -211,37 +389,6 @@ THEN
   RESPONSE #100
     SetGlobal("EM#Q","GLOBAL",5)
     SetGlobal("EM#QTalk","GLOBAL",2)
-END
-
-// Step 3, Grath dies on the talking way (Joram's men kill him, or the party does): EM#QGrath 3, "spared but fell
-// in the fight". (2 stays "attacked or killed by the party".) The close (Task 7) knows there is no Grath to
-// restring the bow.
-IF
-  InParty(Myself)
-  GlobalLT("CHAPTER","GLOBAL",8)
-  Global("SOD_fromimport","GLOBAL",0)
-  GlobalGT("EM#Q","GLOBAL",3)
-  GlobalLT("EM#Q","GLOBAL",6)
-  Global("EM#QGrath","GLOBAL",1)
-  Dead("EM#GRATH")
-THEN
-  RESPONSE #100
-    SetGlobal("EM#QGrath","GLOBAL",3)
-END
-
-// Step 3, the attack way: killing Grath, who did nothing wrong, costs reputation, once (latch EM#QRep).
-IF
-  InParty(Myself)
-  GlobalLT("CHAPTER","GLOBAL",8)
-  Global("SOD_fromimport","GLOBAL",0)
-  GlobalGT("EM#Q","GLOBAL",3)
-  Global("EM#QGrath","GLOBAL",2)
-  Dead("EM#GRATH")
-  Global("EM#QRep","GLOBAL",0)
-THEN
-  RESPONSE #100
-    SetGlobal("EM#QRep","GLOBAL",1)
-    ReputationInc(-2)
 END
 
 // Step 5 (Task 6), the cave off the South Beregost Road (BG3802). When Evelyn is in the party in the cave with the
@@ -295,54 +442,6 @@ THEN
     CreateCreature("EM#QS3",[%em_q_cave_r6_x%.%em_q_cave_r6_y%],%em_q_cave_r6_face%)
 END
 
-// Joram's death. His script stops when he dies, so Evelyn's script writes it down, once (EM#QJoram is 0 until
-// then): in the cave (EM#Q 6 and the cave created, EM#QSp4 1) EM#QJoram 1; anywhere before it EM#QJoram 3 (the early kill, below).
-IF
-  InParty(Myself)
-  GlobalLT("CHAPTER","GLOBAL",8)
-  Global("SOD_fromimport","GLOBAL",0)
-  Dead("EM#JORAM")
-  Global("EM#QJoram","GLOBAL",0)
-  Global("EM#Q","GLOBAL",6)
-  Global("EM#QSp4","GLOBAL",1)
-THEN
-  RESPONSE #100
-    SetGlobal("EM#QJoram","GLOBAL",1)
-END
-
-IF
-  InParty(Myself)
-  GlobalLT("CHAPTER","GLOBAL",8)
-  Global("SOD_fromimport","GLOBAL",0)
-  Dead("EM#JORAM")
-  Global("EM#QJoram","GLOBAL",0)
-  OR(2)
-    !Global("EM#Q","GLOBAL",6)
-    !Global("EM#QSp4","GLOBAL",1)
-THEN
-  RESPONSE #100
-    SetGlobal("EM#QJoram","GLOBAL",3)
-END
-
-// The early-kill fallback (Review Focus 3): Joram was killed before the cave and before the reveal (EM#Q below
-// 4: in Beregost, on the Coast Way or on the way to Larswood). The quest goes straight to the cave, which his order
-// (on his body) names: EM#Q 6, and EM#QTalk back to 0 so that no clue talk waits for a Joram who is gone. Killing
-// an innocent before the reveal costs reputation, once (the block is latched by EM#Q below 4 -> 6). If he dies in
-// Larswood (EM#Q 4 or 5) the quest goes on as normal and the cave is created without him.
-IF
-  InParty(Myself)
-  GlobalLT("CHAPTER","GLOBAL",8)
-  Global("SOD_fromimport","GLOBAL",0)
-  Global("EM#QJoram","GLOBAL",3)
-  GlobalLT("EM#Q","GLOBAL",4)
-THEN
-  RESPONSE #100
-    SetGlobal("EM#Q","GLOBAL",6)
-    SetGlobal("EM#QTalk","GLOBAL",0)
-    ReputationInc(-2)
-    AddJournalEntry(@2112,QUEST)
-END
-
 // The end of the cave: when all six cave raiders are dead (NumDeadGT on their shared script name EM#QF3) and
 // Joram is dealt with, the quest goes to EM#Q 7. One block for each end, each latched by EM#Q 6 -> 7: Joram
 // killed (EM#QJoram 1, and he is dead, since the reply "kill him" sets it while he still fights), handed over
@@ -388,21 +487,6 @@ THEN
   RESPONSE #100
     SetGlobal("EM#Q","GLOBAL",7)
     AddJournalEntry(@2111,QUEST)
-END
-
-// Step 6 (Task 7), the close in Beregost. The party comes back to Beregost with the cave done (EM#Q 7).
-// First the arrival is written down (EM#QArr), so that leaving Beregost later raises the closing talk even if some
-// part of the close was never played.
-IF
-  InParty(Myself)
-  GlobalLT("CHAPTER","GLOBAL",8)
-  Global("SOD_fromimport","GLOBAL",0)
-  AreaCheck("%em_q_close_area%")
-  Global("EM#Q","GLOBAL",7)
-  Global("EM#QArr","GLOBAL",0)
-THEN
-  RESPONSE #100
-    SetGlobal("EM#QArr","GLOBAL",1)
 END
 
 // The creatures of the close, each in its own block with its own latch (EM#QSp5*), set in the same response, so a
@@ -493,66 +577,6 @@ THEN
   RESPONSE #100
     SetGlobal("EM#QSp5F","GLOBAL",1)
     CreateCreature("EM#QFIST",[%em_q_close_fist_x%.%em_q_close_fist_y%],%em_q_close_fist_face%)
-END
-
-// A part is skipped when the one who plays it is dead (killed by the party, or dead before): Grath (alive when the
-// party spared him, EM#QGrath 1), the farmer (when Grath fell, EM#QGrath 3: he has the thanks alone), the Fist guard,
-// Pell (or when he never met Evelyn: EM#Pell 0, or his warning never played: EM#QPellW below 2, so he was never right and has no gold or "told you so" to give). If Grath dies in Beregost the Tessans leave. Skipped means done: the latch is set, so the closing talk is not held back.
-IF
-  InParty(Myself)
-  GlobalLT("CHAPTER","GLOBAL",8)
-  Global("SOD_fromimport","GLOBAL",0)
-  Global("EM#Q","GLOBAL",7)
-  Global("EM#QGrath","GLOBAL",1)
-  Global("EM#QGClose","GLOBAL",0)
-  Dead("EM#GRATH")
-THEN
-  RESPONSE #100
-    SetGlobal("EM#QGClose","GLOBAL",1)
-    ActionOverride("EM#TESSA",EscapeAreaDestroy(30))
-    ActionOverride("EM#TESS2",EscapeAreaDestroy(30))
-    ActionOverride("EM#TESS3",EscapeAreaDestroy(30))
-END
-
-IF
-  InParty(Myself)
-  GlobalLT("CHAPTER","GLOBAL",8)
-  Global("SOD_fromimport","GLOBAL",0)
-  Global("EM#Q","GLOBAL",7)
-  Global("EM#QGrath","GLOBAL",3)
-  Global("EM#QGClose","GLOBAL",0)
-  Dead("EM#TESSA")
-THEN
-  RESPONSE #100
-    SetGlobal("EM#QGClose","GLOBAL",1)
-END
-
-IF
-  InParty(Myself)
-  GlobalLT("CHAPTER","GLOBAL",8)
-  Global("SOD_fromimport","GLOBAL",0)
-  Global("EM#Q","GLOBAL",7)
-  Global("EM#QJoram","GLOBAL",2)
-  Global("EM#QFClose","GLOBAL",0)
-  Dead("EM#QFIST")
-THEN
-  RESPONSE #100
-    SetGlobal("EM#QFClose","GLOBAL",1)
-END
-
-IF
-  InParty(Myself)
-  GlobalLT("CHAPTER","GLOBAL",8)
-  Global("SOD_fromimport","GLOBAL",0)
-  Global("EM#Q","GLOBAL",7)
-  Global("EM#QPell","GLOBAL",0)
-  OR(3)
-    Dead("EM#PELL")
-    Global("EM#Pell","GLOBAL",0)
-    !Global("EM#QPellW","GLOBAL",2)
-THEN
-  RESPONSE #100
-    SetGlobal("EM#QPell","GLOBAL",1)
 END
 
 // The closing talk (EM#QTalk 3) is raised once (latch EM#QSp6, set in the same response), when every part that

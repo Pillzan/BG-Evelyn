@@ -20,11 +20,11 @@ Evelyn is for the Baldur's Gate part of the trilogy. She joins in Beregost and l
 - **She notices the world.** Thirty short remarks that float over her head as the party travels, and five small conversations in places like Nashkel, the Cloakwood, Baldur's Gate, Candlekeep and Durlag's Tower (see *Comments on the road*).
 - **Banters with the Sword Coast's companions.** Twenty-five banters with seventeen companions of the original game, from Imoen and Jaheira to Tiax (see *Evelyn and the original companions*).
 - **Banters with Elara and Isolde.** If you also play the Elara Dawnshield and Isolde Ashveil mods, Evelyn has six banters with each, two with both, and a short one for each woman about the line the three of them are standing in (see *Evelyn, Elara and Isolde*).
-- **A story of her own.** "Tracks the Wrong Way": a hired tracker asks Evelyn for help in Beregost, and a raided farm on the Coast Way is where it starts. It starts in Chapters 2 to 6 (see *The quest*).
+- **A story of her own.** "Tracks the Wrong Way": a caravan captain asks Evelyn, the tracker, for help in Beregost, and a raided farm on the Coast Way is where it starts. It starts in Chapters 2 to 6 (see *The quest*).
 - **Comments on the story.** She speaks up in twenty-nine places in twenty-seven conversations of the Baldur's Gate main story and side quests, fifteen of them new in this version.
 - **Easy to recruit and re-recruit.** Dismiss her where you stand or send her back to Beregost, and bring her back whenever you like.
 - **An optional 18+ component.** It is not part of the public download (see *The 18+ component*).
-- **Fits the original game.** She has her own portrait, and her skin is light, to match it and uses a built-in female voice. All her dialogue is written text, in the style of the original game.
+- **Fits the original game.** She has her own portrait, her skin is light to match it, and she uses a built-in female voice. All her dialogue is written text, in the style of the original game.
 - **Safe to install.** The mod patches the game files instead of replacing them, and you can uninstall it cleanly.
 
 ## Meeting Evelyn
@@ -145,7 +145,7 @@ A Shadows of Amn and Throne of Bhaal part comes later. See [ROADMAP.md](ROADMAP.
 
 ## About this version
 
-Version 0.3.0 adds Evelyn's quest, *Tracks the Wrong Way*, with new characters, their portraits, journal entries and her father's bow restrung as the reward. Her skin is now light, to match her portrait. It is a quest of its own: your talks, banters and comments are as they were. Version 0.2.0 added thirty comments on the road and five small conversations, six more talks (fourteen in all, plus the one in Chapter 7), twenty-five banters with the original companions and fifteen more story comments (twenty-nine in all). Version 0.1.0 was the first release: Evelyn in Baldur's Gate on EET, with her meeting, nine talks, banters with Elara and Isolde, fourteen story comments and the optional 18+ component.
+Version 0.3.0 adds Evelyn's quest, *Tracks the Wrong Way*, with new characters, their portraits, journal entries and her father's bow restrung and 2,500 experience points as the reward. Her skin is now light, to match her portrait. It is a quest of its own: your talks, banters and comments are as they were. Version 0.2.0 added thirty comments on the road and five small conversations, six more talks (fourteen in all, plus the one in Chapter 7), twenty-five banters with the original companions and fifteen more story comments (twenty-nine in all). Version 0.1.0 was the first release: Evelyn in Baldur's Gate on EET, with her meeting, nine talks, banters with Elara and Isolde, fourteen story comments and the optional 18+ component.
 
 ## Credits and licence
 

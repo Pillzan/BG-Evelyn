@@ -28,11 +28,11 @@ What is done, what comes next and what comes later. Every task that changes the 
 ### v0.3.0
 
 - [x] **A personal quest**, *Tracks the Wrong Way*: six steps on four vanilla areas (Beregost, the Coast Way, Larswood and the cave off the South Beregost Road), three fights, journal entries, three outcomes and an early-kill fallback.
-- [x] Marlowe's Hunting Bow, Restrung, her father's bow made better, as the reward.
+- [x] Marlowe's Hunting Bow, Restrung, her father's bow made better, as a reward, with 2,500 experience points at the end of the quest (and a little reputation if Grath is spared).
 - [x] New characters: Joram, Grath and his dogs, the Tessans, raiders and a Flaming Fist guard.
 - [x] Portraits of the quest's characters: Joram, Grath, Aldo Tessan and Pell.
 - [x] Evelyn's skin is now light, matching her portrait.
-- [x] One line each from Elara and Isolde in the quest, if their mods are installed.
+- [x] Two lines each from Elara and Isolde in the quest, the twist and the close, if their mods are installed. They are on the talking way only: nothing on the attack way.
 
 Not yet: any content after Baldur's Gate.
 

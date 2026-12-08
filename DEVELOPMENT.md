@@ -230,7 +230,7 @@ The steps, with the area, the value of `EM#Q` that marks it and the journal entr
 
 | Step | Area | Happens | `EM#Q` after |
 |---|---|---|---|
-| 1 Joram | Beregost `BG3300` | Joram offers the job (Chapters 2 to 6, Evelyn in the party). Pell warns if he is asked on the way | 2 accepted (1 if declined) |
+| 1 Joram | Beregost `BG3300` | Joram offers the job (Chapters 2 to 6, Evelyn in the party). Pell warns once when the party passes his stall at `EM#Q` 2 | 2 accepted (1 if declined) |
 | 2 The farm | Coast Way `BG2800` | Four raiders, then Joram, then the clue talk (`EM#QTalk` 1) | 3 |
 | 3 The camp | Larswood `BG2900` | Grath, two dogs and three Tessans; Grath's dialogue; raiders arrive; fight | 4, 5 when the fight is over |
 | 4 After the fight | any | Evelyn's talk (`EM#QTalk` 2); she names the cave | 6 |
@@ -312,15 +312,21 @@ The closing talk has one sentence that refers to v0.2.0's quarrel about the man 
 
 - A mid-quest dismissal and re-recruit creates nothing twice: every creation block has its own latch, set in the same response as the `CreateCreature`. The quest resumes where it stopped.
 - Nothing spawns early: the farm needs `EM#Q` 2, the camp 3, the cave 6, the close 7.
-- Joram killed before the cave (`EM#QJoram` 3): fallback in Evelyn's script. If it happens while `EM#Q` is below 4, `EM#Q` goes to 6, `EM#QTalk` is reset to 0, the party loses 2 reputation on top of the engine's own, and the journal says so (`@2112`). In Larswood only `EM#QJoram` is set and the quest goes on, the cave without him.
+- Joram killed before the cave (`EM#QJoram` 3): fallback in Evelyn's script. If it happens while `EM#Q` is 2 or 3, `EM#Q` goes to 6, `EM#QTalk` is reset to 0, the party loses 2 reputation on top of the engine's own, and the journal says so (`@2112`). In Larswood only `EM#QJoram` is set and the quest goes on, the cave without him.
 - Killing Grath (`EM#QGrath` 2) costs 2 reputation once (`EM#QRep`).
+- Joram killed before the offer is accepted (`EM#Q` 0 or 1): the quest never starts; only the 2 reputation applies (latch `EM#QRepJ`). The fallback needs `EM#Q` 2 or 3.
+- The after-fight talk (`EM#Q` 4 to 5) does not need the camp: it plays wherever Evelyn rejoins.
+- The farmer's thanks in the close (`@2118`, `@2126`) are the full version only when all three Tessans are alive; with a child dead he says a short one (`@2162`, `@2163`) that does not mention the children; with the farmer dead there are none.
 - `EM#QGrath` 3 stays on the good branch, but with no bow restrung by Grath for the dead man; the close for 3 is the farmer alone.
 - Evelyn's closing talk has a variant for each outcome, and one for "Grath never met" (Joram killed early).
 - The end-of-BG1 clean-up (`EM#QEnd`, on `CHAPTER` above 7) erases the open journal entries (12 of them, `%em_q_erase%` in `story.tpa`). It runs in Evelyn's script, so it only runs if her script runs: she must be in the party or in a loaded area. It does not need her in the party. No creature is created and no quest talk starts from Chapter 8.
 - The closing talk is raised when the parts of the close are done in Beregost, or when the party leaves Beregost after arriving (`!AreaCheck` plus `AreaType(OUTDOOR)`). A second outdoor area named Beregost would count as leaving.
 - The close in Beregost needs the party to enter `BG3300` with the quest at 7. Camp copies of Grath, the dogs and the Tessans destroy themselves in Larswood once `EM#Q` is above 6.
 - Pell's close needs his warning to have played (`EM#QPellW` 2). If it has not, his close is skipped. `EM#Pell` 2 (watched) gives the nine gold, `EM#Pell` 1 (helped) "told you so".
-- There is no XP award. Pell's nine gold and Grath's bow are the only rewards.
+- Rewards: the closing talk's four answers (`EM#Q` 8) give `AddexperienceParty(2500)`; the good ends (Grath spared, alive or fallen: answers a and b) also `ReputationInc(1)`, the dark end (Grath killed) XP only. Pell's nine gold and Grath's bow come on top.
+- Elara and Isolde have no line on the attack way (ruling): their twist lines are on the talking way only.
+- The bow swap (`TakePartyItem("EM#BOW")` and `GiveItemCreate("EM#BOW2")`) does not equip `EM#BOW2`. Check in game whether `TakePartyItem` takes an equipped bow and leaves her unarmed.
+- Driver order: the blocks that only record state (Grath's fall, the reputation, Joram's death, the early kill, the arrival and skips of the close) sit at the top of `story.baf`, above the `EM#QTalk` driver. The driver for talk 1 only runs on the farm area and with Joram alive.
 - Parked: the Tessans may spawn for a moment if Grath dies before they arrive on the talking way.
 - Not tested in game (compile, install and decompile checks only): the approach and opening of the talks by script (`Dialogue(Player1)` at range 12), Pell's warning from his stall, `ChangeEnemyAlly` making the dogs fight the raiders, Joram's surrender dialogue in the middle of a fight, `GiveGoldForce(9)` from a dialogue action, the search-map points on screen, and the EET areas' behaviour on arrival in Larswood (it has no entrance).
 
@@ -334,8 +340,8 @@ Install with `EM_MATURE=1 tools/dev-install.sh ~/Games/EET/bg2ee-evelyn`. Start 
 4. **The camp, attacking.** Reload before Grath's talk and attack him: `EM#QGrath` 2, the Tessans flee, you lose reputation once when he dies (`EM#QRep`), the raiders still arrive.
 5. **After the fight.** Evelyn's talk (`EM#QTalk` 2), the good version, the dark version (`EM#QGrath` 2), all three replies. `EM#Q` 6, journal.
 6. **The cave.** `BG3802` with `EM#Q` 6: six raiders and Joram. His "Evelyn. You know me." and her answer. Three outcomes of the cave: (a) kill him (or let him fall): `EM#QJoram` 1; (b) bring him under 25% and choose to spare him, then take him to Beregost: `EM#QJoram` 2; (c) Joram killed before the cave (see 8). `EM#Q` 7 when the six are dead.
-7. **The close, three outcomes.** (A) Grath spared, Joram killed: Beregost `BG3300`, Grath, the Tessans and Pell wait; Grath restrings the bow (`EM#BOW2` replaces `EM#BOW`, check +2 THAC0 and +2 damage); Pell pays nine gold if `EM#Pell` was 2, says "told you so" if it was 1; the closing talk starts, with the talk-10 sentence when `EM#Talk` is above 19. (B) Grath spared, Joram handed over: the Fist guard takes him away, the rest as (A). (C) Grath killed: no Grath, no bow, Evelyn's closing talk is sombre and she stays in the party. In each, `EM#Q` 8 and the close journal entry; the open entries are gone. Also: Grath fell in the fight (`EM#QGrath` 3), and Grath never met (`EM#QGrath` 0 with `EM#QJoram` 3).
-8. **Early-kill fallback.** Kill Joram in Beregost, on the Coast Way (also before and after the clue talk is raised) and in Larswood: the quest goes on to the cave with a note in the journal; in Beregost and on the Coast Way you lose 2 extra reputation.
+7. **The close, three outcomes.** (A) Grath spared, Joram killed: Beregost `BG3300`, Grath, the Tessans and Pell wait; Grath restrings the bow (`EM#BOW2` replaces `EM#BOW`, check +2 THAC0 and +2 damage); Pell pays nine gold if `EM#Pell` was 2, says "told you so" if it was 1; the closing talk starts, with the talk-10 sentence when `EM#Talk` is above 19. (B) Grath spared, Joram handed over: the Fist guard takes him away, the rest as (A). (C) Grath killed: no Grath, no bow, Evelyn's closing talk is sombre and she stays in the party. In each, `EM#Q` 8, the close journal entry, 2500 XP for the party and, in (A) and (B) and when Grath fell, 1 reputation (none in (C)); the open entries are gone. A child dead at the camp: the farmer's thanks is the short one. Also: Grath fell in the fight (`EM#QGrath` 3), and Grath never met (`EM#QGrath` 0 with `EM#QJoram` 3).
+8. **Early-kill fallback.** Kill Joram in Beregost, on the Coast Way (also before and after the clue talk is raised) and in Larswood: the quest goes on to the cave with a note in the journal; in Beregost and on the Coast Way you lose 2 extra reputation. Kill Joram before accepting (`EM#Q` 0 or 1): the reputation loss only, the quest never starts. Check on a run that the bow swap leaves her armed (`EM#BOW2` equipped or equippable).
 9. **Dismissed mid-quest.** Dismiss and re-recruit Evelyn at each step: nothing is created twice, and the step goes on where it stopped.
 10. **Component 1.** With `EM#QTalk` 1, 2 or 3 pending, no 18+ joke or scene starts.
 11. **End of BG1.** Set `CHAPTER` to 8 with the quest at 3 to 7: no creature appears, no talk starts, the journal entries are gone (`EM#QEnd` 1).
