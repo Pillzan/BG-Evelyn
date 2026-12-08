@@ -1,0 +1,129 @@
+# Evelyn Marlowe
+
+*The Hunter: a Ranger for the Enhanced Edition Trilogy (EET)*
+
+<img src="Evelyn.png" alt="Evelyn Marlowe" width="300">
+
+Evelyn Marlowe is a joinable companion for Baldur's Gate in the Enhanced Edition Trilogy (EET). She is nineteen, human, a Ranger with the Archer kit, and Neutral Good. She grew up in a happy home in the countryside near Trademeet, left it because she wanted to see the world, and has spent her first weeks on the Sword Coast finding out how much of it was never in her father's stories.
+
+She is warm, cheeky and quick to laugh. She is sharp about the wilderness, a little naive about people, and quiet when something is not funny. She believes the world is worth the trouble, and what she meets on the way tests that belief without breaking it.
+
+Evelyn is for the Baldur's Gate part of the trilogy. She joins in Beregost and leaves when Siege of Dragonspear begins. She has no component for a game without EET.
+
+## Features
+
+- **A young Ranger archer.** She is level 1 when she joins, with her father's hunting bow, a quiver of forty arrows, a short sword, leather armor and two Potions of Healing. She grows with the party like any other companion.
+- **Marlowe's Hunting Bow.** A plain longbow with her family's name on it. Only Evelyn can use it.
+- **A meeting in Beregost.** Outside Feldepost's Inn you find her haggling with a trader called Pell. You can step in, stand back or walk away, and she offers to travel with you whichever you choose (see *Meeting Evelyn*).
+- **Talks with you.** Eight talks while she travels with you, one at a time, about why she left home, her father's bow, Candlekeep and Gorion, the poor quarter of Baldur's Gate, and the night after a fight that went too far. Some of your answers are remembered (see *Talks*).
+- **A romance, or a friendship.** She flirts with a male or female protagonist alike. Whether it becomes a romance, or stays a friendship, is decided in a ninth talk in Chapter 7 (see *Romance*).
+- **Banters with Elara and Isolde.** If you also play the Elara Dawnshield and Isolde Ashveil mods, Evelyn has six banters with each, two with both, and a short one for each woman about the line the three of them are standing in (see *Evelyn, Elara and Isolde*).
+- **Comments on the story.** She speaks up in fourteen places in twelve conversations of the Baldur's Gate main story and side quests.
+- **Easy to recruit and re-recruit.** Dismiss her where you stand or send her back to Beregost, and bring her back whenever you like.
+- **An optional 18+ component.** It is not part of the public download (see *The 18+ component*).
+- **Fits the original game.** She has her own portrait and uses a built-in female voice. All her dialogue is written text, in the style of the original game.
+- **Safe to install.** The mod patches the game files instead of replacing them, and you can uninstall it cleanly.
+
+## Meeting Evelyn
+
+Go to **Beregost** and walk to the street outside **Feldepost's Inn**. Evelyn is standing at a trader's stall, in the middle of a bargain with a man named Pell. You can do this from the first chapter on, and any time before Chapter 8.
+
+- **Step in.** Help her haggle. Pell backs down, and she thanks you in her own way.
+- **Stay out of it.** Watch, or say it is not your business. She gets her way without you.
+
+Either way she introduces herself and offers to travel with you. You can say yes, say not yet, or say you are not looking for anyone. If your party is full she says so kindly and stays where she is. Speak to her again whenever there is room.
+
+If you part ways later, you can tell her to wait where you are (not inside Candlekeep, which closes behind you) or to go back to Beregost, and recruit her again at any time before Chapter 8.
+
+**Installing it.** Start a new game, or load a save from before you first walk into Beregost. A game in which you have already been in Beregost does not get her: she is made the first time you enter the area after installing.
+
+## Talks
+
+Evelyn talks to your main character as a friend, whatever your gender or class. There are eight talks, and a ninth in Chapter 7.
+
+- **When.** The first comes about 45 minutes of real time after she joins, and the next ones follow the same distance apart, when you and she can both talk, with no fight under way and no enemy in sight. The later talks wait for later chapters: the fourth to the sixth for Chapter 3, the seventh and eighth for Chapter 5.
+- **What about.** Why she left home and the nickname she was given for it; her father's bow and the wager that went with it; a campfire joke; Gorion, and being fooled; the letters she writes home; the night watch, and her goddess Mielikki; Baldur's Gate and its poor quarter; her fear after a hard fight.
+- **Your answers.** You pick how you reply. Four of the talks have a flirting reply, and the number of times you chose it is remembered.
+- **When BG1 is over.** Talks you have not heard by the end of Chapter 7 simply stop. She does not come to Siege of Dragonspear.
+
+## Romance
+
+Evelyn's romance is open to every protagonist. Flirt with her in her talks, and in Chapter 7 she answers the Bhaal reveal with a talk of her own. It has three endings:
+
+- **A kiss.** If you flirted enough, and neither Elara nor Isolde has already confirmed a romance with you, and you say yes.
+- **A fair loss.** If you flirted but one of the other two has confirmed a romance first, she jokes that she lost the race fair and square. She names Elara, or Isolde if it was her. Nothing else about them.
+- **Friendship.** In every other case, or if you decline. Warm, no pressure.
+
+## Evelyn, Elara and Isolde
+
+Evelyn is cheerful where Elara is solemn and optimistic where Isolde is not. They are friends, and the banters are about that.
+
+- **Elara Dawnshield.** Six banters: whether paladins have fun, an arrow past a friend's shoulder, a nickname for her shining armor, Torm and Mielikki, a scar and a joke she does not tell, and what Elara envies in her.
+- **Isolde Ashveil.** Six banters: a bet on optimism, who would bury whom, a harmless prank, a clean kill, whether Isolde is afraid of dying, and the smiles in Isolde's ledger.
+- **All three.** Two banters, when Evelyn, Elara and Isolde travel together: a bet on who can make Elara laugh, and what each would do after the adventure.
+- **The queue.** If both Elara and Evelyn have started flirting with you and Evelyn's own story is not yet decided, she takes a number and waits her turn. There is one such banter for each woman.
+
+A banter plays when the two are in the party together, with no fight under way and no enemy in sight, in a fixed order, at least twenty minutes of real time apart.
+
+Install Elara and Isolde **first**, then Evelyn. If Evelyn is installed first, the banters with the mod you add later are left out. To add them, install the other mod and then reinstall Evelyn.
+
+Evelyn only reads what Elara's and Isolde's mods store. She changes nothing in them, and installing her changes nothing about how either woman behaves when Evelyn is not in the party.
+
+## Evelyn in the Siege of Dragonspear
+
+She does not follow you. When the party leaves Baldur's Gate for Siege of Dragonspear, Evelyn leaves the party quietly, without a scene, and her things go with her. An Evelyn you never recruited, or dismissed earlier, is gone as well: no copy of her is left standing in a Baldur's Gate area.
+
+## In the party
+
+| | |
+|---|---|
+| Class | Ranger (Archer) 1 |
+| Race | Human |
+| Alignment | Neutral Good |
+| Hit points | 12 |
+| Abilities | STR 15 · DEX 18 · CON 16 · INT 12 · WIS 14 · CHA 13 |
+| Skills | Long Bow ★★, Short Sword ★ |
+| Equipment | Marlowe's Hunting Bow, 40 Arrows, Short Sword, Leather Armor, 2 × Potion of Healing |
+
+## The 18+ component
+
+The installer has a second component, "mature jokes and scenes (18+)". Its text is not in the public download, and without it the component refuses to install. The main component is complete without it. Nothing in the public files depends on it.
+
+## Installation
+
+You need the Enhanced Edition Trilogy (EET), installed and working. Evelyn cannot be installed into a game that is not EET, and she must be installed **before `EET_end`**: if EET_end is already installed, uninstall it, install Evelyn, then install EET_end again.
+
+The order is: **EET, then Elara Dawnshield, then Isolde Ashveil, then Evelyn Marlowe, then EET_end.** If you do not play Elara or Isolde, leave them out; Evelyn installs and works without either.
+
+1. From the latest release, download `EM_Evelyn-v0.1.0.zip`.
+2. Unzip it into your game folder, the one that contains `chitin.key`.
+3. Run the installer:
+   - On Windows, double-click `setup-EM_Evelyn.exe`. It is the official WeiDU v251 and is included in the zip.
+   - On macOS, double-click `setup-EM_Evelyn.command`. If macOS blocks it, run this first in Terminal inside the game folder:
+     ```bash
+     xattr -dr com.apple.quarantine setup-EM_Evelyn setup-EM_Evelyn.command setup-EM_Evelyn.exe EM_Evelyn
+     ```
+   - On Linux, get [WeiDU](https://github.com/WeiDUorg/weidu/releases) for your system, rename it to `setup-EM_Evelyn` and run it in the game folder.
+4. Choose English and install "Evelyn Marlowe, the Hunter, for the Enhanced Edition Trilogy (EET)".
+5. Install EET_end last.
+6. Start a new game, or load a save from before you first walk into Beregost.
+
+To uninstall, uninstall EET_end, run the installer again and choose Uninstall, then install EET_end again. Don't load saves that contain Evelyn after you uninstall.
+
+## For other mod authors
+
+If you write content that involves Evelyn, see [CROSSMOD.md](CROSSMOD.md): her script name, resource names and the globals you can read.
+
+## Planned
+
+A Shadows of Amn and Throne of Bhaal part, banters with the vanilla companions and a personal quest are planned. See [ROADMAP.md](ROADMAP.md).
+
+## About this version
+
+Version 0.1.0 is the first release: Evelyn in Baldur's Gate on EET, with her meeting, nine talks, banters with Elara and Isolde, fourteen story comments and the optional 18+ component.
+
+## Credits and licence
+
+Evelyn Marlowe is a fan creation by [Pillzan](https://github.com/Pillzan) for the Enhanced Edition Trilogy, as a companion piece to the Elara Dawnshield and Isolde Ashveil mods. Her writing, portrait and code are the mod author's own. Baldur's Gate and all related names belong to their owners.
+
+The installer is [WeiDU](https://github.com/WeiDUorg/weidu), released under the GPL (the licence text is `WeiDU-COPYING` in the zip).

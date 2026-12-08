@@ -1,6 +1,6 @@
 #!/bin/sh
-# Build the distributable zip in dist/: the mod folder (with README and the portrait
-# inside it) and the setup launchers for every system:
+# Build the distributable zip in dist/: the mod folder (with README, CROSSMOD and the
+# portrait inside it) and the setup launchers for every system:
 #   EM_Evelyn-VERSION.zip
 #     EM_Evelyn/                 the mod
 #     setup-EM_Evelyn            macOS WeiDU binary
@@ -8,6 +8,9 @@
 #     setup-EM_Evelyn.exe        Windows WeiDU binary
 #     WeiDU-COPYING                WeiDU's GPL
 # The binaries are copies of those in tools/weidu/. VERSION is read from the tp2.
+#
+# Only committed files are packaged: the local-only 18+ text (bg1_mature.tra), its source
+# (docs/dialogues_mature.md) and any .pages file are gitignored and never ship.
 #
 # Linux players use their own WeiDU, renamed to setup-EM_Evelyn. See README.md.
 set -eu
@@ -23,8 +26,8 @@ trap 'rm -rf "$STAGE"' EXIT
 
 # Committed files only (git archive), so nothing untracked such as .DS_Store
 # ships. Commit before packaging.
-(cd "$REPO_DIR" && git archive --format=tar HEAD EM_Evelyn README.md Evelyn.png) | tar -x -C "$STAGE"
-mv "$STAGE/README.md" "$STAGE/Evelyn.png" "$STAGE/EM_Evelyn/"
+(cd "$REPO_DIR" && git archive --format=tar HEAD EM_Evelyn README.md CROSSMOD.md Evelyn.png) | tar -x -C "$STAGE"
+mv "$STAGE/README.md" "$STAGE/CROSSMOD.md" "$STAGE/Evelyn.png" "$STAGE/EM_Evelyn/"
 cp "$REPO_DIR/tools/weidu/weidu" "$STAGE/setup-EM_Evelyn"
 cp "$REPO_DIR/tools/weidu/weidu.exe" "$STAGE/setup-EM_Evelyn.exe"
 cp "$REPO_DIR/tools/weidu/COPYING" "$STAGE/WeiDU-COPYING"
