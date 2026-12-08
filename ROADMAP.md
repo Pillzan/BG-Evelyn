@@ -32,7 +32,7 @@ What is done, what comes next and what comes later. Every task that changes the 
 - [x] New characters: Joram, Grath and his dogs, the Tessans, raiders and a Flaming Fist guard.
 - [x] Portraits of the quest's characters: Joram, Grath, Aldo Tessan and Pell.
 - [x] Evelyn's skin is now light, matching her portrait.
-- [x] Two lines each from Elara and Isolde in the quest, the twist and the close, if their mods are installed. They are on the talking way only: nothing on the attack way.
+- [x] Two lines each from Elara and Isolde in the quest, the twist and the close, if their mods are installed. The twist line plays on the talking way only; the close line plays on every ending.
 
 Not yet: any content after Baldur's Gate.
 
