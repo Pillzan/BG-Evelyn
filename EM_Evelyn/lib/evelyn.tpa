@@ -108,7 +108,7 @@ CREATE CRE ~EM#EVELY~
   WRITE_BYTE  0x2c 27           // colour: metal (steel)
   WRITE_BYTE  0x2d 37           // colour: minor (olive green cloak trim)
   WRITE_BYTE  0x2e 37           // colour: major (olive green cloak)
-  WRITE_BYTE  0x2f 1            // colour: skin (sun-kissed)
+  WRITE_BYTE  0x2f 12           // colour: skin (light, as Jaheira and Safana)
   WRITE_BYTE  0x30 92           // colour: leather
   WRITE_BYTE  0x31 92           // colour: armor (brown leather)
   WRITE_BYTE  0x32 40           // colour: hair (chestnut)
