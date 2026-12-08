@@ -1070,11 +1070,11 @@ def check_step45(decomp, tlk, mod, ov):
         if len(dead) != 2 or len(in_cave) != 1 or len(before) != 1:
             err("want one death block that sets EM#QJoram 1 and one that sets 3 (found %d, %d, %d)" % (len(dead), len(in_cave), len(before)))
         for b in in_cave:
-            if 'Global("EM#Q","GLOBAL",6)' not in b or '!Global("EM#Q","GLOBAL",6)' in b:
-                err("the in-the-cave death block needs EM#Q 6")
+            if 'Global("EM#Q","GLOBAL",6)' not in b or '!Global("EM#Q","GLOBAL",6)' in b or 'Global("EM#QSp4","GLOBAL",1)' not in b:
+                err("the in-the-cave death block needs EM#Q 6 and the cave created (EM#QSp4 1)")
         for b in before:
-            if '!Global("EM#Q","GLOBAL",6)' not in b:
-                err("the before-the-cave death block needs !Global(EM#Q,6)")
+            if "OR(2)" not in b or '!Global("EM#Q","GLOBAL",6)' not in b or '!Global("EM#QSp4","GLOBAL",1)' not in b:
+                err("the before-the-cave death block needs OR(2) !Global(EM#Q,6) !Global(EM#QSp4,1)")
         # The early-kill fallback.
         fb = blocks_with(blocks, 'Global("EM#QJoram","GLOBAL",3)', 'GlobalLT("EM#Q","GLOBAL",4)')
         if len(fb) != 1:
@@ -1133,6 +1133,12 @@ def check_step45(decomp, tlk, mod, ov):
         att = blocks_with(cj, "AttackedBy(", "Enemy()", 'SetGlobal("EM#Opened","LOCALS",1)')
         if len(att) != 1:
             err("EM#JORAM.baf has %d blocks that turn an attack in the cave into Enemy() (and no charm), want 1" % len(att))
+        for b in att:
+            for n in ('Global("EM#Surr","LOCALS",0)', "!Allegiance(Myself,ENEMY)"):
+                if n not in b:
+                    err("Joram's attacked block lacks " + n)
+            if 'Global("EM#Opened","LOCALS",0)' in b:
+                err("Joram's attacked block depends on EM#Opened 0")
         sur = blocks_with(cj, "HPPercentLT(Myself,25)")
         if len(sur) != 1:
             err("EM#JORAM.baf has %d surrender blocks, want 1" % len(sur))
@@ -1141,6 +1147,8 @@ def check_step45(decomp, tlk, mod, ov):
                       'SetGlobal("EM#Surr","LOCALS",1)', "ChangeEnemyAlly(Myself,NEUTRAL)", 'Global("EM#Opened","LOCALS",1)') :
                 if n not in b:
                     err("Joram's surrender block lacks " + n)
+            if "ClearAllActions()" not in b or b.index("ClearAllActions()") > b.index("ChangeEnemyAlly("):
+                err("Joram's surrender block does not ClearAllActions() before ChangeEnemyAlly")
             if not re.search(r"StartDialog\w*\(Player1\)", b):
                 err("Joram's surrender block does not start his talk with Player1")
         away = blocks_with(cj, 'Global("EM#QJoram","GLOBAL",2)', "EscapeAreaDestroy(")
@@ -1187,6 +1195,8 @@ def check_step45(decomp, tlk, mod, ov):
             err("Joram's surrender talk has %d kill, %d hand-over of %d paths; every path must be one of the two" % (len(kill), len(hand), len(paths)))
         if not all("Enemy()" in " ".join(a) for _n, a in kill):
             err("the kill reply does not turn Joram hostile again (Enemy())")
+        if not all("ClearAllActions()" in " ".join(a) for _n, a in hand):
+            err("the hand-over reply does not ClearAllActions() (party attack orders would kill him)")
         if any("Enemy()" in " ".join(a) for _n, a in hand):
             err("the hand-over reply turns Joram hostile")
         if len([e for e in states[surr[0]]["edges"] if e["reply"]]) != 2:
@@ -1239,7 +1249,18 @@ def check_step45(decomp, tlk, mod, ov):
                 err("the dark after-fight talk never reads the order")
             if not any("clay" in esays.get(kk[1], "") for kk in reachable if kk[0] == "EM#EVELJ"):
                 err("the dark after-fight talk has no trail-reading path")
-        else:
+        # Joram already dead (EM#QJoram 3): variant plan and journal, exclusive transitions.
+        if 'Global("EM#QJoram","GLOBAL",3)' not in conds or "past answering" not in alltext:
+            err("the %s after-fight talk has no variant for a dead Joram (EM#QJoram 3)" % name)
+        jset = set()
+        for nodes, acts in paths:
+            m = re.search(r"AddJournalEntry\(#?(\d+)", " ".join(acts))
+            if m:
+                jset.add(get(int(m.group(1))) or "")
+        # The walk follows every conditional transition (the answer states hold all four exclusive endings).
+        if not any("Joram is dead" in t for t in jset) or not any("Joram is dead" not in t for t in jset):
+            err("the %s after-fight talk lacks the journal entries for Joram alive and dead" % name)
+        if name != "dark":
             if 'Global("EM#QGrath","GLOBAL",3)' not in conds:
                 err("the good after-fight talk has no line for Grath's death (EM#QGrath 3)")
     # Joram carries the order and can drop it.
@@ -1258,6 +1279,11 @@ def check_step45(decomp, tlk, mod, ov):
     for num in range(2098, 2100):
         if not jl or "@%d" % num not in jl.group(0):
             err("ADD_JOURNAL does not list @%d" % num)
+    for num in (2113, 2114):
+        if not jl or "@%d" % num not in jl.group(0):
+            err("ADD_JOURNAL does not list @%d" % num)
+        if "South Beregost Road" not in tra.get(num, "") or "Joram is dead" not in tra.get(num, ""):
+            err("@%d does not name the cave road and Joram's death" % num)
     for num in range(2109, 2113):
         if not jl or "@%d" % num not in jl.group(0):
             err("ADD_JOURNAL does not list @%d" % num)

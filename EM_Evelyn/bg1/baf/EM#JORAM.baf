@@ -132,13 +132,15 @@ THEN
     Dialogue(Player1)
 END
 
-// Attacked before he has spoken: no charm, he fights (Enemy()), and the talk is not offered afterwards.
+// Attacked while he is not an enemy (before he has spoken, or if the opening talk never started): no charm,
+// he fights (Enemy()), and the talk is not offered afterwards.
 IF
   GlobalLT("CHAPTER","GLOBAL",8)
   Global("SOD_fromimport","GLOBAL",0)
   AreaCheck("%em_q_cave_area%")
   Global("EM#Q","GLOBAL",6)
-  Global("EM#Opened","LOCALS",0)
+  Global("EM#Surr","LOCALS",0)
+  !Allegiance(Myself,ENEMY)
   AttackedBy([GOODCUTOFF],DEFAULT)
 THEN
   RESPONSE #100
@@ -161,6 +163,7 @@ IF
 THEN
   RESPONSE #100
     SetGlobal("EM#Surr","LOCALS",1)
+    ClearAllActions()
     ChangeEnemyAlly(Myself,NEUTRAL)
     StartDialogueNoSet(Player1)
 END

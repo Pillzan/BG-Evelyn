@@ -296,7 +296,7 @@ THEN
 END
 
 // Joram's death. His script stops when he dies, so Evelyn's script writes it down, once (EM#QJoram is 0 until
-// then): in the cave (EM#Q 6) EM#QJoram 1; anywhere before it EM#QJoram 3 (the early kill, below).
+// then): in the cave (EM#Q 6 and the cave created, EM#QSp4 1) EM#QJoram 1; anywhere before it EM#QJoram 3 (the early kill, below).
 IF
   InParty(Myself)
   GlobalLT("CHAPTER","GLOBAL",8)
@@ -304,6 +304,7 @@ IF
   Dead("EM#JORAM")
   Global("EM#QJoram","GLOBAL",0)
   Global("EM#Q","GLOBAL",6)
+  Global("EM#QSp4","GLOBAL",1)
 THEN
   RESPONSE #100
     SetGlobal("EM#QJoram","GLOBAL",1)
@@ -315,7 +316,9 @@ IF
   Global("SOD_fromimport","GLOBAL",0)
   Dead("EM#JORAM")
   Global("EM#QJoram","GLOBAL",0)
-  !Global("EM#Q","GLOBAL",6)
+  OR(2)
+    !Global("EM#Q","GLOBAL",6)
+    !Global("EM#QSp4","GLOBAL",1)
 THEN
   RESPONSE #100
     SetGlobal("EM#QJoram","GLOBAL",3)

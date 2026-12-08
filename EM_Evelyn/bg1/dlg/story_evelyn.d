@@ -66,16 +66,26 @@ APPEND ~EM#EVELJ~
 IF WEIGHT #-5 ~Global("EM#QTalk","GLOBAL",2) OR(2) Global("EM#QGrath","GLOBAL",1) Global("EM#QGrath","GLOBAL",3) GlobalLT("CHAPTER","GLOBAL",8) Global("SOD_fromimport","GLOBAL",0)~ THEN BEGIN em_q_talk2
   SAY @2085
   IF ~Global("EM#QGrath","GLOBAL",3)~ THEN GOTO em_q_t2_fell
-  IF ~!Global("EM#QGrath","GLOBAL",3)~ THEN GOTO em_q_t2_plan
+  IF ~!Global("EM#QGrath","GLOBAL",3) !Global("EM#QJoram","GLOBAL",3)~ THEN GOTO em_q_t2_plan
+  IF ~!Global("EM#QGrath","GLOBAL",3) Global("EM#QJoram","GLOBAL",3)~ THEN GOTO em_q_t2_plan_dead
 END
 
 IF ~~ THEN BEGIN em_q_t2_fell
   SAY @2086
-  IF ~~ THEN GOTO em_q_t2_plan
+  IF ~!Global("EM#QJoram","GLOBAL",3)~ THEN GOTO em_q_t2_plan
+  IF ~Global("EM#QJoram","GLOBAL",3)~ THEN GOTO em_q_t2_plan_dead
 END
 
 IF ~~ THEN BEGIN em_q_t2_plan
   SAY @2087
+  IF ~~ THEN REPLY @2092 GOTO em_q_t2_agree
+  IF ~~ THEN REPLY @2093 GOTO em_q_t2_advice
+  IF ~~ THEN REPLY @2094 GOTO em_q_t2_fault
+END
+
+// Joram is already dead (EM#QJoram 3, killed at the edge of Larswood): the same plan without him.
+IF ~~ THEN BEGIN em_q_t2_plan_dead
+  SAY @2115
   IF ~~ THEN REPLY @2092 GOTO em_q_t2_agree
   IF ~~ THEN REPLY @2093 GOTO em_q_t2_advice
   IF ~~ THEN REPLY @2094 GOTO em_q_t2_fault
@@ -89,12 +99,14 @@ END
 
 IF ~~ THEN BEGIN em_q_t2_order
   SAY @2089
-  IF ~~ THEN GOTO em_q_t2_dplan
+  IF ~!Global("EM#QJoram","GLOBAL",3)~ THEN GOTO em_q_t2_dplan
+  IF ~Global("EM#QJoram","GLOBAL",3)~ THEN GOTO em_q_t2_dplan_dead
 END
 
 IF ~~ THEN BEGIN em_q_t2_trail
   SAY @2090
-  IF ~~ THEN GOTO em_q_t2_dplan
+  IF ~!Global("EM#QJoram","GLOBAL",3)~ THEN GOTO em_q_t2_dplan
+  IF ~Global("EM#QJoram","GLOBAL",3)~ THEN GOTO em_q_t2_dplan_dead
 END
 
 IF ~~ THEN BEGIN em_q_t2_dplan
@@ -104,23 +116,36 @@ IF ~~ THEN BEGIN em_q_t2_dplan
   IF ~~ THEN REPLY @2094 GOTO em_q_t2_fault
 END
 
+IF ~~ THEN BEGIN em_q_t2_dplan_dead
+  SAY @2116
+  IF ~~ THEN REPLY @2092 GOTO em_q_t2_agree
+  IF ~~ THEN REPLY @2093 GOTO em_q_t2_advice
+  IF ~~ THEN REPLY @2094 GOTO em_q_t2_fault
+END
+
 // Her three answers, shared. Each ends the talk: EM#Q 6, EM#QTalk 0 and the journal entry of the branch.
 IF ~~ THEN BEGIN em_q_t2_agree
   SAY @2095
-  IF ~Global("EM#QGrath","GLOBAL",2)~ THEN DO ~SetGlobal("EM#Q","GLOBAL",6) SetGlobal("EM#QTalk","GLOBAL",0) AddJournalEntry(@2099,QUEST)~ EXIT
-  IF ~!Global("EM#QGrath","GLOBAL",2)~ THEN DO ~SetGlobal("EM#Q","GLOBAL",6) SetGlobal("EM#QTalk","GLOBAL",0) AddJournalEntry(@2098,QUEST)~ EXIT
+  IF ~Global("EM#QGrath","GLOBAL",2) !Global("EM#QJoram","GLOBAL",3)~ THEN DO ~SetGlobal("EM#Q","GLOBAL",6) SetGlobal("EM#QTalk","GLOBAL",0) AddJournalEntry(@2099,QUEST)~ EXIT
+  IF ~Global("EM#QGrath","GLOBAL",2) Global("EM#QJoram","GLOBAL",3)~ THEN DO ~SetGlobal("EM#Q","GLOBAL",6) SetGlobal("EM#QTalk","GLOBAL",0) AddJournalEntry(@2114,QUEST)~ EXIT
+  IF ~!Global("EM#QGrath","GLOBAL",2) !Global("EM#QJoram","GLOBAL",3)~ THEN DO ~SetGlobal("EM#Q","GLOBAL",6) SetGlobal("EM#QTalk","GLOBAL",0) AddJournalEntry(@2098,QUEST)~ EXIT
+  IF ~!Global("EM#QGrath","GLOBAL",2) Global("EM#QJoram","GLOBAL",3)~ THEN DO ~SetGlobal("EM#Q","GLOBAL",6) SetGlobal("EM#QTalk","GLOBAL",0) AddJournalEntry(@2113,QUEST)~ EXIT
 END
 
 IF ~~ THEN BEGIN em_q_t2_advice
   SAY @2096
-  IF ~Global("EM#QGrath","GLOBAL",2)~ THEN DO ~SetGlobal("EM#Q","GLOBAL",6) SetGlobal("EM#QTalk","GLOBAL",0) AddJournalEntry(@2099,QUEST)~ EXIT
-  IF ~!Global("EM#QGrath","GLOBAL",2)~ THEN DO ~SetGlobal("EM#Q","GLOBAL",6) SetGlobal("EM#QTalk","GLOBAL",0) AddJournalEntry(@2098,QUEST)~ EXIT
+  IF ~Global("EM#QGrath","GLOBAL",2) !Global("EM#QJoram","GLOBAL",3)~ THEN DO ~SetGlobal("EM#Q","GLOBAL",6) SetGlobal("EM#QTalk","GLOBAL",0) AddJournalEntry(@2099,QUEST)~ EXIT
+  IF ~Global("EM#QGrath","GLOBAL",2) Global("EM#QJoram","GLOBAL",3)~ THEN DO ~SetGlobal("EM#Q","GLOBAL",6) SetGlobal("EM#QTalk","GLOBAL",0) AddJournalEntry(@2114,QUEST)~ EXIT
+  IF ~!Global("EM#QGrath","GLOBAL",2) !Global("EM#QJoram","GLOBAL",3)~ THEN DO ~SetGlobal("EM#Q","GLOBAL",6) SetGlobal("EM#QTalk","GLOBAL",0) AddJournalEntry(@2098,QUEST)~ EXIT
+  IF ~!Global("EM#QGrath","GLOBAL",2) Global("EM#QJoram","GLOBAL",3)~ THEN DO ~SetGlobal("EM#Q","GLOBAL",6) SetGlobal("EM#QTalk","GLOBAL",0) AddJournalEntry(@2113,QUEST)~ EXIT
 END
 
 IF ~~ THEN BEGIN em_q_t2_fault
   SAY @2097
-  IF ~Global("EM#QGrath","GLOBAL",2)~ THEN DO ~SetGlobal("EM#Q","GLOBAL",6) SetGlobal("EM#QTalk","GLOBAL",0) AddJournalEntry(@2099,QUEST)~ EXIT
-  IF ~!Global("EM#QGrath","GLOBAL",2)~ THEN DO ~SetGlobal("EM#Q","GLOBAL",6) SetGlobal("EM#QTalk","GLOBAL",0) AddJournalEntry(@2098,QUEST)~ EXIT
+  IF ~Global("EM#QGrath","GLOBAL",2) !Global("EM#QJoram","GLOBAL",3)~ THEN DO ~SetGlobal("EM#Q","GLOBAL",6) SetGlobal("EM#QTalk","GLOBAL",0) AddJournalEntry(@2099,QUEST)~ EXIT
+  IF ~Global("EM#QGrath","GLOBAL",2) Global("EM#QJoram","GLOBAL",3)~ THEN DO ~SetGlobal("EM#Q","GLOBAL",6) SetGlobal("EM#QTalk","GLOBAL",0) AddJournalEntry(@2114,QUEST)~ EXIT
+  IF ~!Global("EM#QGrath","GLOBAL",2) !Global("EM#QJoram","GLOBAL",3)~ THEN DO ~SetGlobal("EM#Q","GLOBAL",6) SetGlobal("EM#QTalk","GLOBAL",0) AddJournalEntry(@2098,QUEST)~ EXIT
+  IF ~!Global("EM#QGrath","GLOBAL",2) Global("EM#QJoram","GLOBAL",3)~ THEN DO ~SetGlobal("EM#Q","GLOBAL",6) SetGlobal("EM#QTalk","GLOBAL",0) AddJournalEntry(@2113,QUEST)~ EXIT
 END
 
 // EM#QTalk 3 (step 6, Task 7): still a placeholder.

@@ -399,6 +399,6 @@ END
 // Journal: BG:EE groups the entries under the quest title (WeiDU writes them into BGEE.LUA).
 // Each entry's first line repeats the title. The later tasks add their entries to this list.
 // @2021 is the first entry, written when Joram's offer is accepted; @2052 closes step 2, @2079 and @2080 are the two ways of step 3,
-// @2098 and @2099 the after-fight talk (good and dark branch), @2109-@2111 the three ends of the cave, @2112 the early-kill fallback.
+// @2098 and @2099 the after-fight talk (good and dark branch), @2109-@2111 the three ends of the cave, @2112 the early-kill fallback, @2113 and @2114 the after-fight talk when Joram is already dead.
 // -----------------------------------------------------------------------------
-ADD_JOURNAL TITLE (@2020) @2021 @2052 @2079 @2080 @2098 @2099 @2109 @2110 @2111 @2112
+ADD_JOURNAL TITLE (@2020) @2021 @2052 @2079 @2080 @2098 @2099 @2109 @2110 @2111 @2112 @2113 @2114
