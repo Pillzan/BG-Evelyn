@@ -52,3 +52,235 @@ OUTER_SPRINT em_voice        ~BGFEML3~
 OUTER_SET    em_talk_delay   = 2700    // between her joined talks
 OUTER_SET    em_talk9_delay  = 600     // delay from her first Chapter 7 pass to talk 9, and the gap after talk 9
 OUTER_SET    em_banter_delay = 1200    // between her banters with Elara and Isolde
+
+// =============================================================================
+// Story quest "Tracks the Wrong Way" (v0.3.0): where the quest creatures stand
+// (bg1/baf/story.baf creates them; lib/story.tpa defines them).
+//
+// Every point is checked the same way as Evelyn's and Pell's above, against
+// the area's search map (<AREA>SR.BMP, one pixel per 16 x 12 area pixels), its
+// actors, doors, travel regions, entrances, containers and spawn points. For
+// each point:
+//   - the search-map cell is open ground (index 15 grass, 7 stone or 1 sand)
+//     and every cell of its 5x5 neighbourhood is open ground too (index 8, 10,
+//     13 and 0 are obstacles, walls and roofs; index 14 is the area's border);
+//   - the cell is in the same walkable component (4-connected flood fill over
+//     indices 1, 7 and 15) as the area's entrances. BG2900 has no entrances:
+//     there the component is the largest one (80391 cells), which holds every
+//     map edge;
+//   - the nearest actor, entrance, travel region, door and container are listed
+//     with their distances in area pixels; every point is at least 55 px from
+//     all of them (the cave is small: 640 x 516 px with a diagonal corridor,
+//     and its two rats and bats are vanilla actors that roam).
+// No quest creature stands in a travel region, on a door or on an entrance.
+// The numbers below come from the check; distances are in area pixels. An
+// area's "spawn" distance is to its nearest random-encounter spawn point.
+//
+// Naming: em_q_<place>_<who>_x / _y / _face, and em_q_<place>_area. Places:
+//   joram  Beregost, Joram's first approach (BG3300)
+//   farm   the looted farm on the Coast Way (BG2800)
+//   camp   Grath's camp in Larswood (BG2900)
+//   cave   the raiders' cave off the South Beregost Road (BG3802)
+//   close  Beregost again, the close of the quest (BG3300)
+// Who: joram, grath, dog1, dog2, tess1 (the farmer), tess2 (his son), tess3
+// (his daughter), r1 to r6 (raiders; r1 is the swordsman or archer closest to
+// the party), fist (the Flaming Fist guard). em_q_joram_x/_y/_face is the one
+// point of the first place. Facing is DIR.IDS (S 0, SW 2, W 4, NW 6, N 8,
+// NE 10, E 12, SE 14).
+// =============================================================================
+
+// -----------------------------------------------------------------------------
+// Beregost, Joram's first approach (BG3300). On the main stone street east of
+// the middle of town, 138 px from the nearest travel region (REPTRAP3, a
+// trigger region, not a door), where the party crosses town.
+//   joram [2392.2394]: cell 7, 5x5 all 7, same component as the entrances;
+//     actor 96 (a townsman), entrance 288 (Exit3331), region 138, door 362
+//     (Door3327), container 1057.
+// -----------------------------------------------------------------------------
+OUTER_SPRINT em_q_joram_area   ~BG3300~
+OUTER_SET    em_q_joram_x      = 2392
+OUTER_SET    em_q_joram_y      = 2394
+OUTER_SET    em_q_joram_face   = 12     // E
+
+// -----------------------------------------------------------------------------
+// The farm on the Coast Way (BG2800): a looted farm camp on open grass east of
+// the road, 144 px from the road's edge where it bends (road cells, index 7,
+// reach x 864 at y 2400); no vanilla set piece is near (the dead miners lie at
+// [2188-2360.3362-3444], the wagon at [3833-4036.2402-2669]). The four raiders
+// stand in a ring 48 px apart round [1056.2394], picking through the goods.
+// Joram arrives on the road from Beregost, 745 px south-south-west of the ring
+// and off screen from the fight.
+//   r1 [1008.2394]: cell 15, 5x5 all 15, same component; actor 532, entrance
+//     1104, region 366 (InfoCoast), container 1287, spawn 478.
+//   r2 [1056.2442]: cell 15, 5x5 all 15, same component; actor 528, entrance
+//     1171, region 413, container 1334, spawn 501.
+//   r3 [1104.2394]: cell 15, 5x5 all 15, same component; actor 460, entrance
+//     1184, region 365, container 1287, spawn 439.
+//   r4 [1056.2346]: cell 15, 5x5 all 15, same component; actor 464, entrance
+//     1118, region 317, container 1238, spawn 413.
+//   joram [816.3100]: cell 7 (the road), 5x5 all 7, same component; actor 616,
+//     entrance 1027, region 577 (InfoBere), container 1481, spawn 358.
+// -----------------------------------------------------------------------------
+OUTER_SPRINT em_q_farm_area    ~BG2800~
+OUTER_SET    em_q_farm_r1_x    = 1008
+OUTER_SET    em_q_farm_r1_y    = 2394
+OUTER_SET    em_q_farm_r1_face = 4      // W
+OUTER_SET    em_q_farm_r2_x    = 1056
+OUTER_SET    em_q_farm_r2_y    = 2442
+OUTER_SET    em_q_farm_r2_face = 0      // S
+OUTER_SET    em_q_farm_r3_x    = 1104
+OUTER_SET    em_q_farm_r3_y    = 2394
+OUTER_SET    em_q_farm_r3_face = 12     // E
+OUTER_SET    em_q_farm_r4_x    = 1056
+OUTER_SET    em_q_farm_r4_y    = 2346
+OUTER_SET    em_q_farm_r4_face = 8      // N
+OUTER_SET    em_q_farm_joram_x    = 816
+OUTER_SET    em_q_farm_joram_y    = 3100
+OUTER_SET    em_q_farm_joram_face = 8   // N
+
+// -----------------------------------------------------------------------------
+// Grath's camp in Larswood (BG2900): the largest open grass disc of the area
+// (clearance 14 cells), west of the middle, about 1000 px from every vanilla
+// actor and 600 px from the nearest random spawn point. BG2900 has no
+// entrances; the area has no travel region near (the only one, Infowood, is
+// 3100 px away) and no door or container.
+//   Grath and his dogs stand at the front (east), the Tessans behind them:
+//   grath [1752.1404] cell 15, 5x5 all 15; actor 1027, region 3118, spawn 665.
+//   dog1  [1800.1356] cell 15, 5x5 all 15; actor 1015, region 3095, spawn 665.
+//   dog2  [1800.1452] cell 15, 5x5 all 15; actor 1008, region 3054, spawn 597.
+//   tess1 [1656.1380] cell 15, 5x5 all 15; actor 1004, region 3215, spawn 754.
+//   tess2 [1656.1428] cell 15, 5x5 all 15; actor 963, region 3195, spawn 726.
+//   tess3 [1608.1404] cell 15, 5x5 all 15; actor 961, region 3249, spawn 779.
+// The raiders come in on the sand (index 1) of the north-west track, 340 to
+// 470 px from Grath, where Evelyn's trail would lead them, in a loose block, 48 px apart:
+//   r1 [1368.1200] cell 1, 5x5 all 1; actor 1078, region 3552, spawn 716.
+//   r2 [1416.1200] cell 1, 5x5 all 1; actor 1088, region 3508, spawn 757.
+//   r3 [1368.1248] cell 1, 5x5 all 1; actor 1031, region 3532, spawn 743.
+//   r4 [1416.1248] cell 1, 5x5 all 1; actor 1041, region 3488, spawn 783.
+//   r5 [1464.1224] cell 1, 5x5 all 1; actor 1076, region 3455, spawn 810.
+//   r6 [1320.1224] cell 1, 5x5 all 1; actor 1047, region 3585, spawn 691.
+// Joram stands at the north-east edge of the camp, 290 px from Grath, on
+// open grass in the other direction from the raiders:
+//   joram [1992.1236] cell 15, 5x5 all 15; actor 804, region 2981, spawn 661.
+// All of these are in the largest walkable component, which also holds every
+// edge of the map.
+// -----------------------------------------------------------------------------
+OUTER_SPRINT em_q_camp_area    ~BG2900~
+OUTER_SET    em_q_camp_grath_x    = 1752
+OUTER_SET    em_q_camp_grath_y    = 1404
+OUTER_SET    em_q_camp_grath_face = 12  // E
+OUTER_SET    em_q_camp_dog1_x     = 1800
+OUTER_SET    em_q_camp_dog1_y     = 1356
+OUTER_SET    em_q_camp_dog1_face  = 12  // E
+OUTER_SET    em_q_camp_dog2_x     = 1800
+OUTER_SET    em_q_camp_dog2_y     = 1452
+OUTER_SET    em_q_camp_dog2_face  = 12  // E
+OUTER_SET    em_q_camp_tess1_x    = 1656
+OUTER_SET    em_q_camp_tess1_y    = 1380
+OUTER_SET    em_q_camp_tess1_face = 12  // E
+OUTER_SET    em_q_camp_tess2_x    = 1656
+OUTER_SET    em_q_camp_tess2_y    = 1428
+OUTER_SET    em_q_camp_tess2_face = 12  // E
+OUTER_SET    em_q_camp_tess3_x    = 1608
+OUTER_SET    em_q_camp_tess3_y    = 1404
+OUTER_SET    em_q_camp_tess3_face = 12  // E
+OUTER_SET    em_q_camp_r1_x       = 1368
+OUTER_SET    em_q_camp_r1_y       = 1200
+OUTER_SET    em_q_camp_r1_face    = 14  // SE, towards the camp
+OUTER_SET    em_q_camp_r2_x       = 1416
+OUTER_SET    em_q_camp_r2_y       = 1200
+OUTER_SET    em_q_camp_r2_face    = 14
+OUTER_SET    em_q_camp_r3_x       = 1368
+OUTER_SET    em_q_camp_r3_y       = 1248
+OUTER_SET    em_q_camp_r3_face    = 14
+OUTER_SET    em_q_camp_r4_x       = 1416
+OUTER_SET    em_q_camp_r4_y       = 1248
+OUTER_SET    em_q_camp_r4_face    = 14
+OUTER_SET    em_q_camp_r5_x       = 1464
+OUTER_SET    em_q_camp_r5_y       = 1224
+OUTER_SET    em_q_camp_r5_face    = 14
+OUTER_SET    em_q_camp_r6_x       = 1320
+OUTER_SET    em_q_camp_r6_y       = 1224
+OUTER_SET    em_q_camp_r6_face    = 14
+OUTER_SET    em_q_camp_joram_x    = 1992
+OUTER_SET    em_q_camp_joram_y    = 1236
+OUTER_SET    em_q_camp_joram_face = 2   // SW, towards the camp
+
+// -----------------------------------------------------------------------------
+// The cave off the South Beregost Road (BG3802, 640 x 516 px, a big room with
+// a diagonal corridor to the entrance Exit3800 [430.362], cell 7 everywhere
+// the party can stand). Vanilla actors: two bats and two rats, a container at
+// [289.205]. The six raiders stand in two rows in the east of the room, just
+// north of the corridor mouth, 150 to 180 px from the entrance and 190 to 210
+// px from the exit region; Joram stands at the west end, 256 px from the
+// entrance, so the party reaches him last.
+//   r1 [360.198] cell 7, 5x5 all 7, same component; actor 94 (a rat),
+//     entrance 178, region 211, container 71.
+//   r2 [392.198] cell 7, 5x5 all 7; actor 79, entrance 168, region 211,
+//     container 103.
+//   r3 [424.198] cell 7, 5x5 all 7; actor 75, entrance 164, region 211,
+//     container 135.
+//   r4 [344.216] cell 7, 5x5 all 7; actor 93, entrance 169, region 193,
+//     container 56.
+//   r5 [376.216] cell 7, 5x5 all 7; actor 70, entrance 156, region 193,
+//     container 88.
+//   r6 [408.216] cell 7, 5x5 all 7; actor 58, entrance 148, region 193,
+//     container 120.
+//   joram [216.222] cell 7, 5x5 all 7; actor 61 (a bat), entrance 256, region
+//     188, container 75.
+// -----------------------------------------------------------------------------
+OUTER_SPRINT em_q_cave_area    ~BG3802~
+OUTER_SET    em_q_cave_r1_x    = 360
+OUTER_SET    em_q_cave_r1_y    = 198
+OUTER_SET    em_q_cave_r1_face = 0      // S, towards the corridor
+OUTER_SET    em_q_cave_r2_x    = 392
+OUTER_SET    em_q_cave_r2_y    = 198
+OUTER_SET    em_q_cave_r2_face = 0
+OUTER_SET    em_q_cave_r3_x    = 424
+OUTER_SET    em_q_cave_r3_y    = 198
+OUTER_SET    em_q_cave_r3_face = 0
+OUTER_SET    em_q_cave_r4_x    = 344
+OUTER_SET    em_q_cave_r4_y    = 216
+OUTER_SET    em_q_cave_r4_face = 0
+OUTER_SET    em_q_cave_r5_x    = 376
+OUTER_SET    em_q_cave_r5_y    = 216
+OUTER_SET    em_q_cave_r5_face = 0
+OUTER_SET    em_q_cave_r6_x    = 408
+OUTER_SET    em_q_cave_r6_y    = 216
+OUTER_SET    em_q_cave_r6_face = 0
+OUTER_SET    em_q_cave_joram_x    = 216
+OUTER_SET    em_q_cave_joram_y    = 222
+OUTER_SET    em_q_cave_joram_face = 12  // E, towards the party
+
+// -----------------------------------------------------------------------------
+// Beregost, the close (BG3300): the open stone square east of the middle of
+// town, away from the doors and from the entrance Exit3327 [3377.2609].
+// Grath faces west with the Tessans round him; the Fist guard waits about 90 px
+// east of Grath.
+//   grath [3560.2460]: cell 7, 5x5 all 7, same component as the entrances;
+//     actor 128, entrance 236 (Exit3327), region 282, door 500, container 258.
+//   tess1 [3512.2420]: cell 7, 5x5 all 1 or 7; actor 174, entrance 232, region
+//     319, door 485, container 291.
+//   tess2 [3512.2500]: cell 7, 5x5 all 7; actor 122, entrance 174, region 246,
+//     door 540, container 318.
+//   tess3 [3464.2460]: cell 7, 5x5 all 7; actor 184, entrance 173, region 277,
+//     door 526, container 348.
+//   fist  [3640.2500]: cell 7, 5x5 all 7; actor 88, entrance 202, region 193,
+//     door 413, container 212.
+// -----------------------------------------------------------------------------
+OUTER_SPRINT em_q_close_area   ~BG3300~
+OUTER_SET    em_q_close_grath_x    = 3560
+OUTER_SET    em_q_close_grath_y    = 2460
+OUTER_SET    em_q_close_grath_face = 4  // W
+OUTER_SET    em_q_close_tess1_x    = 3512
+OUTER_SET    em_q_close_tess1_y    = 2420
+OUTER_SET    em_q_close_tess1_face = 14 // SE
+OUTER_SET    em_q_close_tess2_x    = 3512
+OUTER_SET    em_q_close_tess2_y    = 2500
+OUTER_SET    em_q_close_tess2_face = 10 // NE
+OUTER_SET    em_q_close_tess3_x    = 3464
+OUTER_SET    em_q_close_tess3_y    = 2460
+OUTER_SET    em_q_close_tess3_face = 12 // E
+OUTER_SET    em_q_close_fist_x     = 3640
+OUTER_SET    em_q_close_fist_y     = 2500
+OUTER_SET    em_q_close_fist_face  = 4  // W

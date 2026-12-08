@@ -1,0 +1,328 @@
+// Evelyn Marlowe - her BG1 story "Tracks the Wrong Way" (v0.3.0), component 0:
+// creatures, items and the shared raider script. Needs lib/platform.tpa (which
+// includes lib/config.tpa, where the places of the quest are) and lib/evelyn.tpa
+// (EM#BOW) to be included first.
+//
+//   EM#JORAM.CRE   Joram, the charming caravan captain: level 6 human fighter
+//   EM#GRATH.CRE   Grath, the trapper of Larswood: level 5 half-orc fighter
+//   EM#GDOG.CRE    his war dogs (created twice), a copy of the vanilla war dog
+//   EM#TESSA/2/3   the Tessans: the farmer (speaks), his son and his daughter
+//   EM#QS1/QA1     raider swordsman and archer of the farm (level 3, EM#QF1)
+//   EM#QS2/QA2     of Grath's camp (level 4), and EM#QRLD their captain (level 5,
+//                   carries EM#ORDER), all EM#QF2
+//   EM#QS3/QA3     of the cave (level 6 and 5, EM#QF3)
+//   EM#QFIST.CRE   the Flaming Fist guard who takes Joram away
+//   EM#QFOE.BCS    the raiders' override script: hostile when their own LOCALS
+//                   EM#Hostile is 1, or when attacked
+//   EM#BOW2.ITM    Marlowe's Hunting Bow, Restrung (the reward)
+//   EM#ORDER.ITM   Joram's order, naming the cave
+//
+// Dialogues and the quest's script blocks come with the later tasks (bg1/dlg/
+// story_*.d, bg1/baf/story.baf, EM#JORAM.BCS). Every creature is neutral: the
+// raiders turn hostile through EM#QFOE. The strings are in bg1_story.tra.
+// No area file or area script is touched: Evelyn's own script creates them.
+//
+// Saves (SAVEWAR.2DA, the fighter table): levels 3-4 13/15/14/16/16, levels 5-6
+// 11/13/12/13/14. THAC0 (THAC0.2DA, fighter): level 3 18, 4 17, 5 16, 6 15.
+// Proficiency ids (STATS.IDS): Long Sword 90, Axe 92, Dagger 96, Short Bow 105.
+// Colours are MPALETTE.BMP rows as used elsewhere in the mod.
+
+// Items and the raiders' script come first: the creatures carry them.
+// -----------------------------------------------------------------------------
+// The raiders' script (EM#QFOE.BCS, bg1/baf/EM#QFOE.baf).
+// -----------------------------------------------------------------------------
+COPY ~EM_Evelyn/bg1/baf/EM#QFOE.baf~ ~override/EM#QFOE.BCS~
+  COMPILE_BAF_TO_BCS
+
+// -----------------------------------------------------------------------------
+// Items. Copies of vanilla or of her own items, so icons and sounds are vanilla.
+// -----------------------------------------------------------------------------
+// Marlowe's Hunting Bow, Restrung: a copy of EM#BOW (so the restriction to
+// EM#EVELY, opcode 319 on the item itself, is kept) made magical: the magical
+// flag (bit 6), enchantment +1 (0x60), and +1 to hit and +1 damage on top, +2
+// and +2 in all, on every ability of the bow (THAC0 bonus at ability offset
+// 0x18, damage bonus at 0x1e). No other effect.
+COPY_EXISTING ~EM#BOW.ITM~ ~override/EM#BOW2.ITM~
+  SAY NAME1 @2010
+  SAY NAME2 @2010
+  SAY UNIDENTIFIED_DESC @2011
+  SAY DESC @2011
+  READ_LONG 0x18 em_s_flags
+  WRITE_LONG 0x18 (em_s_flags BOR 0x40)   // magical
+  WRITE_LONG 0x60 1                       // enchantment
+  READ_LONG  0x64 em_s_ab_off
+  READ_SHORT 0x68 em_s_ab_n
+  FOR (em_s_i = 0; em_s_i < em_s_ab_n; ++em_s_i) BEGIN
+    WRITE_SHORT (em_s_ab_off + em_s_i * 0x38 + 0x18) 2   // THAC0 bonus
+    WRITE_SHORT (em_s_ab_off + em_s_i * 0x38 + 0x1e) 2   // damage bonus
+  END
+  BUT_ONLY
+
+// Joram's order: a copy of a vanilla letter (SCRL2L), as Isolde's note. The
+// captain of Grath's camp carries it, and it names the cave.
+COPY_EXISTING ~SCRL2L.ITM~ ~override/EM#ORDER.ITM~
+  SAY NAME1 @2012
+  SAY NAME2 @2012
+  SAY UNIDENTIFIED_DESC @2013
+  SAY DESC @2013
+  WRITE_LONG  0x34 0               // price
+  WRITE_SHORT 0x42 0               // lore to identify: none needed
+  BUT_ONLY
+
+// -----------------------------------------------------------------------------
+// One human or half-orc man (or woman) of the quest, built from an empty CRE so
+// nothing is inherited from another creature. Neutral, no sounds. Weapon slots
+// are filled from the item parameters (empty = none).
+// -----------------------------------------------------------------------------
+DEFINE_ACTION_FUNCTION EM_QUEST_MAN
+  INT_VAR name = 0 level = 1 hp = 10 thac0 = 20 attacks = 1
+          sv1 = 14 sv2 = 16 sv3 = 15 sv4 = 17 sv5 = 17
+          xp = 0 gold = 0 anim = 0x6100 race = 1 class = 2 gender = 1 align = 0x22
+          sstr = 10 sint = 10 wis = 10 dex = 10 con = 10 cha = 10 morale = 10 mbreak = 3
+          metal = 30 minor = 66 major = 28 skin = 1 leather = 66 armor_col = 30 hair = 136
+          prof1 = 0 pips1 = 0 prof2 = 0 pips2 = 0 quiver_n = 0
+  STR_VAR cre = ~~ script = ~~ ovr = ~~ defscript = ~~ dialog = ~~
+          weapon = ~~ weapon2 = ~~ quiver = ~~ armor = ~~ helm = ~~ extra = ~~
+BEGIN
+  CREATE CRE ~%cre%~
+    WRITE_LONG  0x08 name         // name (short and long)
+    WRITE_LONG  0x0c name
+    FOR (i = 0xa4; i < 0x234; i += 4) BEGIN    // no sounds
+      WRITE_LONG i (0 - 1)
+    END
+    WRITE_LONG  0x10 0x1          // flags: show long name
+    WRITE_LONG  0x14 xp           // XP value
+    WRITE_LONG  0x1c gold         // gold
+    WRITE_SHORT 0x24 hp           // current HP
+    WRITE_SHORT 0x26 hp           // maximum HP
+    WRITE_LONG  0x28 anim         // animation
+    WRITE_BYTE  0x2c metal
+    WRITE_BYTE  0x2d minor
+    WRITE_BYTE  0x2e major
+    WRITE_BYTE  0x2f skin
+    WRITE_BYTE  0x30 leather
+    WRITE_BYTE  0x31 armor_col
+    WRITE_BYTE  0x32 hair
+    WRITE_SHORT 0x46 10           // natural AC
+    WRITE_SHORT 0x48 10           // effective AC
+    WRITE_BYTE  0x52 thac0
+    WRITE_BYTE  0x53 attacks
+    WRITE_BYTE  0x54 sv1          // saves: death, wands, polymorph, breath, spells
+    WRITE_BYTE  0x55 sv2
+    WRITE_BYTE  0x56 sv3
+    WRITE_BYTE  0x57 sv4
+    WRITE_BYTE  0x58 sv5
+    WRITE_BYTE  0x234 level
+    WRITE_BYTE  0x237 gender      // SEX stat
+    WRITE_BYTE  0x238 sstr
+    WRITE_BYTE  0x23a sint
+    WRITE_BYTE  0x23b wis
+    WRITE_BYTE  0x23c dex
+    WRITE_BYTE  0x23d con
+    WRITE_BYTE  0x23e cha
+    WRITE_BYTE  0x23f morale
+    WRITE_BYTE  0x240 mbreak
+    WRITE_BYTE  0x241 255         // racial enemy: none
+    WRITE_ASCIIE 0x248 ~%ovr%~ #8   // override script
+    WRITE_ASCIIE 0x268 ~%defscript%~ #8  // default script
+    WRITE_BYTE  0x270 128         // EA: NEUTRAL
+    WRITE_BYTE  0x271 1           // GENERAL: HUMANOID
+    WRITE_BYTE  0x272 race
+    WRITE_BYTE  0x273 class
+    WRITE_BYTE  0x275 gender      // GENDER
+    WRITE_BYTE  0x27b align       // ALIGNMENT
+    WRITE_ASCIIE 0x280 ~%script%~ #32    // script name / death variable
+    WRITE_ASCIIE 0x2cc ~%dialog%~ #8     // dialogue
+    PATCH_IF (prof1 > 0) BEGIN
+      LPF ADD_CRE_EFFECT INT_VAR opcode = 233 target = 1 timing = 9 parameter1 = pips1 parameter2 = prof1 END
+    END
+    PATCH_IF (prof2 > 0) BEGIN
+      LPF ADD_CRE_EFFECT INT_VAR opcode = 233 target = 1 timing = 9 parameter1 = pips2 parameter2 = prof2 END
+    END
+    PATCH_IF (~%weapon%~ STRING_COMPARE_CASE ~~) BEGIN
+      ADD_CRE_ITEM ~%weapon%~  #0 #0 #0 ~IDENTIFIED~ ~WEAPON1~ EQUIP
+    END
+    PATCH_IF (~%weapon2%~ STRING_COMPARE_CASE ~~) BEGIN
+      ADD_CRE_ITEM ~%weapon2%~ #0 #0 #0 ~IDENTIFIED~ ~WEAPON2~
+    END
+    PATCH_IF (~%quiver%~ STRING_COMPARE_CASE ~~) BEGIN
+      ADD_CRE_ITEM ~%quiver%~  (quiver_n) #0 #0 ~IDENTIFIED~ ~QUIVER1~
+    END
+    PATCH_IF (~%armor%~ STRING_COMPARE_CASE ~~) BEGIN
+      ADD_CRE_ITEM ~%armor%~   #0 #0 #0 ~IDENTIFIED~ ~ARMOR~ EQUIP
+    END
+    PATCH_IF (~%helm%~ STRING_COMPARE_CASE ~~) BEGIN
+      ADD_CRE_ITEM ~%helm%~    #0 #0 #0 ~IDENTIFIED~ ~HELMET~ EQUIP
+    END
+    PATCH_IF (~%extra%~ STRING_COMPARE_CASE ~~) BEGIN
+      ADD_CRE_ITEM ~%extra%~   #0 #0 #0 ~IDENTIFIED~ ~INV1~
+    END
+END
+
+// -----------------------------------------------------------------------------
+// Joram (EM#JORAM): the charming caravan captain who leads the raiders. Level 6
+// human fighter, long sword, chain mail, helmet. Neutral, dialogue and override
+// script EM#JORAM (written by later tasks), true neutral on paper so that no
+// alignment spell gives him away. Killing him before the cave costs reputation
+// like any innocent (the engine's rule for a neutral).
+// -----------------------------------------------------------------------------
+LAF EM_QUEST_MAN
+  INT_VAR name = RESOLVE_STR_REF(@2000) level = 6 hp = 54 thac0 = 15
+          sv1 = 11 sv2 = 13 sv3 = 12 sv4 = 13 sv5 = 14
+          xp = 450 gold = 60 sstr = 16 sint = 14 wis = 12 dex = 14 con = 15 cha = 18
+          morale = 15 mbreak = 0 align = 0x22
+          metal = 27 minor = 33 major = 18 skin = 1 leather = 92 armor_col = 27 hair = 40
+          prof1 = 90 pips1 = 2
+  STR_VAR cre = ~EM#JORAM~ script = ~EM#JORAM~ ovr = ~EM#JORAM~ defscript = ~WTASIGHT~ dialog = ~EM#JORAM~
+          weapon = ~SW1H04~ armor = ~CHAN01~ helm = ~HELM01~ extra = ~POTN08~
+END
+
+// -----------------------------------------------------------------------------
+// Grath (EM#GRATH): the half-orc trapper of Larswood. Level 5 fighter, battle
+// axe and leather armour, green-grey skin. Neutral, and honest. Dialogue
+// EM#GRATH (written by later tasks).
+// -----------------------------------------------------------------------------
+LAF EM_QUEST_MAN
+  INT_VAR name = RESOLVE_STR_REF(@2001) level = 5 hp = 56 thac0 = 16
+          sv1 = 11 sv2 = 13 sv3 = 12 sv4 = 13 sv5 = 14
+          xp = 175 gold = 20 race = 7 sstr = 17 sint = 9 wis = 12 dex = 12 con = 17 cha = 6
+          morale = 15 mbreak = 0 align = 0x12
+          metal = 30 minor = 93 major = 100 skin = 34 leather = 93 armor_col = 100 hair = 136
+          prof1 = 92 pips1 = 2
+  STR_VAR cre = ~EM#GRATH~ script = ~EM#GRATH~ ovr = ~~ defscript = ~WTASIGHT~ dialog = ~EM#GRATH~
+          weapon = ~AX1H01~ armor = ~LEAT01~
+END
+
+// -----------------------------------------------------------------------------
+// The Tessans (EM#TESSA the farmer, EM#TESS2 his son, EM#TESS3 his daughter):
+// commoners, INNOCENT, neutral good, no weapons, no script. Only the farmer
+// speaks (dialogue EM#TESSA, written by a later task); killing one costs
+// reputation like any innocent.
+// -----------------------------------------------------------------------------
+LAF EM_QUEST_MAN
+  INT_VAR name = RESOLVE_STR_REF(@2003) level = 1 hp = 12 thac0 = 20 xp = 0
+          sv1 = 16 sv2 = 18 sv3 = 17 sv4 = 20 sv5 = 19 anim = 0xc900 class = 155 align = 0x21
+          sstr = 13 sint = 10 wis = 11 dex = 10 con = 13 cha = 10 morale = 5 mbreak = 3
+          metal = 30 minor = 38 major = 92 skin = 1 leather = 92 armor_col = 38 hair = 100
+  STR_VAR cre = ~EM#TESSA~ script = ~EM#TESSA~ ovr = ~~ defscript = ~~ dialog = ~EM#TESSA~
+END
+LAF EM_QUEST_MAN
+  INT_VAR name = RESOLVE_STR_REF(@2004) level = 1 hp = 10 thac0 = 20 xp = 0
+          sv1 = 16 sv2 = 18 sv3 = 17 sv4 = 20 sv5 = 19 anim = 0xc900 class = 155 align = 0x21
+          sstr = 12 sint = 10 wis = 10 dex = 12 con = 12 cha = 10 morale = 5 mbreak = 3
+          metal = 30 minor = 38 major = 92 skin = 1 leather = 92 armor_col = 38 hair = 138
+  STR_VAR cre = ~EM#TESS2~ script = ~EM#TESS2~ ovr = ~~ defscript = ~~ dialog = ~~
+END
+LAF EM_QUEST_MAN
+  INT_VAR name = RESOLVE_STR_REF(@2005) level = 1 hp = 8 thac0 = 20 xp = 0
+          sv1 = 16 sv2 = 18 sv3 = 17 sv4 = 20 sv5 = 19 anim = 0xc910 class = 155 align = 0x21
+          gender = 2 sstr = 9 sint = 11 wis = 11 dex = 13 con = 10 cha = 13 morale = 5 mbreak = 3
+          metal = 30 minor = 38 major = 92 skin = 1 leather = 92 armor_col = 38 hair = 40
+  STR_VAR cre = ~EM#TESS3~ script = ~EM#TESS3~ ovr = ~~ defscript = ~~ dialog = ~~
+END
+
+// -----------------------------------------------------------------------------
+// The raiders. Neutral until the quest script (or an attack) turns them hostile
+// through EM#QFOE (override script); the vanilla WTASIGHT default script fights
+// for them. The raiders of one fight share a script name (their death
+// variable), EM#QF1 (farm), EM#QF2 (camp) or EM#QF3 (cave), so that "all dead"
+// is NumDeadGT("EM#QFn",count-1), as Elara's Ravine Road. Dull charcoal and
+// grey road gear; the swordsmen wear leather, the captain chain mail.
+// -----------------------------------------------------------------------------
+// The farm (level 3, 18 THAC0): a swordsman (long sword) and an archer (short bow).
+LAF EM_QUEST_MAN
+  INT_VAR name = RESOLVE_STR_REF(@2006) level = 3 hp = 28 thac0 = 18
+          sv1 = 13 sv2 = 15 sv3 = 14 sv4 = 16 sv5 = 16
+          xp = 100 gold = 10 sstr = 15 sint = 9 wis = 9 dex = 12 con = 14 cha = 8 morale = 12 mbreak = 0 align = 0x33
+          prof1 = 90 pips1 = 1
+  STR_VAR cre = ~EM#QS1~ script = ~EM#QF1~ ovr = ~EM#QFOE~ defscript = ~WTASIGHT~ dialog = ~~
+          weapon = ~SW1H04~ armor = ~LEAT01~
+END
+LAF EM_QUEST_MAN
+  INT_VAR name = RESOLVE_STR_REF(@2007) level = 3 hp = 24 thac0 = 18
+          sv1 = 13 sv2 = 15 sv3 = 14 sv4 = 16 sv5 = 16
+          xp = 100 gold = 10 sstr = 12 sint = 10 wis = 10 dex = 16 con = 12 cha = 8 morale = 12 mbreak = 0 align = 0x33
+          prof1 = 105 pips1 = 1 quiver_n = 30
+  STR_VAR cre = ~EM#QA1~ script = ~EM#QF1~ ovr = ~EM#QFOE~ defscript = ~WTASIGHT~ dialog = ~~
+          weapon = ~BOW05~ weapon2 = ~DAGG01~ quiver = ~AROW01~ armor = ~LEAT01~
+END
+// The camp (level 4, 17 THAC0) and its captain (level 5).
+LAF EM_QUEST_MAN
+  INT_VAR name = RESOLVE_STR_REF(@2006) level = 4 hp = 36 thac0 = 17
+          sv1 = 13 sv2 = 15 sv3 = 14 sv4 = 16 sv5 = 16
+          xp = 140 gold = 15 sstr = 16 sint = 9 wis = 9 dex = 12 con = 14 cha = 8 morale = 12 mbreak = 0 align = 0x33
+          prof1 = 92 pips1 = 1
+  STR_VAR cre = ~EM#QS2~ script = ~EM#QF2~ ovr = ~EM#QFOE~ defscript = ~WTASIGHT~ dialog = ~~
+          weapon = ~AX1H01~ armor = ~LEAT01~
+END
+LAF EM_QUEST_MAN
+  INT_VAR name = RESOLVE_STR_REF(@2007) level = 4 hp = 30 thac0 = 17
+          sv1 = 13 sv2 = 15 sv3 = 14 sv4 = 16 sv5 = 16
+          xp = 140 gold = 15 sstr = 12 sint = 10 wis = 10 dex = 16 con = 12 cha = 8 morale = 12 mbreak = 0 align = 0x33
+          prof1 = 105 pips1 = 2 quiver_n = 40
+  STR_VAR cre = ~EM#QA2~ script = ~EM#QF2~ ovr = ~EM#QFOE~ defscript = ~WTASIGHT~ dialog = ~~
+          weapon = ~BOW05~ weapon2 = ~DAGG01~ quiver = ~AROW01~ armor = ~LEAT01~
+END
+// The captain carries Joram's order (droppable): it names the cave. In the
+// branch where the party attacks Grath, it is how Evelyn learns the truth.
+LAF EM_QUEST_MAN
+  INT_VAR name = RESOLVE_STR_REF(@2008) level = 5 hp = 46 thac0 = 16
+          sv1 = 11 sv2 = 13 sv3 = 12 sv4 = 13 sv5 = 14
+          xp = 175 gold = 40 sstr = 16 sint = 11 wis = 10 dex = 13 con = 15 cha = 12 morale = 14 mbreak = 0 align = 0x33
+          prof1 = 90 pips1 = 2
+  STR_VAR cre = ~EM#QRLD~ script = ~EM#QF2~ ovr = ~EM#QFOE~ defscript = ~WTASIGHT~ dialog = ~~
+          weapon = ~SW1H04~ armor = ~CHAN01~ helm = ~HELM01~ extra = ~EM#ORDER~
+END
+// The cave (level 6 swordsman, level 5 archer: the hardest of the quest).
+LAF EM_QUEST_MAN
+  INT_VAR name = RESOLVE_STR_REF(@2006) level = 6 hp = 52 thac0 = 15
+          sv1 = 11 sv2 = 13 sv3 = 12 sv4 = 13 sv5 = 14
+          xp = 250 gold = 20 sstr = 17 sint = 9 wis = 9 dex = 12 con = 15 cha = 8 morale = 13 mbreak = 0 align = 0x33
+          prof1 = 90 pips1 = 2
+  STR_VAR cre = ~EM#QS3~ script = ~EM#QF3~ ovr = ~EM#QFOE~ defscript = ~WTASIGHT~ dialog = ~~
+          weapon = ~SW1H04~ armor = ~CHAN01~ helm = ~HELM01~
+END
+LAF EM_QUEST_MAN
+  INT_VAR name = RESOLVE_STR_REF(@2007) level = 5 hp = 40 thac0 = 16
+          sv1 = 11 sv2 = 13 sv3 = 12 sv4 = 13 sv5 = 14
+          xp = 175 gold = 20 sstr = 12 sint = 10 wis = 10 dex = 17 con = 13 cha = 8 morale = 13 mbreak = 0 align = 0x33
+          prof1 = 105 pips1 = 2 quiver_n = 40
+  STR_VAR cre = ~EM#QA3~ script = ~EM#QF3~ ovr = ~EM#QFOE~ defscript = ~WTASIGHT~ dialog = ~~
+          weapon = ~BOW05~ weapon2 = ~DAGG01~ quiver = ~AROW01~ armor = ~LEAT01~
+END
+
+// -----------------------------------------------------------------------------
+// The Flaming Fist guard (EM#QFIST) who takes Joram away in Beregost: level 5
+// human fighter, neutral, long sword, chain mail, helmet, red tabard colours.
+// No dialogue and no script: the quest script moves him.
+// -----------------------------------------------------------------------------
+LAF EM_QUEST_MAN
+  INT_VAR name = RESOLVE_STR_REF(@2009) level = 5 hp = 46 thac0 = 16
+          sv1 = 11 sv2 = 13 sv3 = 12 sv4 = 13 sv5 = 14
+          xp = 0 sstr = 16 sint = 10 wis = 10 dex = 12 con = 15 cha = 10 morale = 15 mbreak = 0 align = 0x12
+          metal = 27 minor = 46 major = 46 skin = 1 leather = 66 armor_col = 27 hair = 136
+          prof1 = 90 pips1 = 2
+  STR_VAR cre = ~EM#QFIST~ script = ~EM#QFIST~ ovr = ~~ defscript = ~WTASIGHT~ dialog = ~~
+          weapon = ~SW1H04~ armor = ~CHAN01~ helm = ~HELM01~
+END
+
+// -----------------------------------------------------------------------------
+// War dogs (EM#GDOG, created twice): a copy of the vanilla war dog (DOGWA: the
+// DOG_WAR animation 0x7401, its bite and its stats), with a new name, neutral,
+// no dialogue and no override script. Created neutral; the quest script turns
+// them against the raiders (ChangeEnemyAlly) when the fight starts. Their
+// default script WTASIGHT fights for them.
+// -----------------------------------------------------------------------------
+COPY_EXISTING ~DOGWA.CRE~ ~override/EM#GDOG.CRE~
+  WRITE_LONG  0x08 RESOLVE_STR_REF(@2002)
+  WRITE_LONG  0x0c RESOLVE_STR_REF(@2002)
+  WRITE_LONG  0x14 40                   // XP value
+  WRITE_ASCII 0x248 ~~ #8               // override script: none
+  WRITE_BYTE  0x270 128                 // EA: NEUTRAL
+  WRITE_ASCII 0x280 ~EM#GDOG~ #32       // script name / death variable
+  WRITE_ASCII 0x2cc ~~ #8               // dialogue: none
+
+// -----------------------------------------------------------------------------
+// Script blocks (EM#EVELY.BCS, bg1/baf/story.baf), dialogues and the journal
+// come with the later tasks.
+// -----------------------------------------------------------------------------

@@ -544,6 +544,10 @@ for r in $(seq 1000 1012); do
   grep -q "^@$r = " "$REPO_DIR/EM_Evelyn/tra/english/bg1_interjections.tra" 2>/dev/null || fail "bg1_interjections.tra has no @$r"
 done
 
+# --- Story quest "Tracks the Wrong Way" (v0.3.0) ---------------------------------
+# Task 1: quest creatures, items and points (tools/tests/story_check.py).
+python3 -I "$REPO_DIR/tools/tests/story_check.py" "$OV" "$GAME_DIR/lang/en_US/dialog.tlk" "$REPO_DIR/EM_Evelyn" || FAILED=1
+
 # --- Later tasks append checks here ---------------------------------------------
 
 if [ "$FAILED" = 0 ]; then echo "eet-checks: all checks passed"; exit 0; fi

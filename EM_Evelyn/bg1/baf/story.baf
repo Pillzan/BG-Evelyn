@@ -1,0 +1,6 @@
+// Evelyn's BG1 story "Tracks the Wrong Way" (v0.3.0), her script blocks: they
+// are put at the top of EM#EVELY.BCS (lib/story.tpa) by the later tasks of the
+// quest, step by step. Every block carries GlobalLT("CHAPTER","GLOBAL",8) and
+// Global("SOD_fromimport","GLOBAL",0). No creature is created and no quest talk
+// starts from Chapter 8. Task 1 only places the creatures' resources; there are
+// no blocks yet.

@@ -1,0 +1,27 @@
+// The raiders of Evelyn's story (EM#QS1/QA1, EM#QS2/QA2/QRLD, EM#QS3/QA3),
+// compiled to EM#QFOE.BCS, their override script. They are created neutral. Each
+// raider turns itself hostile when its own LOCALS EM#Hostile is 1 (set by the
+// quest script when the fight starts) or when someone attacks it. The vanilla
+// WTASIGHT default script fights for it once it is hostile. Both blocks carry
+// the BG1 gates of every quest block.
+
+IF
+  GlobalLT("CHAPTER","GLOBAL",8)
+  Global("SOD_fromimport","GLOBAL",0)
+  AttackedBy([GOODCUTOFF],DEFAULT)
+  Global("EM#Hostile","LOCALS",0)
+THEN
+  RESPONSE #100
+    SetGlobal("EM#Hostile","LOCALS",1)
+    Enemy()
+END
+
+IF
+  GlobalLT("CHAPTER","GLOBAL",8)
+  Global("SOD_fromimport","GLOBAL",0)
+  Global("EM#Hostile","LOCALS",1)
+  !Allegiance(Myself,ENEMY)
+THEN
+  RESPONSE #100
+    Enemy()
+END

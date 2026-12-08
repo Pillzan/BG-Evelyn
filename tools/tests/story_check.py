@@ -1,0 +1,271 @@
+#!/usr/bin/env python3
+"""Checks of Evelyn's BG1 story quest, "Tracks the Wrong Way" (v0.3.0).
+
+Usage: story_check.py OVERRIDE_DIR DIALOG_TLK MOD_DIR
+
+OVERRIDE_DIR is the installed game's override folder, DIALOG_TLK its
+lang/en_US/dialog.tlk, MOD_DIR the repository's EM_Evelyn folder. Each task of
+the quest adds a named check function and calls it from main().
+
+check_creatures (Task 1): the quest creatures and items exist with the right
+fields, names come from tra/english/bg1_story.tra, and lib/config.tpa holds a
+complete set of quest points.
+"""
+import os
+import re
+import struct
+import sys
+
+bad = 0
+
+
+def err(msg):
+    global bad
+    bad += 1
+    print("story_check: " + msg)
+
+
+def need(path):
+    if not os.path.isfile(path):
+        err("missing " + os.path.basename(path))
+        return None
+    with open(path, "rb") as fh:
+        return fh.read()
+
+
+def cstr(d, off, n):
+    return d[off:off + n].split(b"\0", 1)[0].decode("latin-1")
+
+
+def u8(d, o):
+    return d[o]
+
+
+def u16(d, o):
+    return struct.unpack_from("<H", d, o)[0]
+
+
+def u32(d, o):
+    return struct.unpack_from("<I", d, o)[0]
+
+
+def tlk_loader(path):
+    with open(path, "rb") as fh:
+        d = fh.read()
+    count, base = struct.unpack_from("<II", d, 10)
+
+    def get(i):
+        if i < 0 or i >= count:
+            return None
+        _t, _s, _v, _p, off, ln = struct.unpack_from("<H8sIIII", d, 18 + 26 * i)
+        return d[base + off:base + off + ln].decode("latin-1").replace("\r\n", "\n")
+    return get
+
+
+def tra_loader(path):
+    if not os.path.isfile(path):
+        err("missing tra/english/bg1_story.tra")
+        return {}
+    with open(path, encoding="utf-8") as fh:
+        text = fh.read()
+    out = {}
+    for m in re.finditer(r"^@(\d+)\s*=\s*~(.*?)~", text, re.S | re.M):
+        out[int(m.group(1))] = m.group(2).replace("\r\n", "\n")
+    return out
+
+
+# CRE: (resource, name tra number, script name, override script, dialogue)
+CREATURES = {
+    "EM#JORAM": 2000, "EM#GRATH": 2001, "EM#GDOG": 2002,
+    "EM#TESSA": 2003, "EM#TESS2": 2004, "EM#TESS3": 2005,
+    "EM#QS1": 2006, "EM#QA1": 2007, "EM#QS2": 2006, "EM#QA2": 2007,
+    "EM#QRLD": 2008, "EM#QS3": 2006, "EM#QA3": 2007, "EM#QFIST": 2009,
+}
+# Raiders: resource -> (script name = death variable of its fight, level range)
+RAIDERS = {
+    "EM#QS1": ("EM#QF1", (3, 3)), "EM#QA1": ("EM#QF1", (3, 3)),
+    "EM#QS2": ("EM#QF2", (4, 5)), "EM#QA2": ("EM#QF2", (4, 5)), "EM#QRLD": ("EM#QF2", (5, 5)),
+    "EM#QS3": ("EM#QF3", (5, 6)), "EM#QA3": ("EM#QF3", (5, 6)),
+}
+ITEM_NAMES = {"EM#BOW2": (2010, 2011), "EM#ORDER": (2012, 2013)}
+
+PLACES = {  # place -> (area, who)
+    "joram": ("BG3300", [None]),
+    "farm": ("BG2800", ["r1", "r2", "r3", "r4", "joram"]),
+    "camp": ("BG2900", ["grath", "dog1", "dog2", "tess1", "tess2", "tess3",
+                        "r1", "r2", "r3", "r4", "r5", "r6", "joram"]),
+    "cave": ("BG3802", ["r1", "r2", "r3", "r4", "r5", "r6", "joram"]),
+    "close": ("BG3300", ["grath", "tess1", "tess2", "tess3", "fist"]),
+}
+AREA_SIZE = {"BG3300": (5120, 3840), "BG2800": (5120, 3840), "BG2900": (5120, 3840), "BG3802": (640, 516)}
+
+
+def cre(ov, name):
+    d = need(os.path.join(ov, name + ".CRE"))
+    if d is not None and d[:8] != b"CRE V1.0":
+        err(name + ".CRE is not a CRE V1.0 file")
+        return None
+    return d
+
+
+def cre_items(d):
+    off, n = u32(d, 0x2bc), u32(d, 0x2c0)
+    return [cstr(d, off + 20 * i, 8) for i in range(n)]
+
+
+def check_creatures(ov, tlk, mod):
+    get = tlk_loader(tlk)
+    tra = tra_loader(os.path.join(mod, "tra", "english", "bg1_story.tra"))
+    for name, num in CREATURES.items():
+        d = cre(ov, name)
+        if d is None:
+            continue
+        want = tra.get(num)
+        if want is None:
+            err("bg1_story.tra has no @%d for %s" % (num, name))
+        for off in (0x08, 0x0c):
+            ref = u32(d, off)
+            if get(ref) != want:
+                err("%s.CRE name strref at 0x%x does not say @%d of bg1_story.tra" % (name, off, num))
+        if u8(d, 0x270) != 128:
+            err("%s is not NEUTRAL (ea 128)" % name)
+        if cstr(d, 0x280, 32) != {"EM#JORAM": "EM#JORAM"}.get(name, RAIDERS.get(name, (name,))[0]):
+            err("%s has script name %s" % (name, cstr(d, 0x280, 32)))
+    j = cre(ov, "EM#JORAM")
+    if j is not None:
+        if cstr(j, 0x2cc, 8) != "EM#JORAM":
+            err("EM#JORAM has dialogue %s" % cstr(j, 0x2cc, 8))
+        if u8(j, 0x273) != 2 or u8(j, 0x234) != 6 or u8(j, 0x272) != 1:
+            err("EM#JORAM is not a level 6 human fighter")
+    g = cre(ov, "EM#GRATH")
+    if g is not None:
+        if u8(g, 0x272) != 7:
+            err("EM#GRATH is not a half-orc (race 7)")
+        if u8(g, 0x273) != 2 or u8(g, 0x234) != 5:
+            err("EM#GRATH is not a level 5 fighter")
+        if cstr(g, 0x2cc, 8) != "EM#GRATH":
+            err("EM#GRATH has dialogue %s" % cstr(g, 0x2cc, 8))
+    dog = cre(ov, "EM#GDOG")
+    if dog is not None and u32(dog, 0x28) != 0x7401:
+        err("EM#GDOG is not the vanilla war dog animation (0x7401)")
+    t = cre(ov, "EM#TESSA")
+    if t is not None and cstr(t, 0x2cc, 8) != "EM#TESSA":
+        err("EM#TESSA has dialogue %s" % cstr(t, 0x2cc, 8))
+    for name in ("EM#TESSA", "EM#TESS2", "EM#TESS3"):
+        d = cre(ov, name)
+        if d is not None and u8(d, 0x273) != 155:
+            err("%s is not INNOCENT (class 155)" % name)
+    for name, (script, (lo, hi)) in RAIDERS.items():
+        d = cre(ov, name)
+        if d is None:
+            continue
+        if cstr(d, 0x248, 8) != "EM#QFOE":
+            err("%s has override script %s, want EM#QFOE" % (name, cstr(d, 0x248, 8)))
+        if cstr(d, 0x280, 32) != script:
+            err("%s has script name %s, want %s" % (name, cstr(d, 0x280, 32), script))
+        if not lo <= u8(d, 0x234) <= hi:
+            err("%s is level %d, want %d to %d" % (name, u8(d, 0x234), lo, hi))
+    q1, q3 = cre(ov, "EM#QS1"), cre(ov, "EM#QS3")
+    if q1 is not None and q3 is not None and not u8(q1, 0x234) < u8(q3, 0x234):
+        err("the farm raiders are not weaker than the cave raiders")
+    ld = cre(ov, "EM#QRLD")
+    if ld is not None and "EM#ORDER" not in cre_items(ld):
+        err("EM#QRLD does not carry EM#ORDER")
+    if need(os.path.join(ov, "EM#QFOE.BCS")) is None:
+        pass
+    check_items(ov, get, tra)
+    check_points(mod)
+
+
+def abilities(d):
+    off, n = u32(d, 0x64), u16(d, 0x68)
+    return [off + 0x38 * i for i in range(n)]
+
+
+def check_items(ov, get, tra):
+    for name, (n_ref, d_ref) in ITEM_NAMES.items():
+        d = need(os.path.join(ov, name + ".ITM"))
+        if d is None:
+            continue
+        for off, num in ((0x08, n_ref), (0x0c, n_ref), (0x50, d_ref), (0x54, d_ref)):
+            if tra.get(num) is None:
+                err("bg1_story.tra has no @%d for %s" % (num, name))
+            elif get(u32(d, off)) != tra[num]:
+                err("%s.ITM text at 0x%x does not say @%d of bg1_story.tra" % (name, off, num))
+    b2 = need(os.path.join(ov, "EM#BOW2.ITM"))
+    b1 = need(os.path.join(ov, "EM#BOW.ITM"))
+    if b2 is None or b1 is None:
+        return
+    if u16(b2, 0x1c) != 0x0f:
+        err("EM#BOW2 is not a bow (category 0x0f)")
+    if u32(b2, 0x60) != 1:
+        err("EM#BOW2 enchantment is %d, want 1" % u32(b2, 0x60))
+    if not u32(b2, 0x18) & 0x40:
+        err("EM#BOW2 is not flagged magical")
+    if u32(b1, 0x60) != 0:
+        err("EM#BOW changed (enchantment %d)" % u32(b1, 0x60))
+    ab = abilities(b2)
+    if not ab:
+        err("EM#BOW2 has no abilities")
+    for a in ab:
+        if struct.unpack_from("<h", b2, a + 0x18)[0] != 2:
+            err("EM#BOW2 ability THAC0 bonus is not 2")
+        if struct.unpack_from("<h", b2, a + 0x1e)[0] != 2:
+            err("EM#BOW2 ability damage bonus is not 2")
+    # Opcode 319 (item usability by script name, parameter 2 = 11) for EM#EVELY, as EM#BOW.
+    # An item's feature block (0x30 bytes): opcode short at 0, parameter 2 at 8, resource at 0x14.
+    fx_off, eq_first, eq_n = u32(b2, 0x6a), u16(b2, 0x6e), u16(b2, 0x70)
+    found = False
+    for i in range(eq_first, eq_first + eq_n):
+        e = fx_off + 0x30 * i
+        if u16(b2, e) == 319 and u32(b2, e + 0x08) == 11 and cstr(b2, e + 0x14, 8).upper() == "EM#EVELY":
+            found = True
+    if not found:
+        err("EM#BOW2 has lost the opcode 319 restriction to EM#EVELY")
+
+
+def check_points(mod):
+    path = os.path.join(mod, "lib", "config.tpa")
+    with open(path, encoding="utf-8") as fh:
+        text = fh.read()
+    vals = {}
+    for m in re.finditer(r"^OUTER_SET\s+(em_q_\w+)\s*=\s*(\d+)", text, re.M):
+        vals[m.group(1)] = int(m.group(2))
+    areas = dict(re.findall(r"^OUTER_SPRINT\s+(em_q_\w+_area)\s+~(\w+)~", text, re.M))
+    for place, (area, whos) in PLACES.items():
+        if areas.get("em_q_%s_area" % place) != area:
+            err("config.tpa: em_q_%s_area is not %s" % (place, area))
+        for who in whos:
+            stem = "em_q_%s" % place if who is None else "em_q_%s_%s" % (place, who)
+            for suf in ("x", "y", "face"):
+                if stem + "_" + suf not in vals:
+                    err("config.tpa: %s_%s is not set" % (stem, suf))
+            if stem + "_x" in vals and stem + "_y" in vals:
+                w, h = AREA_SIZE[area]
+                if not (0 < vals[stem + "_x"] < w and 0 < vals[stem + "_y"] < h):
+                    err("config.tpa: %s is outside %s" % (stem, area))
+            f = vals.get(stem + "_face")
+            if f is not None and not 0 <= f <= 15:
+                err("config.tpa: %s_face %d is not a DIR.IDS number" % (stem, f))
+    # No two points of one place share a spot.
+    for place, (area, whos) in PLACES.items():
+        seen = {}
+        for who in whos:
+            stem = "em_q_%s" % place if who is None else "em_q_%s_%s" % (place, who)
+            p = (vals.get(stem + "_x"), vals.get(stem + "_y"))
+            if p in seen:
+                err("config.tpa: %s and %s share the point %s" % (stem, seen[p], p))
+            seen[p] = stem
+
+
+def main(argv):
+    if len(argv) != 4:
+        print(__doc__, file=sys.stderr)
+        return 2
+    ov, tlk, mod = argv[1:4]
+    check_creatures(ov, tlk, mod)
+    return 1 if bad else 0
+
+
+if __name__ == "__main__":
+    sys.exit(main(sys.argv))

@@ -1,0 +1,38 @@
+// Evelyn's BG1 story "Tracks the Wrong Way" (lib/story.tpa, bg1/baf/story.baf, bg1/dlg/story_*.d). @2000-@2999.
+// Names: @2000-@2009. Items: @2010-@2019. Everything else is added by later tasks.
+
+// --- Creatures (lib/story.tpa) ---
+@2000 = ~Joram~
+@2001 = ~Grath~
+@2002 = ~War Dog~
+@2003 = ~Aldo Tessan~
+@2004 = ~Joss Tessan~
+@2005 = ~Mara Tessan~
+@2006 = ~Raider~
+@2007 = ~Raider Archer~
+@2008 = ~Raider Captain~
+@2009 = ~Flaming Fist Guard~
+
+// --- Marlowe's Hunting Bow, Restrung (EM#BOW2.ITM) ---
+@2010 = ~Marlowe's Hunting Bow, Restrung~
+@2011 = ~Marlowe's Hunting Bow, Restrung
+
+Type: Bow
+Speed Factor: 7
+Proficiency Type: Longbow
+Enchantment: +1
+THAC0: +2
+Damage: +2
+Weight: 3 lb.
+
+The same pale yew, the same deerskin grip, and the same M and small sprig of leaves cut near the nock. The old string is gone. Grath, the trapper of Larswood, strung it again with new sinew, set horn at the tips, and gave it back with a grunt that might have been a compliment. It draws smoother and farther than it ever did in Evelyn's father's hands, and it still shoots straight.
+
+Only Evelyn can draw it.~
+
+// --- Joram's order (EM#ORDER.ITM) ---
+@2012 = ~Joram's Order~
+@2013 = ~Joram's Order
+
+A single sheet of cheap paper, folded small, in a quick and tidy hand.
+
+"Dell. The goods go to the cave off the South Beregost Road, as agreed. Take the farmer's cart there tonight and leave nothing at the farm. If the trapper's tracks lead hunters to the Tessans, finish what we started. I will be at the cave before the week is out. Burn this. J."~
