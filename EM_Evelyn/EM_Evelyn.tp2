@@ -26,6 +26,7 @@ AUTO_TRA ~EM_Evelyn/tra/%s~
 LANGUAGE ~English~ ~english~
   ~EM_Evelyn/tra/english/setup.tra~
   ~EM_Evelyn/tra/english/bg1_evelyn.tra~
+  ~EM_Evelyn/tra/english/bg1_talks.tra~
 
 BEGIN @1
 DESIGNATED 0

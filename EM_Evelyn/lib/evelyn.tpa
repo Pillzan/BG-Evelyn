@@ -5,7 +5,7 @@
 //                  the dialogue and script files are written by later tasks)
 //   EM#BOW.ITM     Marlowe's Hunting Bow
 //   EM#EVELD.BCS   dream script (empty)
-//   EM#EVELY.BCS   her override script (never-joined cleanup; talks come later)
+//   EM#EVELY.BCS   her override script (talk scheduler, SoD exit, cleanup)
 //   EM#PELL.CRE/.BCS/.DLG  Pell the trader, copied from the vanilla commoner MTOWBE
 //   EM#EVELY.DLG, EM#EVELP.DLG, EM#EVELJ.DLG  meeting, post and (empty) joined dialogue
 //   BG3300.BCS     spawn block (Beregost's area script), once per game
@@ -199,7 +199,7 @@ COPY_EXISTING ~MTOWBE.CRE~ ~override/EM#PELL.CRE~
 // -----------------------------------------------------------------------------
 // Scripts and dialogue. Order matters: EM#PELL.d first (the meeting chains into
 // Pell's lines), then EM#EVELY.d (which also creates the empty EM#EVELJ), then the
-// post dialogue.
+// post dialogue, then the talks (appended to EM#EVELJ).
 // -----------------------------------------------------------------------------
 // Candlekeep (BG26xx on EET): every area of the game, so that "wait here" is
 // never offered there (the area closes behind the party after the prologue).
@@ -221,6 +221,7 @@ COMPILE EVALUATE_BUFFER ~EM_Evelyn/bg1/baf/EM#EVELY.baf~
 COMPILE EVALUATE_BUFFER ~EM_Evelyn/bg1/dlg/EM#PELL.d~
                         ~EM_Evelyn/bg1/dlg/EM#EVELY.d~
                         ~EM_Evelyn/bg1/dlg/EM#EVELP.d~
+                        ~EM_Evelyn/bg1/dlg/talks.d~
 
 // -----------------------------------------------------------------------------
 // Spawn (once per game, guarded by EM#Spawned): the block goes into the area's

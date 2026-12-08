@@ -1,15 +1,52 @@
 // Evelyn's override script. Compiled with EVALUATE_BUFFER.
 //
 // Out of the party she stays where she is until the player talks to her.
-// This is the first part (Task 3); the joined behaviour (talk timers, banters)
-// is added below by later tasks.
+// In the party, standard party AI drives her and this script only schedules
+// her talks with the player (bg1/dlg/talks.d, appended to EM#EVELJ):
 //
+//   EM#Talk       even = waiting, odd = talk ready (2n-1 = talk n), 16 = all done
+//   EM#TalkTimer  real-time delay between talks (%em_talk_delay% s)
+//
+// Talks 1-3 can happen any time, talks 4-6 need CHAPTER 3+, talks 7-8 CHAPTER 5+.
+//
+// Every block that raises or starts a talk also needs CHAPTER below 8 and
+// SOD_fromimport 0: on EET the party can return to BG1 areas in SoD, SoA and
+// ToB, and SoD begins in chapter 7 (BDSODTRN sets SOD_fromimport 1). A raise
+// block needs every condition that makes it safe to talk as well, so that EM#Talk
+// only becomes odd when she can start at once. No start block fires while
+// Elara's talk 9 (ED#ElaraTalk9) or Isolde's (IS#Talk9) is ready (1): hers
+// goes first and two dialogues never start together. Both globals are 0 when
+// Elara's or Isolde's mod is absent.
+//
+// -----------------------------------------------------------------------------
+// SoD research (Task 4; decompiled BDSODTRN.BCS and EET's K#TELBGT.BCS from a
+// game folder with EET, Elara, Isolde and this mod; DEVELOPMENT.md has it too):
+//  - Sarevok dies -> BG0125 starts the cutscene BDSODTRN. It sets EndOfBG1 1
+//    and SOD_fromimport 1, resurrects (bdresurr), dispels and rejuvenates
+//    Player2-6, then MoveToCampaign("SoD"). It names no companion: a mod NPC
+//    in the party travels with the party into Korlasz's tomb (BD0120) and
+//    SoD's chapter 7. Only vanilla BG1 NPCs are removed there (BD0103 and
+//    BD0120 destroy a fixed list). So nothing in vanilla or EET removes her.
+//  - Her script runs again in BD0120 with SOD_fromimport 1: the SoD-exit block
+//    below makes her leave the party and destroys her, with no dialogue and no
+//    text. She is never in an SoD area for more than a moment, and no copy is
+//    left in a BG1 area (she was in the party, so she was not standing in one).
+//  - An Evelyn dismissed earlier (left waiting in a BG1 area) is untouched by
+//    BDSODTRN. From CHAPTER 8 on, her script destroys her whenever that area
+//    is loaded (SoA and ToB can reach BG1 areas on EET), so no copy remains.
+//  - EET's K#TELBGT (end of SoD) runs LeaveParty() + DestroySelf() on every
+//    Player2-6 anyway; she never gets that far.
+//  - Her items leave with her; the backpack move at BD0103 is not reached.
+// -----------------------------------------------------------------------------
+
 // A BG1 Evelyn who never joined the party leaves once BG1 is over (CHAPTER 8
 // on: SoD, and on EET also SoA and ToB). On EET the party can walk back into
 // BG1 areas, and the one left waiting in Beregost would otherwise stand there
-// for ever. An Evelyn who was ever in the party is never touched here.
-// "Never joined" is EM#TalkTimerStarted 0: only her joined script sets it, on
-// her first pass in the party (a later task).
+// for ever.
+// "Never joined" is EM#TalkTimerStarted 0: only the first-join block below
+// sets it, on her first pass in the party. BeenInParty cannot be used: it takes
+// a script name, not an object (BeenInParty(Myself) would test a creature
+// named "Myself").
 IF
   !InPartyAllowDead(Myself)
   Global("EM#TalkTimerStarted","GLOBAL",0)
@@ -17,4 +54,133 @@ IF
 THEN
   RESPONSE #100
     DestroySelf()
+END
+
+// An Evelyn who was in the party and was dismissed (left waiting in a BG1 area)
+// goes too once BG1 is over, so no copy remains in BG1 areas.
+IF
+  !InPartyAllowDead(Myself)
+  Global("EM#TalkTimerStarted","GLOBAL",1)
+  OR(2)
+    Global("SOD_fromimport","GLOBAL",1)
+    GlobalGT("CHAPTER","GLOBAL",7)
+THEN
+  RESPONSE #100
+    DestroySelf()
+END
+
+// Review Focus 2: in the party at the BG1 to SoD transition (BDSODTRN sets
+// SOD_fromimport 1 and moves the party to SoD; see the research above) she
+// leaves silently and is destroyed: no dialogue, no text, nothing else.
+// First among the joined blocks so no talk block can run before it.
+IF
+  InParty(Myself)
+  OR(2)
+    Global("SOD_fromimport","GLOBAL",1)
+    GlobalGT("CHAPTER","GLOBAL",7)
+THEN
+  RESPONSE #100
+    LeaveParty()
+    DestroySelf()
+END
+
+// Start the first timer when she first joins. This also marks her as having
+// joined (EM#TalkTimerStarted 1), so the never-joined block above never
+// destroys a dismissed Evelyn while BG1 lasts.
+IF
+  InParty(Myself)
+  Global("EM#TalkTimerStarted","GLOBAL",0)
+THEN
+  RESPONSE #100
+    SetGlobal("EM#TalkTimerStarted","GLOBAL",1)
+    RealSetGlobalTimer("EM#TalkTimer","GLOBAL",%em_talk_delay%)
+END
+
+// Timer expired and it is safe to talk: mark the next talk as ready, if the
+// chapter allows it.
+IF
+  InParty(Myself)
+  GlobalLT("CHAPTER","GLOBAL",8)
+  Global("SOD_fromimport","GLOBAL",0)
+  RealGlobalTimerExpired("EM#TalkTimer","GLOBAL")
+  IsValidForPartyDialogue(Myself)
+  IsValidForPartyDialogue(Player1)
+  !StateCheck(Myself,STATE_SLEEPING)
+  CombatCounter(0)
+  !See([ENEMY])
+  OR(3)
+    Global("EM#Talk","GLOBAL",0)
+    Global("EM#Talk","GLOBAL",2)
+    Global("EM#Talk","GLOBAL",4)
+THEN
+  RESPONSE #100
+    IncrementGlobal("EM#Talk","GLOBAL",1)
+END
+
+IF
+  InParty(Myself)
+  GlobalLT("CHAPTER","GLOBAL",8)
+  Global("SOD_fromimport","GLOBAL",0)
+  RealGlobalTimerExpired("EM#TalkTimer","GLOBAL")
+  IsValidForPartyDialogue(Myself)
+  IsValidForPartyDialogue(Player1)
+  !StateCheck(Myself,STATE_SLEEPING)
+  CombatCounter(0)
+  !See([ENEMY])
+  GlobalGT("CHAPTER","GLOBAL",2)
+  OR(3)
+    Global("EM#Talk","GLOBAL",6)
+    Global("EM#Talk","GLOBAL",8)
+    Global("EM#Talk","GLOBAL",10)
+THEN
+  RESPONSE #100
+    IncrementGlobal("EM#Talk","GLOBAL",1)
+END
+
+IF
+  InParty(Myself)
+  GlobalLT("CHAPTER","GLOBAL",8)
+  Global("SOD_fromimport","GLOBAL",0)
+  RealGlobalTimerExpired("EM#TalkTimer","GLOBAL")
+  IsValidForPartyDialogue(Myself)
+  IsValidForPartyDialogue(Player1)
+  !StateCheck(Myself,STATE_SLEEPING)
+  CombatCounter(0)
+  !See([ENEMY])
+  GlobalGT("CHAPTER","GLOBAL",4)
+  OR(2)
+    Global("EM#Talk","GLOBAL",12)
+    Global("EM#Talk","GLOBAL",14)
+THEN
+  RESPONSE #100
+    IncrementGlobal("EM#Talk","GLOBAL",1)
+END
+
+// A talk is ready: start it once it is safe to talk. Never while Elara's or
+// Isolde's talk 9 is ready (Review Focus 1), nor while her own (EM#Talk9, a
+// later task) is.
+IF
+  InParty(Myself)
+  GlobalLT("CHAPTER","GLOBAL",8)
+  Global("SOD_fromimport","GLOBAL",0)
+  !Global("ED#ElaraTalk9","GLOBAL",1)
+  !Global("IS#Talk9","GLOBAL",1)
+  !Global("EM#Talk9","GLOBAL",1)
+  OR(8)
+    Global("EM#Talk","GLOBAL",1)
+    Global("EM#Talk","GLOBAL",3)
+    Global("EM#Talk","GLOBAL",5)
+    Global("EM#Talk","GLOBAL",7)
+    Global("EM#Talk","GLOBAL",9)
+    Global("EM#Talk","GLOBAL",11)
+    Global("EM#Talk","GLOBAL",13)
+    Global("EM#Talk","GLOBAL",15)
+  IsValidForPartyDialogue(Myself)
+  IsValidForPartyDialogue(Player1)
+  !StateCheck(Myself,STATE_SLEEPING)
+  CombatCounter(0)
+  !See([ENEMY])
+THEN
+  RESPONSE #100
+    StartDialogueNoSet(Player1)
 END

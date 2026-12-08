@@ -1,0 +1,98 @@
+// Evelyn's joined talks 1-8 (300-699): bg1/dlg/talks.d, appended to EM#EVELJ.
+// Plain words only: no asterisks, no markdown.
+
+// --- Talk 1: the same sun over the same trees (300-319) ---
+@300 = ~(She walks beside you for a while, then falls into step.) Can I tell you why I left home? It isn't dramatic. I keep waiting for it to become dramatic, and it won't. (A pause.) Every morning the same sun came up over the same trees, and I knew every one of them. Which branch had the owl's nest. Which stump had the wasps. Then one day I caught myself counting them, and I thought: Evelyn, you are nineteen years old and you have run out of trees.~
+@301 = ~That doesn't sound so bad. Home is home.~
+@302 = ~So you went looking for new trees.~
+@303 = ~Did your family try to stop you?~
+@304 = ~It wasn't bad. That's the awful part. It was lovely, and I'd have been lovely at it until I was ninety. (She smiles.) I just wanted to be surprised once. Mother promised to keep my room exactly as it was, and to tell the neighbours I'm studying.~
+@305 = ~Exactly! Bigger trees, worse manners. (She laughs.) And the Sword Coast has surprised me already. Mostly about what arrows cost.~
+@306 = ~My brothers bet I'd be back by autumn. My father said nothing, and gave me his bow. That's how I knew he was proud. Mother packed enough bread for a regiment, and cried only when she thought I wasn't looking. I was looking.~
+@307 = ~Anyway. Since we'll be walking together a good while, you need a nickname. Everyone interesting has one. (She looks you over, head tilted.) Trouble. It follows you around like a puppy, and you look back at it far too fondly. Don't argue. It's done.~
+
+// --- Talk 2: the bow and the wager (320-339) (flirt, light) ---
+@320 = ~(She is oiling the bow slowly, the way you would stroke a sleeping dog.) My father's bow. He carried it on every hunt of his life. Do you know what he said when he gave it to me? "It shoots straight. If you miss, that's your fault." Very encouraging man. (She looks up, grinning.) Care for a wager? That stump over there. Closest arrow wins.~
+@321 = ~You're on. The loser carries the winner's pack for a day.~
+@322 = ~I'd rather not lose to a bow older than I am.~
+@323 = ~And if I win, I'd like a prize worth the trouble.~
+@324 = ~Fine, but let's keep it friendly. A bet between friends, nothing more.~
+@326 = ~Done! I'll go easy on your back. Not on your pride.~
+@327 = ~Older than you? (She pats the wood.) Don't listen to him. He's only afraid.~
+@328 = ~(Her eyebrows go up, and a little colour comes into her cheeks.) A prize worth the trouble. I'll... I'll think of something. You have to win first, which is the unlikely part.~
+@329 = ~(Three arrows hiss out, one after the other. Hers sit in a tight little cluster in the stump. Yours are somewhere nearby, in the general neighbourhood.) Look at that. The wood is still wondering what happened. I win! (She curtsies, bow in hand.) Don't look so sad. My brothers lost to it for years.~
+@330 = ~And since I won, I believe I'm owed a prize myself. I'll pick it later. Somewhere you least expect it.~
+@331 = ~(She nods, a little too quickly, and then smiles.) Friends. A friendly bet. Good. Friends are easier to beat.~
+
+// --- Talk 3: the campfire kiss, section 2 of docs/dialogues.md (340-359) (flirt) ---
+@340 = ~(She sits down far too close, on purpose.) Can I ask you something important? It's very serious. Possibly the most serious question I've ever asked.~
+@341 = ~Go on.~
+@342 = ~Is this going to be a joke?~
+@343 = ~(Very solemn.) In the ballads, when the brave hero and the beautiful archer have travelled together for exactly this long, they always kiss by the campfire. It's tradition. I'm only asking because I wouldn't want us to be wrong about it.~
+@344 = ~Possibly. Possibly not. That's what makes it so serious.~
+@345 = ~Then let's not be wrong about it.~
+@346 = ~I don't see any beautiful archer. Oh. You meant you.~
+@347 = ~I think the ballads skip the part where everyone smells of horse.~
+@348 = ~I'd rather keep this a friendship, Evelyn.~
+@349 = ~(She opens her mouth, closes it again, and goes pink to the ears.) I... That was supposed to be a joke. You were supposed to laugh. (A pause.) I'm not saying no. I'm saying I didn't plan this far. Give me a moment to get my courage back from wherever it ran off to.~
+@350 = ~I'll have you know I'm very beautiful. My mother says so, and she's never wrong, except about how much bread I'd need on the road. (She grins.) You're blushing. Ha! I win.~
+@351 = ~That's because the bards are clever. If they sang the truth, nobody would leave home. (She sniffs her own sleeve.) ...Oh. It is horse.~
+@352 = ~That's fair. And honestly, a friend who laughs at my jokes is harder to find than someone to kiss. (She nudges your shoulder.) But if you ever change your mind, I want it in writing. Two witnesses. Imoen can be one.~
+
+// --- Talk 4: fooled again, and Gorion (360-379) ---
+@360 = ~(She sits with her chin on her knees, unusually quiet.) I got fooled again. The beggar by the gate, the one with the bad leg. I gave him the silver I'd been saving. Then I saw him walk, quite nicely, into a tavern. (She sighs.) First Pell, now him. I'm starting to think there's a sign on my back. I'd still rather be fooled ten times than look at a hungry man and see a liar. I'd just like it to stop at ten.~
+@361 = ~It isn't stupid. Keep trusting people. We'll watch your back.~
+@362 = ~You need to learn to read people. I'll teach you.~
+@363 = ~Maybe keep the silver for people you know.~
+@364 = ~(She smiles, a little crookedly.) We. I like how that sounds. All right. I'll go on trusting, and you go on watching.~
+@365 = ~Please. I read tracks like a book and men like a very badly printed one. (She smiles.) Start with the honest ones, so I know what honest looks like.~
+@366 = ~People I know. (She turns it over.) That's sensible and it makes me sad. I'll try. Slowly.~
+@367 = ~(Then, quieter, the smile gone.) Can I ask you about Gorion? You don't have to answer. You trusted him, and I've never heard you talk about him, and I think it sits heavy.~
+@368 = ~He taught me everything. I miss him.~
+@369 = ~I don't want to talk about it.~
+@370 = ~He was murdered. I'm going to find out why.~
+@371 = ~(She doesn't say anything for a while. Then she moves closer, shoulder to shoulder.) Then he did something right, to leave someone who misses him like that. I won't say sorry. Everyone says sorry and it never helps. I'll just be here.~
+@372 = ~(She nods, simply.) All right. I won't ask again. If you ever want to, I'm a good listener. I'm even better at quiet.~
+@373 = ~(Her face is very still.) Then we'll find out. Not for the story. For him. I'll be there.~
+
+// --- Talk 5: letters home and Candlekeep (380-399) (flirt) ---
+@380 = ~(She is writing on a scrap of parchment, tongue between her teeth.) "Dear Mother and Father. I am very well. We fought a monster the size of a barn, and I felled it with a single arrow." (She looks up.) It was a wolf. A big wolf. It's the same thing, if you tell it right. My brothers will pretend not to be jealous. (She taps the pen on her chin.) Can I ask you something? You grew up in Candlekeep. A whole fortress of books? What was it like? I can't imagine a place where the only thing anyone hunts is a lost page.~
+@381 = ~Quiet, safe, and a little dull. I never saw the sky properly until we left.~
+@382 = ~Mostly dust and monks. I wouldn't write home about it either.~
+@383 = ~Write that you met someone worth writing home about.~
+@384 = ~Tell them you've found a good friend. It's the truth.~
+@385 = ~(Her eyes go wide.) A whole place of nothing but books, and the sky kept out? No wonder you stare up at it when we camp. (Softly.) Then I'll make sure you see a great deal of it. "Dear Mother, my friend grew up in a library. I am teaching them what a tree is."~
+@386 = ~(She laughs.) Dust and monks! That's the best summary I've ever heard. I'm putting it in. "Dear Mother, I travel with someone who has survived monks."~
+@387 = ~(The pen stops.) ...Worth writing home about. (She goes pink and hides behind the parchment.) Now I have to write something clever and I can't think of a single word. Mother will want details. There aren't any details. (A very small pause.) Yet. Yet is the word I'm not writing.~
+@388 = ~(She smiles, warm and a little rueful.) A good friend. Yes. That's true, and I'll write it exactly like that. Mother will read it three times, looking for the rest.~
+
+// --- Talk 6: night watch, stars and Mielikki (400-419) (flirt) ---
+@400 = ~(The night watch. She sits beside you, near enough that her shoulder almost touches yours, and looks up. Then she notices how near, shifts an inch away, and drifts half an inch back.) My father taught me the stars before he taught me the bow. That one is the Hunter. My mother says Mielikki lights a lantern for every traveller. I don't know if she does. But when I'm lost in the woods, I look up, and one of them always seems to look back. (A glance at you, then away.) Is it strange that I say hello to her sometimes? Not praying. Not exactly.~
+@401 = ~Not strange. Does she ever answer?~
+@402 = ~I don't believe in gods. But I believe in your lanterns.~
+@403 = ~Your shoulder is warm. Don't move it.~
+@404 = ~I'm glad to share a watch with you, as a friend.~
+@405 = ~Never an answer. Just the feeling of being noticed, and that's enough. (She tilts her head back.) That's why I say hello.~
+@406 = ~(She smiles, and her voice drops.) That's the nicest thing anyone has said about my stars. I'll tell her you said it.~
+@407 = ~(She goes completely still.) My... shoulder. (She doesn't move it. She doesn't breathe much either.) I was only sitting. Close. For the stars. (A very small voice.) I'll just look at the Hunter now. Very carefully.~
+@408 = ~(A tiny pause. Then she nods, and the smile comes back a little slower.) A friend. Right. Me too. (She bumps your shoulder, lightly, and goes back to the stars.) Best watch partner on the Sword Coast. I'm told. By me.~
+
+// --- Talk 7: Baldur's Gate (420-439) ---
+@420 = ~(She stops in the street and turns slowly, taking it all in.) I've never seen so many people in one place. Houses on top of houses. Bridges between the houses. A market with a market inside it. (She laughs, delighted.) I counted eleven kinds of bread before I lost track. I could live on the smell alone.~
+@421 = ~(Then, quieter.) But I walked through the poor quarter this morning, while you were busy. Children out at dawn with no shoes. Whole families under one roof and one blanket. In the forest, if you have nothing, you still have the forest. Here you have nothing and walls. (A pause.) Nobody puts that in the ballads.~
+@422 = ~Cities are like that. You can't fix them.~
+@423 = ~Then let's do something. Whatever we can.~
+@424 = ~You're growing up, Evelyn.~
+@425 = ~Maybe I can't. But I can't pretend I didn't see it. (She shrugs.) I gave the little ones my bread. It's only bread. It's something, and I'll keep doing it.~
+@426 = ~(Her face lights up, then steadies.) Whatever we can. Good. I'll keep my eyes open, and I'll try not to hand every coin to the first person who asks. I know that isn't how it works either.~
+@427 = ~(She smiles, a little crooked.) Is that what this is? It feels like a stone in my boot. (She looks at the rooftops.) I'd like to get wiser without losing the other part. The part that counted eleven kinds of bread. Tell me if I ever stop being fun.~
+
+// --- Talk 8: after the fight, her fear (440-459) ---
+@440 = ~(She is sitting apart, cleaning her arrows long after they are clean. She doesn't look up.) That one was close. (A pause.) I wasn't going to say anything. I always say something, and then it's a joke, and then we move on. I don't want to move on yet.~
+@441 = ~I was afraid. Not during. During, I was too busy. After. When I saw that man go down, I thought: I haven't seen the sea. I haven't told my father his bow shoots straighter than he does. I haven't finished anything. If it had been me, everything would have been left unfinished. (Her hands are still.) That's all. That's the whole of it.~
+@442 = ~I'm glad you're alive. Stay close, and we'll finish things together.~
+@443 = ~Being afraid means you have something worth living for.~
+@444 = ~Say it as often as you need. I'm listening.~
+@445 = ~(She nods slowly, and some of the stiffness leaves her shoulders.) Together. Yes. I'd like that.~
+@446 = ~(She is quiet for a long moment.) Then I have a great deal. (She lets out a breath.) Thank you. That's a better way to hold it.~
+@447 = ~(She looks at you at last.) Thank you for listening. Most people want it over quickly. You didn't.~

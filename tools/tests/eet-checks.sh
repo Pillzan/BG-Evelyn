@@ -235,6 +235,69 @@ for t in "$REPO_DIR"/EM_Evelyn/tra/english/*.tra; do
   grep -v '^[[:space:]]*//' "$t" | grep -q '\*' && fail "$(basename "$t") has a literal * in a string"
 done
 
+# --- Talks 1-8, the flirt counter, leaving at the end of BG1 (Task 4) -----------
+. "$REPO_DIR/tools/tests/chapter-gate.sh"
+EBAF="$T3/EM#EVELY.baf"
+# (WeiDU decompiles StartDialogueNoSet as StartDialogNoSet, so the checks match StartDialog.)
+# Every raise block (timer expired) and every start block carries the chapter
+# gates and every condition that makes it safe to talk.
+for blk in 'RealGlobalTimerExpired("EM#TalkTimer"' 'StartDialog'; do
+  for need in 'InParty(Myself)' 'IsValidForPartyDialogue(Myself)' 'IsValidForPartyDialogue(Player1)' \
+              '!StateCheck(Myself,STATE_SLEEPING)' 'CombatCounter(0)' '!See([ENEMY])' \
+              'GlobalLT("CHAPTER","GLOBAL",8)' 'Global("SOD_fromimport","GLOBAL",0)'; do
+    gate_blocks "$EBAF" "$blk" "EM#EVELY.baf blocks with $blk" "$need"
+  done
+done
+# Review Focus 1: no start block fires while Elara's or Isolde's talk 9 is ready.
+gate_blocks "$EBAF" 'StartDialog' "EM#EVELY.baf start blocks" '!Global("ED#ElaraTalk9","GLOBAL",1)'
+gate_blocks "$EBAF" 'StartDialog' "EM#EVELY.baf start blocks" '!Global("IS#Talk9","GLOBAL",1)'
+# The start block names every ready value (1, 3, ... 15).
+for v in 1 3 5 7 9 11 13 15; do
+  gate_blocks "$EBAF" 'StartDialog' "EM#EVELY.baf start block for EM#Talk $v" "Global(\"EM#Talk\",\"GLOBAL\",$v)"
+done
+# The raise blocks of talks 4-6 need chapter 3+, 7-8 chapter 5+.
+for w in 6 8 10; do
+  gate_blocks "$EBAF" "Global(\"EM#Talk\",\"GLOBAL\",$w)" "EM#EVELY.baf raise of talk after EM#Talk $w" 'GlobalGT("CHAPTER","GLOBAL",2)'
+done
+for w in 12 14; do
+  gate_blocks "$EBAF" "Global(\"EM#Talk\",\"GLOBAL\",$w)" "EM#EVELY.baf raise of talk after EM#Talk $w" 'GlobalGT("CHAPTER","GLOBAL",4)'
+done
+# First pass in the party starts the first timer and marks her as having joined.
+/usr/bin/awk '
+  /^IF/ { i = z = s = t = 0 }
+  index($0, "InParty(Myself)") { i = 1 }
+  index($0, "Global(\"EM#TalkTimerStarted\",\"GLOBAL\",0)") { z = 1 }
+  index($0, "SetGlobal(\"EM#TalkTimerStarted\",\"GLOBAL\",1)") { s = 1 }
+  index($0, "RealSetGlobalTimer(\"EM#TalkTimer\",\"GLOBAL\",") { t = 1 }
+  /^END/ { if (i && z && s && t) found = 1 }
+  END { exit !found }' "$EBAF" || fail "EM#EVELY.BCS has no first-join block (InParty, EM#TalkTimerStarted 0 -> 1, starts EM#TalkTimer)"
+# Review Focus 2: in the party at the SoD transition she leaves silently and is destroyed.
+/usr/bin/awk '
+  /^IF/ { i = f = g = l = d = x = 0 }
+  index($0, "InParty(Myself)") { i = 1 }
+  index($0, "Global(\"SOD_fromimport\",\"GLOBAL\",1)") { f = 1 }
+  index($0, "GlobalGT(\"CHAPTER\",\"GLOBAL\",7)") { g = 1 }
+  index($0, "LeaveParty()") { l = 1 }
+  index($0, "DestroySelf()") { d = 1 }
+  /Dialog|DisplayString|SayText|SetGlobal|Wait\(|Face|MoveGlobal|Create/ { x = 1 }
+  /^END/ { if (i && f && g && l && d && !x) found = 1 }
+  END { exit !found }' "$EBAF" || fail "EM#EVELY.BCS has no silent SoD-exit block (InParty, SOD_fromimport 1 or CHAPTER > 7 -> LeaveParty(), DestroySelf())"
+# Dismissed (ever in the party) and left in a BG1 area: she is destroyed too, no copy remains.
+/usr/bin/awk '
+  /^IF/ { n = t = g = d = 0 }
+  index($0, "!InPartyAllowDead(Myself)") { n = 1 }
+  index($0, "Global(\"EM#TalkTimerStarted\",\"GLOBAL\",1)") { t = 1 }
+  index($0, "GlobalGT(\"CHAPTER\",\"GLOBAL\",7)") { g = 1 }
+  index($0, "DestroySelf()") { d = 1 }
+  /^END/ { if (n && t && g && d) found = 1 }
+  END { exit !found }' "$EBAF" || fail "EM#EVELY.BCS does not destroy a dismissed Evelyn after chapter 7 (!InPartyAllowDead, EM#TalkTimerStarted 1)"
+# The eight talks: start states, gates, replies, flirt counter and friendship ending.
+python3 -I "$REPO_DIR/tools/tests/talks_check.py" "$T3" || FAILED=1
+# No hard-coded text in the talk dialogue.
+if grep -E 'SAY[[:space:]]+~|REPLY[[:space:]]+~' "$REPO_DIR/EM_Evelyn/bg1/dlg/talks.d" 2>/dev/null; then
+  fail "talks.d has text outside the .tra files"
+fi
+
 # --- Later tasks append checks here ---------------------------------------------
 
 if [ "$FAILED" = 0 ]; then echo "eet-checks: all checks passed"; exit 0; fi
