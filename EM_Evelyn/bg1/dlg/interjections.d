@@ -4,12 +4,14 @@
 // that state's original transitions, so the vanilla conversation continues
 // unchanged. Unlike plain I_C_T, the original actions (Enemy(), SetGlobal with
 // LOCALS, TriggerActivation...) stay with the original speaker (WeiDU readme,
-// 8.6) instead of running on Evelyn: DAVAEO 0 would otherwise make her hostile. Each fires once (the named global EM#I<Name> is set by WeiDU), only
-// while she is in the party and able to talk, and only in BG1: the chapter gate
-// and SOD_fromimport 0 keep it out of SoD, SoA and ToB, where the party can
-// return to these dialogues. Elara and Isolde interject on most of the same
-// states; each I_C_T adds its own transition to the state, so all chains stay
-// reachable (tools/tests/interjections_check.py walks every one).
+// 8.6) instead of running on Evelyn: DAVAEO 0 would otherwise make her hostile.
+// Folding is exact here because every target state's replies carry the same
+// action, so the copied transitions behave as the originals did. Each fires once
+// (the named global EM#I<Name> is set by WeiDU), only while she is in the party
+// and able to talk, and only in BG1: the chapter gate and SOD_fromimport 0 keep
+// it out of SoD, SoA and ToB, where the party can return to these dialogues.
+// Elara and Isolde interject on most of the same states; each I_C_T adds its own
+// transition to the state, so all chains stay reachable (tools/tests/interjections_check.py walks every one).
 //
 // The dialogue names come from lib/platform.tpa (%em_dlg_<NAME>%): on EET the BG1
 // versions of NEB and TAZOK are NEB_ and TAZOK_. State numbers were checked against

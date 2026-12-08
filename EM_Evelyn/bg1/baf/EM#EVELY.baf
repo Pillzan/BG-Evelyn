@@ -15,9 +15,10 @@
 // ToB, and SoD begins in chapter 7 (BDSODTRN sets SOD_fromimport 1). A raise
 // block needs every condition that makes it safe to talk as well, so that EM#Talk
 // only becomes odd when she can start at once. No start block fires while
-// Elara's talk 9 (ED#ElaraTalk9) or Isolde's (IS#Talk9) is ready (1): hers
-// goes first and two dialogues never start together. Both globals are 0 when
-// Elara's or Isolde's mod is absent.
+// Elara's talk 9 (ED#ElaraTalk9) or Isolde's (IS#Talk9) is ready (1) and she
+// can speak (IsValidForPartyDialogue): hers goes first and two dialogues never
+// start together. A partner who died or left with her talk 9 still pending does
+// not block Evelyn. Both globals are 0 when Elara's or Isolde's mod is absent.
 //
 // -----------------------------------------------------------------------------
 // SoD research (Task 4; decompiled BDSODTRN.BCS and EET's K#TELBGT.BCS from a
@@ -160,9 +161,9 @@ END
 // Talk 9 (bg1/dlg/talk9.d): her answer to the Bhaal reveal, Chapter 7 only. It
 // has its own timer (EM#Talk9Timer, %em_talk9_delay% s), because the ordinary
 // delay is long and Chapter 7 is short. The timer starts on her first pass in
-// Chapter 7 once talk 8 is under way (EM#Talk >= 8), so talks 1-8 are not
-// skipped. While EM#Talk9 is 1 the ordinary start block below waits, and resumes
-// afterwards.
+// Chapter 7 once talk 4 is done (EM#Talk > 7: EM#Talk 8 means talk 4 is over;
+// talks 5 to 8 may still be pending). While EM#Talk9 is 1 the ordinary start
+// block below waits, and resumes afterwards.
 //   EM#Talk9  0 not ready, 1 ready, 2 done
 IF
   InParty(Myself)
@@ -207,8 +208,12 @@ IF
   GlobalLT("CHAPTER","GLOBAL",8)
   Global("SOD_fromimport","GLOBAL",0)
   Global("EM#Talk9","GLOBAL",1)
-  !Global("ED#ElaraTalk9","GLOBAL",1)
-  !Global("IS#Talk9","GLOBAL",1)
+  OR(2)
+    !Global("ED#ElaraTalk9","GLOBAL",1)
+    !IsValidForPartyDialogue("ED#ELARA")
+  OR(2)
+    !Global("IS#Talk9","GLOBAL",1)
+    !IsValidForPartyDialogue("IS#ISOL")
   IsValidForPartyDialogue(Myself)
   IsValidForPartyDialogue(Player1)
   !StateCheck(Myself,STATE_SLEEPING)
@@ -225,8 +230,12 @@ IF
   InParty(Myself)
   GlobalLT("CHAPTER","GLOBAL",8)
   Global("SOD_fromimport","GLOBAL",0)
-  !Global("ED#ElaraTalk9","GLOBAL",1)
-  !Global("IS#Talk9","GLOBAL",1)
+  OR(2)
+    !Global("ED#ElaraTalk9","GLOBAL",1)
+    !IsValidForPartyDialogue("ED#ELARA")
+  OR(2)
+    !Global("IS#Talk9","GLOBAL",1)
+    !IsValidForPartyDialogue("IS#ISOL")
   !Global("EM#Talk9","GLOBAL",1)
   OR(8)
     Global("EM#Talk","GLOBAL",1)

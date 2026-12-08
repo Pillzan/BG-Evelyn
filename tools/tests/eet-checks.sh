@@ -34,6 +34,8 @@ if [ -z "$EM_LINE" ]; then
   fail "WeiDU.log has no ~EM_EVELYN/EM_EVELYN.TP2~ #0 #0"
 elif [ -n "$EETEND_LINE" ] && [ "$EETEND_LINE" -lt "$EM_LINE" ]; then
   fail "EET_end is listed before EM_Evelyn in WeiDU.log"
+elif [ -z "$EETEND_LINE" ] && [ "${EM_TEST_SKIP_EET_END:-}" != 1 ]; then
+  fail "EET_end is missing from WeiDU.log (it must be installed after the mod)"
 fi
 
 # --- Portraits are 24-bit BMPs of the right size -------------------------------
@@ -60,9 +62,11 @@ python3 -I "$CRE_PY" "$OV/EM#EVELY.CRE" level=1 class=12 kit=0x40070000 alignmen
   dialog='EM#EVELY' override_script='EM#EVELY' default_script= \
   small_portrait='EM#EVELS' large_portrait='EM#EVELL' ea=128 hp_max=12 thac0=20 saves=14/16/15/17/17 \
   || FAILED=1
-python3 -I - "$OV" "$GAME_DIR" <<'PY' || FAILED=1
+EM_VOICE=$(sed -n 's/^OUTER_SPRINT em_voice[[:space:]]*~\([A-Za-z0-9_]*\)~.*/\1/p' "$REPO_DIR/EM_Evelyn/lib/config.tpa")
+[ -n "$EM_VOICE" ] || fail "no em_voice in lib/config.tpa"
+python3 -I - "$OV" "$GAME_DIR" "$EM_VOICE" <<'PY' || FAILED=1
 import os, struct, sys
-ov, game = sys.argv[1:3]
+ov, game, voice = sys.argv[1:4]
 bad = 0
 def err(m):
     global bad
@@ -70,17 +74,17 @@ def err(m):
 def cstr(d, off, n): return d[off:off+n].split(b"\0", 1)[0].decode("latin-1")
 cre = open(os.path.join(ov, "EM#EVELY.CRE"), "rb").read()
 
-# Soundset: every slot of the em_voice (BGFEML3) column of CHARSND.2DA.
+# Soundset: every slot of the em_voice column (read from lib/config.tpa) of CHARSND.2DA.
 lines = open(os.path.join(ov, "CHARSND.2DA"), encoding="latin-1").read().splitlines()
-col = [h.upper() for h in lines[2].split()].index("BGFEML3") + 1
+col = [h.upper() for h in lines[2].split()].index(voice.upper()) + 1
 n = 0
 for l in lines[3:]:
     r = l.split()
     if len(r) <= col or not r[0].isdigit() or int(r[0]) >= 100 or int(r[0]) == 74: continue
     n += 1
     got = struct.unpack_from("<i", cre, 0xa4 + int(r[0]) * 4)[0]
-    if got != int(r[col]): err(f"EM#EVELY.CRE sound slot {r[0]} is {got}, want BGFEML3 {r[col]}")
-if n == 0: err("no CHARSND.2DA slot compared for BGFEML3")
+    if got != int(r[col]): err(f"EM#EVELY.CRE sound slot {r[0]} is {got}, want {voice} {r[col]}")
+if n == 0: err(f"no CHARSND.2DA slot compared for {voice}")
 
 # Items: EM#BOW in a weapon slot (9-12), a quiver of arrows, a sword, armour, potions.
 ioff, icnt = struct.unpack_from("<II", cre, 0x2bc)
@@ -137,7 +141,8 @@ PROFS=$(python3 -I "$REPO_DIR/tools/tests/cre_fx.py" fx "$OV/EM#EVELY.CRE" | awk
 [ "$PROFS" = "1:91 2:104 " ] || fail "EM#EVELY.CRE proficiencies are '$PROFS', want '1:91 2:104 '"
 python3 -I "$REPO_DIR/tools/tests/cre_fx.py" profs "$OV/EM#EVELY.CRE" "$TMP/out/WEAPPROF.2DA" FERALAN || FAILED=1
 # Level 1 Archer: CLABRN02.2DA has no level 1 entry, so no innate abilities.
-python3 -I "$REPO_DIR/tools/tests/cre_fx.py" spells "$OV/EM#EVELY.CRE" | grep -q . && fail "EM#EVELY.CRE has spells or innates (the Archer has none at level 1)"
+SPELLS=$(python3 -I "$REPO_DIR/tools/tests/cre_fx.py" spells "$OV/EM#EVELY.CRE") || fail "cre_fx.py spells crashed on EM#EVELY.CRE"
+[ -z "$SPELLS" ] || fail "EM#EVELY.CRE has spells or innates (the Archer has none at level 1)"
 
 # --- Meeting, Pell, recruitment and dismissal (Task 3) ---------------------------
 # Decompile the scripts and dialogues into $TMP/t3 (the game folder is only read).
@@ -254,6 +259,21 @@ done
 # Review Focus 1: no start block fires while Elara's or Isolde's talk 9 is ready.
 gate_blocks "$EBAF" 'StartDialog' "EM#EVELY.baf start blocks" '!Global("ED#ElaraTalk9","GLOBAL",1)'
 gate_blocks "$EBAF" 'StartDialog' "EM#EVELY.baf start blocks" '!Global("IS#Talk9","GLOBAL",1)'
+# ... but only while that partner can speak: a dead or departed partner with a pending
+# talk 9 must not block Evelyn for the rest of Chapter 7 (OR(2) of the two lines).
+for pair in 'OR(2)!Global("ED#ElaraTalk9","GLOBAL",1)!IsValidForPartyDialogue("ED#ELARA")' \
+            'OR(2)!Global("IS#Talk9","GLOBAL",1)!IsValidForPartyDialogue("IS#ISOL")'; do
+  r=$(/usr/bin/awk -v want="$pair" '
+    function done_block() {
+      if (inblk && index(blk, "StartDialog") > 0) { n++; sq = blk; gsub(/[ \t\n]/, "", sq); if (index(tolower(sq), tolower(want)) == 0) bad++ }
+      inblk = 0; blk = ""
+    }
+    /^IF/ { done_block(); inblk = 1 }
+    inblk { blk = blk $0 "\n" }
+    /^END/ { done_block() }
+    END { printf "%d %d\n", n, bad }' "$EBAF")
+  [ "${r% *}" -gt 0 ] && [ "${r#* }" = 0 ] || fail "EM#EVELY.baf start blocks ($r blocks, bad): missing $pair"
+done
 # The start block names every ready value (1, 3, ... 15).
 for v in 1 3 5 7 9 11 13 15; do
   gate_blocks "$EBAF" '!Global("EM#Talk9"' "EM#EVELY.baf start block for EM#Talk $v" "Global(\"EM#Talk\",\"GLOBAL\",$v)"
@@ -323,8 +343,8 @@ done
   /^IF/ { s = i = e = p = c = k = sl = ch = so = en = 0 }
   index($0, "InParty(Myself)") { i = 1 }
   /^[ \t]*Global\("EM#Talk9","GLOBAL",1\)/ { s = 1 }
-  index($0, "!Global(\"ED#ElaraTalk9\",\"GLOBAL\",1)") { e = 1 }
-  index($0, "!Global(\"IS#Talk9\",\"GLOBAL\",1)") { p = 1 }
+  index($0, "!IsValidForPartyDialogue(\"ED#ELARA\")") { e = 1 }
+  index($0, "!IsValidForPartyDialogue(\"IS#ISOL\")") { p = 1 }
   index($0, "StartDialog") { k = 1 }
   index($0, "IsValidForPartyDialogue(Myself)") { sl = 1 }
   index($0, "CombatCounter(0)") { c = 1 }
@@ -437,7 +457,7 @@ fi
 python3 -I "$REPO_DIR/tools/tests/mature_check.py" "$T3" "$MODE" || FAILED=1
 
 # --- Interjections into BG1 dialogues (Task 7) -----------------------------------
-# Twelve I_C_T lines from EM#EVELJ. Each patched dialogue is decompiled from the
+# Fourteen I_C_T2 lines from EM#EVELJ. Each patched dialogue is decompiled from the
 # installed override (under a ZZ name, since WeiDU prefers a same-named BG2 resource
 # in the game's BIFs, then renamed back) and checked by interjections_check.py:
 # one Evelyn transition per target state, her gates, and every original transition
@@ -467,7 +487,7 @@ for f in EM#EVELJ ED#E2J IS#I2J; do
   [ -f "$T7/$f.d" ] || [ ! -f "$OV/$f.DLG" ] || fail "could not decompile $f.DLG"
 done
 python3 -I "$REPO_DIR/tools/tests/interjections_check.py" "$T7" || FAILED=1
-# Every interjection is an I_C_T from EM#EVELJ with the chapter gate (chapter-gate.sh style).
+# Every interjection is an I_C_T2 from EM#EVELJ with the chapter gate (chapter-gate.sh style).
 IJD="$REPO_DIR/EM_Evelyn/bg1/dlg/interjections.d"
 if [ -f "$IJD" ]; then
   [ "$(grep -c '^I_C_T2 ' "$IJD")" = 14 ] || fail "interjections.d does not hold exactly 14 I_C_T2 blocks"

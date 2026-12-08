@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Check Evelyn's twelve interjections in decompiled dialogues (Task 7).
+"""Check Evelyn's fourteen interjections in decompiled dialogues (Task 7).
 
 Usage: interjections_check.py DIR
 

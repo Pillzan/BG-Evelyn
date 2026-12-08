@@ -15,8 +15,9 @@ present  the two jokes and the three scenes are there:
     outdoors) and scene 3 (after scene 2, the kiss) each have a raise block and
     a start block in the script and a start state in the dialogue, all with the
     gates of the brief (male protagonist, romance active, place);
-  - each scene has a Continue reply and an End reply that both set the scene
-    global to 2; the End reply is the shorter way out.
+  - each scene's opening reply sets the scene global to 2 (played), so an
+    interrupted scene never replays; later it has a Continue reply and an End
+    reply that both set it to 2; the End reply is the shorter way out.
 Prints one "mature_check: ..." line per problem; exit 0 = none.
 """
 import os
@@ -52,7 +53,8 @@ ev = {k: v for k, v in states.items() if k[0] == "EM#EVELJ"}
 SAFE = ['InParty(Myself)', 'GlobalLT("CHAPTER","GLOBAL",8)', 'Global("SOD_fromimport","GLOBAL",0)',
         'IsValidForPartyDialogue(Myself)', 'IsValidForPartyDialogue(Player1)',
         '!StateCheck(Myself,STATE_SLEEPING)', 'CombatCounter(0)', '!See([ENEMY])',
-        '!Global("ED#ElaraTalk9","GLOBAL",1)', '!Global("IS#Talk9","GLOBAL",1)', '!Global("EM#Talk9","GLOBAL",1)']
+        'OR(2)!Global("ED#ElaraTalk9","GLOBAL",1)!IsValidForPartyDialogue("ED#ELARA")',
+        'OR(2)!Global("IS#Talk9","GLOBAL",1)!IsValidForPartyDialogue("IS#ISOL")', '!Global("EM#Talk9","GLOBAL",1)']
 RAISE = SAFE + ['RealGlobalTimerExpired("EM#TalkTimer","GLOBAL")']
 EVEN = ['Global("EM#Talk","GLOBAL",%d)' % v for v in range(0, 17, 2)]
 
@@ -159,7 +161,15 @@ for n, spec in SCENES.items():
     if spec["inn"]:
         inn_sets.append(tuple(inn_group(t, f"scene {n} start state")))
     # Continue and End: two replies set the scene global to 2; the End one is shorter.
-    ch = [(k, e) for k, v in ev.items() for e in v["edges"] if e["reply"] and f'SetGlobal("{g}","GLOBAL",2)' in e["act"]]
+    # The opening state's first reply already marks the scene played, so an
+    # interrupted scene does not replay.
+    last = sts[0]
+    while len(ev[last]["edges"]) == 1 and not ev[last]["edges"][0]["reply"] and ev[last]["edges"][0]["to"] in ev:
+        last = ev[last]["edges"][0]["to"]
+    opening = [e for e in ev[last]["edges"] if e["reply"]]
+    if not opening or any(f'SetGlobal("{g}","GLOBAL",2)' not in e["act"] or 'RealSetGlobalTimer("EM#TalkTimer","GLOBAL",' not in e["act"] for e in opening):
+        err(f"scene {n}: the opening reply does not set {g} 2 and restart EM#TalkTimer")
+    ch = [(k, e) for k, v in ev.items() for e in v["edges"] if e["reply"] and f'SetGlobal("{g}","GLOBAL",2)' in e["act"] and k != last]
     if len(ch) != 2:
         err(f"scene {n}: {len(ch)} replies set {g} 2, want 2 (Continue and End)")
         continue

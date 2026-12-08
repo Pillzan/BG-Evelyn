@@ -71,7 +71,7 @@ Evelyn only reads what Elara's and Isolde's mods store. She changes nothing in t
 
 ## Evelyn in the Siege of Dragonspear
 
-She does not follow you. When the party leaves Baldur's Gate for Siege of Dragonspear, Evelyn leaves the party quietly, without a scene, and her things go with her. An Evelyn you never recruited, or dismissed earlier, is gone as well: no copy of her is left standing in a Baldur's Gate area.
+She does not follow you. When the party leaves Baldur's Gate for Siege of Dragonspear, Evelyn leaves the party quietly, without a scene, and her things go with her. That includes any item you gave her: take it back before Sarevok falls, because anything she carries leaves the party with her. An Evelyn you never recruited, or dismissed earlier, is gone as well: no copy of her is left standing in a Baldur's Gate area.
 
 ## In the party
 

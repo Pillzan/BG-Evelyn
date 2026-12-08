@@ -47,8 +47,8 @@ OUTER_SET    em_wait_y       = 2670
 OUTER_SPRINT em_voice        ~BGFEML3~
 
 // -----------------------------------------------------------------------------
-// Timers, in the units of SetGlobalTimer (game seconds).
+// Timers, in real seconds (RealSetGlobalTimer: they run while the game does).
 // -----------------------------------------------------------------------------
 OUTER_SET    em_talk_delay   = 2700    // between her joined talks
-OUTER_SET    em_talk9_delay  = 600     // talk 9 waits this long after Elara's or Isolde's
+OUTER_SET    em_talk9_delay  = 600     // delay from her first Chapter 7 pass to talk 9, and the gap after talk 9
 OUTER_SET    em_banter_delay = 1200    // between her banters with Elara and Isolde

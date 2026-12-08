@@ -8,9 +8,12 @@
 //
 // Every start state carries the gates of the script blocks, so a player who
 // clicks her directly gets the same conditions. The scenes are written for a
-// male protagonist (Gender(Player1,MALE)). Each scene has two choices: Continue
-// plays it, End plays a short closing line; both set the scene to 2 ("played") and
-// restart EM#TalkTimer so the ordinary talks wait.
+// male protagonist (Gender(Player1,MALE)). A scene counts as played (global 2)
+// from the first reply of its opening state, so an interrupted scene (a fight, a
+// quit to the menu) never replays; the jokes do the same. Each scene has two
+// choices near the end: Continue plays it, End plays a short closing line; both
+// set 2 again. Every one of these replies restarts EM#TalkTimer so the ordinary
+// talks wait.
 
 APPEND ~EM#EVELJ~
 
@@ -69,7 +72,7 @@ Global("EM#Mature","GLOBAL",4)
 GlobalGT("CHAPTER","GLOBAL",3)
 %em_mature_inn%~ THEN BEGIN mature_s1
   SAY @5100 = @5101
-  IF ~~ THEN REPLY @5102 GOTO mature_s1_b
+  IF ~~ THEN REPLY @5102 DO ~SetGlobal("EM#Scene1","GLOBAL",2) RealSetGlobalTimer("EM#TalkTimer","GLOBAL",%em_talk_delay%)~ GOTO mature_s1_b
 END
 
 IF ~~ THEN BEGIN mature_s1_b
@@ -110,7 +113,7 @@ Global("EM#FlirtEnd","GLOBAL",1)
 Global("EM#Talk9","GLOBAL",2)
 AreaType(OUTDOOR)~ THEN BEGIN mature_s2
   SAY @5150
-  IF ~~ THEN REPLY @5151 GOTO mature_s2_b
+  IF ~~ THEN REPLY @5151 DO ~SetGlobal("EM#Scene2","GLOBAL",2) RealSetGlobalTimer("EM#TalkTimer","GLOBAL",%em_talk9_delay%)~ GOTO mature_s2_b
 END
 
 IF ~~ THEN BEGIN mature_s2_b
@@ -151,7 +154,7 @@ Global("EM#Scene2","GLOBAL",2)
 Global("EM#FlirtEnd","GLOBAL",1)
 %em_mature_inn%~ THEN BEGIN mature_s3
   SAY @5200 = @5201
-  IF ~~ THEN REPLY @5202 GOTO mature_s3_b
+  IF ~~ THEN REPLY @5202 DO ~SetGlobal("EM#Scene3","GLOBAL",2) RealSetGlobalTimer("EM#TalkTimer","GLOBAL",%em_talk_delay%)~ GOTO mature_s3_b
 END
 
 IF ~~ THEN BEGIN mature_s3_b

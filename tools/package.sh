@@ -20,14 +20,21 @@ if [ -n "$(git -C "$REPO_DIR" status --porcelain --untracked-files=no)" ]; then
   echo "package.sh: commit your changes first (the zip is built from HEAD)" >&2
   exit 1
 fi
+# Guard: the local-only 18+ text and .pages files must never be tracked or staged.
+LEAK=$(git -C "$REPO_DIR" ls-files; git -C "$REPO_DIR" diff --cached --name-only)
+if printf '%s\n' "$LEAK" | grep -Ei '(^|/)(bg1_mature\.tra|dialogues_mature\.md)$|\.pages$' >/dev/null; then
+  echo "package.sh: refusing to package, a local-only 18+ or .pages file is tracked or staged:" >&2
+  printf '%s\n' "$LEAK" | grep -Ei '(^|/)(bg1_mature\.tra|dialogues_mature\.md)$|\.pages$' >&2
+  exit 1
+fi
 VERSION=$(sed -n 's/^VERSION ~\(.*\)~/\1/p' "$REPO_DIR/EM_Evelyn/EM_Evelyn.tp2")
 STAGE=$(mktemp -d)
 trap 'rm -rf "$STAGE"' EXIT
 
 # Committed files only (git archive), so nothing untracked such as .DS_Store
 # ships. Commit before packaging.
-(cd "$REPO_DIR" && git archive --format=tar HEAD EM_Evelyn README.md CROSSMOD.md Evelyn.png) | tar -x -C "$STAGE"
-mv "$STAGE/README.md" "$STAGE/CROSSMOD.md" "$STAGE/Evelyn.png" "$STAGE/EM_Evelyn/"
+(cd "$REPO_DIR" && git archive --format=tar HEAD EM_Evelyn README.md CROSSMOD.md ROADMAP.md Evelyn.png) | tar -x -C "$STAGE"
+mv "$STAGE/README.md" "$STAGE/CROSSMOD.md" "$STAGE/ROADMAP.md" "$STAGE/Evelyn.png" "$STAGE/EM_Evelyn/"
 cp "$REPO_DIR/tools/weidu/weidu" "$STAGE/setup-EM_Evelyn"
 cp "$REPO_DIR/tools/weidu/weidu.exe" "$STAGE/setup-EM_Evelyn.exe"
 cp "$REPO_DIR/tools/weidu/COPYING" "$STAGE/WeiDU-COPYING"

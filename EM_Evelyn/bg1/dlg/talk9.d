@@ -15,7 +15,7 @@
 //               nothing else about them. EM#FlirtEnd 2
 //   friendship  everything else, or the player declines the kiss: EM#FlirtEnd 2
 //               if it was 0
-// The first matching transition of talk9_choose wins, in that order. Globals of
+// The transitions of talk9_choose and talk9_queue exclude each other. Globals of
 // an absent mod are unset and read 0, so they never block.
 //
 // Each opening reply also restarts EM#TalkTimer (%em_talk9_delay% s): the ordinary
@@ -46,13 +46,19 @@ IF ~~ THEN BEGIN talk9_matter
   IF ~~ THEN GOTO talk9_choose
 END
 
-// Her answer, then the ending that fits. Order matters: kiss, queue, friendship.
+// Her answer, then the ending that fits. The Infinity Engine does not promise
+// that the first true non-reply transition wins (it tends to take the last), so
+// the conditions are mutually exclusive: for every combination of the globals
+// exactly one transition is true (tools/tests/talks_check.py walks them all).
 IF ~~ THEN BEGIN talk9_choose
   SAY @458
   IF ~GlobalGT("EM#Flirt","GLOBAL",2) Global("EM#FlirtEnd","GLOBAL",0) !Global("ED#ElaraFlirtEnd","GLOBAL",1) !Global("IS#FlirtEnd","GLOBAL",1)~ THEN GOTO talk9_peak
   IF ~GlobalGT("EM#Flirt","GLOBAL",0) Global("EM#FlirtEnd","GLOBAL",0) OR(2) Global("ED#ElaraFlirtEnd","GLOBAL",1) Global("IS#FlirtEnd","GLOBAL",1)~ THEN DO ~SetGlobal("EM#FlirtEnd","GLOBAL",2)~ GOTO talk9_queue
-  IF ~Global("EM#FlirtEnd","GLOBAL",0)~ THEN DO ~SetGlobal("EM#FlirtEnd","GLOBAL",2)~ GOTO talk9_friend
-  IF ~~ THEN GOTO talk9_friend
+  // friendship, EM#FlirtEnd 0: no flirt at all, or too little of it, and nobody ahead of her
+  IF ~Global("EM#FlirtEnd","GLOBAL",0) !GlobalGT("EM#Flirt","GLOBAL",0)~ THEN DO ~SetGlobal("EM#FlirtEnd","GLOBAL",2)~ GOTO talk9_friend
+  IF ~Global("EM#FlirtEnd","GLOBAL",0) GlobalGT("EM#Flirt","GLOBAL",0) !GlobalGT("EM#Flirt","GLOBAL",2) !Global("ED#ElaraFlirtEnd","GLOBAL",1) !Global("IS#FlirtEnd","GLOBAL",1)~ THEN DO ~SetGlobal("EM#FlirtEnd","GLOBAL",2)~ GOTO talk9_friend
+  // friendship, EM#FlirtEnd already decided (1 or 2): leave it alone
+  IF ~!Global("EM#FlirtEnd","GLOBAL",0)~ THEN GOTO talk9_friend
 END
 
 // Friendship: warm, no pressure.
@@ -82,7 +88,7 @@ END
 IF ~~ THEN BEGIN talk9_queue
   SAY @468
   IF ~Global("ED#ElaraFlirtEnd","GLOBAL",1)~ THEN GOTO talk9_queue_elara
-  IF ~~ THEN GOTO talk9_queue_isolde
+  IF ~!Global("ED#ElaraFlirtEnd","GLOBAL",1)~ THEN GOTO talk9_queue_isolde
 END
 
 IF ~~ THEN BEGIN talk9_queue_elara
