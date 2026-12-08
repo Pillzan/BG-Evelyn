@@ -371,13 +371,15 @@ ACTION_IF (FILE_EXISTS_IN_GAME ~ED#ELARJ.DLG~ OR FILE_EXISTS_IN_GAME ~IS#ISOLJ.D
   COPY_EXISTING ~EM#EVELJ.DLG~ ~override~
     READ_LONG 0x08 em_q_ns
     READ_LONG 0x0c em_q_so
+    SET em_q_n_reveal = 0
+    SET em_q_n_ready = 0
     FOR (em_q_i = 0; em_q_i < em_q_ns; ++em_q_i) BEGIN
       READ_LONG (em_q_so + 16 * em_q_i) em_q_ref
-      PATCH_IF (em_q_ref = RESOLVE_STR_REF(@2072)) BEGIN SET em_q_st_reveal = em_q_i END
-      PATCH_IF (em_q_ref = RESOLVE_STR_REF(@2076)) BEGIN SET em_q_st_ready = em_q_i END
+      PATCH_IF (em_q_ref = RESOLVE_STR_REF(@2072)) BEGIN SET em_q_st_reveal = em_q_i SET em_q_n_reveal += 1 END
+      PATCH_IF (em_q_ref = RESOLVE_STR_REF(@2076)) BEGIN SET em_q_st_ready = em_q_i SET em_q_n_ready += 1 END
     END
-    PATCH_IF (em_q_st_reveal < 0 OR em_q_st_ready < 0) BEGIN
-      PATCH_FAIL ~EM_Evelyn: Evelyn's twist states are not in EM#EVELJ.DLG~
+    PATCH_IF (em_q_n_reveal != 1 OR em_q_n_ready != 1) BEGIN
+      PATCH_FAIL ~EM_Evelyn: Evelyn's twist states are not (exactly once) in EM#EVELJ.DLG~
     END
     BUT_ONLY
 END

@@ -95,13 +95,14 @@ THEN
 END
 
 // Step 3 (Task 5), in Larswood. Evelyn's script creates him at the edge of the camp together with
-// his men (EM#QSp3R 1). He does not fight: he leaves at once, as in the Coast Way.
+// his men (EM#QSp3R 1). He does not fight: he leaves at once, as in the Coast Way. "From EM#Q 4 on", so no
+// Joram left in Larswood (the party left early) survives into the cave.
 // EscapeAreaDestroy removes him after 90 seconds if he cannot path out.
 IF
   GlobalLT("CHAPTER","GLOBAL",8)
   Global("SOD_fromimport","GLOBAL",0)
   AreaCheck("%em_q_camp_area%")
-  Global("EM#Q","GLOBAL",4)
+  GlobalGT("EM#Q","GLOBAL",3)
   Global("EM#QSp3R","GLOBAL",1)
 THEN
   RESPONSE #100

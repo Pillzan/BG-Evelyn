@@ -21,6 +21,7 @@ CHAIN IF ~Global("EM#Q","GLOBAL",4) Global("EM#QGrath","GLOBAL",0) InParty("EM#E
   == EM#GRATH @2062
 END
   + ~Exists("EM#TESSA")~ + @2063 EXTERN EM#GRATH g_talk
+  + ~!Exists("EM#TESSA")~ + @2063 EXTERN EM#GRATH g_relay
   ++ @2064 DO ~SetGlobal("EM#QGrath","GLOBAL",2)~ EXTERN EM#GRATH g_attack
 
 // The talking way: the farmer's account, ending in Evelyn's understanding.
@@ -38,6 +39,24 @@ APPEND EM#GRATH
 IF ~~ THEN BEGIN g_talk
   SAY @2065
   IF ~~ THEN EXTERN EM#TESSA g_account
+END
+
+// The farmer is gone (dead before the talk): Grath tells it himself, and the same twist follows.
+IF ~~ THEN BEGIN g_relay
+  SAY @2081
+  IF ~~ THEN EXTERN EM#EVELJ em_q_c_reveal
+END
+
+// Clicked after the talk, while the fight is coming or going (EM#QGrath 1, EM#Q 4 or 5): nothing new.
+// Exclusive with his first start state (EM#QGrath 0).
+IF ~Global("EM#Q","GLOBAL",4) Global("EM#QGrath","GLOBAL",1) InParty("EM#EVELY") GlobalLT("CHAPTER","GLOBAL",8) Global("SOD_fromimport","GLOBAL",0)~ THEN BEGIN g_back4
+  SAY @2082
+  IF ~~ THEN EXIT
+END
+
+IF ~Global("EM#Q","GLOBAL",5) Global("EM#QGrath","GLOBAL",1) InParty("EM#EVELY") GlobalLT("CHAPTER","GLOBAL",8) Global("SOD_fromimport","GLOBAL",0)~ THEN BEGIN g_back5
+  SAY @2082
+  IF ~~ THEN EXIT
 END
 
 // After the reveal: the dogs hear Joram's men. The talk is over: EM#QGrath 1 and the journal.
@@ -68,10 +87,15 @@ IF ~~ THEN BEGIN em_q_c_ready
 END
 END
 
-// The farmer, if he is clicked after the talk and before the end of the fight.
+// The farmer, if he is clicked after the talk: before the fight (EM#Q 4) and after it (EM#Q 5).
 APPEND EM#TESSA
-IF ~Global("EM#QGrath","GLOBAL",1) GlobalGT("EM#Q","GLOBAL",3) GlobalLT("EM#Q","GLOBAL",6) GlobalLT("CHAPTER","GLOBAL",8) Global("SOD_fromimport","GLOBAL",0)~ THEN BEGIN g_later
+IF ~Global("EM#QGrath","GLOBAL",1) Global("EM#Q","GLOBAL",4) GlobalLT("CHAPTER","GLOBAL",8) Global("SOD_fromimport","GLOBAL",0)~ THEN BEGIN g_later
   SAY @2078
+  IF ~~ THEN EXIT
+END
+
+IF ~Global("EM#QGrath","GLOBAL",1) Global("EM#Q","GLOBAL",5) GlobalLT("CHAPTER","GLOBAL",8) Global("SOD_fromimport","GLOBAL",0)~ THEN BEGIN g_after
+  SAY @2083
   IF ~~ THEN EXIT
 END
 END

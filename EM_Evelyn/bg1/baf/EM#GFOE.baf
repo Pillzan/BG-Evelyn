@@ -4,7 +4,8 @@
 // men come after the talk, and neutral again afterwards. Every block carries the BG1 gates
 // (CHAPTER below 8, SOD_fromimport 0). Compiled with EVALUATE_BUFFER (lib/story.tpa).
 //
-// EM#QGrath 0 not met, 1 talked, 2 attacked (by the party, before or instead of the talk).
+// EM#QGrath 0 not met, 1 talked, 2 attacked (by the party, before or instead of the talk), 3 talked but fell
+// in the fight (Evelyn's script sets it).
 
 // Grath opens the talk himself, once (LOCALS latch EM#Opened, set in the same response), when
 // the party has come near and it is quiet (the dogs are neutral, so !See([ENEMY]) holds). If the
@@ -56,12 +57,14 @@ THEN
     Enemy()
 END
 
-// The attack way, from the hostile reply or from the block above: all three are hostile.
+// The attack way, from the hostile reply or from the block above: all three are hostile. Not once Joram's
+// men are there (EM#QSp3R 1): then the dogs that fight for the party stay on its side.
 IF
   GlobalLT("CHAPTER","GLOBAL",8)
   Global("SOD_fromimport","GLOBAL",0)
   AreaCheck("%em_q_camp_area%")
   Global("EM#QGrath","GLOBAL",2)
+  Global("EM#QSp3R","GLOBAL",0)
   !Allegiance(Myself,ENEMY)
 THEN
   RESPONSE #100

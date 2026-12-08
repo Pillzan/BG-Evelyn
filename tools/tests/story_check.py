@@ -779,10 +779,18 @@ def check_step3(decomp, tlk, mod, ov):
                             'SetGlobal("EM#Q","GLOBAL",5)', 'SetGlobal("EM#QTalk","GLOBAL",2)'):
                 if n not in b:
                     err("the end-of-fight block lacks " + n)
-        dead = blocks_with(blocks, 'Dead("EM#GRATH")', 'SetGlobal("EM#QGrath","GLOBAL",2)')
+        dead = blocks_with(blocks, 'Dead("EM#GRATH")', 'SetGlobal("EM#QGrath","GLOBAL",3)')
         dead = [b for b in dead if "CreateCreature(" not in b]
-        if len(dead) != 1 or 'Global("EM#QGrath","GLOBAL",1)' not in dead[0]:
-            err("EM#EVELY.baf has no block that marks Grath dead after the talking way (EM#QGrath 1 -> 2)")
+        if len(dead) != 1 or 'Global("EM#QGrath","GLOBAL",1)' not in dead[0] or 'SetGlobal("EM#QGrath","GLOBAL",2)' in dead[0]:
+            err("EM#EVELY.baf has no block that marks Grath dead after the talking way (EM#QGrath 1 -> 3)")
+        rep = blocks_with(blocks, "ReputationInc(")
+        if len(rep) != 1:
+            err("EM#EVELY.baf has %d reputation blocks, want 1 (Grath killed on the attack way)" % len(rep))
+        for b in rep:
+            for n in BG1 + ('InParty(Myself)', 'Global("EM#QGrath","GLOBAL",2)', 'Dead("EM#GRATH")', 'Global("EM#QRep","GLOBAL",0)',
+                            'SetGlobal("EM#QRep","GLOBAL",1)', "ReputationInc(-2)"):
+                if n not in b:
+                    err("the reputation block lacks " + n)
         for b in dead:
             for n in BG1 + ('InParty(Myself)',):
                 if n not in b:
@@ -794,7 +802,7 @@ def check_step3(decomp, tlk, mod, ov):
         if len(leave) != 1:
             err("EM#JORAM.baf has %d blocks that make him leave Larswood, want 1" % len(leave))
         for b in leave:
-            for n in BG1 + ('Global("EM#Q","GLOBAL",4)', 'Global("EM#QSp3R","GLOBAL",1)'):
+            for n in BG1 + ('GlobalGT("EM#Q","GLOBAL",3)', 'Global("EM#QSp3R","GLOBAL",1)'):
                 if n not in b:
                     err("Joram's Larswood block lacks " + n)
     # The raiders turn hostile on arrival and walk to the party.
@@ -809,7 +817,7 @@ def check_step3(decomp, tlk, mod, ov):
                 if n not in b:
                     err("the EM#QF2 hostile-on-arrival block lacks " + n)
         walk = blocks_with(qb, 'Name("EM#QF2",Myself)', "MoveToObject(Player1)")
-        if len(walk) != 1 or '!See([PC])' not in walk[0] or 'Global("EM#Hostile","LOCALS",1)' not in walk[0]:
+        if len(walk) != 1 or '!See([PC])' not in walk[0] or '!See(NearestEnemyOf(Myself))' not in walk[0] or 'Global("EM#Hostile","LOCALS",1)' not in walk[0]:
             err("EM#QFOE.baf has no block that walks the hostile camp raiders to the party")
         for b in qb:
             for n in BG1:
@@ -834,7 +842,7 @@ def check_step3(decomp, tlk, mod, ov):
         first = blocks_with(gb, "AttackedBy(", 'SetGlobal("EM#QGrath","GLOBAL",2)')
         if len(first) != 1 or 'Global("EM#QGrath","GLOBAL",0)' not in first[0] or "Enemy()" not in first[0]:
             err("Grath's script has no block that turns an attack before the talk into EM#QGrath 2 and Enemy()")
-        if not blocks_with(gb, 'Global("EM#QGrath","GLOBAL",2)', "Enemy()", "!Allegiance(Myself,ENEMY)", camp):
+        if not blocks_with(gb, 'Global("EM#QGrath","GLOBAL",2)', 'Global("EM#QSp3R","GLOBAL",0)', "Enemy()", "!Allegiance(Myself,ENEMY)", camp):
             err("Grath's script does not turn him and the dogs hostile on EM#QGrath 2")
         ally = blocks_with(gb, "ChangeEnemyAlly(Myself,ALLY)")
         if len(ally) != 1:
@@ -852,14 +860,24 @@ def check_step3(decomp, tlk, mod, ov):
     gsays = say_map(decomp, "EM#GRATH.d", get)
     tsays = say_map(decomp, "EM#TESSA.d", get)
     esays = say_map(decomp, "EM#EVELJ.d", get)
-    starts = [k for k, v in states.items() if k[0] == "EM#GRATH" and v["trig"]]
+    allstarts = [k for k, v in states.items() if k[0] == "EM#GRATH" and v["trig"]]
+    starts = [k for k in allstarts if 'Global("EM#QGrath","GLOBAL",0)' in states[k]["trig"]]
     if len(starts) != 1:
-        err("EM#GRATH has %d start states, want 1" % len(starts))
-    for k in starts:
-        for n in BG1 + ('Global("EM#Q","GLOBAL",4)', 'Global("EM#QGrath","GLOBAL",0)', 'InParty("EM#EVELY")'):
+        err("EM#GRATH has %d start states for EM#QGrath 0, want 1" % len(starts))
+    for k in allstarts:
+        for n in BG1 + ('InParty("EM#EVELY")',):
             if n not in states[k]["trig"]:
-                err("Grath's start state lacks " + n)
+                err("Grath's start state %s lacks %s" % (k[1], n))
+    later = [k for k in allstarts if k not in starts]
+    if len(later) != 2 or not all('Global("EM#QGrath","GLOBAL",1)' in states[k]["trig"] for k in later) \
+            or sorted(('Global("EM#Q","GLOBAL",4)' in states[k]["trig"], 'Global("EM#Q","GLOBAL",5)' in states[k]["trig"]) for k in later) != [(False, True), (True, False)]:
+        err("EM#GRATH wants one start state each for EM#QGrath 1 with EM#Q 4 and EM#Q 5, exclusive with the first")
+    for k in starts:
+        if 'Global("EM#Q","GLOBAL",4)' not in states[k]["trig"]:
+            err("Grath's first start state lacks EM#Q 4")
     tstarts = [k for k, v in states.items() if k[0] == "EM#TESSA" and v["trig"]]
+    if sorted(('Global("EM#Q","GLOBAL",4)' in states[k]["trig"], 'Global("EM#Q","GLOBAL",5)' in states[k]["trig"]) for k in tstarts) != [(False, True), (True, False)]:
+        err("EM#TESSA wants one start state at EM#Q 4 and one at EM#Q 5")
     for k in tstarts:
         for n in BG1:
             if n not in states[k]["trig"]:
@@ -878,8 +896,8 @@ def check_step3(decomp, tlk, mod, ov):
                 {"EM#GRATH": gsays, "EM#TESSA": tsays, "EM#EVELJ": esays}.get(n[0], {}).get(n[1], "") for n in nodes)
             if way1:
                 talk += 1
-                if not any(n[0] == "EM#TESSA" for n in nodes):
-                    err("a talking path never reaches the Tessan account (EM#TESSA)")
+                if not any(n[0] == "EM#TESSA" for n in nodes) and "kept them alive as long as I could" not in text:
+                    err("a talking path reaches neither the Tessan account (EM#TESSA) nor Grath's own account")
                 if "AddJournalEntry(" not in a:
                     err("a talking path has no journal entry")
                 for w in ("Joram", "tracker", "never needed Grath"):
@@ -897,6 +915,9 @@ def check_step3(decomp, tlk, mod, ov):
                     err("a hostile path of Grath's talk never reaches Enemy()")
                 if any(n[0] == "EM#TESSA" for n in nodes):
                     err("a hostile path reaches the Tessan account")
+        if not any(n[0] == "EM#TESSA" for nodes, _a in paths for n in nodes) or \
+                not any("kept them alive as long as I could" in gsays.get(n[1], "") for nodes, _a in paths for n in nodes if n[0] == "EM#GRATH"):
+            err("Grath's talk has no path through the farmer and no path where Grath tells it (farmer dead)")
         if talk == 0 or hit == 0:
             err("Grath's talk has %d talking paths and %d hostile paths, want both" % (talk, hit))
     # The Tessan who is clicked later: no jokes, nothing new.

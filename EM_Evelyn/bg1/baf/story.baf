@@ -213,8 +213,9 @@ THEN
     SetGlobal("EM#QTalk","GLOBAL",2)
 END
 
-// Step 3, Grath dies on the talking way (the raiders kill him, or the party does): EM#QGrath 2,
-// "attacked or killed", so the close (Task 7) knows there is no Grath to restring the bow.
+// Step 3, Grath dies on the talking way (Joram's men kill him, or the party does): EM#QGrath 3, "spared but fell
+// in the fight". (2 stays "attacked or killed by the party".) The close (Task 7) knows there is no Grath to
+// restring the bow.
 IF
   InParty(Myself)
   GlobalLT("CHAPTER","GLOBAL",8)
@@ -225,5 +226,20 @@ IF
   Dead("EM#GRATH")
 THEN
   RESPONSE #100
-    SetGlobal("EM#QGrath","GLOBAL",2)
+    SetGlobal("EM#QGrath","GLOBAL",3)
+END
+
+// Step 3, the attack way: killing Grath, who did nothing wrong, costs reputation, once (latch EM#QRep).
+IF
+  InParty(Myself)
+  GlobalLT("CHAPTER","GLOBAL",8)
+  Global("SOD_fromimport","GLOBAL",0)
+  GlobalGT("EM#Q","GLOBAL",3)
+  Global("EM#QGrath","GLOBAL",2)
+  Dead("EM#GRATH")
+  Global("EM#QRep","GLOBAL",0)
+THEN
+  RESPONSE #100
+    SetGlobal("EM#QRep","GLOBAL",1)
+    ReputationInc(-2)
 END

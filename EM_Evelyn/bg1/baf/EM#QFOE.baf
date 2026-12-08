@@ -63,6 +63,7 @@ IF
   Name("EM#QF2",Myself)
   Global("EM#Hostile","LOCALS",1)
   !See([PC])
+  !See(NearestEnemyOf(Myself))
 THEN
   RESPONSE #100
     MoveToObject(Player1)
