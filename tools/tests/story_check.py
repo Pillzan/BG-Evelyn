@@ -1721,12 +1721,33 @@ def check_close(decomp, tlk, mod, ov):
             err("%s's close block sets no latch" % fname)
 
 
+def check_portraits(ov):
+    """Task 7b: the four quest NPCs carry their own portraits (CRE 0x34 small, 0x3c large) and the
+    BMPs are 24-bit, uncompressed, of the right size (L 210x330, S 54x84)."""
+    for crename, stem in (("EM#JORAM", "EM#JORA"), ("EM#GRATH", "EM#GRAT"), ("EM#TESSA", "EM#ALDO"), ("EM#PELL", "EM#PELL")):
+        d = cre(ov, crename)
+        if d is not None:
+            for off, suffix in ((0x34, "S"), (0x3c, "L")):
+                got = cstr(d, off, 8)
+                if got != stem + suffix:
+                    err("%s.CRE offset 0x%x is %r, want %r" % (crename, off, got, stem + suffix))
+        for suffix, (w, h) in (("L", (210, 330)), ("S", (54, 84))):
+            raw = need(os.path.join(ov, "%s%s.BMP" % (stem, suffix)))
+            if raw is None:
+                continue
+            gw, gh = struct.unpack("<ii", raw[18:26])
+            bpp, comp = struct.unpack("<H", raw[28:30])[0], struct.unpack("<I", raw[30:34])[0]
+            if raw[:2] != b"BM" or (gw, abs(gh), bpp, comp) != (w, h, 24, 0):
+                err("%s%s.BMP is %dx%d %d-bit (compression %d), want %dx%d 24-bit uncompressed" % (stem, suffix, gw, abs(gh), bpp, comp, w, h))
+
+
 def main(argv):
     if len(argv) not in (4, 6):
         print(__doc__, file=sys.stderr)
         return 2
     ov, tlk, mod = argv[1:4]
     check_creatures(ov, tlk, mod)
+    check_portraits(ov)
     if len(argv) == 6:
         check_driver(argv[4], argv[5])
         check_step1(argv[4], tlk)

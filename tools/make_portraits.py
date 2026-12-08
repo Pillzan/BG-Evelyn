@@ -15,6 +15,13 @@ Output per stem (24-bit uncompressed BMP, the format the games read):
     <STEM>S.bmp   54x84   small  - party sidebar
 
     EM#EVEL    Evelyn.png                 Evelyn Marlowe
+    EM#JORA    portraits/Joram.png        Joram     (L and S only)
+    EM#GRAT    portraits/Grath.png        Grath     (L and S only)
+    EM#ALDO    portraits/Aldo.png         Aldo Tessan, the farmer (L and S only)
+    EM#PELL    portraits/Pell.png         Pell the trader (L and S only)
+
+The quest NPCs use only the small and large portraits (CRE offsets 0x34 and
+0x3c), so no M file is built for them: a crops table builds the sizes it lists.
 
 The image is cropped to each target's aspect ratio, never stretched. The
 crop boxes are given as fractions of the source so a new source image of a
@@ -40,10 +47,21 @@ EVELYN_CROPS = {
     "S": (0.46, 0.62, 0.00),
 }
 
+# Quest NPCs (v0.3.0): sources are 1024x1536 paintings in portraits/. Large: the
+# head and shoulders; small: tight on the face so it reads at 54x84.
+JORAM_CROPS = {"L": (0.50, 0.85, 0.00), "S": (0.50, 0.46, 0.00)}
+GRATH_CROPS = {"L": (0.48, 0.78, 0.00), "S": (0.49, 0.37, 0.01)}
+ALDO_CROPS = {"L": (0.50, 0.85, 0.00), "S": (0.48, 0.48, 0.02)}
+PELL_CROPS = {"L": (0.48, 0.85, 0.00), "S": (0.48, 0.44, 0.00)}
+
 # stem, source (relative to the repository root), crops per size. The source
 # is a 1024x1536 head-and-shoulders painting.
 SOURCES = [
     ("EM#EVEL", "Evelyn.png", EVELYN_CROPS),
+    ("EM#JORA", "portraits/Joram.png", JORAM_CROPS),
+    ("EM#GRAT", "portraits/Grath.png", GRATH_CROPS),
+    ("EM#ALDO", "portraits/Aldo.png", ALDO_CROPS),
+    ("EM#PELL", "portraits/Pell.png", PELL_CROPS),
 ]
 
 
@@ -65,6 +83,8 @@ def build(stem, src, crops, out):
     out.mkdir(parents=True, exist_ok=True)
     image = Image.open(src).convert("RGB")
     for suffix, size in SIZES.items():
+        if suffix not in crops:
+            continue
         name = f"{stem}{suffix}"
         if len(name) > 8:
             sys.exit(f"{name}: resource names are at most 8 characters")

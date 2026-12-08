@@ -416,3 +416,30 @@ END
 // @2098 and @2099 the after-fight talk (good and dark branch), @2109-@2111 the three ends of the cave, @2112 the early-kill fallback, @2113 and @2114 the after-fight talk when Joram is already dead, @2159-@2161 the close (Joram dead, Joram in the Fist's cells, the dark end), written as QUEST_DONE.
 // -----------------------------------------------------------------------------
 ADD_JOURNAL TITLE (@2020) @2021 @2052 @2079 @2080 @2098 @2099 @2109 @2110 @2111 @2112 @2113 @2114 @2159 @2160 @2161
+
+// -----------------------------------------------------------------------------
+// Portraits (v0.3.0): large (210x330) and small (54x84) BMPs for the four quest
+// NPCs, from the author's artwork (tools/make_portraits.py). Only 0x34 (small)
+// and 0x3c (large) are read by these CREs, so there is no medium file. Pell's
+// CRE is built in lib/evelyn.tpa and patched here, so that file stays as it was.
+// -----------------------------------------------------------------------------
+ACTION_FOR_EACH em_pt IN EM#JORA EM#GRAT EM#ALDO EM#PELL BEGIN
+  COPY ~EM_Evelyn/portraits/%em_pt%L.bmp~ ~override/%em_pt%L.BMP~
+  COPY ~EM_Evelyn/portraits/%em_pt%S.bmp~ ~override/%em_pt%S.BMP~
+END
+COPY_EXISTING ~EM#JORAM.CRE~ ~override~
+  WRITE_ASCII 0x34 ~EM#JORAS~ #8   // small portrait
+  WRITE_ASCII 0x3c ~EM#JORAL~ #8   // large portrait (EE dialogue window)
+  BUT_ONLY
+COPY_EXISTING ~EM#GRATH.CRE~ ~override~
+  WRITE_ASCII 0x34 ~EM#GRATS~ #8   // small portrait
+  WRITE_ASCII 0x3c ~EM#GRATL~ #8   // large portrait (EE dialogue window)
+  BUT_ONLY
+COPY_EXISTING ~EM#TESSA.CRE~ ~override~
+  WRITE_ASCII 0x34 ~EM#ALDOS~ #8   // small portrait
+  WRITE_ASCII 0x3c ~EM#ALDOL~ #8   // large portrait (EE dialogue window)
+  BUT_ONLY
+COPY_EXISTING ~EM#PELL.CRE~ ~override~
+  WRITE_ASCII 0x34 ~EM#PELLS~ #8   // small portrait
+  WRITE_ASCII 0x3c ~EM#PELLL~ #8   // large portrait (EE dialogue window)
+  BUT_ONLY
