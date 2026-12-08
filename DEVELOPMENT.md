@@ -138,6 +138,7 @@ All player-visible text is in `tra/english/*.tra`; none in `.tp2`, `.tpa`, `.d` 
 | `@1200-@1499` | `bg1_world.tra` | world one-liners and the five world dialogues (in use: 1200 to 1345; dialogues from 1300) |
 | `@1500-@1999` | `bg1_vbanters.tra` | Banters with vanilla BG1 companions, 16 numbers each (in use: 1500 to 1889) |
 | `@2000-@2999` | `bg1_story.tra` | the story quest (in use: 2000 to 2161; free from 2162) |
+| `@3000-@3099` | `bg1_group.tra` | the three talks about the group (in use: 3000 to 3026). The group plan named 2000-2099, which the story quest already holds. |
 | `@5000-@5299` | `bg1_mature.tra` | component 1, local only (in use: 5000 to 5279) |
 
 ## Talks and the flirt track
@@ -149,6 +150,10 @@ Talk 9 (`talk9.d`): Chapter 7, its own timer. Its start block waits while Elara'
 - Talk 9 restarts `EM#TalkTimer`, so the ordinary talks and the optional scene 2 wait one `em_talk9_delay` after it.
 - Talk 9 can play before talks 7 to 14 if Chapter 7 comes early: its timer starts once talk 6 is done (`EM#Talk` 12 or more), by design, because Chapter 7 is short. The skipped talks then wait for the next timer and stop at the end of Chapter 7.
 - Every talk start state carries the script's gates (`CHAPTER` below 8, `SOD_fromimport` 0): a player who clicks her uses the dialogue directly, and a talk left ready at the end of BG1 would otherwise play in SoD.
+
+### Talks about the group (BG1 group dialogue)
+
+Three more talks, `bg1/dlg/talks_group.d`, each with its own once-global: `EM#TalkE` (about Elara), `EM#TalkI` (Isolde), `EM#TalkG` (the group, Chapter 5+, both in the party). 0 not ready, 1 ready, 2 done. A talk needs its subject in the party (`ED#ELARA`, `IS#ISOL`) and `EM#BElara` / `EM#BIsolde` above 1, in both the script blocks and the dialogue state. Only script names and globals appear, so bare EET compiles. The raise blocks are at the bottom of `EM#EVELY.baf` and fire only with `EM#Talk` even and at the cap of the ordinary talks (10 below Chapter 3, 20 below Chapter 5, or 28), once `EM#TalkTimer` expired and no other group talk ready. The opening reply sets the once-global to 2 and restarts `EM#TalkTimer`. None writes `EM#Talk`, `EM#Flirt` or `EM#FlirtEnd`. A ready talk whose subject left stays 1 until she is back. The start waits while any talk 9 is ready. Check: `tools/tests/group_check.py` (from `eet-checks.sh`).
 
 ## Banters
 

@@ -1,0 +1,31 @@
+// Evelyn's three talks about the group (3000-3099): bg1/dlg/talks_group.d, appended to EM#EVELJ.
+// Talk E is about Elara, I about Isolde, G about the party as it has become.
+// Plain words only: no asterisks, no markdown.
+// (The plan gave 2000-2099, but bg1_story.tra already holds 2000-2163.)
+
+// --- Talk E: Elara (3000-3009) ---
+@3000 = ~(She is watching the fire, but her mind is clearly somewhere to the side of it.) I've been thinking about Elara. Last night I watched her oil her armour. Same strokes, same order, every plate in turn, like a prayer with a rag. Then she told me her father is a smith, and she learned on his anvil, and she decided to be a knight without asking anyone's leave. A smith's daughter with a sword. (She shakes her head.) I left home because I ran out of trees. She went and made herself a different life from the ground up.~
+@3001 = ~She holds herself to a high standard.~
+@3002 = ~You make it sound like you envy her.~
+@3003 = ~Don't tell her the rag is a prayer. She'll start using a better rag.~
+@3004 = ~She does. And she doesn't make a show of it, which is the part I can't copy. I'd have told the whole inn. (She grins.) I'll keep teasing her about the shine, but I'll mean it a little less every time.~
+@3005 = ~Envy is a strong word. Admiration with a bad temper. (A shrug.) I can shoot, and I can talk, and I can climb a tree faster than anyone you'll meet. She knows what she is for. That is a rarer thing.~
+@3006 = ~(She laughs, loudly enough to startle a bird.) Too late, I already know which rag it is. Fine, fine. I'll let her keep her prayers. And I'll keep my jokes. Between the two of us we have almost one sensible person.~
+
+// --- Talk I: Isolde (3010-3019) ---
+@3010 = ~(She sits down beside you, unusually quiet.) I asked Isolde something rude today, and she answered it, which is worse. I asked what the hardest part of burying someone is. A gravedigger's daughter from Athkatla, a priest of Jergal, I thought: she'll have a story. She said the digging is easy. The hard part is the standing around afterwards, when everyone wants to say something and nobody has the words. (She picks at a thread on her sleeve.) I talk when I don't know what to say. I always have. It had never occurred to me that someone might do the opposite on purpose.~
+@3011 = ~Maybe she is the one who has it right.~
+@3012 = ~Maybe you both have half of it.~
+@3013 = ~Did she laugh at you?~
+@3014 = ~Maybe. Or maybe it's only that she's done it more often than I have. (A small, honest smile.) I'm going to try one afternoon of keeping quiet. I give myself until lunch.~
+@3015 = ~Half each. That sounds fair, and a little insulting to us both. (She nudges your shoulder.) She keeps the silence and I keep the noise. If we ever stood at the same graveside, the people would be very well looked after.~
+@3016 = ~Not out loud. There was a twitch at the corner of her mouth, and she looked away. I'm counting it. One for me, a lifetime of ledgers for her.~
+
+// --- Talk G: the group (3020-3029) ---
+@3020 = ~(She has stopped to count something on her fingers, then gives up.) Do you know what I noticed this morning? I went to find my boots, and I knew without looking where each of the others was. Elara by the horses, saying her prayers. Isolde with her back to a tree, pretending she isn't listening. The two of them and you and me. When I left home I counted trees, and now I count heads around a fire, and the number keeps coming out bigger than I expected. (She looks at you.) It's a strange thing to have a company. Nobody warns you it gets this loud.~
+@3021 = ~You wanted new surprises. Here they are.~
+@3022 = ~I'm glad you're with us.~
+@3023 = ~Don't count too carefully. You may not like the total.~
+@3024 = ~I did! And the best one is that I don't mind the noise. My brothers would never believe it. (She laughs.) They'd want to meet all of you, and then they'd want to check my pockets.~
+@3025 = ~(She goes a little pink, and for once says nothing clever for a moment.) So am I. I keep waiting for it to get less odd. It gets less odd and more precious, and I haven't found a joke for that yet. I'll let you know when I do.~
+@3026 = ~(She holds up four fingers, solemnly.) Four. A paladin, a priest, a trouble-maker and an archer. If the bards ever write us down, they'll have to leave something out, or nobody will believe a word.~

@@ -248,7 +248,7 @@ done
 # (the world comment blocks, EM#W..., are checked in their own section; the quest blocks, EM#Q...,
 # by story_check.py).
 EBAF="$T3/EM#EVELY.core.baf"
-/usr/bin/awk '/^IF/ { blk = "" } { blk = blk $0 "\n" } /^END/ { if (index(blk, "EM#Mature") == 0 && index(blk, "EM#Scene") == 0 && index(blk, "EM#W") == 0 && index(blk, "EM#Q") == 0) printf "%s\n", blk }' "$T3/EM#EVELY.baf" > "$EBAF"
+/usr/bin/awk '/^IF/ { blk = "" } { blk = blk $0 "\n" } /^END/ { if (index(blk, "EM#Mature") == 0 && index(blk, "EM#Scene") == 0 && index(blk, "EM#W") == 0 && index(blk, "EM#Q") == 0 && index(blk, "EM#TalkE") == 0 && index(blk, "EM#TalkI") == 0 && index(blk, "EM#TalkG") == 0) printf "%s\n", blk }' "$T3/EM#EVELY.baf" > "$EBAF"
 # (WeiDU decompiles StartDialogueNoSet as StartDialogNoSet, so the checks match StartDialog.)
 # Every raise block (timer expired) and every start block carries the chapter
 # gates and every condition that makes it safe to talk.
@@ -604,6 +604,14 @@ python3 -I "$DW" "$T3" via EM#JORAM 'SetGlobal("EM#Q","GLOBAL",1)' 'SetGlobal("E
 for f in EM#EVELY EM#JORAM EM#GFOE EM#PELL EM#TESSA EM#QFIST; do
   gate_quest_blocks "$T3/$f.baf" "$f.baf quest blocks"
 done
+
+# --- Talks about the group (BG1 group dialogue, Task 9) --------------------------
+# The raise and start blocks of EM#TalkE/I/G are left out of the core copy above (they follow their own
+# rules), and checked here with the three dialogue states.
+python3 -I "$REPO_DIR/tools/tests/group_check.py" "$T3" || FAILED=1
+if grep -E 'SAY[[:space:]]+~|REPLY[[:space:]]+~' "$REPO_DIR/EM_Evelyn/bg1/dlg/talks_group.d" 2>/dev/null; then
+  fail "talks_group.d has text outside the .tra files"
+fi
 
 # --- Later tasks append checks here ---------------------------------------------
 

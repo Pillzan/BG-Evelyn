@@ -267,3 +267,297 @@ THEN
   RESPONSE #100
     StartDialogueNoSet(Player1)
 END
+
+// -----------------------------------------------------------------------------
+// Three talks about the group (bg1/dlg/talks_group.d), each its own once-global:
+//   EM#TalkE about Elara, EM#TalkI about Isolde, EM#TalkG the group (0 not ready,
+//   1 ready, 2 done; the opening reply sets 2 and restarts EM#TalkTimer).
+// A raise block needs EM#Talk even and at the cap of the ordinary talks (10 with
+// CHAPTER below 3, 20 with CHAPTER below 5, or 28): the ordinary raise blocks above
+// have then nothing left to raise, so these take the free slot and the two kinds
+// interleave without either starving. They need the timer expired, the subject in
+// the party with the bond above 1, and no other of the three ready. They never write
+// EM#Talk, EM#Flirt or EM#FlirtEnd. A ready talk whose subject left stays 1 until
+// she is back; the start block also needs her in the party. The start waits while
+// any talk 9 is ready. They sit at the bottom of the main script (before the world
+// comments, mature jokes and quest blocks added around it).
+// -----------------------------------------------------------------------------
+
+IF
+  InParty(Myself)
+  GlobalLT("CHAPTER","GLOBAL",8)
+  Global("SOD_fromimport","GLOBAL",0)
+  RealGlobalTimerExpired("EM#TalkTimer","GLOBAL")
+  IsValidForPartyDialogue(Myself)
+  IsValidForPartyDialogue(Player1)
+  !StateCheck(Myself,STATE_SLEEPING)
+  CombatCounter(0)
+  !See([ENEMY])
+  Global("EM#Talk","GLOBAL",10)
+  GlobalLT("CHAPTER","GLOBAL",3)
+  Global("EM#TalkE","GLOBAL",0)
+  !Global("EM#TalkI","GLOBAL",1)
+  !Global("EM#TalkG","GLOBAL",1)
+  InParty("ED#ELARA")
+  GlobalGT("EM#BElara","GLOBAL",1)
+THEN
+  RESPONSE #100
+    SetGlobal("EM#TalkE","GLOBAL",1)
+END
+
+IF
+  InParty(Myself)
+  GlobalLT("CHAPTER","GLOBAL",8)
+  Global("SOD_fromimport","GLOBAL",0)
+  RealGlobalTimerExpired("EM#TalkTimer","GLOBAL")
+  IsValidForPartyDialogue(Myself)
+  IsValidForPartyDialogue(Player1)
+  !StateCheck(Myself,STATE_SLEEPING)
+  CombatCounter(0)
+  !See([ENEMY])
+  Global("EM#Talk","GLOBAL",20)
+  GlobalLT("CHAPTER","GLOBAL",5)
+  Global("EM#TalkE","GLOBAL",0)
+  !Global("EM#TalkI","GLOBAL",1)
+  !Global("EM#TalkG","GLOBAL",1)
+  InParty("ED#ELARA")
+  GlobalGT("EM#BElara","GLOBAL",1)
+THEN
+  RESPONSE #100
+    SetGlobal("EM#TalkE","GLOBAL",1)
+END
+
+IF
+  InParty(Myself)
+  GlobalLT("CHAPTER","GLOBAL",8)
+  Global("SOD_fromimport","GLOBAL",0)
+  RealGlobalTimerExpired("EM#TalkTimer","GLOBAL")
+  IsValidForPartyDialogue(Myself)
+  IsValidForPartyDialogue(Player1)
+  !StateCheck(Myself,STATE_SLEEPING)
+  CombatCounter(0)
+  !See([ENEMY])
+  Global("EM#Talk","GLOBAL",28)
+  Global("EM#TalkE","GLOBAL",0)
+  !Global("EM#TalkI","GLOBAL",1)
+  !Global("EM#TalkG","GLOBAL",1)
+  InParty("ED#ELARA")
+  GlobalGT("EM#BElara","GLOBAL",1)
+THEN
+  RESPONSE #100
+    SetGlobal("EM#TalkE","GLOBAL",1)
+END
+
+IF
+  InParty(Myself)
+  GlobalLT("CHAPTER","GLOBAL",8)
+  Global("SOD_fromimport","GLOBAL",0)
+  RealGlobalTimerExpired("EM#TalkTimer","GLOBAL")
+  IsValidForPartyDialogue(Myself)
+  IsValidForPartyDialogue(Player1)
+  !StateCheck(Myself,STATE_SLEEPING)
+  CombatCounter(0)
+  !See([ENEMY])
+  Global("EM#Talk","GLOBAL",10)
+  GlobalLT("CHAPTER","GLOBAL",3)
+  Global("EM#TalkI","GLOBAL",0)
+  !Global("EM#TalkE","GLOBAL",1)
+  !Global("EM#TalkG","GLOBAL",1)
+  InParty("IS#ISOL")
+  GlobalGT("EM#BIsolde","GLOBAL",1)
+THEN
+  RESPONSE #100
+    SetGlobal("EM#TalkI","GLOBAL",1)
+END
+
+IF
+  InParty(Myself)
+  GlobalLT("CHAPTER","GLOBAL",8)
+  Global("SOD_fromimport","GLOBAL",0)
+  RealGlobalTimerExpired("EM#TalkTimer","GLOBAL")
+  IsValidForPartyDialogue(Myself)
+  IsValidForPartyDialogue(Player1)
+  !StateCheck(Myself,STATE_SLEEPING)
+  CombatCounter(0)
+  !See([ENEMY])
+  Global("EM#Talk","GLOBAL",20)
+  GlobalLT("CHAPTER","GLOBAL",5)
+  Global("EM#TalkI","GLOBAL",0)
+  !Global("EM#TalkE","GLOBAL",1)
+  !Global("EM#TalkG","GLOBAL",1)
+  InParty("IS#ISOL")
+  GlobalGT("EM#BIsolde","GLOBAL",1)
+THEN
+  RESPONSE #100
+    SetGlobal("EM#TalkI","GLOBAL",1)
+END
+
+IF
+  InParty(Myself)
+  GlobalLT("CHAPTER","GLOBAL",8)
+  Global("SOD_fromimport","GLOBAL",0)
+  RealGlobalTimerExpired("EM#TalkTimer","GLOBAL")
+  IsValidForPartyDialogue(Myself)
+  IsValidForPartyDialogue(Player1)
+  !StateCheck(Myself,STATE_SLEEPING)
+  CombatCounter(0)
+  !See([ENEMY])
+  Global("EM#Talk","GLOBAL",28)
+  Global("EM#TalkI","GLOBAL",0)
+  !Global("EM#TalkE","GLOBAL",1)
+  !Global("EM#TalkG","GLOBAL",1)
+  InParty("IS#ISOL")
+  GlobalGT("EM#BIsolde","GLOBAL",1)
+THEN
+  RESPONSE #100
+    SetGlobal("EM#TalkI","GLOBAL",1)
+END
+
+IF
+  InParty(Myself)
+  GlobalLT("CHAPTER","GLOBAL",8)
+  Global("SOD_fromimport","GLOBAL",0)
+  RealGlobalTimerExpired("EM#TalkTimer","GLOBAL")
+  IsValidForPartyDialogue(Myself)
+  IsValidForPartyDialogue(Player1)
+  !StateCheck(Myself,STATE_SLEEPING)
+  CombatCounter(0)
+  !See([ENEMY])
+  Global("EM#Talk","GLOBAL",10)
+  GlobalLT("CHAPTER","GLOBAL",3)
+  Global("EM#TalkG","GLOBAL",0)
+  !Global("EM#TalkE","GLOBAL",1)
+  !Global("EM#TalkI","GLOBAL",1)
+  InParty("ED#ELARA")
+  InParty("IS#ISOL")
+  GlobalGT("EM#BElara","GLOBAL",1)
+  GlobalGT("EM#BIsolde","GLOBAL",1)
+  GlobalGT("CHAPTER","GLOBAL",4)
+THEN
+  RESPONSE #100
+    SetGlobal("EM#TalkG","GLOBAL",1)
+END
+
+IF
+  InParty(Myself)
+  GlobalLT("CHAPTER","GLOBAL",8)
+  Global("SOD_fromimport","GLOBAL",0)
+  RealGlobalTimerExpired("EM#TalkTimer","GLOBAL")
+  IsValidForPartyDialogue(Myself)
+  IsValidForPartyDialogue(Player1)
+  !StateCheck(Myself,STATE_SLEEPING)
+  CombatCounter(0)
+  !See([ENEMY])
+  Global("EM#Talk","GLOBAL",20)
+  GlobalLT("CHAPTER","GLOBAL",5)
+  Global("EM#TalkG","GLOBAL",0)
+  !Global("EM#TalkE","GLOBAL",1)
+  !Global("EM#TalkI","GLOBAL",1)
+  InParty("ED#ELARA")
+  InParty("IS#ISOL")
+  GlobalGT("EM#BElara","GLOBAL",1)
+  GlobalGT("EM#BIsolde","GLOBAL",1)
+  GlobalGT("CHAPTER","GLOBAL",4)
+THEN
+  RESPONSE #100
+    SetGlobal("EM#TalkG","GLOBAL",1)
+END
+
+IF
+  InParty(Myself)
+  GlobalLT("CHAPTER","GLOBAL",8)
+  Global("SOD_fromimport","GLOBAL",0)
+  RealGlobalTimerExpired("EM#TalkTimer","GLOBAL")
+  IsValidForPartyDialogue(Myself)
+  IsValidForPartyDialogue(Player1)
+  !StateCheck(Myself,STATE_SLEEPING)
+  CombatCounter(0)
+  !See([ENEMY])
+  Global("EM#Talk","GLOBAL",28)
+  Global("EM#TalkG","GLOBAL",0)
+  !Global("EM#TalkE","GLOBAL",1)
+  !Global("EM#TalkI","GLOBAL",1)
+  InParty("ED#ELARA")
+  InParty("IS#ISOL")
+  GlobalGT("EM#BElara","GLOBAL",1)
+  GlobalGT("EM#BIsolde","GLOBAL",1)
+  GlobalGT("CHAPTER","GLOBAL",4)
+THEN
+  RESPONSE #100
+    SetGlobal("EM#TalkG","GLOBAL",1)
+END
+
+IF
+  InParty(Myself)
+  GlobalLT("CHAPTER","GLOBAL",8)
+  Global("SOD_fromimport","GLOBAL",0)
+  Global("EM#TalkE","GLOBAL",1)
+  InParty("ED#ELARA")
+  GlobalGT("EM#BElara","GLOBAL",1)
+  OR(2)
+    !Global("ED#ElaraTalk9","GLOBAL",1)
+    !IsValidForPartyDialogue("ED#ELARA")
+  OR(2)
+    !Global("IS#Talk9","GLOBAL",1)
+    !IsValidForPartyDialogue("IS#ISOL")
+  !Global("EM#Talk9","GLOBAL",1)
+  IsValidForPartyDialogue(Myself)
+  IsValidForPartyDialogue(Player1)
+  !StateCheck(Myself,STATE_SLEEPING)
+  CombatCounter(0)
+  !See([ENEMY])
+THEN
+  RESPONSE #100
+    StartDialogueNoSet(Player1)
+END
+
+IF
+  InParty(Myself)
+  GlobalLT("CHAPTER","GLOBAL",8)
+  Global("SOD_fromimport","GLOBAL",0)
+  Global("EM#TalkI","GLOBAL",1)
+  InParty("IS#ISOL")
+  GlobalGT("EM#BIsolde","GLOBAL",1)
+  OR(2)
+    !Global("ED#ElaraTalk9","GLOBAL",1)
+    !IsValidForPartyDialogue("ED#ELARA")
+  OR(2)
+    !Global("IS#Talk9","GLOBAL",1)
+    !IsValidForPartyDialogue("IS#ISOL")
+  !Global("EM#Talk9","GLOBAL",1)
+  IsValidForPartyDialogue(Myself)
+  IsValidForPartyDialogue(Player1)
+  !StateCheck(Myself,STATE_SLEEPING)
+  CombatCounter(0)
+  !See([ENEMY])
+THEN
+  RESPONSE #100
+    StartDialogueNoSet(Player1)
+END
+
+IF
+  InParty(Myself)
+  GlobalLT("CHAPTER","GLOBAL",8)
+  Global("SOD_fromimport","GLOBAL",0)
+  Global("EM#TalkG","GLOBAL",1)
+  InParty("ED#ELARA")
+  InParty("IS#ISOL")
+  GlobalGT("EM#BElara","GLOBAL",1)
+  GlobalGT("EM#BIsolde","GLOBAL",1)
+  GlobalGT("CHAPTER","GLOBAL",4)
+  OR(2)
+    !Global("ED#ElaraTalk9","GLOBAL",1)
+    !IsValidForPartyDialogue("ED#ELARA")
+  OR(2)
+    !Global("IS#Talk9","GLOBAL",1)
+    !IsValidForPartyDialogue("IS#ISOL")
+  !Global("EM#Talk9","GLOBAL",1)
+  IsValidForPartyDialogue(Myself)
+  IsValidForPartyDialogue(Player1)
+  !StateCheck(Myself,STATE_SLEEPING)
+  CombatCounter(0)
+  !See([ENEMY])
+THEN
+  RESPONSE #100
+    StartDialogueNoSet(Player1)
+END
