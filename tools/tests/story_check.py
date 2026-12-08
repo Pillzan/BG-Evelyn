@@ -171,8 +171,7 @@ def check_creatures(ov, tlk, mod):
     ld = cre(ov, "EM#QRLD")
     if ld is not None and "EM#ORDER" not in cre_items(ld):
         err("EM#QRLD does not carry EM#ORDER")
-    if need(os.path.join(ov, "EM#QFOE.BCS")) is None:
-        pass
+    need(os.path.join(ov, "EM#QFOE.BCS"))
     check_items(ov, get, tra)
     check_points(mod)
 
@@ -204,14 +203,20 @@ def check_items(ov, get, tra):
         err("EM#BOW2 is not flagged magical")
     if u32(b1, 0x60) != 0:
         err("EM#BOW changed (enchantment %d)" % u32(b1, 0x60))
-    ab = abilities(b2)
-    if not ab:
-        err("EM#BOW2 has no abilities")
-    for a in ab:
-        if struct.unpack_from("<h", b2, a + 0x18)[0] != 2:
+    ab, ab1 = abilities(b2), abilities(b1)
+    if not ab or len(ab) != len(ab1):
+        err("EM#BOW2 has %d abilities, EM#BOW %d" % (len(ab), len(ab1)))
+    # Ability fields: THAC0 bonus word at 0x14, dice thrown byte at 0x18, damage
+    # bonus word at 0x1a, feature count word at 0x1e. Only the two bonuses change.
+    for a, a1 in zip(ab, ab1):
+        if struct.unpack_from("<h", b2, a + 0x14)[0] != 2:
             err("EM#BOW2 ability THAC0 bonus is not 2")
-        if struct.unpack_from("<h", b2, a + 0x1e)[0] != 2:
+        if struct.unpack_from("<h", b2, a + 0x1a)[0] != 2:
             err("EM#BOW2 ability damage bonus is not 2")
+        if b2[a + 0x18] != b1[a1 + 0x18]:
+            err("EM#BOW2 ability dice thrown differs from EM#BOW")
+        if u16(b2, a + 0x1e) != u16(b1, a1 + 0x1e):
+            err("EM#BOW2 ability feature count differs from EM#BOW")
     # Opcode 319 (item usability by script name, parameter 2 = 11) for EM#EVELY, as EM#BOW.
     # An item's feature block (0x30 bytes): opcode short at 0, parameter 2 at 8, resource at 0x14.
     fx_off, eq_first, eq_n = u32(b2, 0x6a), u16(b2, 0x6e), u16(b2, 0x70)

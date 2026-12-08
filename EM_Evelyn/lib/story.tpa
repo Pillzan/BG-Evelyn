@@ -41,7 +41,8 @@ COPY ~EM_Evelyn/bg1/baf/EM#QFOE.baf~ ~override/EM#QFOE.BCS~
 // EM#EVELY, opcode 319 on the item itself, is kept) made magical: the magical
 // flag (bit 6), enchantment +1 (0x60), and +1 to hit and +1 damage on top, +2
 // and +2 in all, on every ability of the bow (THAC0 bonus at ability offset
-// 0x18, damage bonus at 0x1e). No other effect.
+// 0x14, damage bonus at 0x1a; dice thrown at 0x18 and the feature count at
+// 0x1e stay as copied). No other effect.
 COPY_EXISTING ~EM#BOW.ITM~ ~override/EM#BOW2.ITM~
   SAY NAME1 @2010
   SAY NAME2 @2010
@@ -53,8 +54,8 @@ COPY_EXISTING ~EM#BOW.ITM~ ~override/EM#BOW2.ITM~
   READ_LONG  0x64 em_s_ab_off
   READ_SHORT 0x68 em_s_ab_n
   FOR (em_s_i = 0; em_s_i < em_s_ab_n; ++em_s_i) BEGIN
-    WRITE_SHORT (em_s_ab_off + em_s_i * 0x38 + 0x18) 2   // THAC0 bonus
-    WRITE_SHORT (em_s_ab_off + em_s_i * 0x38 + 0x1e) 2   // damage bonus
+    WRITE_SHORT (em_s_ab_off + em_s_i * 0x38 + 0x14) 2   // THAC0 bonus
+    WRITE_SHORT (em_s_ab_off + em_s_i * 0x38 + 0x1a) 2   // damage bonus
   END
   BUT_ONLY
 
@@ -299,7 +300,7 @@ END
 LAF EM_QUEST_MAN
   INT_VAR name = RESOLVE_STR_REF(@2009) level = 5 hp = 46 thac0 = 16
           sv1 = 11 sv2 = 13 sv3 = 12 sv4 = 13 sv5 = 14
-          xp = 0 sstr = 16 sint = 10 wis = 10 dex = 12 con = 15 cha = 10 morale = 15 mbreak = 0 align = 0x12
+          xp = 0 sstr = 16 sint = 10 wis = 10 dex = 12 con = 15 cha = 10 morale = 15 mbreak = 0 align = 0x11
           metal = 27 minor = 46 major = 46 skin = 1 leather = 66 armor_col = 27 hair = 136
           prof1 = 90 pips1 = 2
   STR_VAR cre = ~EM#QFIST~ script = ~EM#QFIST~ ovr = ~~ defscript = ~WTASIGHT~ dialog = ~~
