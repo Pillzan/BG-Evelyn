@@ -68,8 +68,9 @@ def check_script(d):
         g = f'"EM#Talk{x}","GLOBAL"'
         raises = [(c, a) for c, a in blocks if f'SetGlobal({g},1)' in a]
         starts = [(c, a) for c, a in blocks if 'StartDialog' in a and f'Global({g},1)' in c]
-        if len(raises) != 3:
-            err(f"talk {x}: {len(raises)} raise blocks, want 3 (one per cap)")
+        want = 1 if x == "G" else 3
+        if len(raises) != want:
+            err(f"talk {x}: {len(raises)} raise blocks, want {want}")
         if len(starts) != 1:
             err(f"talk {x}: {len(starts)} start blocks, want 1")
         seen = set()
@@ -84,6 +85,11 @@ def check_script(d):
                 err(f"talk {x} raise block writes EM#Talk, EM#Flirt or EM#FlirtEnd")
             if 'RealSetGlobalTimer' in a:
                 err(f"talk {x} raise block restarts a timer (the opening reply does that)")
+            if x == "G":
+                if not has(c, 'OR(3)Global("EM#Talk","GLOBAL",24)Global("EM#Talk","GLOBAL",26)Global("EM#Talk","GLOBAL",28)'):
+                    err("talk G raise is not OR(3) of EM#Talk 24, 26, 28")
+                seen = {10, 20, 28}
+                continue
             for n, ch in CAPS:
                 if has(c, f'Global("EM#Talk","GLOBAL",{n})'):
                     if ch and not has(c, ch):
