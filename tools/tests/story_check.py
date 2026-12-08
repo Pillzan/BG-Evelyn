@@ -656,6 +656,8 @@ def check_step2(decomp, tlk, mod):
     if len(starts) != 1:
         err("EM#EVELJ has %d start states for EM#QTalk 1, want 1" % len(starts))
         return
+    if 'Exists("EM#JORAM")' not in states[starts[0]]["trig"]:
+        err('the EM#QTalk 1 start state does not wait for Exists("EM#JORAM")')
     paths = walk_paths(states, starts[0])
     pell_paths = 0
     for nodes, acts in paths:

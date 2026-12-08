@@ -11,7 +11,9 @@
 // EM#QTalk once he has walked up to the party, EM#JORAM.baf) and answers each clue through CHAIN
 // lines. Evelyn reads the ground right; she accepts his answers because she wants to. Every path
 // ends in em_q_t1_end: EM#Q 3, EM#QTalk 0 and the journal entry. Text: @2014, @2040-@2053.
-CHAIN IF WEIGHT #-5 ~Global("EM#QTalk","GLOBAL",1) GlobalLT("CHAPTER","GLOBAL",8) Global("SOD_fromimport","GLOBAL",0)~ THEN EM#EVELJ em_q_talk1
+// Exists("EM#JORAM"): the talk never opens without Joram to answer. If Joram dies at the farm,
+// EM#QTalk 1 stays set and EM#Q stays 2; Task 6's early-kill fallback clears it (EM#QTalk back to 0).
+CHAIN IF WEIGHT #-5 ~Global("EM#QTalk","GLOBAL",1) Exists("EM#JORAM") GlobalLT("CHAPTER","GLOBAL",8) Global("SOD_fromimport","GLOBAL",0)~ THEN EM#EVELJ em_q_talk1
   @2014
   == EM#JORAM @2040
   == EM#EVELJ @2041
