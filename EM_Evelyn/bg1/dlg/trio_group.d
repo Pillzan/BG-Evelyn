@@ -9,7 +9,7 @@
 // first old trio banter has played). 5-8 CHAPTER above 4 and EM#BTrio 2 (both old
 // trio banters). Same timer and BG1 gates as trio.d. No quest is mentioned.
 
-// --- 1 (Evelyn opens, any chapter: introductions) ---
+// --- 1 (Evelyn opens, any chapter: fire rules and manners) ---
 CHAIN IF ~GlobalLT("CHAPTER","GLOBAL",8)
 Global("SOD_fromimport","GLOBAL",0)
 InParty("%em_elara_dv%")

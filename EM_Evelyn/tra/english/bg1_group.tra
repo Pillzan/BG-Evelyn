@@ -56,7 +56,7 @@
 @3118 = ~I owe my father a letter. I have begun it eleven times. Each begins "Father, I am well," and then I cannot say what I am well in the middle of.~
 @3119 = ~Eleven! What does the second line say?~
 @3120 = ~"The weather is acceptable."~
-@3121 = ~(She snorts, and then tries very hard to stop.) Sorry. Sorry! That's my fault. But listen. He's a smith. Smiths like lists. Things I have done: carried a shield, slept under stars, been called Shiny by an archer. Sorry about that last one.~
+@3121 = ~(She laughs, then pulls herself together.) Good, that's honest. But listen. He's a smith. Smiths like lists. Things I have done: carried a shield, slept under stars, been called Shiny by an archer who means it kindly.~
 @3122 = ~He would think I had fallen among thieves.~
 @3123 = ~You've fallen among friends. It looks the same from far away.~
 @3124 = ~...May I borrow that? "Father, I have fallen among friends." (Quietly.) I will write the twelfth tonight.~
@@ -65,7 +65,7 @@
 // --- Evelyn opens, Chapter 5+: a trade of lessons ---
 @3132 = ~Right, Elara. A trade. You teach me to hold a sword without hurting myself, and I teach you to walk quietly in a forest.~
 @3133 = ~I walk quietly.~
-@3134 = ~You walk like a guild of tinkers falling downstairs. Bless the plate.~
+@3134 = ~You walk like a tinker's cart going down stairs. Every plate sings.~
 @3135 = ~It is meant to be heard. It warns the enemy that justice is coming.~
 @3136 = ~It warns the deer. You can't be heard and fair at the same time.~
 @3137 = ~...Very well. Stance first. Feet apart, weight on the back foot, ready to step. Do not lock your knees.~
@@ -74,15 +74,15 @@
 @3140 = ~Tomorrow you take off the greaves, and I'll show you where to put your feet so a twig stays a twig.~
 @3141 = ~Agreed. (A beat.) I will wear the greaves in the evening, for the sake of my dignity.~
 
-// --- Elara opens, Chapter 5+: the oath she has not taken yet ---
+// --- Elara opens, Chapter 5+: the vow she carries ---
 @3148 = ~Evelyn, may I ask what you would swear to? If someone laid a blade across your hands and asked for an oath.~
-@3149 = ~I don't do oaths. I'd laugh at the wrong moment and then it wouldn't count. Why? Don't you already have one?~
-@3150 = ~I have promises. I have not yet taken my vow before a priest of Torm. I keep it ready. A vow said too early is only words. I wish mine to be heavy when I speak it.~
+@3149 = ~I don't do oaths. I'd laugh at the wrong moment and then it wouldn't count. But you've sworn yours, haven't you? What is it like?~
+@3150 = ~Heavy. I took my vows before a priest of Torm, and I carry them every hour. I regret no word of them. But a vow is not a thing one finishes, and some mornings I ask myself whether I am still lifting it properly.~
 @3151 = ~Then I'll tell you what I'd promise. Small things. I'll keep the fire lit. I'll mark the trail. I won't leave a friend behind.~
 @3152 = ~Those are not small things.~
 @3153 = ~They are when you do them one at a time. Maybe that's all an oath is. A great many small things in a row.~
-@3154 = ~...Torm may forgive me for borrowing that.~
-@3155 = ~Borrow it. But I want a seat at the ceremony. Front row. And a hat.~
+@3154 = ~...Torm may forgive me for borrowing that. Perhaps a vow is kept in small things, and the large words only hold them together.~
+@3155 = ~Borrow away. And if there's ever a ceremony where you say it again, I want a seat. Front row. And a hat.~
 @3156 = ~The seat I can promise. The hat is a matter for the temple.~
 
 // --- Evelyn opens, Chapter 5+: Elara tells a joke ---
@@ -94,7 +94,7 @@
 @3169 = ~No. Because a paladin was walking behind her, the sun was coming off the breastplate, and she could not see where she was going.~
 @3170 = ~(A pause, then a whoop that sends a bird out of a tree.) Elara! You made Shiny a joke about Shiny!~
 @3171 = ~You told me I would be terrible at this. I wished to prove you partly wrong.~
-@3172 = ~Partly! Fine. It was a terrible joke, delivered perfectly, which is how the best ones work. Mark the day.~
+@3172 = ~Partly! Fine. It was a terrible joke, delivered perfectly, which is how the best ones work. I'll be telling that one for years.~
 @3173 = ~I will put it in my father's letter. Under "things I have done."~
 // ===== Isolde =====
 
@@ -150,25 +150,25 @@
 @3268 = ~(Gently.) Isolde. All right. Do it. Let me hear.~
 @3269 = ~(A dry sound, like a door that has not been opened in years.) Ha.~
 @3270 = ~That's brave. Again, but without the "ha." Just let it out.~
-@3271 = ~(Something almost warmer.)~
-@3272 = ~There! That one. Put it in the ledger.~
+@3271 = ~(A second try, softer, with a little breath behind it.) Ha.~
+@3272 = ~There! That one. Keep that one.~
 @3273 = ~That was a cough, Evelyn.~
-@3274 = ~Coughs are how laughs start. Day one. Mark it.~
+@3274 = ~Coughs are how laughs start. This is day one.~
 @3275 = ~...Day one. (She writes it down.) Do not tell the others.~
 @3276 = ~I wouldn't dream of it. Probably.~
 // ===== Trio (Evelyn, Elara and Isolde) =====
 
-// --- Evelyn opens, any chapter: introductions ---
-@3300 = ~Right. Since we're sharing a fire, let's do this properly. Name, what you do, and one thing you can't stand. I'll start. Evelyn Marlowe, ranger, and I can't stand silence at breakfast.~
-@3301 = ~Elara Dawnshield, paladin of Torm. I cannot stand a dishonest scale. A merchant who weighs his thumb.~
-@3302 = ~Isolde Ashveil, priestess of Jergal. I cannot stand being asked to introduce myself.~
-@3303 = ~You just did.~
-@3304 = ~Under protest. Note it.~
-@3305 = ~It is a pleasure to know you both. I mean that sincerely. I am not certain of the correct reply.~
-@3306 = ~The correct reply is "likewise," and then someone passes the bread.~
-@3307 = ~Likewise. (A pause.) Pass the bread, Elara.~
-@3308 = ~(She does, with some ceremony.) Is that correct?~
-@3309 = ~Perfect. We're practically a company.~
+// --- Evelyn opens, any chapter: fire rules and manners ---
+@3300 = ~Right. Fire rules, so nobody has to guess. Rule one: whoever cooks doesn't wash up. I propose it, you object politely.~
+@3301 = ~I do not object. I would add that the oldest bread is eaten first, so none is wasted.~
+@3302 = ~I would add that nobody speaks to me before the first cup of tea. This is not hostility. It is a schedule.~
+@3303 = ~Does that include me?~
+@3304 = ~It is mostly you.~
+@3305 = ~Then I propose a rule for Evelyn also. No practising with the bow within earshot of the tents at dawn.~
+@3306 = ~Fair. Rule written. Nobody ever died of manners.~
+@3307 = ~Jergal would disagree. Several have, I am told, of the lack of them.~
+@3308 = ~Then it is agreed. Rule one, rule two, rule three. I shall remember them.~
+@3309 = ~Perfect. Now pass the bread, oldest first, and we'll all be very polite about it.~
 
 // --- Evelyn opens, any chapter: who takes which watch ---
 @3316 = ~Watch rota. Who wants which? I'm fine with anything except the dead of night. I get chatty.~
@@ -184,7 +184,7 @@
 
 // --- Evelyn opens, Chapter 3+: who cooks ---
 @3332 = ~Who's cooking? Be honest. I forage. I don't cook. I eat what's on the stick.~
-@3333 = ~I can manage. My father taught me to manage heat. A cooking fire is like a forge. One governs the air.~
+@3333 = ~I can manage. My father taught me to keep heat. A cooking fire is a small forge. You feed it air, and no more than it needs.~
 @3334 = ~I have cooked for a household of mourners. A funeral stew will feed forty and satisfy none.~
 @3335 = ~Funeral stew? Is that a joke or an actual dish?~
 @3336 = ~Both. It is mostly barley, and the barley does not care who has died.~
@@ -215,20 +215,20 @@
 @3368 = ~One, and two, and one, and two, and down.~
 @3369 = ~One and two... that is not so difficult.~
 @3370 = ~Add the hymn! Elara, over the top.~
-@3371 = ~(She sings the first line, proud and a little flat.)~
+@3371 = ~(She sings, proud and a little flat.) Stand, and stand, for the Loyal Fury...~
 @3372 = ~A hymn to Torm, over a digging song. Jergal will have words.~
 @3373 = ~He'll be delighted. The fastest funeral march ever heard. Again, from the top, with the hat!~
 
 // --- Evelyn opens, Chapter 5+: the one useless thing in each pack ---
-@3380 = ~Pack check. Nobody's hiding anything. What's the one thing you carry that isn't useful? Mine's a yellow hair ribbon from my mother. I'd fight a troll for it.~
+@3380 = ~Pack check. Nobody's hiding anything. What's the one thing you carry that isn't useful? Mine is a pinecone from the tree outside my bedroom window at home. It isn't even a good one. I'd fight a troll for it.~
 @3381 = ~A small iron anvil my father forged, no longer than my thumb. It does nothing. It keeps my hands steady.~
 @3382 = ~The handle of my father's spade, worn smooth by his hands. The blade broke years ago. I kept the handle.~
 @3383 = ~That's the best one. You win.~
 @3384 = ~It is not a contest.~
 @3385 = ~It is somewhat of a contest.~
-@3386 = ~(Laughing.) The ribbon's a close second.~
-@3387 = ~There is already a yellow ribbon on my pack, as agreed. The mouse stays in yours.~
-@3388 = ~I'm keeping the mouse, you know. Somewhere safe.~
+@3386 = ~(Laughing.) The pinecone is a close second.~
+@3387 = ~There is already a yellow ribbon on my pack, tied there by someone I will not name. It is useless, and I have left it on.~
+@3388 = ~And the mouse skull is in my pack, in a pouch of its own. It's very comfortable.~
 @3389 = ~I do not wish to know where.~
 
 // --- Evelyn opens, Chapter 5+: ghost stories ---
@@ -241,7 +241,7 @@
 @3402 = ~It is if you're the ranger.~
 @3403 = ~Mine is brief. A knight kept vigil in a chapel. Something stood behind her all night. In the morning she turned. It was her own shadow. It had been keeping vigil too.~
 @3404 = ~That is rather good, Elara.~
-@3405 = ~She's stealing my job! Isolde, mark the date.~
+@3405 = ~She's stealing my job! Isolde, tell me you're getting this.~
 @3406 = ~Already written.~
 
 // --- Evelyn opens, Chapter 5+: a toast ---

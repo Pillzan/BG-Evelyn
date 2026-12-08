@@ -74,7 +74,7 @@ RealGlobalTimerExpired("EM#BTimer","GLOBAL")~ THEN ~EM#EVELB~ em_elara2_3
   == ~ED#ELARB~ @3141
 EXIT
 
-// --- 4 (Elara opens, Chapter 5+: the oath she has not taken yet) ---
+// --- 4 (Elara opens, Chapter 5+: the vow she carries) ---
 CHAIN IF ~GlobalLT("CHAPTER","GLOBAL",8)
 Global("SOD_fromimport","GLOBAL",0)
 InParty("EM#EVELY")
