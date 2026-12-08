@@ -8,13 +8,16 @@ checked here (triggers, globals, replies); the text lives in the ignored
 bg1_mature.tra and is never read by this script.
 
 absent   component 1 is not installed: nothing of it may be in either file.
-present  the two jokes and the three scenes are there:
+present  the two jokes and the four scenes are there:
   - joke 1 starts on EM#Mature 1 and ends at 2 in all three replies, joke 2
     starts on EM#Mature 3 with CHAPTER 4+ and ends at 4;
   - scene 1 (EM#Scene1, after EM#Mature 4), scene 2 (EM#Talk9 2, the kiss,
     outdoors) and scene 3 (after scene 2, the kiss) each have a raise block and
     a start block in the script and a start state in the dialogue, all with the
-    gates of the brief (male protagonist, romance active, place);
+    gates of the brief (male protagonist, romance active, place); scene 4
+    (after joke 1, romance active, wilderness: OUTDOOR not CITY, not by day)
+    likewise;
+  - the joke raise blocks refuse while any scene is ready;
   - each scene's opening reply sets the scene global to 2 (played), so an
     interrupted scene never replays; later it has a Continue reply and an End
     reply that both set it to 2; the End reply is the shorter way out.
@@ -39,7 +42,7 @@ baf_text = open(os.path.join(DIR, "EM#EVELY.baf"), encoding="latin-1").read()
 dlg_text = open(os.path.join(DIR, "EM#EVELJ.d"), encoding="latin-1").read()
 if MODE == "absent":
     for name, t in (("EM#EVELY.baf", baf_text), ("EM#EVELJ.d", dlg_text)):
-        for g in ("EM#Mature", "EM#Scene1", "EM#Scene2", "EM#Scene3"):
+        for g in ("EM#Mature", "EM#Scene1", "EM#Scene2", "EM#Scene3", "EM#Scene4"):
             if g in t:
                 err(f"component 1 is not installed but {name} mentions {g}")
     for p in problems:
@@ -100,6 +103,9 @@ if j2:
     has(j2, RAISE + ['Global("EM#Mature","GLOBAL",2)', 'GlobalGT("CHAPTER","GLOBAL",3)', 'OR(15)'], "joke 2 raise block")
     for e in EVEN:
         has(j2, [e], "joke 2 raise block (even EM#Talk, no talk ready)")
+for jb, what in ((j1, "joke 1"), (j2, "joke 2")):
+    if jb:
+        has(jb, ['!Global("EM#Scene%d","GLOBAL",1)' % k for k in (1, 2, 3, 4)], what + " raise block")
 js = one(block_with('StartDialog', 'Global("EM#Mature","GLOBAL",1)', 'Global("EM#Mature","GLOBAL",3)'), "joke start block")
 if js:
     has(js, SAFE + ['OR(2)'], "joke start block")
@@ -131,6 +137,8 @@ SCENES = {
     1: dict(extra=ROMANCE + ['Global("EM#Mature","GLOBAL",4)', 'GlobalGT("CHAPTER","GLOBAL",3)'], inn=True),
     2: dict(extra=['Global("EM#FlirtEnd","GLOBAL",1)', 'Global("EM#Talk9","GLOBAL",2)', 'AreaType(OUTDOOR)'], inn=False),
     3: dict(extra=['Global("EM#Scene2","GLOBAL",2)', 'Global("EM#FlirtEnd","GLOBAL",1)'], inn=True),
+    4: dict(extra=ROMANCE + ['GlobalGT("EM#Mature","GLOBAL",1)', 'AreaType(OUTDOOR)', '!AreaType(CITY)',
+                             '!TimeOfDay(DAY)'], inn=False),
 }
 inn_sets = []
 for n, spec in SCENES.items():
@@ -139,7 +147,7 @@ for n, spec in SCENES.items():
     raise_b = one(block_with(f'SetGlobal("{g}","GLOBAL",1)'), f"scene {n} raise block")
     if raise_b:
         has(raise_b, RAISE + want + ['OR(15)'] + EVEN + [f'Global("{g}","GLOBAL",0)'], f"scene {n} raise block")
-        for other in (1, 2, 3):
+        for other in (1, 2, 3, 4):
             if other != n:
                 has(raise_b, [f'!Global("EM#Scene{other}","GLOBAL",1)'], f"scene {n} raise block")
         has(raise_b, ['!Global("EM#Mature","GLOBAL",1)', '!Global("EM#Mature","GLOBAL",3)'], f"scene {n} raise block")

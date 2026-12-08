@@ -52,7 +52,7 @@ All in `GLOBAL`. Read them, never write them.
 | `EM#BElara`, `EM#BIsolde` | Banters with Elara and Isolde played: 0 to 6 |
 | `EM#BTrio` | Banters with both played: 0 to 2 |
 
-The other globals (`EM#TalkTimer*`, `EM#Talk9Timer*`, `EM#BTimer`, `EM#BQueueE`, `EM#BQueueI`, `EM#V<Name>` (banters with vanilla BG1 companions), `EM#W<Name>`, `EM#WD<Name>`, `EM#WTimer*` (world comments), the interjection globals `EM#I<Name>`, `EM#Mature`, `EM#Scene1` to `EM#Scene3`) are bookkeeping and may change meaning.
+The other globals (`EM#TalkTimer*`, `EM#Talk9Timer*`, `EM#BTimer`, `EM#BQueueE`, `EM#BQueueI`, `EM#V<Name>` (banters with vanilla BG1 companions), `EM#W<Name>`, `EM#WD<Name>`, `EM#WTimer*` (world comments), the interjection globals `EM#I<Name>`, `EM#Mature`, `EM#Scene1` to `EM#Scene4`) are bookkeeping and may change meaning.
 
 To ask whether she is in the party, use `InParty("EM#EVELY")`. To ask whether the romance with the player is confirmed, use `Global("EM#FlirtEnd","GLOBAL",1)`.
 

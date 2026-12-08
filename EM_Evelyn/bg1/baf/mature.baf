@@ -3,7 +3,7 @@
 // lib/mature.tpa). Dialogue and text: bg1/dlg/mature.d, tra/english/bg1_mature.tra.
 //
 //   EM#Mature  1 joke 1 ready, 2 done, 3 joke 2 ready, 4 done
-//   EM#Scene1, EM#Scene2, EM#Scene3  0 none, 1 ready, 2 played
+//   EM#Scene1 to EM#Scene4  0 none, 1 ready, 2 played
 //
 // Raise blocks (set "ready") need a fresh expiry of EM#TalkTimer and no other
 // talk ready (EM#Talk even), and no Chapter 7 talk ready (hers, Elara's or Isolde's);
@@ -12,7 +12,8 @@
 // blocks carry the same safety conditions. All blocks carry CHAPTER below 8 and
 // SOD_fromimport 0, so none can fire together with the SoD-exit block of her
 // script (which needs the opposite). Only one thing is ready at a time:
-// every raise needs EM#Mature not 1 or 3 and no scene ready.
+// every raise needs EM#Mature not 1 or 3 and no scene ready (the joke raises
+// check the scene globals, and the scene raises check EM#Mature).
 //
 // WHY ON TOP: her ordinary talks (bg1/baf/EM#EVELY.baf) raise on every timer
 // expiry while one is left and allowed by the chapter, and they sit above
@@ -23,8 +24,11 @@
 // Rules from the author: romance active is EM#Flirt 3 or more and EM#FlirtEnd not
 // 2. The scenes are for a male protagonist. Scene 1 (inn, CHAPTER 4-7, after the
 // river joke); scene 2 (outdoors, after the Chapter 7 talk and the kiss, EM#FlirtEnd 1);
-// scene 3 (inn, after scene 2, EM#FlirtEnd 1). Scenes 2 and 3 have no chapter
-// of their own beyond the BG1 gate.
+// scene 3 (inn, after scene 2, EM#FlirtEnd 1); scene 4 (outdoors, not in a
+// city, not by day, after joke 1, romance active). Scenes 2, 3 and 4 have no
+// chapter of their own beyond the BG1 gate. Scene 4 is written for a woodland
+// camp, but only Cloakwood and a few maps carry the FOREST area flag, so the
+// gate is any wilderness map (OUTDOOR and not CITY).
 
 // --- Start: a joke is ready ---
 IF
@@ -78,11 +82,31 @@ THEN
     StartDialogueNoSet(Player1)
 END
 
+// --- Start: scene 4 is ready ---
+IF
+  %em_mat_safe%
+  Global("EM#Scene4","GLOBAL",1)
+  Gender(Player1,MALE)
+  GlobalGT("EM#Flirt","GLOBAL",2)
+  !Global("EM#FlirtEnd","GLOBAL",2)
+  GlobalGT("EM#Mature","GLOBAL",1)
+  AreaType(OUTDOOR)
+  !AreaType(CITY)
+  !TimeOfDay(DAY)
+THEN
+  RESPONSE #100
+    StartDialogueNoSet(Player1)
+END
+
 // --- Raise: joke 1, after talk 5, the kiss joke (EM#Talk 10 or more), flirt started, not friendship ---
 IF
   %em_mat_safe%
   RealGlobalTimerExpired("EM#TalkTimer","GLOBAL")
   Global("EM#Mature","GLOBAL",0)
+  !Global("EM#Scene1","GLOBAL",1)
+  !Global("EM#Scene2","GLOBAL",1)
+  !Global("EM#Scene3","GLOBAL",1)
+  !Global("EM#Scene4","GLOBAL",1)
   GlobalGT("EM#Flirt","GLOBAL",1)
   !Global("EM#FlirtEnd","GLOBAL",2)
   GlobalGT("EM#Talk","GLOBAL",9)
@@ -97,6 +121,10 @@ IF
   %em_mat_safe%
   RealGlobalTimerExpired("EM#TalkTimer","GLOBAL")
   Global("EM#Mature","GLOBAL",2)
+  !Global("EM#Scene1","GLOBAL",1)
+  !Global("EM#Scene2","GLOBAL",1)
+  !Global("EM#Scene3","GLOBAL",1)
+  !Global("EM#Scene4","GLOBAL",1)
   GlobalGT("CHAPTER","GLOBAL",3)
   GlobalGT("EM#Flirt","GLOBAL",1)
   !Global("EM#FlirtEnd","GLOBAL",2)
@@ -111,6 +139,7 @@ IF
   %em_mat_safe%
   RealGlobalTimerExpired("EM#TalkTimer","GLOBAL")
   Global("EM#Scene1","GLOBAL",0)
+  !Global("EM#Scene4","GLOBAL",1)
   !Global("EM#Scene2","GLOBAL",1)
   !Global("EM#Scene3","GLOBAL",1)
   !Global("EM#Mature","GLOBAL",1)
@@ -132,6 +161,7 @@ IF
   %em_mat_safe%
   RealGlobalTimerExpired("EM#TalkTimer","GLOBAL")
   Global("EM#Scene2","GLOBAL",0)
+  !Global("EM#Scene4","GLOBAL",1)
   !Global("EM#Scene1","GLOBAL",1)
   !Global("EM#Scene3","GLOBAL",1)
   !Global("EM#Mature","GLOBAL",1)
@@ -151,6 +181,7 @@ IF
   %em_mat_safe%
   RealGlobalTimerExpired("EM#TalkTimer","GLOBAL")
   Global("EM#Scene3","GLOBAL",0)
+  !Global("EM#Scene4","GLOBAL",1)
   !Global("EM#Scene1","GLOBAL",1)
   !Global("EM#Scene2","GLOBAL",1)
   !Global("EM#Mature","GLOBAL",1)
@@ -162,5 +193,28 @@ IF
 THEN
   RESPONSE #100
     SetGlobal("EM#Scene3","GLOBAL",1)
+    RealSetGlobalTimer("EM#TalkTimer","GLOBAL",%em_talk_delay%)
+END
+
+// --- Raise: scene 4 (wilderness, dusk to dawn, after joke 1, romance active) ---
+IF
+  %em_mat_safe%
+  RealGlobalTimerExpired("EM#TalkTimer","GLOBAL")
+  Global("EM#Scene4","GLOBAL",0)
+  !Global("EM#Scene1","GLOBAL",1)
+  !Global("EM#Scene2","GLOBAL",1)
+  !Global("EM#Scene3","GLOBAL",1)
+  !Global("EM#Mature","GLOBAL",1)
+  !Global("EM#Mature","GLOBAL",3)
+  Gender(Player1,MALE)
+  GlobalGT("EM#Flirt","GLOBAL",2)
+  !Global("EM#FlirtEnd","GLOBAL",2)
+  GlobalGT("EM#Mature","GLOBAL",1)
+  AreaType(OUTDOOR)
+  !AreaType(CITY)
+  !TimeOfDay(DAY)
+THEN
+  RESPONSE #100
+    SetGlobal("EM#Scene4","GLOBAL",1)
     RealSetGlobalTimer("EM#TalkTimer","GLOBAL",%em_talk_delay%)
 END

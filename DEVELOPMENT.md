@@ -5,7 +5,7 @@ Technical notes for working on the mod. For players, see `README.md`; for other 
 The mod (`EM_Evelyn/EM_Evelyn.tp2`, version v0.2.0) has two components in one installer:
 
 - Component 0, `EM_Evelyn_EET` (`GAME_IS eet`, refused once `EET_end` is installed): everything below, except the 18+ part.
-- Component 1, `EM_Evelyn_Mature` (optional, needs component 0): two jokes and three scenes. Its text, `EM_Evelyn/tra/english/bg1_mature.tra`, and its source document, `docs/dialogues_mature.md`, are local only: both are in `.gitignore` and are never committed or packaged. The component refuses to install when the tra file is missing (the file test comes first, so the refusal shows whether or not component 0 is installed). The repository and the zips stay SFW: no committed file names explicit words. `tools/tests/mature_leak.py` enforces it.
+- Component 1, `EM_Evelyn_Mature` (optional, needs component 0): two jokes and four scenes. Its text, `EM_Evelyn/tra/english/bg1_mature.tra`, and its source document, `docs/dialogues_mature.md`, are local only: both are in `.gitignore` and are never committed or packaged. The component refuses to install when the tra file is missing (the file test comes first, so the refusal shows whether or not component 0 is installed). The repository and the zips stay SFW: no committed file names explicit words. `tools/tests/mature_leak.py` enforces it.
 
 Every new resource and global uses the prefix `EM#`. The script name, the CRE, the dialogue and the override script are `EM#EVELY`: the plan's `EM#EVELYN` is superseded, because resource names are at most eight characters.
 
@@ -115,7 +115,7 @@ All `GLOBAL`.
 | `EM#WD<Name>` | World dialogue (`Nashkel`, `Cloakwood`, `Baldur`, `Candle`, `Durlag`): 0 not yet, 1 ready, 2 done |
 | `EM#WTimer`, `EM#WTimerStarted` | Real-time gap between world comments (`em_w_gap`, 60 s; `em_w_gap2`, 120 s after a dialogue); `EM#WTimerStarted` 1 once the gap has been started on her first pass in the party |
 | `EM#Mature` | Component 1: 1 joke 1 ready, 2 done, 3 joke 2 ready, 4 done |
-| `EM#Scene1`, `EM#Scene2`, `EM#Scene3` | Component 1: 0 none, 1 ready, 2 played |
+| `EM#Scene1` to `EM#Scene4` | Component 1: 0 none, 1 ready, 2 played |
 
 Read only, never written: `ED#ElaraFlirt`, `ED#ElaraFlirtEnd`, `ED#ElaraTalk9`, `IS#Flirt`, `IS#FlirtEnd`, `IS#Talk9`. An unset global of an absent mod reads 0 and blocks nothing.
 
@@ -132,7 +132,7 @@ All player-visible text is in `tra/english/*.tra`; none in `.tp2`, `.tpa`, `.d` 
 | `@1000-@1199` | `bg1_interjections.tra` | the interjections (in use: 1000 to 1027) |
 | `@1200-@1499` | `bg1_world.tra` | world one-liners and the five world dialogues (in use: 1200 to 1345; dialogues from 1300) |
 | `@1500-@1999` | `bg1_vbanters.tra` | Banters with vanilla BG1 companions, 16 numbers each (in use: 1500 to 1889) |
-| `@5000-@5299` | `bg1_mature.tra` | component 1, local only (in use: 5000 to 5219) |
+| `@5000-@5299` | `bg1_mature.tra` | component 1, local only (in use: 5000 to 5279) |
 
 ## Talks and the flirt track
 
@@ -164,7 +164,7 @@ BG1 ends when Sarevok dies: `BG0125` starts the cutscene `BDSODTRN`, which sets 
 Its structure is public; its text is not. `mature.baf` goes on top of `EM#EVELY.BCS` with `EXTEND_TOP` (a ruling): her ordinary talks raise on every timer expiry and sit above anything added at the bottom, so jokes and scenes appended there would only get a turn after all fourteen talks. On top, a ready joke or scene goes first, and the talks continue one timer later. Uninstalling restores the file exactly. `mature.d` is appended to `EM#EVELJ`.
 
 - Two jokes (`EM#Mature` 1 to 4), raised after talk 5 (the kiss joke; `EM#Talk` 10 or more) with `EM#Flirt` 2 or more and no friendship decided; the second from Chapter 4.
-- Three scenes (`EM#Scene1` to `EM#Scene3`), for a male protagonist (`Gender(Player1,MALE)`): the first at an inn from Chapter 4 on, after the second joke and with `EM#Flirt` 3 or more; the second outdoors after talk 9, after the kiss ending; the third at an inn after the second. Inns are an area list in `lib/mature.tpa` (how it was made is in its comment), checked against the game at install time. Each scene has two replies; both mark it played and restart `EM#TalkTimer`.
+- Four scenes (`EM#Scene1` to `EM#Scene4`), for a male protagonist (`Gender(Player1,MALE)`): the first at an inn from Chapter 4 on, after the second joke and with `EM#Flirt` 3 or more; the second outdoors after talk 9, after the kiss ending; the third at an inn after the second; the fourth in any BG1 chapter after the first joke, with `EM#Flirt` 3 or more and no friendship decided, on a wilderness map (`AreaType(OUTDOOR)`, not `CITY`) and not by day. It is written for a woodland camp, but only Cloakwood and a few other maps carry the `FOREST` area flag, so the gate is any wilderness map. Inns are an area list in `lib/mature.tpa` (how it was made is in its comment), checked against the game at install time. Only one joke or scene is ready at a time: the joke raises refuse while a scene is ready, the scene raises while a joke or another scene is. Each scene has two replies; both mark it played and restart `EM#TalkTimer`.
 - Every raise and start block carries `em_mat_safe`: the shared safety conditions, `CHAPTER` below 8, `SOD_fromimport` 0, no talk 9 ready (hers, Elara's or Isolde's), and `EM#Talk` even.
 
 ## EET notes
@@ -205,7 +205,7 @@ Install with `EM_MATURE=1 tools/dev-install.sh ~/Games/EET/bg2ee-evelyn`, so tha
 6. **Two interjections.** One early (Tarnesh, state 0) and one late (Sarevok, state 7), with Evelyn in the party. Each plays once.
 7. **Talk 9, all three endings** (Chapter 7, `EM#Talk` 12 or more, then `EM#Talk9` 1): kiss (`EM#Flirt` 3, `EM#FlirtEnd` 0, no confirmed romance of Elara or Isolde, accept); queue (`EM#Flirt` 1, `ED#ElaraFlirtEnd` 1); friendship (`EM#Flirt` 0). Also: decline the kiss; and talk 9 with Elara's or Isolde's talk 9 ready: hers must wait.
 8. **SoD transition.** Reach `BG0125` with Evelyn in the party and kill Sarevok. In `BD0120` she must leave without a dialogue and be gone. Load a save with her dismissed in a BG1 area, then enter SoD: no copy may stand in any BG1 area after Chapter 8.
-9. **Component 1.** The two jokes, then the three scenes with a male protagonist (set `EM#Mature`, `EM#Scene1` to `EM#Scene3` as needed); nothing plays with a female protagonist.
+9. **Component 1.** The two jokes, then the four scenes with a male protagonist (set `EM#Mature`, `EM#Scene1` to `EM#Scene4` as needed; scene 4 needs a wilderness map at night); nothing plays with a female protagonist.
 10. **Uninstall.** Uninstall `EET_end`, then Evelyn, then reinstall `EET_end`; `BGDIALOG.2DA`, `BGBANTER.2DA`, `BG3300.BCS` and the patched dialogues must be as before.
 
 ## World comments

@@ -15,7 +15,7 @@ What is done, what comes next and what comes later. Every task that changes the 
 - [x] Six banters with Elara, six with Isolde, two with both, and one queue banter for each of the two (only if their mods are installed before Evelyn).
 - [x] Fourteen interjections in twelve BG1 dialogues.
 - [x] She leaves silently at the start of Siege of Dragonspear, and no copy of her is left in a BG1 area.
-- [x] Component 1: two jokes and three scenes (18+), with text that is not distributed.
+- [x] Component 1: two jokes and four scenes (18+), with text that is not distributed.
 - [x] `README.md`, `CROSSMOD.md`, `DEVELOPMENT.md`, the packaging script, and the install and check scripts.
 
 ### v0.2.0
