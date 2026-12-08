@@ -25,6 +25,7 @@ AUTO_TRA ~EM_Evelyn/tra/%s~
 // Add every new .tra file here as it is written (WeiDU stops on a missing one).
 LANGUAGE ~English~ ~english~
   ~EM_Evelyn/tra/english/setup.tra~
+  ~EM_Evelyn/tra/english/bg1_evelyn.tra~
 
 BEGIN @1
 DESIGNATED 0
@@ -37,3 +38,5 @@ INCLUDE ~EM_Evelyn/lib/platform.tpa~   // also includes lib/config.tpa
 ACTION_FOR_EACH em_size IN L M S BEGIN
   COPY ~EM_Evelyn/portraits/EM#EVEL%em_size%.bmp~ ~override/EM#EVEL%em_size%.BMP~
 END
+
+INCLUDE ~EM_Evelyn/lib/evelyn.tpa~

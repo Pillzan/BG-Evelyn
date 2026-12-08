@@ -1,0 +1,20 @@
+// Strings for Evelyn Marlowe: her name, biography and her bow (100-299).
+// Later tasks add the first meeting, Pell and her post dialogue here.
+
+// --- Creature (EM#EVELYN.CRE) ---
+@100 = ~Evelyn~
+@101 = ~I grew up in a house at the edge of the woods near Trademeet. My father hunts, my mother knows every herb in the valley and what it is good for, and I have two older brothers who have never once let me forget that I am the youngest. My father taught me to track and to shoot a longbow. My mother taught me to patch up whatever I managed to hit with it. I left home at nineteen, with my father's old bow, far too many provisions from my mother and a bet from my brothers that I would be back by autumn. I came north to the Sword Coast because I wanted to see what the rest of the world looks like. So far it is louder than I expected, and I like it.~
+
+// --- Marlowe's Hunting Bow (EM#BOW.ITM) ---
+@110 = ~Marlowe's Hunting Bow~
+@111 = ~Marlowe's Hunting Bow
+
+Type: Bow
+Speed Factor: 7
+Proficiency Type: Longbow
+Weight: 3 lb.
+
+A plain yew longbow, worn pale where one hand has held it through thirty years of hunting. The grip is wrapped in deerskin that has been rewrapped more than once, and near the nock someone has cut an M and a small sprig of leaves into the wood. Evelyn's father carried it on every hunt of his life and gave it to her the night before she left. It is not magical, only well made and well kept, and it shoots straight.
+
+Only Evelyn can draw it.~
+@112 = ~This bow belongs to Evelyn Marlowe. It will not bend for anyone else.~

@@ -53,6 +53,92 @@ for suffix, (w, h) in {"L": (210, 330), "M": (169, 266), "S": (54, 84)}.items():
 sys.exit(bad)
 PY
 
+# --- Evelyn: creature, bow, NPC table rows (Task 2) ----------------------------
+CRE_PY="$REPO_DIR/tools/tests/cre.py"
+python3 -I "$CRE_PY" "$OV/EM#EVELY.CRE" level=1 class=12 kit=0x40070000 alignment=0x21 \
+  race=1 gender=2 animation=0x6110 stats=15/18/16/12/14/13 script_name='EM#EVELY' \
+  dialog='EM#EVELY' override_script='EM#EVELY' default_script= \
+  small_portrait='EM#EVELS' large_portrait='EM#EVELL' ea=128 hp_max=12 thac0=20 saves=14/16/15/17/17 \
+  || FAILED=1
+python3 -I - "$OV" "$GAME_DIR" <<'PY' || FAILED=1
+import os, struct, sys
+ov, game = sys.argv[1:3]
+bad = 0
+def err(m):
+    global bad
+    print("check: " + m); bad = 1
+def cstr(d, off, n): return d[off:off+n].split(b"\0", 1)[0].decode("latin-1")
+cre = open(os.path.join(ov, "EM#EVELY.CRE"), "rb").read()
+
+# Soundset: every slot of the em_voice (BGFEML3) column of CHARSND.2DA.
+lines = open(os.path.join(ov, "CHARSND.2DA"), encoding="latin-1").read().splitlines()
+col = [h.upper() for h in lines[2].split()].index("BGFEML3") + 1
+n = 0
+for l in lines[3:]:
+    r = l.split()
+    if len(r) <= col or not r[0].isdigit() or int(r[0]) >= 100 or int(r[0]) == 74: continue
+    n += 1
+    got = struct.unpack_from("<i", cre, 0xa4 + int(r[0]) * 4)[0]
+    if got != int(r[col]): err(f"EM#EVELY.CRE sound slot {r[0]} is {got}, want BGFEML3 {r[col]}")
+if n == 0: err("no CHARSND.2DA slot compared for BGFEML3")
+
+# Items: EM#BOW in a weapon slot (9-12), a quiver of arrows, a sword, armour, potions.
+ioff, icnt = struct.unpack_from("<II", cre, 0x2bc)
+items = [(cstr(cre, ioff + i * 0x14, 8).upper(), struct.unpack_from("<H", cre, ioff + i * 0x14 + 8)[0]) for i in range(icnt)]
+soff = struct.unpack_from("<I", cre, 0x2b8)[0]
+slots = struct.unpack_from("<40H", cre, soff)
+def slot_of(res):
+    return [s for s, ix in enumerate(slots) if ix != 0xFFFF and ix < icnt and items[ix][0] == res]
+if not any(9 <= s <= 12 for s in slot_of("EM#BOW")): err(f"EM#BOW is not in a weapon slot (slots {slot_of('EM#BOW')})")
+for res, label in (("AROW01", "arrows"), ("SW1H07", "short sword"), ("LEAT01", "leather armour"), ("POTN08", "healing potions")):
+    if not slot_of(res): err(f"EM#EVELY.CRE carries no {label} ({res})")
+if slot_of("AROW01") and not any(13 <= s <= 15 for s in slot_of("AROW01")): err("arrows are not in a quiver slot")
+if slot_of("LEAT01") and 1 not in slot_of("LEAT01"): err("leather armour is not worn")
+
+# EM#BOW: opcode 319, power 1, parameter 2 = 11, resource EM#EVELY, among the equipping effects.
+itm = open(os.path.join(ov, "EM#BOW.ITM"), "rb").read()
+foff = struct.unpack_from("<I", itm, 0x6a)[0]
+first, count = struct.unpack_from("<HH", itm, 0x6e)
+found = False
+for i in range(first, first + count):
+    o = foff + i * 0x30
+    op, tgt, power = struct.unpack_from("<HBB", itm, o)
+    p1, p2 = struct.unpack_from("<ii", itm, o + 4)
+    if op == 319 and power == 1 and p2 == 11 and cstr(itm, o + 0x14, 8).upper() == "EM#EVELY": found = True
+if not found: err("EM#BOW.ITM has no equipping opcode 319 (power 1, parameter 2 = 11) naming EM#EVELY")
+if struct.unpack_from("<H", itm, 0x1c)[0] != 0xf: err("EM#BOW.ITM is not a bow")
+
+# NPC tables: BGDIALOG and BGBANTER have the row, the six others do not.
+def rows(t):
+    p = os.path.join(ov, t + ".2DA")
+    if not os.path.exists(p): return None
+    return [l.split() for l in open(p, encoding="latin-1").read().splitlines()[3:] if l.split()]
+want = {"BGDIALOG": ["EM#EVELP", "EM#EVELJ", "EM#EVELD"], "BGBANTER": ["EM#EVELB"]}
+for t, cols in want.items():
+    r = rows(t)
+    mine = [x for x in (r or []) if x[0].upper() == "EM#EVELY"]
+    if len(mine) != 1: err(f"{t}.2DA has {len(mine)} EM#EVELY rows (want 1)"); continue
+    got = [c.upper() for c in mine[0][1:]]
+    if got[:len(cols)] != cols or any(c != "***" for c in got[len(cols):]): err(f"{t}.2DA row is '{' '.join(mine[0])}', want 'EM#EVELY {' '.join(cols)}'")
+# EET_end, installed after the mod, fills in the missing rows of every NPC itself;
+# the mod's own installation adds none, which only shows without EET_end
+# (EM_TEST_SKIP_EET_END=1 tools/tests/check-install.sh ...).
+eet_end = "~EET_END/EET_END.TP2~" in open(os.path.join(game, "WeiDU.log"), encoding="latin-1").read().upper()
+for t in (() if eet_end else ("BDDIALOG", "PDIALOG", "25DIALOG", "BDBANTER", "INTERDIA", "25BANTER")):
+    r = rows(t)
+    if r and any(x[0].upper() == "EM#EVELY" for x in r): err(f"{t}.2DA has an EM#EVELY row (BG1 only)")
+sys.exit(bad)
+PY
+
+# Proficiencies (opcode 233): Long Bow 2 pips (id 104), Short Sword 1 (id 91), nothing else,
+# none above the Archer kit's limit in WEAPPROF.2DA (the Archer kit is FERALAN there).
+(cd "$TMP" && "$WEIDU" --game . --out out --biff-get WEAPPROF.2DA >/dev/null 2>&1)
+PROFS=$(python3 -I "$REPO_DIR/tools/tests/cre_fx.py" fx "$OV/EM#EVELY.CRE" | awk '$1==233{print $2":"$3}' | sort | tr '\n' ' ')
+[ "$PROFS" = "1:91 2:104 " ] || fail "EM#EVELY.CRE proficiencies are '$PROFS', want '1:91 2:104 '"
+python3 -I "$REPO_DIR/tools/tests/cre_fx.py" profs "$OV/EM#EVELY.CRE" "$TMP/out/WEAPPROF.2DA" FERALAN || FAILED=1
+# Level 1 Archer: CLABRN02.2DA has no level 1 entry, so no innate abilities.
+python3 -I "$REPO_DIR/tools/tests/cre_fx.py" spells "$OV/EM#EVELY.CRE" | grep -q . && fail "EM#EVELY.CRE has spells or innates (the Archer has none at level 1)"
+
 # --- Later tasks append checks here ---------------------------------------------
 
 if [ "$FAILED" = 0 ]; then echo "eet-checks: all checks passed"; exit 0; fi

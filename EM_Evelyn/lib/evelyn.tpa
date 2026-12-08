@@ -1,0 +1,173 @@
+// Evelyn Marlowe - EET component 0: creature, her bow and the NPC table rows.
+// Needs lib/platform.tpa (which includes lib/config.tpa) to be included first.
+//
+//   EM#EVELY.CRE  creature (script name, dialogue and override script EM#EVELY;
+//                  the dialogue and script files are written by later tasks)
+//   EM#BOW.ITM     Marlowe's Hunting Bow
+//   EM#EVELD.BCS   dream script (empty)
+//   BGDIALOG.2DA / BGBANTER.2DA  her rows (BG1 only; SoD, SoA and ToB get none)
+
+// -----------------------------------------------------------------------------
+// Dream script: empty on purpose (BGDIALOG.2DA's DREAM_SCRIPT_FILE column).
+// -----------------------------------------------------------------------------
+COMPILE ~EM_Evelyn/bg1/baf/EM#EVELD.baf~
+
+// -----------------------------------------------------------------------------
+// Voice: look up the column of %em_voice% in CHARSND.2DA, which maps each
+// player voice to its vanilla strrefs by soundset slot (row label = slot).
+// Row 0 of the array is the column header row. EET's CHARSND.2DA has 46 voice
+// columns (BGFEML1 to BGFEML8 among them).
+// -----------------------------------------------------------------------------
+COPY_EXISTING ~CHARSND.2DA~ ~override~
+  READ_2DA_ENTRIES_NOW em_charsnd 46
+  SET em_voice_col = 0 - 1
+  FOR (c = 0; c < 46; ++c) BEGIN
+    READ_2DA_ENTRY_FORMER em_charsnd 0 c em_hdr
+    PATCH_IF (~%em_hdr%~ STRING_EQUAL_CASE ~%em_voice%~) BEGIN
+      SET em_voice_col = c
+    END
+  END
+  PATCH_IF (em_voice_col < 0) BEGIN
+    PATCH_FAIL ~Voice %em_voice% not found in CHARSND.2DA (see lib/config.tpa).~
+  END
+  BUT_ONLY
+
+// -----------------------------------------------------------------------------
+// Marlowe's Hunting Bow: her father's old bow, made from the plain Longbow
+// (BOW03: no magic, speed factor 7, proficiency Longbow). Only the name,
+// description and the restriction are new: opcode 319 on the item itself,
+// power 1, parameter 2 = 11 (script name held in the resource), so only the
+// creature with script name EM#EVELY can use it. The "special" strref is the
+// message shown to anyone else.
+// -----------------------------------------------------------------------------
+COPY_EXISTING ~BOW03.ITM~ ~override/EM#BOW.ITM~
+  SAY NAME1 @110                    // unidentified name
+  SAY NAME2 @110                    // identified name
+  SAY UNIDENTIFIED_DESC @111
+  SAY DESC @111
+  SET em_msg = RESOLVE_STR_REF(@112)
+  WRITE_SHORT 0x42 0                // lore to identify: none needed
+  LPF ADD_ITEM_EQEFFECT INT_VAR
+    opcode = 319
+    target = 1
+    timing = 2
+    parameter1 = 0
+    parameter2 = 11           // actor's script name, held in resource
+    power = 1
+    special = em_msg
+  STR_VAR resource = ~EM#EVELY~
+  END
+
+// -----------------------------------------------------------------------------
+// Creature. Built from an empty CRE so nothing is inherited from another NPC.
+// Human female Ranger, Archer kit, level 1, Neutral Good.
+//   Kit     KITLIST.2DA row 7: the Archer is listed under the internal name
+//           FERALAN (kit id 0x4007; EET's CLASTEXT.2DA calls it ARCHER). Stored
+//           high word first at 0x244, like every vanilla CRE.
+//   THAC0   THAC0.2DA, Ranger = Fighter row, level 1: 20.
+//   Saves   SAVEWAR.2DA (the warrior table, level 1): 14/16/15/17/17. The
+//           Archer has no save bonus.
+//   HP      Ranger d10: 10 at level 1 + 2 (Constitution 16, HPCONBON.2DA) = 12.
+//   Innates The Archer's table is CLABRN02.2DA (KITLIST.2DA ABILITIES): its first
+//           entries are AP_SPCL122 at level 3 and GA_SPCL121 at level 4, so a
+//           level 1 Archer has no innate abilities and none are added here.
+//           (CLABRN01.2DA, the plain Ranger's Charm Animal, does not apply to
+//           the kit: the kit's file replaces the class file.)
+//   Profs   Longbow 2 pips (id 104) and Short Sword 1 pip (id 91): the Archer
+//           may put 2 in a weapon at level 1 (WEAPPROF.2DA, column FERALAN).
+//   Look    chestnut hair, green cloak over brown leather (MPALETTE.BMP rows).
+// -----------------------------------------------------------------------------
+CREATE CRE ~EM#EVELY~
+  SAY NAME1 @100
+  SAY NAME2 @100
+  // Soundset: clear every sound strref, then fill in the vanilla player
+  // voice chosen in lib/config.tpa (read from CHARSND.2DA above).
+  FOR (i = 0xa4; i < 0x234; i += 4) BEGIN
+    WRITE_LONG i (0 - 1)
+  END
+  FOR (r = 1; r < em_charsnd; ++r) BEGIN
+    READ_2DA_ENTRY_FORMER em_charsnd r 0 em_snd_slot
+    READ_2DA_ENTRY_FORMER em_charsnd r (em_voice_col + 1) em_snd_ref
+    PATCH_IF (IS_AN_INT em_snd_slot AND em_snd_slot >= 0 AND em_snd_slot < 100) BEGIN
+      WRITE_LONG (0xa4 + em_snd_slot * 4) em_snd_ref
+    END
+  END
+  SAY BIO @101
+
+  WRITE_LONG  0x10 0x1          // flags: show long name
+  WRITE_LONG  0x14 0            // XP value when killed
+  WRITE_LONG  0x18 0            // current XP
+  WRITE_LONG  0x1c 0            // gold
+  WRITE_SHORT 0x24 12           // current HP
+  WRITE_SHORT 0x26 12           // maximum HP
+  WRITE_LONG  0x28 0x6110       // animation: FIGHTER_FEMALE_HUMAN (carries a bow)
+  WRITE_BYTE  0x2c 27           // colour: metal (steel)
+  WRITE_BYTE  0x2d 37           // colour: minor (olive green cloak trim)
+  WRITE_BYTE  0x2e 37           // colour: major (olive green cloak)
+  WRITE_BYTE  0x2f 1            // colour: skin (sun-kissed)
+  WRITE_BYTE  0x30 92           // colour: leather
+  WRITE_BYTE  0x31 92           // colour: armor (brown leather)
+  WRITE_BYTE  0x32 40           // colour: hair (chestnut)
+  WRITE_ASCII 0x34 ~EM#EVELS~ #8   // small portrait
+  WRITE_ASCII 0x3c ~EM#EVELL~ #8   // large portrait
+  WRITE_SHORT 0x46 10           // natural AC
+  WRITE_SHORT 0x48 10           // effective AC
+  WRITE_BYTE  0x52 20           // THAC0
+  WRITE_BYTE  0x53 1            // attacks per round
+  WRITE_BYTE  0x54 14           // save vs. death
+  WRITE_BYTE  0x55 16           // save vs. wands
+  WRITE_BYTE  0x56 15           // save vs. polymorph
+  WRITE_BYTE  0x57 17           // save vs. breath
+  WRITE_BYTE  0x58 17           // save vs. spells
+  WRITE_BYTE  0x234 1           // level (first class)
+  WRITE_BYTE  0x235 0
+  WRITE_BYTE  0x236 0
+  WRITE_BYTE  0x237 2           // SEX stat: female
+  WRITE_BYTE  0x238 15          // STR
+  WRITE_BYTE  0x239 0           // STR bonus %
+  WRITE_BYTE  0x23a 12          // INT
+  WRITE_BYTE  0x23b 14          // WIS
+  WRITE_BYTE  0x23c 18          // DEX
+  WRITE_BYTE  0x23d 16          // CON
+  WRITE_BYTE  0x23e 13          // CHA
+  WRITE_BYTE  0x23f 10          // morale
+  WRITE_BYTE  0x240 2           // morale break
+  WRITE_BYTE  0x241 255         // racial enemy: none
+  WRITE_SHORT 0x242 60          // morale recovery time
+  WRITE_LONG  0x244 0x40070000  // kit: ARCHER (KIT.IDS FERALAN 0x4007, high word first)
+  WRITE_ASCII 0x248 ~EM#EVELY~ #8 // override script (written by a later task)
+  // Default script: none. DPLAYER2 must not be set here: its first block runs
+  // on any creature out of the party and starts the leave-party dialogue. The
+  // engine gives her the party script itself when she joins.
+  WRITE_ASCII 0x268 ~~ #8          // default script: none
+  WRITE_BYTE  0x270 128         // EA: NEUTRAL
+  WRITE_BYTE  0x271 1           // GENERAL: HUMANOID
+  WRITE_BYTE  0x272 1           // RACE: HUMAN
+  WRITE_BYTE  0x273 12          // CLASS: RANGER
+  WRITE_BYTE  0x275 2           // GENDER: FEMALE
+  WRITE_BYTE  0x27b 0x21        // ALIGNMENT: NEUTRAL_GOOD (ALIGNMEN.IDS)
+  WRITE_ASCII 0x280 ~EM#EVELY~ #32 // script name / death variable
+  WRITE_ASCII 0x2cc ~EM#EVELY~ #8  // dialogue (written by a later task)
+
+  // Weapon proficiencies (opcode 233; parameter 1 = pips, parameter 2 = STATS.IDS id)
+  LPF ADD_CRE_EFFECT INT_VAR opcode = 233 target = 1 timing = 9 parameter1 = 2 parameter2 = 104 END // Longbow
+  LPF ADD_CRE_EFFECT INT_VAR opcode = 233 target = 1 timing = 9 parameter1 = 1 parameter2 = 91  END // Short Sword
+
+  // Starting equipment: her father's bow, a quiver of 40 arrows (AROW01), a
+  // short sword (SW1H07), leather armour (LEAT01) and 2 Potions of Healing
+  // (POTN08). None of these names carry an A or _ suffix on EET.
+  ADD_CRE_ITEM ~EM#BOW~  #0  #0 #0 ~IDENTIFIED~ ~WEAPON1~ EQUIP
+  ADD_CRE_ITEM ~SW1H07~  #0  #0 #0 ~IDENTIFIED~ ~WEAPON2~
+  ADD_CRE_ITEM ~AROW01~  #40 #0 #0 ~IDENTIFIED~ ~QUIVER1~
+  ADD_CRE_ITEM ~LEAT01~  #0  #0 #0 ~IDENTIFIED~ ~ARMOR~
+  ADD_CRE_ITEM ~POTN08~  #2  #0 #0 ~IDENTIFIED~ ~QITEM1~
+
+// -----------------------------------------------------------------------------
+// NPC registration, keyed by script name: BG1 only. BGDIALOG.2DA holds the post,
+// join and dream files; BGBANTER.2DA the banter file. The engine reads missing
+// trailing columns as empty. The dialogues are written by later tasks.
+// -----------------------------------------------------------------------------
+APPEND ~%em_bg1_pdialog%.2DA~ ~EM#EVELY          EM#EVELP          EM#EVELJ          EM#EVELD~
+  UNLESS ~^EM#EVELY[ %TAB%]~
+APPEND ~%em_bg1_interdia%.2DA~ ~EM#EVELY  EM#EVELB~
+  UNLESS ~^EM#EVELY[ %TAB%]~
