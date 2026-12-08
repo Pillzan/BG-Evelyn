@@ -56,7 +56,7 @@ SAFE = ['InParty(Myself)', 'GlobalLT("CHAPTER","GLOBAL",8)', 'Global("SOD_fromim
         'OR(2)!Global("ED#ElaraTalk9","GLOBAL",1)!IsValidForPartyDialogue("ED#ELARA")',
         'OR(2)!Global("IS#Talk9","GLOBAL",1)!IsValidForPartyDialogue("IS#ISOL")', '!Global("EM#Talk9","GLOBAL",1)']
 RAISE = SAFE + ['RealGlobalTimerExpired("EM#TalkTimer","GLOBAL")']
-EVEN = ['Global("EM#Talk","GLOBAL",%d)' % v for v in range(0, 17, 2)]
+EVEN = ['Global("EM#Talk","GLOBAL",%d)' % v for v in range(0, 29, 2)]
 
 
 def block_with(*needles):
@@ -92,12 +92,12 @@ def inn_group(text, what):
 j1 = one(block_with('SetGlobal("EM#Mature","GLOBAL",1)'), "joke 1 raise block")
 if j1:
     has(j1, RAISE + EVEN[:0] + ['Global("EM#Mature","GLOBAL",0)', 'GlobalGT("EM#Flirt","GLOBAL",1)',
-                                '!Global("EM#FlirtEnd","GLOBAL",2)', 'GlobalGT("EM#Talk","GLOBAL",5)', 'OR(9)'], "joke 1 raise block")
+                                '!Global("EM#FlirtEnd","GLOBAL",2)', 'GlobalGT("EM#Talk","GLOBAL",9)', 'OR(15)'], "joke 1 raise block")
     for e in EVEN:
         has(j1, [e], "joke 1 raise block (even EM#Talk, no talk ready)")
 j2 = one(block_with('SetGlobal("EM#Mature","GLOBAL",3)'), "joke 2 raise block")
 if j2:
-    has(j2, RAISE + ['Global("EM#Mature","GLOBAL",2)', 'GlobalGT("CHAPTER","GLOBAL",3)', 'OR(9)'], "joke 2 raise block")
+    has(j2, RAISE + ['Global("EM#Mature","GLOBAL",2)', 'GlobalGT("CHAPTER","GLOBAL",3)', 'OR(15)'], "joke 2 raise block")
     for e in EVEN:
         has(j2, [e], "joke 2 raise block (even EM#Talk, no talk ready)")
 js = one(block_with('StartDialog', 'Global("EM#Mature","GLOBAL",1)', 'Global("EM#Mature","GLOBAL",3)'), "joke start block")
@@ -138,7 +138,7 @@ for n, spec in SCENES.items():
     want = [MALE] + spec["extra"]
     raise_b = one(block_with(f'SetGlobal("{g}","GLOBAL",1)'), f"scene {n} raise block")
     if raise_b:
-        has(raise_b, RAISE + want + ['OR(9)'] + EVEN + [f'Global("{g}","GLOBAL",0)'], f"scene {n} raise block")
+        has(raise_b, RAISE + want + ['OR(15)'] + EVEN + [f'Global("{g}","GLOBAL",0)'], f"scene {n} raise block")
         for other in (1, 2, 3):
             if other != n:
                 has(raise_b, [f'!Global("EM#Scene{other}","GLOBAL",1)'], f"scene {n} raise block")

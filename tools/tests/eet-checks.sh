@@ -275,15 +275,15 @@ for pair in 'OR(2)!Global("ED#ElaraTalk9","GLOBAL",1)!IsValidForPartyDialogue("E
     END { printf "%d %d\n", n, bad }' "$EBAF")
   [ "${r% *}" -gt 0 ] && [ "${r#* }" = 0 ] || fail "EM#EVELY.baf start blocks ($r blocks, bad): missing $pair"
 done
-# The start block names every ready value (1, 3, ... 15).
-for v in 1 3 5 7 9 11 13 15; do
+# The start block names every ready value (1, 3, ... 27).
+for v in 1 3 5 7 9 11 13 15 17 19 21 23 25 27; do
   gate_blocks "$EBAF" '!Global("EM#Talk9"' "EM#EVELY.baf start block for EM#Talk $v" "Global(\"EM#Talk\",\"GLOBAL\",$v)"
 done
-# The raise blocks of talks 4-6 need chapter 3+, 7-8 chapter 5+.
-for w in 6 8 10; do
+# The raise blocks of talks 6-10 need chapter 3+, 11-14 chapter 5+.
+for w in 10 12 14 16 18; do
   gate_blocks "$EBAF" "Global(\"EM#Talk\",\"GLOBAL\",$w)" "EM#EVELY.baf raise of talk after EM#Talk $w" 'GlobalGT("CHAPTER","GLOBAL",2)'
 done
-for w in 12 14; do
+for w in 20 22 24 26; do
   gate_blocks "$EBAF" "Global(\"EM#Talk\",\"GLOBAL\",$w)" "EM#EVELY.baf raise of talk after EM#Talk $w" 'GlobalGT("CHAPTER","GLOBAL",4)'
 done
 # First pass in the party starts the first timer and marks her as having joined.
@@ -315,7 +315,7 @@ done
   index($0, "DestroySelf()") { d = 1 }
   /^END/ { if (n && t && g && d) found = 1 }
   END { exit !found }' "$EBAF" || fail "EM#EVELY.BCS does not destroy a dismissed Evelyn after chapter 7 (!InPartyAllowDead, EM#TalkTimerStarted 1)"
-# The eight talks: start states, gates, replies, flirt counter and friendship ending.
+# The fourteen talks: start states, gates, replies, flirt counter and friendship ending.
 python3 -I "$REPO_DIR/tools/tests/talks_check.py" "$T3" || FAILED=1
 # No hard-coded text in the talk dialogue.
 if grep -E 'SAY[[:space:]]+~|REPLY[[:space:]]+~' "$REPO_DIR/EM_Evelyn/bg1/dlg/talks.d" 2>/dev/null; then
@@ -323,11 +323,11 @@ if grep -E 'SAY[[:space:]]+~|REPLY[[:space:]]+~' "$REPO_DIR/EM_Evelyn/bg1/dlg/ta
 fi
 
 # --- Talk 9, Chapter 7 (Task 5) ------------------------------------------------
-# Timer: starts only in Chapter 7 once talk 8 is under way (EM#Talk >= 8); the
+# Timer: starts only in Chapter 7 once talk 6 is done (EM#Talk >= 12); the
 # raise block carries the safety conditions; the start block waits for Elara's
 # and Isolde's talk 9 (unset globals of an absent mod read 0 and do not block).
 for need in 'InParty(Myself)' 'GlobalLT("CHAPTER","GLOBAL",8)' 'Global("SOD_fromimport","GLOBAL",0)' \
-            'Global("CHAPTER","GLOBAL",7)' 'GlobalGT("EM#Talk","GLOBAL",7)' 'Global("EM#Talk9","GLOBAL",0)'; do
+            'Global("CHAPTER","GLOBAL",7)' 'GlobalGT("EM#Talk","GLOBAL",11)' 'Global("EM#Talk9","GLOBAL",0)'; do
   gate_blocks "$EBAF" 'RealSetGlobalTimer("EM#Talk9Timer"' "EM#EVELY.baf talk 9 timer start" "$need"
   gate_blocks "$EBAF" 'RealGlobalTimerExpired("EM#Talk9Timer"' "EM#EVELY.baf talk 9 raise" "$need"
 done

@@ -78,14 +78,14 @@ THEN
     StartDialogueNoSet(Player1)
 END
 
-// --- Raise: joke 1, after talk 3 (EM#Talk 6 or more), flirt started, not friendship ---
+// --- Raise: joke 1, after talk 5, the kiss joke (EM#Talk 10 or more), flirt started, not friendship ---
 IF
   %em_mat_safe%
   RealGlobalTimerExpired("EM#TalkTimer","GLOBAL")
   Global("EM#Mature","GLOBAL",0)
   GlobalGT("EM#Flirt","GLOBAL",1)
   !Global("EM#FlirtEnd","GLOBAL",2)
-  GlobalGT("EM#Talk","GLOBAL",5)
+  GlobalGT("EM#Talk","GLOBAL",9)
 THEN
   RESPONSE #100
     SetGlobal("EM#Mature","GLOBAL",1)

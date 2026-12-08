@@ -59,7 +59,7 @@ OR(2)
 !Global("IS#Talk9","GLOBAL",1)
 !IsValidForPartyDialogue("IS#ISOL")
 !Global("EM#Talk9","GLOBAL",1)
-OR(9)
+OR(15)
 Global("EM#Talk","GLOBAL",0)
 Global("EM#Talk","GLOBAL",2)
 Global("EM#Talk","GLOBAL",4)
@@ -68,7 +68,13 @@ Global("EM#Talk","GLOBAL",8)
 Global("EM#Talk","GLOBAL",10)
 Global("EM#Talk","GLOBAL",12)
 Global("EM#Talk","GLOBAL",14)
-Global("EM#Talk","GLOBAL",16)~
+Global("EM#Talk","GLOBAL",16)
+Global("EM#Talk","GLOBAL",18)
+Global("EM#Talk","GLOBAL",20)
+Global("EM#Talk","GLOBAL",22)
+Global("EM#Talk","GLOBAL",24)
+Global("EM#Talk","GLOBAL",26)
+Global("EM#Talk","GLOBAL",28)~
 
 COMPILE EVALUATE_BUFFER ~EM_Evelyn/bg1/dlg/mature.d~
 EXTEND_TOP ~EM#EVELY.BCS~ ~EM_Evelyn/bg1/baf/mature.baf~ EVALUATE_BUFFER

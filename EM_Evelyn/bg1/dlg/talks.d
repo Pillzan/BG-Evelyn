@@ -1,23 +1,31 @@
 // Evelyn's talks with the player, appended to EM#EVELJ (text: bg1_talks.tra).
 //
 // EM#Talk counts talks: even = waiting for the timer, odd = talk ready (talk n
-// is 2n-1). Her override script (bg1/baf/EM#EVELY.baf) makes it odd and starts
-// the dialogue; every opening reply below makes it even again and restarts
-// EM#TalkTimer. Compiled with EVALUATE_BUFFER (%em_talk_delay% from lib/config.tpa).
+// is 2n-1; 28 = all 14 done). Her override script (bg1/baf/EM#EVELY.baf) makes it
+// odd and starts the dialogue; every opening reply below makes it even again and
+// restarts EM#TalkTimer. Compiled with EVALUATE_BUFFER (%em_talk_delay% from
+// lib/config.tpa).
 //
 //   talk  EM#Talk  gate        topic
 //   1     1        any         why she left home; the nickname
 //   2     3        any         her father's bow, the wager (flirt, light)
-//   3     5        any         the campfire kiss joke (flirt)
-//   4     7        CHAPTER 3+  fooled again; Gorion (no jokes)
-//   5     9        CHAPTER 3+  letters home; Candlekeep (flirt)
-//   6     11       CHAPTER 3+  night watch, Mielikki (flirt)
-//   7     13       CHAPTER 5+  Baldur's Gate and the poor quarter
-//   8     15       CHAPTER 5+  her fear after a hard fight (no jokes)
+//   3     5        any         a song by the fire; the lullaby
+//   4     7        any         a letter to her brothers (humour)
+//   5     9        any         the campfire kiss joke (flirt)
+//   6     11       CHAPTER 3+  fooled again; Gorion (no jokes)
+//   7     13       CHAPTER 3+  letters home; Candlekeep (flirt)
+//   8     15       CHAPTER 3+  night watch, Mielikki (flirt)
+//   9     17       CHAPTER 3+  teaching the protagonist to track (flirt)
+//   10    19       CHAPTER 3+  the quarrel after she trusted the wrong man (no jokes)
+//   11    21       CHAPTER 5+  Baldur's Gate and the poor quarter
+//   12    23       CHAPTER 5+  her fear after a hard fight (no jokes)
+//   13    25       CHAPTER 5+  the protagonist's dreams
+//   14    27       CHAPTER 5+  a near miss in combat; she says it plainly (flirt, no jokes)
 //
-// Flirt talks (2, 3, 5, 6): a flirt reply adds 1 to EM#Flirt (0-4) and a friendship
-// reply sets EM#FlirtEnd 2. Both are offered only while EM#FlirtEnd is 0. They are
-// open to every protagonist. The other talks never touch either global.
+// Flirt talks (2, 5, 7, 8, 9, 14): a flirt reply adds 1 to EM#Flirt (0-6) and a
+// friendship reply sets EM#FlirtEnd 2. Both are offered only while EM#FlirtEnd is 0.
+// They are open to every protagonist. The other talks never touch either global.
+// (The labels talk_track* are talk 9; talk9* belong to the Chapter 7 talk in talk9.d.)
 //
 // Each start state carries the gates of the script blocks (CHAPTER below 8,
 // SOD_fromimport 0): a player who clicks her uses this file directly, so a talk
@@ -79,190 +87,368 @@ END
 
 // --- Talk 3 ---
 IF ~Global("EM#Talk","GLOBAL",5) GlobalLT("CHAPTER","GLOBAL",8) Global("SOD_fromimport","GLOBAL",0)~ THEN BEGIN talk3
-  SAY @340
-  IF ~~ THEN REPLY @341 DO ~IncrementGlobal("EM#Talk","GLOBAL",1) RealSetGlobalTimer("EM#TalkTimer","GLOBAL",%em_talk_delay%)~ GOTO talk3_ask
-  IF ~~ THEN REPLY @342 DO ~IncrementGlobal("EM#Talk","GLOBAL",1) RealSetGlobalTimer("EM#TalkTimer","GLOBAL",%em_talk_delay%)~ GOTO talk3_joke
+  SAY @480
+  IF ~~ THEN REPLY @481 DO ~IncrementGlobal("EM#Talk","GLOBAL",1) RealSetGlobalTimer("EM#TalkTimer","GLOBAL",%em_talk_delay%)~ GOTO talk3_drink
+  IF ~~ THEN REPLY @482 DO ~IncrementGlobal("EM#Talk","GLOBAL",1) RealSetGlobalTimer("EM#TalkTimer","GLOBAL",%em_talk_delay%)~ GOTO talk3_hunt
+  IF ~~ THEN REPLY @483 DO ~IncrementGlobal("EM#Talk","GLOBAL",1) RealSetGlobalTimer("EM#TalkTimer","GLOBAL",%em_talk_delay%)~ GOTO talk3_miller
 END
 
-IF ~~ THEN BEGIN talk3_joke
-  SAY @344
-  IF ~~ THEN GOTO talk3_ask
+IF ~~ THEN BEGIN talk3_drink
+  SAY @484
+  IF ~~ THEN GOTO talk3_lullaby
 END
 
-IF ~~ THEN BEGIN talk3_ask
-  SAY @343
-  IF ~Global("EM#FlirtEnd","GLOBAL",0)~ THEN REPLY @345 DO ~IncrementGlobal("EM#Flirt","GLOBAL",1)~ GOTO talk3_flirt
-  IF ~Global("EM#FlirtEnd","GLOBAL",0)~ THEN REPLY @346 DO ~IncrementGlobal("EM#Flirt","GLOBAL",1)~ GOTO talk3_tease
-  IF ~~ THEN REPLY @347 GOTO talk3_horse
-  IF ~Global("EM#FlirtEnd","GLOBAL",0)~ THEN REPLY @348 DO ~SetGlobal("EM#FlirtEnd","GLOBAL",2)~ GOTO talk3_friends
+IF ~~ THEN BEGIN talk3_hunt
+  SAY @485
+  IF ~~ THEN GOTO talk3_lullaby
 END
 
-IF ~~ THEN BEGIN talk3_flirt
-  SAY @349
+IF ~~ THEN BEGIN talk3_miller
+  SAY @486
+  IF ~~ THEN GOTO talk3_lullaby
+END
+
+IF ~~ THEN BEGIN talk3_lullaby
+  SAY @487
+  IF ~~ THEN REPLY @488 GOTO talk3_hum
+  IF ~~ THEN REPLY @489 GOTO talk3_finish
+  IF ~~ THEN REPLY @490 GOTO talk3_home
+END
+
+IF ~~ THEN BEGIN talk3_hum
+  SAY @491
   IF ~~ THEN EXIT
 END
 
-IF ~~ THEN BEGIN talk3_tease
-  SAY @350
+IF ~~ THEN BEGIN talk3_finish
+  SAY @492
   IF ~~ THEN EXIT
 END
 
-IF ~~ THEN BEGIN talk3_horse
-  SAY @351
-  IF ~~ THEN EXIT
-END
-
-IF ~~ THEN BEGIN talk3_friends
-  SAY @352
+IF ~~ THEN BEGIN talk3_home
+  SAY @493
   IF ~~ THEN EXIT
 END
 
 // --- Talk 4 ---
-IF ~Global("EM#Talk","GLOBAL",7) GlobalLT("CHAPTER","GLOBAL",8) Global("SOD_fromimport","GLOBAL",0) GlobalGT("CHAPTER","GLOBAL",2)~ THEN BEGIN talk4
-  SAY @360
-  IF ~~ THEN REPLY @361 DO ~IncrementGlobal("EM#Talk","GLOBAL",1) RealSetGlobalTimer("EM#TalkTimer","GLOBAL",%em_talk_delay%)~ GOTO talk4_trust
-  IF ~~ THEN REPLY @362 DO ~IncrementGlobal("EM#Talk","GLOBAL",1) RealSetGlobalTimer("EM#TalkTimer","GLOBAL",%em_talk_delay%)~ GOTO talk4_teach
-  IF ~~ THEN REPLY @363 DO ~IncrementGlobal("EM#Talk","GLOBAL",1) RealSetGlobalTimer("EM#TalkTimer","GLOBAL",%em_talk_delay%)~ GOTO talk4_save
+IF ~Global("EM#Talk","GLOBAL",7) GlobalLT("CHAPTER","GLOBAL",8) Global("SOD_fromimport","GLOBAL",0)~ THEN BEGIN talk4
+  SAY @500
+  IF ~~ THEN REPLY @501 DO ~IncrementGlobal("EM#Talk","GLOBAL",1) RealSetGlobalTimer("EM#TalkTimer","GLOBAL",%em_talk_delay%)~ GOTO talk4_legend
+  IF ~~ THEN REPLY @502 DO ~IncrementGlobal("EM#Talk","GLOBAL",1) RealSetGlobalTimer("EM#TalkTimer","GLOBAL",%em_talk_delay%)~ GOTO talk4_goose
+  IF ~~ THEN REPLY @503 DO ~IncrementGlobal("EM#Talk","GLOBAL",1) RealSetGlobalTimer("EM#TalkTimer","GLOBAL",%em_talk_delay%)~ GOTO talk4_busy
 END
 
-IF ~~ THEN BEGIN talk4_trust
-  SAY @364
-  IF ~~ THEN GOTO talk4_gorion
-END
-
-IF ~~ THEN BEGIN talk4_teach
-  SAY @365
-  IF ~~ THEN GOTO talk4_gorion
-END
-
-IF ~~ THEN BEGIN talk4_save
-  SAY @366
-  IF ~~ THEN GOTO talk4_gorion
-END
-
-IF ~~ THEN BEGIN talk4_gorion
-  SAY @367
-  IF ~~ THEN REPLY @368 GOTO talk4_miss
-  IF ~~ THEN REPLY @369 GOTO talk4_silent
-  IF ~~ THEN REPLY @370 GOTO talk4_why
-END
-
-IF ~~ THEN BEGIN talk4_miss
-  SAY @371
+IF ~~ THEN BEGIN talk4_legend
+  SAY @504 = @507
   IF ~~ THEN EXIT
 END
 
-IF ~~ THEN BEGIN talk4_silent
-  SAY @372
+IF ~~ THEN BEGIN talk4_goose
+  SAY @505 = @507
   IF ~~ THEN EXIT
 END
 
-IF ~~ THEN BEGIN talk4_why
-  SAY @373
+IF ~~ THEN BEGIN talk4_busy
+  SAY @506 = @507
   IF ~~ THEN EXIT
 END
 
 // --- Talk 5 ---
-IF ~Global("EM#Talk","GLOBAL",9) GlobalLT("CHAPTER","GLOBAL",8) Global("SOD_fromimport","GLOBAL",0) GlobalGT("CHAPTER","GLOBAL",2)~ THEN BEGIN talk5
-  SAY @380
-  IF ~~ THEN REPLY @381 DO ~IncrementGlobal("EM#Talk","GLOBAL",1) RealSetGlobalTimer("EM#TalkTimer","GLOBAL",%em_talk_delay%)~ GOTO talk5_sky
-  IF ~~ THEN REPLY @382 DO ~IncrementGlobal("EM#Talk","GLOBAL",1) RealSetGlobalTimer("EM#TalkTimer","GLOBAL",%em_talk_delay%)~ GOTO talk5_monks
-  IF ~Global("EM#FlirtEnd","GLOBAL",0)~ THEN REPLY @383 DO ~IncrementGlobal("EM#Talk","GLOBAL",1) RealSetGlobalTimer("EM#TalkTimer","GLOBAL",%em_talk_delay%) IncrementGlobal("EM#Flirt","GLOBAL",1)~ GOTO talk5_flirt
-  IF ~Global("EM#FlirtEnd","GLOBAL",0)~ THEN REPLY @384 DO ~IncrementGlobal("EM#Talk","GLOBAL",1) RealSetGlobalTimer("EM#TalkTimer","GLOBAL",%em_talk_delay%) SetGlobal("EM#FlirtEnd","GLOBAL",2)~ GOTO talk5_friends
+IF ~Global("EM#Talk","GLOBAL",9) GlobalLT("CHAPTER","GLOBAL",8) Global("SOD_fromimport","GLOBAL",0)~ THEN BEGIN talk5
+  SAY @340
+  IF ~~ THEN REPLY @341 DO ~IncrementGlobal("EM#Talk","GLOBAL",1) RealSetGlobalTimer("EM#TalkTimer","GLOBAL",%em_talk_delay%)~ GOTO talk5_ask
+  IF ~~ THEN REPLY @342 DO ~IncrementGlobal("EM#Talk","GLOBAL",1) RealSetGlobalTimer("EM#TalkTimer","GLOBAL",%em_talk_delay%)~ GOTO talk5_joke
 END
 
-IF ~~ THEN BEGIN talk5_sky
-  SAY @385
-  IF ~~ THEN EXIT
+IF ~~ THEN BEGIN talk5_joke
+  SAY @344
+  IF ~~ THEN GOTO talk5_ask
 END
 
-IF ~~ THEN BEGIN talk5_monks
-  SAY @386
-  IF ~~ THEN EXIT
+IF ~~ THEN BEGIN talk5_ask
+  SAY @343
+  IF ~Global("EM#FlirtEnd","GLOBAL",0)~ THEN REPLY @345 DO ~IncrementGlobal("EM#Flirt","GLOBAL",1)~ GOTO talk5_flirt
+  IF ~Global("EM#FlirtEnd","GLOBAL",0)~ THEN REPLY @346 DO ~IncrementGlobal("EM#Flirt","GLOBAL",1)~ GOTO talk5_tease
+  IF ~~ THEN REPLY @347 GOTO talk5_horse
+  IF ~Global("EM#FlirtEnd","GLOBAL",0)~ THEN REPLY @348 DO ~SetGlobal("EM#FlirtEnd","GLOBAL",2)~ GOTO talk5_friends
 END
 
 IF ~~ THEN BEGIN talk5_flirt
-  SAY @387
+  SAY @349
+  IF ~~ THEN EXIT
+END
+
+IF ~~ THEN BEGIN talk5_tease
+  SAY @350
+  IF ~~ THEN EXIT
+END
+
+IF ~~ THEN BEGIN talk5_horse
+  SAY @351
   IF ~~ THEN EXIT
 END
 
 IF ~~ THEN BEGIN talk5_friends
-  SAY @388
+  SAY @352
   IF ~~ THEN EXIT
 END
 
 // --- Talk 6 ---
 IF ~Global("EM#Talk","GLOBAL",11) GlobalLT("CHAPTER","GLOBAL",8) Global("SOD_fromimport","GLOBAL",0) GlobalGT("CHAPTER","GLOBAL",2)~ THEN BEGIN talk6
-  SAY @400
-  IF ~~ THEN REPLY @401 DO ~IncrementGlobal("EM#Talk","GLOBAL",1) RealSetGlobalTimer("EM#TalkTimer","GLOBAL",%em_talk_delay%)~ GOTO talk6_answer
-  IF ~~ THEN REPLY @402 DO ~IncrementGlobal("EM#Talk","GLOBAL",1) RealSetGlobalTimer("EM#TalkTimer","GLOBAL",%em_talk_delay%)~ GOTO talk6_lanterns
-  IF ~Global("EM#FlirtEnd","GLOBAL",0)~ THEN REPLY @403 DO ~IncrementGlobal("EM#Talk","GLOBAL",1) RealSetGlobalTimer("EM#TalkTimer","GLOBAL",%em_talk_delay%) IncrementGlobal("EM#Flirt","GLOBAL",1)~ GOTO talk6_flirt
-  IF ~Global("EM#FlirtEnd","GLOBAL",0)~ THEN REPLY @404 DO ~IncrementGlobal("EM#Talk","GLOBAL",1) RealSetGlobalTimer("EM#TalkTimer","GLOBAL",%em_talk_delay%) SetGlobal("EM#FlirtEnd","GLOBAL",2)~ GOTO talk6_friends
+  SAY @360
+  IF ~~ THEN REPLY @361 DO ~IncrementGlobal("EM#Talk","GLOBAL",1) RealSetGlobalTimer("EM#TalkTimer","GLOBAL",%em_talk_delay%)~ GOTO talk6_trust
+  IF ~~ THEN REPLY @362 DO ~IncrementGlobal("EM#Talk","GLOBAL",1) RealSetGlobalTimer("EM#TalkTimer","GLOBAL",%em_talk_delay%)~ GOTO talk6_teach
+  IF ~~ THEN REPLY @363 DO ~IncrementGlobal("EM#Talk","GLOBAL",1) RealSetGlobalTimer("EM#TalkTimer","GLOBAL",%em_talk_delay%)~ GOTO talk6_save
 END
 
-IF ~~ THEN BEGIN talk6_answer
-  SAY @405
+IF ~~ THEN BEGIN talk6_trust
+  SAY @364
+  IF ~~ THEN GOTO talk6_gorion
+END
+
+IF ~~ THEN BEGIN talk6_teach
+  SAY @365
+  IF ~~ THEN GOTO talk6_gorion
+END
+
+IF ~~ THEN BEGIN talk6_save
+  SAY @366
+  IF ~~ THEN GOTO talk6_gorion
+END
+
+IF ~~ THEN BEGIN talk6_gorion
+  SAY @367
+  IF ~~ THEN REPLY @368 GOTO talk6_miss
+  IF ~~ THEN REPLY @369 GOTO talk6_silent
+  IF ~~ THEN REPLY @370 GOTO talk6_why
+END
+
+IF ~~ THEN BEGIN talk6_miss
+  SAY @371
   IF ~~ THEN EXIT
 END
 
-IF ~~ THEN BEGIN talk6_lanterns
-  SAY @406
+IF ~~ THEN BEGIN talk6_silent
+  SAY @372
   IF ~~ THEN EXIT
 END
 
-IF ~~ THEN BEGIN talk6_flirt
-  SAY @407
-  IF ~~ THEN EXIT
-END
-
-IF ~~ THEN BEGIN talk6_friends
-  SAY @408
+IF ~~ THEN BEGIN talk6_why
+  SAY @373
   IF ~~ THEN EXIT
 END
 
 // --- Talk 7 ---
-IF ~Global("EM#Talk","GLOBAL",13) GlobalLT("CHAPTER","GLOBAL",8) Global("SOD_fromimport","GLOBAL",0) GlobalGT("CHAPTER","GLOBAL",4)~ THEN BEGIN talk7
-  SAY @420 = @421
-  IF ~~ THEN REPLY @422 DO ~IncrementGlobal("EM#Talk","GLOBAL",1) RealSetGlobalTimer("EM#TalkTimer","GLOBAL",%em_talk_delay%)~ GOTO talk7_cities
-  IF ~~ THEN REPLY @423 DO ~IncrementGlobal("EM#Talk","GLOBAL",1) RealSetGlobalTimer("EM#TalkTimer","GLOBAL",%em_talk_delay%)~ GOTO talk7_help
-  IF ~~ THEN REPLY @424 DO ~IncrementGlobal("EM#Talk","GLOBAL",1) RealSetGlobalTimer("EM#TalkTimer","GLOBAL",%em_talk_delay%)~ GOTO talk7_grow
+IF ~Global("EM#Talk","GLOBAL",13) GlobalLT("CHAPTER","GLOBAL",8) Global("SOD_fromimport","GLOBAL",0) GlobalGT("CHAPTER","GLOBAL",2)~ THEN BEGIN talk7
+  SAY @380
+  IF ~~ THEN REPLY @381 DO ~IncrementGlobal("EM#Talk","GLOBAL",1) RealSetGlobalTimer("EM#TalkTimer","GLOBAL",%em_talk_delay%)~ GOTO talk7_sky
+  IF ~~ THEN REPLY @382 DO ~IncrementGlobal("EM#Talk","GLOBAL",1) RealSetGlobalTimer("EM#TalkTimer","GLOBAL",%em_talk_delay%)~ GOTO talk7_monks
+  IF ~Global("EM#FlirtEnd","GLOBAL",0)~ THEN REPLY @383 DO ~IncrementGlobal("EM#Talk","GLOBAL",1) RealSetGlobalTimer("EM#TalkTimer","GLOBAL",%em_talk_delay%) IncrementGlobal("EM#Flirt","GLOBAL",1)~ GOTO talk7_flirt
+  IF ~Global("EM#FlirtEnd","GLOBAL",0)~ THEN REPLY @384 DO ~IncrementGlobal("EM#Talk","GLOBAL",1) RealSetGlobalTimer("EM#TalkTimer","GLOBAL",%em_talk_delay%) SetGlobal("EM#FlirtEnd","GLOBAL",2)~ GOTO talk7_friends
 END
 
-IF ~~ THEN BEGIN talk7_cities
-  SAY @425
+IF ~~ THEN BEGIN talk7_sky
+  SAY @385
   IF ~~ THEN EXIT
 END
 
-IF ~~ THEN BEGIN talk7_help
-  SAY @426
+IF ~~ THEN BEGIN talk7_monks
+  SAY @386
   IF ~~ THEN EXIT
 END
 
-IF ~~ THEN BEGIN talk7_grow
-  SAY @427
+IF ~~ THEN BEGIN talk7_flirt
+  SAY @387
+  IF ~~ THEN EXIT
+END
+
+IF ~~ THEN BEGIN talk7_friends
+  SAY @388
   IF ~~ THEN EXIT
 END
 
 // --- Talk 8 ---
-IF ~Global("EM#Talk","GLOBAL",15) GlobalLT("CHAPTER","GLOBAL",8) Global("SOD_fromimport","GLOBAL",0) GlobalGT("CHAPTER","GLOBAL",4)~ THEN BEGIN talk8
-  SAY @440 = @441
-  IF ~~ THEN REPLY @442 DO ~IncrementGlobal("EM#Talk","GLOBAL",1) RealSetGlobalTimer("EM#TalkTimer","GLOBAL",%em_talk_delay%)~ GOTO talk8_together
-  IF ~~ THEN REPLY @443 DO ~IncrementGlobal("EM#Talk","GLOBAL",1) RealSetGlobalTimer("EM#TalkTimer","GLOBAL",%em_talk_delay%)~ GOTO talk8_worth
-  IF ~~ THEN REPLY @444 DO ~IncrementGlobal("EM#Talk","GLOBAL",1) RealSetGlobalTimer("EM#TalkTimer","GLOBAL",%em_talk_delay%)~ GOTO talk8_listen
+IF ~Global("EM#Talk","GLOBAL",15) GlobalLT("CHAPTER","GLOBAL",8) Global("SOD_fromimport","GLOBAL",0) GlobalGT("CHAPTER","GLOBAL",2)~ THEN BEGIN talk8
+  SAY @400
+  IF ~~ THEN REPLY @401 DO ~IncrementGlobal("EM#Talk","GLOBAL",1) RealSetGlobalTimer("EM#TalkTimer","GLOBAL",%em_talk_delay%)~ GOTO talk8_answer
+  IF ~~ THEN REPLY @402 DO ~IncrementGlobal("EM#Talk","GLOBAL",1) RealSetGlobalTimer("EM#TalkTimer","GLOBAL",%em_talk_delay%)~ GOTO talk8_lanterns
+  IF ~Global("EM#FlirtEnd","GLOBAL",0)~ THEN REPLY @403 DO ~IncrementGlobal("EM#Talk","GLOBAL",1) RealSetGlobalTimer("EM#TalkTimer","GLOBAL",%em_talk_delay%) IncrementGlobal("EM#Flirt","GLOBAL",1)~ GOTO talk8_flirt
+  IF ~Global("EM#FlirtEnd","GLOBAL",0)~ THEN REPLY @404 DO ~IncrementGlobal("EM#Talk","GLOBAL",1) RealSetGlobalTimer("EM#TalkTimer","GLOBAL",%em_talk_delay%) SetGlobal("EM#FlirtEnd","GLOBAL",2)~ GOTO talk8_friends
 END
 
-IF ~~ THEN BEGIN talk8_together
+IF ~~ THEN BEGIN talk8_answer
+  SAY @405
+  IF ~~ THEN EXIT
+END
+
+IF ~~ THEN BEGIN talk8_lanterns
+  SAY @406
+  IF ~~ THEN EXIT
+END
+
+IF ~~ THEN BEGIN talk8_flirt
+  SAY @407
+  IF ~~ THEN EXIT
+END
+
+IF ~~ THEN BEGIN talk8_friends
+  SAY @408
+  IF ~~ THEN EXIT
+END
+
+// --- Talk 9 ---
+IF ~Global("EM#Talk","GLOBAL",17) GlobalLT("CHAPTER","GLOBAL",8) Global("SOD_fromimport","GLOBAL",0) GlobalGT("CHAPTER","GLOBAL",2)~ THEN BEGIN talk_track
+  SAY @520
+  IF ~~ THEN REPLY @521 DO ~IncrementGlobal("EM#Talk","GLOBAL",1) RealSetGlobalTimer("EM#TalkTimer","GLOBAL",%em_talk_delay%)~ GOTO talk_track_deer
+  IF ~~ THEN REPLY @522 DO ~IncrementGlobal("EM#Talk","GLOBAL",1) RealSetGlobalTimer("EM#TalkTimer","GLOBAL",%em_talk_delay%)~ GOTO talk_track_walk
+  IF ~Global("EM#FlirtEnd","GLOBAL",0)~ THEN REPLY @523 DO ~IncrementGlobal("EM#Talk","GLOBAL",1) RealSetGlobalTimer("EM#TalkTimer","GLOBAL",%em_talk_delay%) IncrementGlobal("EM#Flirt","GLOBAL",1)~ GOTO talk_track_flirt
+  IF ~Global("EM#FlirtEnd","GLOBAL",0)~ THEN REPLY @524 DO ~IncrementGlobal("EM#Talk","GLOBAL",1) RealSetGlobalTimer("EM#TalkTimer","GLOBAL",%em_talk_delay%) SetGlobal("EM#FlirtEnd","GLOBAL",2)~ GOTO talk_track_friends
+END
+
+IF ~~ THEN BEGIN talk_track_deer
+  SAY @526 = @529
+  IF ~~ THEN EXIT
+END
+
+IF ~~ THEN BEGIN talk_track_walk
+  SAY @527 = @529
+  IF ~~ THEN EXIT
+END
+
+IF ~~ THEN BEGIN talk_track_flirt
+  SAY @528 = @529 = @530
+  IF ~~ THEN EXIT
+END
+
+IF ~~ THEN BEGIN talk_track_friends
+  SAY @531 = @529
+  IF ~~ THEN EXIT
+END
+
+// --- Talk 10 ---
+IF ~Global("EM#Talk","GLOBAL",19) GlobalLT("CHAPTER","GLOBAL",8) Global("SOD_fromimport","GLOBAL",0) GlobalGT("CHAPTER","GLOBAL",2)~ THEN BEGIN talk10
+  SAY @540
+  IF ~~ THEN REPLY @541 DO ~IncrementGlobal("EM#Talk","GLOBAL",1) RealSetGlobalTimer("EM#TalkTimer","GLOBAL",%em_talk_delay%)~ GOTO talk10_hard
+  IF ~~ THEN REPLY @542 DO ~IncrementGlobal("EM#Talk","GLOBAL",1) RealSetGlobalTimer("EM#TalkTimer","GLOBAL",%em_talk_delay%)~ GOTO talk10_sorry
+  IF ~~ THEN REPLY @543 DO ~IncrementGlobal("EM#Talk","GLOBAL",1) RealSetGlobalTimer("EM#TalkTimer","GLOBAL",%em_talk_delay%)~ GOTO talk10_alive
+  IF ~~ THEN REPLY @544 DO ~IncrementGlobal("EM#Talk","GLOBAL",1) RealSetGlobalTimer("EM#TalkTimer","GLOBAL",%em_talk_delay%)~ GOTO talk10_space
+END
+
+IF ~~ THEN BEGIN talk10_hard
+  SAY @545 = @549
+  IF ~~ THEN EXIT
+END
+
+IF ~~ THEN BEGIN talk10_sorry
+  SAY @546 = @549
+  IF ~~ THEN EXIT
+END
+
+IF ~~ THEN BEGIN talk10_alive
+  SAY @547 = @549
+  IF ~~ THEN EXIT
+END
+
+IF ~~ THEN BEGIN talk10_space
+  SAY @548
+  IF ~~ THEN EXIT
+END
+
+// --- Talk 11 ---
+IF ~Global("EM#Talk","GLOBAL",21) GlobalLT("CHAPTER","GLOBAL",8) Global("SOD_fromimport","GLOBAL",0) GlobalGT("CHAPTER","GLOBAL",4)~ THEN BEGIN talk11
+  SAY @420 = @421
+  IF ~~ THEN REPLY @422 DO ~IncrementGlobal("EM#Talk","GLOBAL",1) RealSetGlobalTimer("EM#TalkTimer","GLOBAL",%em_talk_delay%)~ GOTO talk11_cities
+  IF ~~ THEN REPLY @423 DO ~IncrementGlobal("EM#Talk","GLOBAL",1) RealSetGlobalTimer("EM#TalkTimer","GLOBAL",%em_talk_delay%)~ GOTO talk11_help
+  IF ~~ THEN REPLY @424 DO ~IncrementGlobal("EM#Talk","GLOBAL",1) RealSetGlobalTimer("EM#TalkTimer","GLOBAL",%em_talk_delay%)~ GOTO talk11_grow
+END
+
+IF ~~ THEN BEGIN talk11_cities
+  SAY @425
+  IF ~~ THEN EXIT
+END
+
+IF ~~ THEN BEGIN talk11_help
+  SAY @426
+  IF ~~ THEN EXIT
+END
+
+IF ~~ THEN BEGIN talk11_grow
+  SAY @427
+  IF ~~ THEN EXIT
+END
+
+// --- Talk 12 ---
+IF ~Global("EM#Talk","GLOBAL",23) GlobalLT("CHAPTER","GLOBAL",8) Global("SOD_fromimport","GLOBAL",0) GlobalGT("CHAPTER","GLOBAL",4)~ THEN BEGIN talk12
+  SAY @440 = @441
+  IF ~~ THEN REPLY @442 DO ~IncrementGlobal("EM#Talk","GLOBAL",1) RealSetGlobalTimer("EM#TalkTimer","GLOBAL",%em_talk_delay%)~ GOTO talk12_together
+  IF ~~ THEN REPLY @443 DO ~IncrementGlobal("EM#Talk","GLOBAL",1) RealSetGlobalTimer("EM#TalkTimer","GLOBAL",%em_talk_delay%)~ GOTO talk12_worth
+  IF ~~ THEN REPLY @444 DO ~IncrementGlobal("EM#Talk","GLOBAL",1) RealSetGlobalTimer("EM#TalkTimer","GLOBAL",%em_talk_delay%)~ GOTO talk12_listen
+END
+
+IF ~~ THEN BEGIN talk12_together
   SAY @445
   IF ~~ THEN EXIT
 END
 
-IF ~~ THEN BEGIN talk8_worth
+IF ~~ THEN BEGIN talk12_worth
   SAY @446
   IF ~~ THEN EXIT
 END
 
-IF ~~ THEN BEGIN talk8_listen
+IF ~~ THEN BEGIN talk12_listen
   SAY @447
+  IF ~~ THEN EXIT
+END
+
+// --- Talk 13 ---
+IF ~Global("EM#Talk","GLOBAL",25) GlobalLT("CHAPTER","GLOBAL",8) Global("SOD_fromimport","GLOBAL",0) GlobalGT("CHAPTER","GLOBAL",4)~ THEN BEGIN talk13
+  SAY @560
+  IF ~~ THEN REPLY @562 DO ~IncrementGlobal("EM#Talk","GLOBAL",1) RealSetGlobalTimer("EM#TalkTimer","GLOBAL",%em_talk_delay%)~ GOTO talk13_dark
+  IF ~~ THEN REPLY @563 DO ~IncrementGlobal("EM#Talk","GLOBAL",1) RealSetGlobalTimer("EM#TalkTimer","GLOBAL",%em_talk_delay%)~ GOTO talk13_old
+  IF ~~ THEN REPLY @564 DO ~IncrementGlobal("EM#Talk","GLOBAL",1) RealSetGlobalTimer("EM#TalkTimer","GLOBAL",%em_talk_delay%)~ GOTO talk13_food
+END
+
+IF ~~ THEN BEGIN talk13_dark
+  SAY @565 = @568
+  IF ~~ THEN EXIT
+END
+
+IF ~~ THEN BEGIN talk13_old
+  SAY @566 = @568
+  IF ~~ THEN EXIT
+END
+
+IF ~~ THEN BEGIN talk13_food
+  SAY @567 = @568
+  IF ~~ THEN EXIT
+END
+
+// --- Talk 14 ---
+IF ~Global("EM#Talk","GLOBAL",27) GlobalLT("CHAPTER","GLOBAL",8) Global("SOD_fromimport","GLOBAL",0) GlobalGT("CHAPTER","GLOBAL",4)~ THEN BEGIN talk14
+  SAY @580 = @581
+  IF ~~ THEN REPLY @582 DO ~IncrementGlobal("EM#Talk","GLOBAL",1) RealSetGlobalTimer("EM#TalkTimer","GLOBAL",%em_talk_delay%)~ GOTO talk14_here
+  IF ~Global("EM#FlirtEnd","GLOBAL",0)~ THEN REPLY @583 DO ~IncrementGlobal("EM#Talk","GLOBAL",1) RealSetGlobalTimer("EM#TalkTimer","GLOBAL",%em_talk_delay%) IncrementGlobal("EM#Flirt","GLOBAL",1)~ GOTO talk14_flirt
+  IF ~~ THEN REPLY @584 DO ~IncrementGlobal("EM#Talk","GLOBAL",1) RealSetGlobalTimer("EM#TalkTimer","GLOBAL",%em_talk_delay%)~ GOTO talk14_careful
+  IF ~Global("EM#FlirtEnd","GLOBAL",0)~ THEN REPLY @585 DO ~IncrementGlobal("EM#Talk","GLOBAL",1) RealSetGlobalTimer("EM#TalkTimer","GLOBAL",%em_talk_delay%) SetGlobal("EM#FlirtEnd","GLOBAL",2)~ GOTO talk14_friends
+END
+
+IF ~~ THEN BEGIN talk14_here
+  SAY @586
+  IF ~~ THEN EXIT
+END
+
+IF ~~ THEN BEGIN talk14_flirt
+  SAY @587
+  IF ~~ THEN EXIT
+END
+
+IF ~~ THEN BEGIN talk14_careful
+  SAY @588
+  IF ~~ THEN EXIT
+END
+
+IF ~~ THEN BEGIN talk14_friends
+  SAY @589
   IF ~~ THEN EXIT
 END
 

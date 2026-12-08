@@ -4,11 +4,11 @@
 // In the party, standard party AI drives her and this script only schedules
 // her talks with the player (bg1/dlg/talks.d, appended to EM#EVELJ):
 //
-//   EM#Talk       even = waiting, odd = talk ready (2n-1 = talk n), 16 = all done
+//   EM#Talk       even = waiting, odd = talk ready (2n-1 = talk n), 28 = all 14 done
 //   EM#TalkTimer  real-time delay between talks (%em_talk_delay% s)
 //   EM#Talk9, EM#Talk9Timer  talk 9 (Chapter 7), see its blocks below
 //
-// Talks 1-3 can happen any time, talks 4-6 need CHAPTER 3+, talks 7-8 CHAPTER 5+.
+// Talks 1-5 can happen any time, talks 6-10 need CHAPTER 3+, talks 11-14 CHAPTER 5+.
 //
 // Every block that raises or starts a talk also needs CHAPTER below 8 and
 // SOD_fromimport 0: on EET the party can return to BG1 areas in SoD, SoA and
@@ -110,10 +110,12 @@ IF
   !StateCheck(Myself,STATE_SLEEPING)
   CombatCounter(0)
   !See([ENEMY])
-  OR(3)
+  OR(5)
     Global("EM#Talk","GLOBAL",0)
     Global("EM#Talk","GLOBAL",2)
     Global("EM#Talk","GLOBAL",4)
+    Global("EM#Talk","GLOBAL",6)
+    Global("EM#Talk","GLOBAL",8)
 THEN
   RESPONSE #100
     IncrementGlobal("EM#Talk","GLOBAL",1)
@@ -130,10 +132,12 @@ IF
   CombatCounter(0)
   !See([ENEMY])
   GlobalGT("CHAPTER","GLOBAL",2)
-  OR(3)
-    Global("EM#Talk","GLOBAL",6)
-    Global("EM#Talk","GLOBAL",8)
+  OR(5)
     Global("EM#Talk","GLOBAL",10)
+    Global("EM#Talk","GLOBAL",12)
+    Global("EM#Talk","GLOBAL",14)
+    Global("EM#Talk","GLOBAL",16)
+    Global("EM#Talk","GLOBAL",18)
 THEN
   RESPONSE #100
     IncrementGlobal("EM#Talk","GLOBAL",1)
@@ -150,9 +154,11 @@ IF
   CombatCounter(0)
   !See([ENEMY])
   GlobalGT("CHAPTER","GLOBAL",4)
-  OR(2)
-    Global("EM#Talk","GLOBAL",12)
-    Global("EM#Talk","GLOBAL",14)
+  OR(4)
+    Global("EM#Talk","GLOBAL",20)
+    Global("EM#Talk","GLOBAL",22)
+    Global("EM#Talk","GLOBAL",24)
+    Global("EM#Talk","GLOBAL",26)
 THEN
   RESPONSE #100
     IncrementGlobal("EM#Talk","GLOBAL",1)
@@ -161,8 +167,8 @@ END
 // Talk 9 (bg1/dlg/talk9.d): her answer to the Bhaal reveal, Chapter 7 only. It
 // has its own timer (EM#Talk9Timer, %em_talk9_delay% s), because the ordinary
 // delay is long and Chapter 7 is short. The timer starts on her first pass in
-// Chapter 7 once talk 4 is done (EM#Talk > 7: EM#Talk 8 means talk 4 is over;
-// talks 5 to 8 may still be pending). While EM#Talk9 is 1 the ordinary start
+// Chapter 7 once talk 6 is done (EM#Talk > 11: EM#Talk 12 means talk 6 is over;
+// talks 7 to 14 may still be pending). While EM#Talk9 is 1 the ordinary start
 // block below waits, and resumes afterwards.
 //   EM#Talk9  0 not ready, 1 ready, 2 done
 IF
@@ -170,7 +176,7 @@ IF
   GlobalLT("CHAPTER","GLOBAL",8)
   Global("SOD_fromimport","GLOBAL",0)
   Global("CHAPTER","GLOBAL",7)
-  GlobalGT("EM#Talk","GLOBAL",7)
+  GlobalGT("EM#Talk","GLOBAL",11)
   Global("EM#Talk9","GLOBAL",0)
   Global("EM#Talk9TimerStarted","GLOBAL",0)
 THEN
@@ -184,7 +190,7 @@ IF
   GlobalLT("CHAPTER","GLOBAL",8)
   Global("SOD_fromimport","GLOBAL",0)
   Global("CHAPTER","GLOBAL",7)
-  GlobalGT("EM#Talk","GLOBAL",7)
+  GlobalGT("EM#Talk","GLOBAL",11)
   Global("EM#Talk9","GLOBAL",0)
   Global("EM#Talk9TimerStarted","GLOBAL",1)
   RealGlobalTimerExpired("EM#Talk9Timer","GLOBAL")
@@ -237,7 +243,7 @@ IF
     !Global("IS#Talk9","GLOBAL",1)
     !IsValidForPartyDialogue("IS#ISOL")
   !Global("EM#Talk9","GLOBAL",1)
-  OR(8)
+  OR(14)
     Global("EM#Talk","GLOBAL",1)
     Global("EM#Talk","GLOBAL",3)
     Global("EM#Talk","GLOBAL",5)
@@ -246,6 +252,12 @@ IF
     Global("EM#Talk","GLOBAL",11)
     Global("EM#Talk","GLOBAL",13)
     Global("EM#Talk","GLOBAL",15)
+    Global("EM#Talk","GLOBAL",17)
+    Global("EM#Talk","GLOBAL",19)
+    Global("EM#Talk","GLOBAL",21)
+    Global("EM#Talk","GLOBAL",23)
+    Global("EM#Talk","GLOBAL",25)
+    Global("EM#Talk","GLOBAL",27)
   IsValidForPartyDialogue(Myself)
   IsValidForPartyDialogue(Player1)
   !StateCheck(Myself,STATE_SLEEPING)

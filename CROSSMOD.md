@@ -45,8 +45,8 @@ All in `GLOBAL`. Read them, never write them.
 | `EM#Met` | 1 once the meeting scene has been played |
 | `EM#Pell` | How the player took the scene: 0 none, 1 helped, 2 watched or stayed out |
 | `EM#KickedOut` | 1 while she is dismissed and waiting |
-| `EM#Talk` | Talk counter: even = waiting, odd = a talk is ready (talk n is 2n-1), 16 = all eight done |
-| `EM#Flirt` | Flirt replies chosen in her talks 2, 3, 5 and 6: 0 to 4 |
+| `EM#Talk` | Talk counter: even = waiting, odd = a talk is ready (talk n is 2n-1), 28 = all fourteen done |
+| `EM#Flirt` | Flirt replies chosen in her talks 2, 5, 7, 8, 9 and 14: 0 to 6 |
 | `EM#FlirtEnd` | The result of talk 9: 0 not reached, 1 romance confirmed (kiss), 2 friendship (including the queue ending) |
 | `EM#Talk9` | Talk 9 (Chapter 7): 0 not ready, 1 ready, 2 done |
 | `EM#BElara`, `EM#BIsolde` | Banters with Elara and Isolde played: 0 to 6 |

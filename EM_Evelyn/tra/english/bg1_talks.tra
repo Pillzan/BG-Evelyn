@@ -1,4 +1,4 @@
-// Evelyn's joined talks 1-8 (300-699): bg1/dlg/talks.d, appended to EM#EVELJ.
+// Evelyn's joined talks 1-14 (300-699): bg1/dlg/talks.d, appended to EM#EVELJ.
 // Plain words only: no asterisks, no markdown.
 
 // --- Talk 1: the same sun over the same trees (300-319) ---
@@ -24,7 +24,7 @@
 @330 = ~And since I won, I believe I'm owed a prize myself. I'll pick it later. Somewhere you least expect it.~
 @331 = ~(She nods, a little too quickly, and then smiles.) Friends. A friendly bet. Good. Friends are easier to beat.~
 
-// --- Talk 3: the campfire kiss, section 2 of docs/dialogues.md (340-359) (flirt) ---
+// --- Talk 5: the campfire kiss, section 2 of docs/dialogues.md (340-359) (flirt) ---
 @340 = ~(She sits down far too close, on purpose.) Can I ask you something important? It's very serious. Possibly the most serious question I've ever asked.~
 @341 = ~Go on.~
 @342 = ~Is this going to be a joke?~
@@ -39,7 +39,7 @@
 @351 = ~That's because the bards are clever. If they sang the truth, nobody would leave home. (She sniffs her own sleeve.) ...Oh. It is horse.~
 @352 = ~That's fair. And honestly, a friend who laughs at my jokes is harder to find than someone to kiss. (She nudges your shoulder.) But if you ever change your mind, I want it in writing. Two witnesses. Imoen can be one.~
 
-// --- Talk 4: fooled again, and Gorion (360-379) ---
+// --- Talk 6: fooled again, and Gorion (360-379) ---
 @360 = ~(She sits with her chin on her knees, unusually quiet.) I got fooled again. The beggar by the gate, the one with the bad leg. I gave him the silver I'd been saving. Then I saw him walk, quite nicely, into a tavern. (She sighs.) First Pell, now him. I'm starting to think there's a sign on my back. I'd still rather be fooled ten times than look at a hungry man and see a liar. I'd just like it to stop at ten.~
 @361 = ~It isn't stupid. Keep trusting people. We'll watch your back.~
 @362 = ~You need to learn to read people. I'll teach you.~
@@ -55,7 +55,7 @@
 @372 = ~(She nods, simply.) All right. I won't ask again. If you ever want to, I'm a good listener. I'm even better at quiet.~
 @373 = ~(Her face is very still.) Then we'll find out. Not for the story. For him. I'll be there.~
 
-// --- Talk 5: letters home and Candlekeep (380-399) (flirt) ---
+// --- Talk 7: letters home and Candlekeep (380-399) (flirt) ---
 @380 = ~(She is writing on a scrap of parchment, tongue between her teeth.) "Dear Mother and Father. I am very well. We fought a monster the size of a barn, and I felled it with a single arrow." (She looks up.) It was a wolf. A big wolf. It's the same thing, if you tell it right. My brothers will pretend not to be jealous. (She taps the pen on her chin.) Can I ask you something? You grew up in Candlekeep. A whole fortress of books? What was it like? I can't imagine a place where the only thing anyone hunts is a lost page.~
 @381 = ~Quiet, safe, and a little dull. I never saw the sky properly until we left.~
 @382 = ~Mostly dust and monks. I wouldn't write home about it either.~
@@ -66,7 +66,7 @@
 @387 = ~(The pen stops.) ...Worth writing home about. (She goes pink and hides behind the parchment.) Now I have to write something clever and I can't think of a single word. Mother will want details. There aren't any details. (A very small pause.) Yet. Yet is the word I'm not writing.~
 @388 = ~(She smiles, warm and a little rueful.) A good friend. Yes. That's true, and I'll write it exactly like that. Mother will read it three times, looking for the rest.~
 
-// --- Talk 6: night watch, stars and Mielikki (400-419) (flirt) ---
+// --- Talk 8: night watch, stars and Mielikki (400-419) (flirt) ---
 @400 = ~(The night watch. She sits beside you, near enough that her shoulder almost touches yours, and looks up. Then she notices how near, shifts an inch away, and drifts half an inch back.) My father taught me the stars before he taught me the bow. That one is the Hunter. My mother says Mielikki lights a lantern for every traveller. I don't know if she does. But when I'm lost in the woods, I look up, and one of them always seems to look back. (A glance at you, then away.) Is it strange that I say hello to her sometimes? Not praying. Not exactly.~
 @401 = ~Not strange. Does she ever answer?~
 @402 = ~I don't believe in gods. But I believe in your lanterns.~
@@ -77,7 +77,7 @@
 @407 = ~(She goes completely still.) My... shoulder. (She doesn't move it. She doesn't breathe much either.) I was only sitting. Close. For the stars. (A very small voice.) I'll just look at the Hunter now. Very carefully.~
 @408 = ~(A tiny pause. Then she nods, and the smile comes back a little slower.) A friend. Right. Me too. (She bumps your shoulder, lightly, and goes back to the stars.) Best watch partner on the Sword Coast. I'm told. By me.~
 
-// --- Talk 7: Baldur's Gate (420-439) ---
+// --- Talk 11: Baldur's Gate (420-439) ---
 @420 = ~(She stops in the street and turns slowly, taking it all in.) I've never seen so many people in one place. Houses on top of houses. Bridges between the houses. A market with a market inside it. (She laughs, delighted.) I counted eleven kinds of bread before I lost track. I could live on the smell alone.~
 @421 = ~(Then, quieter.) But I walked through the poor quarter this morning, while you were busy. Children out at dawn with no shoes. Whole families under one roof and one blanket. In the forest, if you have nothing, you still have the forest. Here you have nothing and walls. (A pause.) Nobody puts that in the ballads.~
 @422 = ~Cities are like that. You can't fix them.~
@@ -87,7 +87,7 @@
 @426 = ~(Her face lights up, then steadies.) Whatever we can. Good. I'll keep my eyes open, and I'll try not to hand every coin to the first person who asks. I know that isn't how it works either.~
 @427 = ~(She smiles, a little crooked.) Is that what this is? It feels like a stone in my boot. (She looks at the rooftops.) I'd like to get wiser without losing the other part. The part that counted eleven kinds of bread. Tell me if I ever stop being fun.~
 
-// --- Talk 8: after the fight, her fear (440-459) ---
+// --- Talk 12: after the fight, her fear (440-459) ---
 @440 = ~(She is sitting apart, cleaning her arrows long after they are clean. She doesn't look up.) That one was close. (A pause.) I wasn't going to say anything. I always say something, and then it's a joke, and then we move on. I don't want to move on yet.~
 @441 = ~I was afraid. Not during. During, I was too busy. After. When I saw that man go down, I thought: I haven't seen the sea. I haven't told my father his bow shoots straighter than he does. I haven't finished anything. If it had been me, everything would have been left unfinished. (Her hands are still.) That's all. That's the whole of it.~
 @442 = ~I'm glad you're alive. Stay close, and we'll finish things together.~
@@ -96,6 +96,79 @@
 @445 = ~(She nods slowly, and some of the stiffness leaves her shoulders.) Together. Yes. I'd like that.~
 @446 = ~(She is quiet for a long moment.) Then I have a great deal. (She lets out a breath.) Thank you. That's a better way to hold it.~
 @447 = ~(She looks at you at last.) Thank you for listening. Most people want it over quickly. You didn't.~
+
+// --- Talk 3: a song by the fire (480-499) ---
+@480 = ~(She is humming by the fire, tapping the beat on her knee with a stick. When she notices you listening, she stops and sighs.) You caught me. I know exactly four songs. A drinking song with eleven verses, a hunting song, one about a miller's daughter that I'm not allowed to sing within a mile of my mother, and a lullaby. It's been a long day and I'd like to give one of them an audience. You choose. It's rude to choose your own. So my brothers say, usually right before they choose theirs.~
+@481 = ~The drinking song. All eleven verses.~
+@482 = ~The hunting song.~
+@483 = ~The one about the miller's daughter.~
+@484 = ~(She stands, clears her throat, and bows to a bush.) "The ale was warm, the maid was cold, the miller's goat was ninety years old..." (She gets through four verses with great feeling and mostly the wrong words, then folds up laughing.) I've forgotten verse five. I always forget verse five. At home the whole tavern forgot it together, and that was the best part.~
+@485 = ~(She sings it on a single long note, like a very patient bee.) Deer. Deer. Deer is near. Arrow, arrow, deer is not near. (She stops.) It has no tune, I told you. My father says that's on purpose, so the deer don't recognise it. I think he just can't sing either.~
+@486 = ~(Her ears go red before she has finished the first line.) The miller's daughter has... a great many adventures. And a goat. (She coughs, and stops, and puts a hand over her face.) That's as far as I can go. Mother is a very long way away, and somehow I can still hear her.~
+@487 = ~(She laughs for a while. When it fades, she doesn't pick the stick up again. She looks into the fire.) The lullaby I never sing aloud. Mother sang it when my brothers had made me cry, which was daily. She never finished it. I always fell asleep first. So I have the first half, and I've carried it for years like a letter I couldn't open. (A small shrug.) I don't know how it ends. I didn't think that would matter until I was somewhere she couldn't sing it.~
+@488 = ~Hum me the first half. I'll listen.~
+@489 = ~Then finish it yourself. You're allowed.~
+@490 = ~You'll hear her finish it one day. When you go home.~
+@491 = ~(She hums it, low and a little unsteady. A slow, plain tune, nothing like the other three. It stops where she stops, and for a moment neither of you says anything.) That's all of it. That's where I always fell asleep. (She smiles at the fire.) Thank you for not clapping.~
+@492 = ~(She turns that over.) Finish it myself. I'd have to decide what happens to the sleepy child, and the mother, and the lamp. (A breath of a laugh.) I think the child wakes up somewhere far from home, and the lamp is still burning. I'll work on the rest.~
+@493 = ~(She looks at you, bright and quick.) When I go home. Yes. I'll make her sing it from start to end, and I'll stay awake for every line. Then I'll fall asleep anyway, because I'm hopeless. (She pokes the fire.) Goodnight. You turned out to be a good audience.~
+
+// --- Talk 4: a letter to her brothers (500-519) (humour) ---
+@500 = ~(She sits on her pack with a scrap of parchment on her knee, scowling at it like an enemy.) I'm writing to my brothers, and I need help. They bet I'd be home by autumn, and I want to answer in a way that is gracious, grown up, and also makes them sick with envy. I've written "Dear Brothers" and then stared at it for an hour. Be my second pen. What do I tell them about you?~
+@501 = ~Tell them you travel with a legend in the making.~
+@502 = ~Tell them the truth. You once lost a fight with a goose.~
+@503 = ~Tell them you're busy and they'll hear from you after the autumn.~
+@504 = ~(She writes it down, mouthing the words.) "I travel with a legend in the making. Please address future letters to the Hero's Archer. Payment in bread." (She beams.) Wonderful. They'll be unbearable about it for weeks, in my favour, because they'll have to admit it.~
+@505 = ~(She goes red and points the pen at you.) That goose was enormous, and it had friends. (She sighs.) Fine, put it in. "P.S. I have been thoroughly humbled by a goose, and will not discuss it." They'll frame it. I'll have to move abroad.~
+@506 = ~(She nods slowly.) After the autumn. Firm, lofty, a little mysterious. Good. (She writes it.) "Do not write to me before the first frost. I am occupied with important things." (She frowns.) They'll know I made it up. They always know. But they'll worry, and that's half the point.~
+@507 = ~(She folds the letter and tucks it into her coat.) I won't send it until the next town. I'll read it a few more times and make it worse, and then I'll send it. (She pauses, looking at where it went.) Do you know what I haven't written? That I miss them. Don't tell them I said so. They'd want it in writing.~
+
+// --- Talk 9: teaching the protagonist to track (520-539) (flirt) ---
+@520 = ~(She stops short on the path and drops into a crouch, one finger pointing at the mud.) Come here. Look at that and tell me what made it. No, don't guess yet. Look first. That's the first rule. (She glances up with a small, serious frown that doesn't last.) I've taught you everything except the one thing that keeps us fed. It's about time.~
+@521 = ~A deer. A very tall deer.~
+@522 = ~Show me how you read it, step by step.~
+@523 = ~I'd learn faster if you stayed this close.~
+@524 = ~Thank you for teaching me, Evelyn. That's a good thing between friends.~
+@526 = ~(She keeps a straight face for a long moment. Then she can't.) A tall deer. With a limp. And boots! (She wipes her eyes.) You did look, though. You said the first thing you saw, which is the beginner's mistake and the best place to start.~
+@527 = ~(She beams.) Good. Most people want to be told the answer. You want the method. I like that.~
+@528 = ~(She is kneeling beside you, and now she is very aware of it. She doesn't move away.) I... Stay this close, then. For the lesson. (A small cough.) Look at the toe. See how it digs in? Right. That's what I was going to say. The lesson. Not... that.~
+@529 = ~(She presses a finger into the mud.) Deep at the toe, scuffed at the heel: it was walking, not running. The grass leaning that way, still bent: this morning. The small dent on the left: it favours that foot. A wounded wolf, or a very clumsy one. (She stands and offers you a hand up.) Now you try. Which way did it go? Don't answer too fast. Wolves like it when you hurry.~
+@530 = ~(She keeps hold of your hand a moment longer than the lift takes.) Good student. I might have to charge for the lessons. I'll think of a price.~
+@531 = ~(She smiles, and it is honest.) I'd teach a friend anything. They're the best students. They come back and argue with you afterwards.~
+
+// --- Talk 10: the quarrel (540-559) (serious, no jokes) ---
+@540 = ~(She stands apart from the fire, arms folded, and doesn't turn when you come up.) Go ahead. Say it again. I told that man everything. The camp, the route, which of us carries what. He was kind, and he asked about my father's bow, and I answered every question like a child at a market. Then I saw him on the ridge, talking to men with crossbows. (Her voice is flat.) You said it back there, in front of everyone. That I'm going to get us killed.~
+@541 = ~I meant it. You can't trust everyone. Someone will pay for it.~
+@542 = ~I was angry, and I said it too harshly. I'm sorry for how I said it.~
+@543 = ~Everyone gets fooled. What matters is that we're all still here.~
+@544 = ~I need quiet right now. Can we talk later?~
+@545 = ~(Her jaw tightens. For a moment she looks as if she will argue, and then something in her lets go.) You're right, and I hate that you're right. People could have been hurt because I wanted to be friendly. (She nods, slowly.) I won't promise to stop being the one who says hello first. I'll promise to ask you before I answer questions about us. Is that fair? It's the best I can honestly do.~
+@546 = ~(She turns around at last, and her eyes are bright.) You don't need to be sorry for the words. They were true. The way you said them was sharp, but what was under it was true. (She wipes her face with the heel of her hand.) I'm sorry too. For not seeing it. For making you the one who had to shout.~
+@547 = ~(She breathes out, and some of the stiffness goes.) We're all here. That's what I keep forgetting. It isn't about being right, it's about who is still standing next to me. (A pause.) I'll be more careful. I promise. And I'll listen next time. Properly. Even when it's loud.~
+@548 = ~(She nods once, quickly.) Later. Yes. (She turns away, then back.) I'm not sulking. I only need to be somewhere with no one looking at me. I'll find you when I can say it without my voice doing that.~
+@549 = ~(Then, quietly, to the dark more than to you.) My father says a bow is only as good as the hand that trusts it to fly straight. I've been trusting everything to fly straight. I'll learn the difference. I'll learn it because of this.~
+
+// --- Talk 13: the protagonist's dreams (560-579) ---
+@560 = ~(She sits at the edge of the camp while the others sleep, a blanket round her shoulders. She doesn't pretend to be surprised when you wake.) I'm sorry. I was on watch, and you were talking in your sleep again. Not words, mostly. Once a name I couldn't catch. Once it sounded like someone laughing, and it wasn't a good laugh. (She tilts her head.) I don't want to pry. I'd only like to know what your dreams are like, if you'd tell me. Mine are dull. I dream about counting trees, and sometimes about being late to a wedding I wasn't invited to.~
+@562 = ~Dark ones. Things I can't explain yet.~
+@563 = ~Mostly Candlekeep, and Gorion, and the road.~
+@564 = ~Mostly food. A great deal of food.~
+@565 = ~(Her smile fades, and she shifts closer, not touching.) Then I'll keep the watch, and you can say them out loud if you want, or not. You don't have to explain. I'd sooner you told me when they come than walked through them alone. (A pause.) And if they get loud, wake me. I'm a light sleeper. Mostly.~
+@566 = ~(She is quiet.) I dream of the old house sometimes. Mother at the stove, my father in the doorway, the same light on the table. (Softly.) When I wake, I always reach for something. I don't know what. I think you know that feeling better than I do. I'm sorry for what you lost, and glad you still have the road.~
+@567 = ~(She laughs, a surprised, quiet sound, and presses a hand over her mouth so she won't wake anyone.) Food! Of course. What kind? No, wait, don't tell me. I'll be hungry all night. I dream of bread, you know. The proper kind, with a crust like armour. Mother would be pleased.~
+@568 = ~(She stands and stretches.) Thank you for telling me. Whatever the dreams are, they're yours, and you're still here in the morning. That's the part I trust. Go back to sleep. I'll keep watch, and I'll keep it quiet.~
+
+// --- Talk 14: a near miss, she says it plainly (580-599) (flirt, no jokes) ---
+@580 = ~(The fight is over. She comes straight across the field to you without a word, takes your arm and turns it over to look for wounds. Her hands shake, and she steadies them against your sleeve.) Stay still. Let me look. (A breath.) That blade went past your ear by a finger's width. I had an arrow on the string and I watched it come, and my hands weren't quick enough. (She stops.) I'm not going to make a joke. I always make a joke. I won't do it now.~
+@581 = ~I've been telling myself I'm fine with how things are. That I'm your friend, that it's easy, that I can stand beside you and shoot things and go home at the end. And when that blade came, I knew it was a lie. I don't want to lose you. Not the way I'd lose a friend. (She looks at you, steady and unguarded.) That's the whole truth. I didn't want you to find it out from a bad ending.~
+@582 = ~I'm all right. You were fast enough. I'm here, and I'm not going anywhere.~
+@583 = ~Come here. I feel it too. Closer than friends, for a while now.~
+@584 = ~Don't worry about me. Be careful for yourself.~
+@585 = ~I'm sorry, Evelyn. You're my dearest friend, and that's where I stand.~
+@586 = ~(She closes her eyes for a moment and breathes.) Here. You're here. (She lets go of your arm slowly, as if it might not hold.) Thank you. I needed to hear it, not only see it. I'll stay close, and I will shoot faster next time. That's a promise. I'm learning to say serious things plainly.~
+@587 = ~(She doesn't answer at once. She steps in, rests her forehead against your shoulder, and stays there.) I thought I'd have to say it twice. I thought you'd laugh. (A shaky breath.) I'm not going to say anything clever. Not yet. I'll let it be exactly this for a minute, and then we'll go and see to the others.~
+@588 = ~(She almost smiles, and almost frowns.) That isn't how it works, and you know it. (She lets go of your arm.) But all right. I'll be careful for myself, and you be careful for me, and we'll call it even. I'm not sorry I said it, even if you didn't answer.~
+@589 = ~(A very small pause. Then she nods, and doesn't look away.) Dearest friend. That's a high rank, and I'll take it. (She breathes out.) I'm not sorry I said it. I'd rather you knew. It doesn't have to change anything, and it won't. Just don't ask me to stop being frightened when you stand in front of an arrow. That part I can't promise.~
 
 // --- Talk 9: after the Bhaal reveal, Chapter 7 (450-479) ---
 @450 = ~(She opens her mouth, and you can see the joke arrive. Something about monsters and bad family dinners. She gets half a breath into it, looks at your face, and lets it go.) No. Never mind. That one wasn't funny, and you didn't ask for it.~

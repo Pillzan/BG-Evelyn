@@ -39,9 +39,9 @@ If you part ways later, you can tell her to wait where you are (not inside Candl
 
 ## Talks
 
-Evelyn talks to your main character as a friend, whatever your gender or class. There are eight talks, and a ninth in Chapter 7.
+Evelyn talks to your main character as a friend, whatever your gender or class. There are fourteen talks, and one more in Chapter 7.
 
-- **When.** The first comes about 45 minutes of real time after she joins, and the next ones follow the same distance apart, when you and she can both talk, with no fight under way and no enemy in sight. The later talks wait for later chapters: the fourth to the sixth for Chapter 3, the seventh and eighth for Chapter 5.
+- **When.** The first comes about 45 minutes of real time after she joins, and the next ones follow the same distance apart, when you and she can both talk, with no fight under way and no enemy in sight. The later talks wait for later chapters: the sixth to the tenth for Chapter 3, the eleventh to the fourteenth for Chapter 5.
 - **What about.** Why she left home and the nickname she was given for it; her father's bow and the wager that went with it; a campfire joke; Gorion, and being fooled; the letters she writes home; the night watch, and her goddess Mielikki; Baldur's Gate and its poor quarter; her fear after a hard fight.
 - **Your answers.** You pick how you reply. Four of the talks have a flirting reply, and the number of times you chose it is remembered.
 - **When BG1 is over.** Talks you have not heard by the end of Chapter 7 simply stop. She does not come to Siege of Dragonspear.

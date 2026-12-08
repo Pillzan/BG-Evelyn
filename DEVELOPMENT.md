@@ -40,7 +40,7 @@ tools/
 | `EM#EVELY.CRE` | Human female Ranger (Archer kit `FERALAN`, 0x4007) 1, NG, 12 HP, STR 15 INT 12 WIS 14 DEX 18 CON 16 CHA 13, voice `BGFEML3`. `CREATE CRE`, nothing inherited | `lib/evelyn.tpa` |
 | `EM#EVELY.DLG` | The meeting, recruitment and the "back again" offer | `bg1/dlg/EM#EVELY.d` |
 | `EM#EVELP.DLG` | Post dialogue (dismissed): stay, wait here, go back to Beregost; rejoin | `bg1/dlg/EM#EVELP.d` |
-| `EM#EVELJ.DLG` | Joined dialogue: talks 1 to 8, talk 9, the interjection helper states, and with component 1 the jokes and scenes | `EM#EVELY.d` creates it; `talks.d`, `talk9.d`, `interjections.d`, `mature.d` append |
+| `EM#EVELJ.DLG` | Joined dialogue: talks 1 to 14, talk 9 (Chapter 7), the interjection helper states, and with component 1 the jokes and scenes | `EM#EVELY.d` creates it; `talks.d`, `talk9.d`, `interjections.d`, `mature.d` append |
 | `EM#EVELB.DLG` | Her banter file, empty; `elara.d`, `isolde.d`, `trio.d` append their openings | `EM#EVELB.d`, `lib/banters.tpa` |
 | `EM#EVELY.BCS` | Override script: SoD exit and clean-up, talk scheduler. Component 1 puts its blocks on top (`EXTEND_TOP`) | `bg1/baf/EM#EVELY.baf`, `mature.baf` |
 | `EM#EVELD.BCS` | Dream script, empty (`BGDIALOG.2DA` column) | `EM#EVELD.baf` |
@@ -82,12 +82,12 @@ All `GLOBAL`.
 | `EM#Met` | 1 after the meeting |
 | `EM#Pell` | 0 none, 1 the player helped, 2 watched or stayed out |
 | `EM#KickedOut` | 0 in the party (or never joined), 1 dismissed and waiting |
-| `EM#Talk` | Talk counter: even = waiting, odd = talk ready (talk n is 2n-1), 16 = all done |
+| `EM#Talk` | Talk counter: even = waiting, odd = talk ready (talk n is 2n-1), 28 = all 14 done |
 | `EM#TalkTimer`, `EM#TalkTimerStarted` | Real-time delay between talks (`em_talk_delay`, 2700 s); `EM#TalkTimerStarted` 1 also marks that she has been in the party (the never-joined clean-up reads it) |
-| `EM#Flirt` | Flirt replies in talks 2, 3, 5, 6: 0 to 4 |
+| `EM#Flirt` | Flirt replies in talks 2, 5, 7, 8, 9, 14: 0 to 6 (the kiss in talk 9 still needs 3 or more) |
 | `EM#FlirtEnd` | 0 not reached, 1 confirmed (kiss), 2 friendship (also the queue ending) |
 | `EM#Talk9` | 0 not ready, 1 ready, 2 done |
-| `EM#Talk9Timer`, `EM#Talk9TimerStarted` | Talk 9's own delay (`em_talk9_delay`, 600 s), started in Chapter 7 once talk 4 is done (`EM#Talk` 8 or more) |
+| `EM#Talk9Timer`, `EM#Talk9TimerStarted` | Talk 9's own delay (`em_talk9_delay`, 600 s), started in Chapter 7 once talk 6 is done (`EM#Talk` 12 or more) |
 | `EM#BElara`, `EM#BIsolde` | Banters played with each: 0 to 6 |
 | `EM#BTrio` | Trio banters played: 0 to 2 |
 | `EM#BQueueE`, `EM#BQueueI` | 0/1, the queue banter with Elara or Isolde has played |
@@ -106,19 +106,19 @@ All player-visible text is in `tra/english/*.tra`; none in `.tp2`, `.tpa`, `.d` 
 |---|---|---|
 | `@1-@99` | `setup.tra` | installer strings (in use: 1 to 6) |
 | `@100-@299` | `bg1_evelyn.tra` | creature name and bio, the bow, the meeting and Pell, the post dialogue (in use: 100 to 214) |
-| `@300-@699` | `bg1_talks.tra` | talks 1 to 8 and talk 9 (in use: 300 to 471; talk 9 from 450) |
+| `@300-@699` | `bg1_talks.tra` | talks 1 to 14 and the Chapter 7 talk (in use: 300 to 589; the Chapter 7 talk from 450) |
 | `@700-@999` | `bg1_banters.tra` | Elara 700 to 799, Isolde 800 to 899, trio and queue 900 to 999 (in use: 700 to 955) |
 | `@1000-@1199` | `bg1_interjections.tra` | the interjections (in use: 1000 to 1012) |
 | `@5000-@5299` | `bg1_mature.tra` | component 1, local only (in use: 5000 to 5219) |
 
 ## Talks and the flirt track
 
-`EM#Talk` is odd when talk n is ready (2n-1). The override script raises it when `EM#TalkTimer` has expired and it is safe to talk (valid for dialogue, awake, no combat, no enemy in sight), and starts the dialogue. Every opening reply of a talk makes the counter even again and restarts the timer. The chapter gates: talks 1 to 3 any time, 4 to 6 `CHAPTER` above 2, 7 and 8 above 4. Talks 2, 3, 5 and 6 offer a flirt reply (adds 1 to `EM#Flirt`) and a friendship reply (`EM#FlirtEnd` 2), only while `EM#FlirtEnd` is 0.
+`EM#Talk` is odd when talk n is ready (2n-1). The override script raises it when `EM#TalkTimer` has expired and it is safe to talk (valid for dialogue, awake, no combat, no enemy in sight), and starts the dialogue. Every opening reply of a talk makes the counter even again and restarts the timer. The chapter gates: talks 1 to 5 any time, 6 to 10 `CHAPTER` above 2, 11 to 14 above 4. Talks 2, 5, 7, 8, 9 and 14 offer a flirt reply (adds 1 to `EM#Flirt`) and a friendship reply (`EM#FlirtEnd` 2), only while `EM#FlirtEnd` is 0.
 
 Talk 9 (`talk9.d`): Chapter 7, its own timer. Its start block waits while Elara's or Isolde's talk 9 is ready, and its dialogue state carries a weight that puts it before a pending ordinary talk. Endings, in this order: kiss (`EM#Flirt` 3 or more, `EM#FlirtEnd` 0, neither `ED#ElaraFlirtEnd` nor `IS#FlirtEnd` is 1, and the player accepts), queue (`EM#Flirt` 1 or more, `EM#FlirtEnd` 0, one of the two is 1: she names Elara, or else Isolde), friendship (everything else, or the player declines). Rulings:
 
 - Talk 9 restarts `EM#TalkTimer`, so the ordinary talks and the optional scene 2 wait one `em_talk9_delay` after it.
-- Talk 9 can play before talks 5 to 8 if Chapter 7 comes early: its timer starts once talk 4 is done (`EM#Talk` 8 or more), by design, because Chapter 7 is short. The skipped talks then wait for the next timer and stop at the end of Chapter 7.
+- Talk 9 can play before talks 7 to 14 if Chapter 7 comes early: its timer starts once talk 6 is done (`EM#Talk` 12 or more), by design, because Chapter 7 is short. The skipped talks then wait for the next timer and stop at the end of Chapter 7.
 - Every talk start state carries the script's gates (`CHAPTER` below 8, `SOD_fromimport` 0): a player who clicks her uses the dialogue directly, and a talk left ready at the end of BG1 would otherwise play in SoD.
 
 ## Banters
@@ -138,9 +138,9 @@ BG1 ends when Sarevok dies: `BG0125` starts the cutscene `BDSODTRN`, which sets 
 
 ## Component 1 (18+)
 
-Its structure is public; its text is not. `mature.baf` goes on top of `EM#EVELY.BCS` with `EXTEND_TOP` (a ruling): her ordinary talks raise on every timer expiry and sit above anything added at the bottom, so jokes and scenes appended there would only get a turn after all eight talks. On top, a ready joke or scene goes first, and the talks continue one timer later. Uninstalling restores the file exactly. `mature.d` is appended to `EM#EVELJ`.
+Its structure is public; its text is not. `mature.baf` goes on top of `EM#EVELY.BCS` with `EXTEND_TOP` (a ruling): her ordinary talks raise on every timer expiry and sit above anything added at the bottom, so jokes and scenes appended there would only get a turn after all fourteen talks. On top, a ready joke or scene goes first, and the talks continue one timer later. Uninstalling restores the file exactly. `mature.d` is appended to `EM#EVELJ`.
 
-- Two jokes (`EM#Mature` 1 to 4), raised after talk 3 with `EM#Flirt` 2 or more and no friendship decided; the second from Chapter 4.
+- Two jokes (`EM#Mature` 1 to 4), raised after talk 5 (the kiss joke; `EM#Talk` 10 or more) with `EM#Flirt` 2 or more and no friendship decided; the second from Chapter 4.
 - Three scenes (`EM#Scene1` to `EM#Scene3`), for a male protagonist (`Gender(Player1,MALE)`): the first at an inn from Chapter 4 on, after the second joke and with `EM#Flirt` 3 or more; the second outdoors after talk 9, after the kiss ending; the third at an inn after the second. Inns are an area list in `lib/mature.tpa` (how it was made is in its comment), checked against the game at install time. Each scene has two replies; both mark it played and restart `EM#TalkTimer`.
 - Every raise and start block carries `em_mat_safe`: the shared safety conditions, `CHAPTER` below 8, `SOD_fromimport` 0, no talk 9 ready (hers, Elara's or Isolde's), and `EM#Talk` even.
 
@@ -177,10 +177,10 @@ Install with `EM_MATURE=1 tools/dev-install.sh ~/Games/EET/bg2ee-evelyn`, so tha
 1. **Meeting.** Walk to Beregost (`BG3300`), outside Feldepost's Inn. Evelyn and Pell stand at [1608.2670] and [1656.2670], facing each other. Play it four times from a save: (a) help her haggle, (b) stay out of it, (c) the other reply that stays out of it, (d) "not looking for anyone", then speak to her again and recruit her. Both trader branches must lead to the join offer, and Pell must answer on the helped branch.
 2. **Full party.** With six in the party, say yes: she declines kindly and stays. Remove one, speak to her again: she joins.
 3. **Recruit and dismiss.** Dismiss her in a town (stay, wait here, go back to Beregost all work, and she can be recruited again). Dismiss her in Candlekeep (`BG26xx`): only "stay with us" and "go back to Beregost" are offered.
-4. **Talks.** `CLUAConsole:SetGlobal("EM#Talk","GLOBAL",1)` starts talk 1; 3, 5, 7, 9, 11, 13, 15 start talks 2 to 8 (4 to 6 need Chapter 3+, 7 and 8 Chapter 5+: set `CHAPTER`). After the opening reply the counter is the next even value.
+4. **Talks.** `CLUAConsole:SetGlobal("EM#Talk","GLOBAL",1)` starts talk 1; 3, 5, ... 27 start talks 2 to 14 (6 to 10 need Chapter 3+, 11 to 14 Chapter 5+: set `CHAPTER`). Labels `talk_track*` are talk 9 (the tracking lesson); `talk9*` are the Chapter 7 talk. After the opening reply the counter is the next even value.
 5. **Banters with Elara and Isolde.** Party with Evelyn and Elara (then Evelyn and Isolde, then all three). Set `EM#BElara` / `EM#BIsolde` to a value 0 to 5 and wait for `EM#BTimer` (20 minutes of real time) in sight of each other. Check that they alternate who opens. Trio: `EM#BElara` and `EM#BIsolde` 2 or more, then Chapter 3+. Queue: `ED#ElaraFlirt` 2 or more (or the Isolde equivalent), `EM#Flirt` 1, `EM#FlirtEnd` 0.
 6. **Two interjections.** One early (Tarnesh, state 0) and one late (Sarevok, state 7), with Evelyn in the party. Each plays once.
-7. **Talk 9, all three endings** (Chapter 7, `EM#Talk` 8 or more, then `EM#Talk9` 1): kiss (`EM#Flirt` 3, `EM#FlirtEnd` 0, no confirmed romance of Elara or Isolde, accept); queue (`EM#Flirt` 1, `ED#ElaraFlirtEnd` 1); friendship (`EM#Flirt` 0). Also: decline the kiss; and talk 9 with Elara's or Isolde's talk 9 ready: hers must wait.
+7. **Talk 9, all three endings** (Chapter 7, `EM#Talk` 12 or more, then `EM#Talk9` 1): kiss (`EM#Flirt` 3, `EM#FlirtEnd` 0, no confirmed romance of Elara or Isolde, accept); queue (`EM#Flirt` 1, `ED#ElaraFlirtEnd` 1); friendship (`EM#Flirt` 0). Also: decline the kiss; and talk 9 with Elara's or Isolde's talk 9 ready: hers must wait.
 8. **SoD transition.** Reach `BG0125` with Evelyn in the party and kill Sarevok. In `BD0120` she must leave without a dialogue and be gone. Load a save with her dismissed in a BG1 area, then enter SoD: no copy may stand in any BG1 area after Chapter 8.
 9. **Component 1.** The two jokes, then the three scenes with a male protagonist (set `EM#Mature`, `EM#Scene1` to `EM#Scene3` as needed); nothing plays with a female protagonist.
 10. **Uninstall.** Uninstall `EET_end`, then Evelyn, then reinstall `EET_end`; `BGDIALOG.2DA`, `BGBANTER.2DA`, `BG3300.BCS` and the patched dialogues must be as before.

@@ -444,7 +444,8 @@ END
 // --- Small dialogues: raise (sets EM#WD<Name> 1 on the first visit) ---
 // The same safety as a one-liner and the shared timer. The raise also needs
 // EM#Talk even and no talk 9 ready (both in em_w_safe), so it never takes the
-// place of a talk that is ready.
+// place of a talk that is ready. The raise sets a 3 s timer, so the start block
+// below fires on the next passes.
 
 // Nashkel: worried miners.
 IF
@@ -455,7 +456,7 @@ IF
 THEN
   RESPONSE #100
     SetGlobal("EM#WDNashkel","GLOBAL",1)
-    RealSetGlobalTimer("EM#WTimer","GLOBAL",%em_w_gap%)
+    RealSetGlobalTimer("EM#WTimer","GLOBAL",3)
 END
 
 // Cloakwood: her element (the four forest areas; the first one the party enters).
@@ -471,7 +472,7 @@ IF
 THEN
   RESPONSE #100
     SetGlobal("EM#WDCloakwood","GLOBAL",1)
-    RealSetGlobalTimer("EM#WTimer","GLOBAL",%em_w_gap%)
+    RealSetGlobalTimer("EM#WTimer","GLOBAL",3)
 END
 
 // Baldur's Gate: the first city district the party enters.
@@ -492,7 +493,7 @@ IF
 THEN
   RESPONSE #100
     SetGlobal("EM#WDBaldur","GLOBAL",1)
-    RealSetGlobalTimer("EM#WTimer","GLOBAL",%em_w_gap%)
+    RealSetGlobalTimer("EM#WTimer","GLOBAL",3)
 END
 
 // Candlekeep return (BG2626 is the Chapter 6 Candlekeep).
@@ -504,7 +505,7 @@ IF
 THEN
   RESPONSE #100
     SetGlobal("EM#WDCandle","GLOBAL",1)
-    RealSetGlobalTimer("EM#WTimer","GLOBAL",%em_w_gap%)
+    RealSetGlobalTimer("EM#WTimer","GLOBAL",3)
 END
 
 // Durlag's Tower.
@@ -516,13 +517,16 @@ IF
 THEN
   RESPONSE #100
     SetGlobal("EM#WDDurlag","GLOBAL",1)
-    RealSetGlobalTimer("EM#WTimer","GLOBAL",%em_w_gap%)
+    RealSetGlobalTimer("EM#WTimer","GLOBAL",3)
 END
 
 // --- Small dialogues: start (one block for all five; the dialogue state in
-// bg1/dlg/world.d is picked by its own EM#WD<Name> 1) ---
+// bg1/dlg/world.d is picked by its own EM#WD<Name> 1). The timer is restarted
+// here so a dialogue the player abandons without a reply comes back only after
+// em_w_gap2 seconds, not on every pass. ---
 IF
   %em_w_safe%
+  RealGlobalTimerExpired("EM#WTimer","GLOBAL")
   OR(5)
     Global("EM#WDNashkel","GLOBAL",1)
     Global("EM#WDCloakwood","GLOBAL",1)
@@ -531,5 +535,6 @@ IF
     Global("EM#WDDurlag","GLOBAL",1)
 THEN
   RESPONSE #100
+    RealSetGlobalTimer("EM#WTimer","GLOBAL",%em_w_gap2%)
     StartDialogueNoSet(Player1)
 END
