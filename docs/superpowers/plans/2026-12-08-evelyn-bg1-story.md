@@ -61,7 +61,7 @@ Resources:
 | `EM#TESSA.CRE/.DLG`, `EM#TESS2.CRE`, `EM#TESS3.CRE` | The Tessans: the farmer (speaks) and his son and daughter |
 | `EM#QS1`/`EM#QA1`, `EM#QS2`/`EM#QA2`/`EM#QRLD`, `EM#QS3`/`EM#QA3` (`.CRE`), `EM#QFOE.BCS` | Raider swordsmen and archers of the farm, the camp and the cave, and the camp leader (carries the order). The raiders of one fight share a death variable (script name) `EM#QF1`, `EM#QF2`, `EM#QF3`; "all dead" is `NumDeadGT("EM#QFn",count-1)`, as Elara's `ED#HASKM`. Shared script turns them hostile |
 | `EM#QFIST.CRE` | Flaming Fist guard who takes Joram away (Beregost) |
-| `EM#CLOAK.ITM` | Grath's fur cloak |
+| `EM#BOW2.ITM` | Marlowe's Hunting Bow, Restrung: a copy of `EM#BOW`, enchantment +1, THAC0 +2 and damage +2 in all, opcode 319 for `EM#EVELY` kept |
 | `EM#ORDER.ITM` | Joram's order (names the cave) |
 
 Files:
@@ -88,9 +88,9 @@ tools/tests/check-install.sh ~/Games/EET/bg2ee-evelyn tools/tests/eet-files.txt 
 **Interfaces:**
 - Produces: every resource in the table above as a `.CRE`/`.ITM` in override; config variables `em_q_<place>_<who>_x/_y/_face` for `joram` (BG3300), `farm` raiders and Joram's arrival point (BG2800), `camp` Grath, dogs, Tessans, the raiders' entry point and Joram's edge point (BG2900), `cave` raiders and Joram (BG3802), `close` Grath, Tessans and the Fist guard (BG3300). `EM#QFOE.BCS`: when its creature's own `LOCALS` `EM#Hostile` is 1, or it is attacked, `Enemy()`.
 
-- [ ] **Step 1: Write the failing checks.** In `story_check.py`, `check_creatures(ov)`: each CRE in the table exists; `EM#JORAM` `ea=128` `dialog=EM#JORAM` `script_name=EM#JORAM`; `EM#GRATH` `ea=128` `race=` half-orc; every raider CRE has override script `EM#QFOE` and the script name of its fight (`EM#QF1`–`3`); `EM#QRLD` carries `EM#ORDER`; `EM#CLOAK.ITM` and `EM#ORDER.ITM` exist with names from `bg1_story.tra`. Add the new files to `eet-files.txt`.
+- [ ] **Step 1: Write the failing checks.** In `story_check.py`, `check_creatures(ov)`: each CRE in the table exists; `EM#JORAM` `ea=128` `dialog=EM#JORAM` `script_name=EM#JORAM`; `EM#GRATH` `ea=128` `race=` half-orc; every raider CRE has override script `EM#QFOE` and the script name of its fight (`EM#QF1`–`3`); `EM#QRLD` carries `EM#ORDER`; `EM#BOW2.ITM` and `EM#ORDER.ITM` exist with names from `bg1_story.tra`; `EM#BOW2` is a bow with enchantment 1, THAC0 bonus 2, damage bonus 2, and keeps the opcode 319 restriction to `EM#EVELY`. Add the new files to `eet-files.txt`.
 - [ ] **Step 2: Run the test loop.** Expected: FAIL, missing files.
-- [ ] **Step 3: Implement.** Pick each point by the method in `lib/config.tpa`'s header (search map, actors, doors, entrances, flood fill from an entrance) and record the numbers and distances in a comment, as for Pell. Build creatures with `CREATE CRE` like `IS#BTSEX` in `bodytrade.tpa`: raiders levels 3–6 (farm low, cave high), Joram level 6 fighter, Grath level 5 fighter, dogs from a vanilla war-dog animation, Tessans `INNOCENT`. `EM#CLOAK` copies a plain vanilla cloak with +1 AC and +1 to saves vs. breath; `EM#ORDER` copies a vanilla note item. Add `bg1_story.tra` to `LANGUAGE` and `INCLUDE ~EM_Evelyn/lib/story.tpa~` after `banters.tpa`.
+- [ ] **Step 3: Implement.** Pick each point by the method in `lib/config.tpa`'s header (search map, actors, doors, entrances, flood fill from an entrance) and record the numbers and distances in a comment, as for Pell. Build creatures with `CREATE CRE` like `IS#BTSEX` in `bodytrade.tpa`: raiders levels 3–6 (farm low, cave high), Joram level 6 fighter, Grath level 5 fighter, dogs from a vanilla war-dog animation, Tessans `INNOCENT`. `EM#BOW2` is `COPY_EXISTING ~EM#BOW.ITM~` with a new name and description from `bg1_story.tra`, the magic flag, enchantment 1 and the extra to-hit and damage on its launcher ability; `EM#ORDER` copies a vanilla note item. Add `bg1_story.tra` to `LANGUAGE` and `INCLUDE ~EM_Evelyn/lib/story.tpa~` after `banters.tpa`.
 - [ ] **Step 4: Run the test loop on both game folders.** Expected: PASS on `bg2ee-evelyn` and `bg2ee-evelyn-bare`.
 - [ ] **Step 5: Commit** `feat: add quest creatures, items and points for Evelyn's story`.
 
@@ -200,7 +200,7 @@ tools/tests/check-install.sh ~/Games/EET/bg2ee-evelyn tools/tests/eet-files.txt 
 
 - [ ] **Step 1: Write the failing checks.** `check_close(out)`:
   - Creation block in `BG3300` at `EM#Q` 7, `EM#QSp5` 0: Grath and the living Tessans only if `EM#QGrath` 1; the Fist guard only if `EM#QJoram` 2.
-  - `EM#GRATH` close state gives `EM#CLOAK` (`GiveItemCreate`) on every path.
+  - `EM#GRATH` close state: one path for `PartyHasItem("EM#BOW")` that reaches `TakePartyItem("EM#BOW")`, `DestroyItem("EM#BOW")` and `GiveItemCreate("EM#BOW2","EM#EVELY",0,0,0)`; one for `!PartyHasItem("EM#BOW")` that reaches the same `GiveItemCreate` with the other line. The two conditions are exclusive.
   - `EM#PELL` close: state for `EM#Pell` 2 reaches `GiveGoldForce(9)`, state for `EM#Pell` 1 has no gold; both set `EM#QPell` 1; both need `EM#Q` 7 or 8.
   - `EM#QTalk` 3 (closing talk): raised once `EM#QPell` is 1, or when the party leaves Beregost at `EM#Q` 7; three opening states, mutually exclusive on `EM#QGrath` and `EM#QJoram`; every path sets `EM#Q` 8 and writes the close entry for its outcome (`EraseJournalEntry` on the open entries, as in Elara's Ravine Road close). One sentence refers back to v0.2.0's talk when its global says it played.
   - End of BG1 (Review Focus 4): a block with `GlobalGT("CHAPTER","GLOBAL",7)` erases every open quest entry once; no creation or `EM#QTalk` block lacks `GlobalLT("CHAPTER","GLOBAL",8)` (extend `chapter-gate.sh` to the new files).

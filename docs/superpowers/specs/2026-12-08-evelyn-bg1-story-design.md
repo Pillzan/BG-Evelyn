@@ -76,7 +76,7 @@ Journal: the cave, Joram's end.
 
 Back in Beregost:
 
-- **Grath** (good branch only) is waiting with the Tessans, gruff as ever. He gives Evelyn a fur cloak he made, and one dog-related line she will remember forever.
+- **Grath** (good branch only) is waiting with the Tessans, gruff as ever. He asks for her father's bow, which he noticed in Larswood ("good wood, tired string"), and gives it back restrung, with new sinew and horn: **Marlowe's Hunting Bow, Restrung**. She keeps what she brought from home, made better by what she learned. One dog-related line she will remember forever.
 - **Pell** meets her. If he cheated her at the first meeting (`EM#Pell` 2), he hands her nine gold, the difference between twelve and three, which is as close to an apology as Pell gets. She apologises too, in her own way: "You were right. It won't cost you anything to hear it, for once." On the helped branch (`EM#Pell` 1) he just says "told you so".
 - A closing joined talk with the protagonist: she laughs at herself ("I led a bandit straight to the only honest man in the woods. Mother will be thrilled") and then says, plainly, what she will do differently, and what she will not give up.
 
@@ -86,9 +86,9 @@ Journal: quest closed, with a line that differs per outcome.
 
 | Outcome | What changes |
 |---|---|
-| Grath spared, Joram killed | Good close: Grath's cloak, the Tessans thank them, Evelyn's closing talk is warm |
+| Grath spared, Joram killed | Good close: her father's bow restrung, the Tessans thank them, Evelyn's closing talk is warm |
 | Grath spared, Joram handed over | As above; Joram is taken away by the Flaming Fist in Beregost; Evelyn's talk mentions him |
-| Grath killed | The Tessans are gone; no cloak; Evelyn's closing talk is sombre and she says so. She does not leave the party |
+| Grath killed | The Tessans are gone; the bow stays as it was; Evelyn's closing talk is sombre and she says so. She does not leave the party |
 
 Reputation and XP follow the usual BG1 scale for a quest of this size (the builder sets them; killing Grath costs reputation like any innocent).
 
@@ -96,7 +96,7 @@ Reputation and XP follow the usual BG1 scale for a quest of this size (the build
 
 - One quest of six steps on four vanilla BG1 maps (`BG3300`, `BG2800`, `BG2900`, `BG3802`), three fights, about six conversations, a journal entry at every step that names its place.
 - New creatures (Joram, Grath and two war dogs, the three Tessans, raiders) with existing animations only.
-- Two items: Grath's fur cloak (a copy of a plain vanilla cloak, own name and description, a small bonus) and Pell's nine gold.
+- The reward (author): **Marlowe's Hunting Bow, Restrung** (`EM#BOW2`), replacing her plain father's bow (`EM#BOW`). A longbow +1 with +1 to hit and +1 damage on top (so +2 to hit, +2 damage in all), no other effects, usable only by Evelyn (opcode 319, as `EM#BOW`). Plus Pell's nine gold.
 - One line each from Elara and Isolde at the twist and at the close, if their mods are installed and they are in the party.
 - Released as **v0.3.0**, after v0.2.0.
 
@@ -142,9 +142,9 @@ From the author:
 Proposed by Claude and approved by the author:
 
 - Start in Chapters 2 to 6, in Beregost, with Evelyn in the party; pause while she is away.
-- Attacking Grath: the Tessans flee, a darker close with no cloak, she stays.
+- Attacking Grath: the Tessans flee, a darker close with no bow upgrade, she stays.
 - Joram: killed, or handed to the Flaming Fist.
-- Grath's fur cloak; Pell's nine gold if he cheated her.
+- The reward is her father's bow, restrung by Grath (the author's choice of two: a new longbow, or her father's bow made magical). The fur cloak of the first draft is dropped so the bow is the real reward. Pell's nine gold if he cheated her.
 - One line each from Elara and Isolde at the twist and the close.
 - v0.2.0's talk about trusting the wrong person stays; the quest's closing talk refers back to it if it has played.
 - Version v0.3.0.
@@ -166,6 +166,7 @@ Rulings after the builder check (Claude's calls, open to correction):
 - **Declining.** The player can turn Joram down in step 1. He stays in Beregost and offers again on each talk until Chapter 7; Evelyn adds one line the first time ("We could at least hear him out"). From Chapter 7 he is gone and the quest never starts.
 - **Areas checked against EET's own name table** (`EET/other/cpmvars/eet_cpmvars.tpa`): `BG2800` Coast Way, `BG2900` Larswood, `BG3800` South Beregost Road, `BG3802` its cave (vanilla actors: bats and rats only).
 - **Pace.** Each step is gated only on the previous step's global; the party can leave and come back. No forced travel.
+- **The bow swap.** Grath's close takes `EM#BOW` from whoever in the party carries it (`TakePartyItem` then `DestroyItem`) and gives `EM#BOW2` to Evelyn (`GiveItemCreate`, to the party if her inventory is full). If no one carries `EM#BOW` (sold or lost), he gives `EM#BOW2` anyway, with a different line ("I'd have liked to see the old one. This is made the same way.").
 - **v0.2.0 hooks** (the global of the "trusted the wrong person" talk and the last tra string) are read from v0.2.0 as merged, before this work starts.
 
 ## Content plan
@@ -180,12 +181,12 @@ Rulings after the builder check (Claude's calls, open to correction):
 | Elara and Isolde | 2 lines each | Only if installed and in the party |
 | Fights | 3 | Farm, Grath's camp, cave |
 | Journal | ~8 entries | One per step, three closes |
-| Items | 1 | Grath's cloak |
+| Items | 1 | `EM#BOW2`, Marlowe's Hunting Bow, Restrung |
 
 ## Left to the builder
 
 - Exact spawn points on `BG3300`, `BG2800`, `BG2900` and `BG3802`, checked against each area's search map, actors, doors and entrances, and stored in `lib/config.tpa`.
-- Creature stats, animations (vanilla only: a charming human fighter, a half-orc, war dogs, farmers, bandits), equipment and XP; the base cloak and its bonus.
+- Creature stats, animations (vanilla only: a charming human fighter, a half-orc, war dogs, farmers, bandits), equipment and XP.
 - How the Flaming Fist hand-over is shown (a guard spawned in Beregost, or a line and a fade).
 - Global names (`EM#Q...`), the journal clean-up, dialogue states, and string numbers.
 - Whether Evelyn's step-1 and step-2 lines are in Joram's dialogue (`CHAIN`) or her joined file.
