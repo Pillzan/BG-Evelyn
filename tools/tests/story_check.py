@@ -868,6 +868,11 @@ def check_step3(decomp, tlk, mod, ov):
         for n in BG1 + ('InParty("EM#EVELY")',):
             if n not in states[k]["trig"]:
                 err("Grath's start state %s lacks %s" % (k[1], n))
+    conds = [e["cond"] for k, v in states.items() if k[0] == "EM#GRATH" for e in v["edges"] if e["reply"]]
+    if not any('!Dead("EM#TESSA")' in c and 'Exists("EM#TESSA")' in c and "!Exists" not in c for c in conds):
+        err("Grath's talk reply to the farmer needs !Dead and Exists of EM#TESSA")
+    if not any('Dead("EM#TESSA")' in c and '!Exists("EM#TESSA")' in c and "OR(2)" in c and "!Dead" not in c for c in conds):
+        err("Grath's relay reply needs OR(2) Dead(EM#TESSA) !Exists(EM#TESSA)")
     later = [k for k in allstarts if k not in starts]
     if len(later) != 2 or not all('Global("EM#QGrath","GLOBAL",1)' in states[k]["trig"] for k in later) \
             or sorted(('Global("EM#Q","GLOBAL",4)' in states[k]["trig"], 'Global("EM#Q","GLOBAL",5)' in states[k]["trig"]) for k in later) != [(False, True), (True, False)]:

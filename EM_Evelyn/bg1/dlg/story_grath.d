@@ -20,8 +20,8 @@ CHAIN IF ~Global("EM#Q","GLOBAL",4) Global("EM#QGrath","GLOBAL",0) InParty("EM#E
   == EM#EVELJ IF ~InParty("EM#EVELY") IsValidForPartyDialogue("EM#EVELY")~ THEN @2061
   == EM#GRATH @2062
 END
-  + ~Exists("EM#TESSA")~ + @2063 EXTERN EM#GRATH g_talk
-  + ~!Exists("EM#TESSA")~ + @2063 EXTERN EM#GRATH g_relay
+  + ~!Dead("EM#TESSA") Exists("EM#TESSA")~ + @2063 EXTERN EM#GRATH g_talk
+  + ~OR(2) Dead("EM#TESSA") !Exists("EM#TESSA")~ + @2063 EXTERN EM#GRATH g_relay
   ++ @2064 DO ~SetGlobal("EM#QGrath","GLOBAL",2)~ EXTERN EM#GRATH g_attack
 
 // The talking way: the farmer's account, ending in Evelyn's understanding.
@@ -55,7 +55,7 @@ IF ~Global("EM#Q","GLOBAL",4) Global("EM#QGrath","GLOBAL",1) InParty("EM#EVELY")
 END
 
 IF ~Global("EM#Q","GLOBAL",5) Global("EM#QGrath","GLOBAL",1) InParty("EM#EVELY") GlobalLT("CHAPTER","GLOBAL",8) Global("SOD_fromimport","GLOBAL",0)~ THEN BEGIN g_back5
-  SAY @2082
+  SAY @2084
   IF ~~ THEN EXIT
 END
 
