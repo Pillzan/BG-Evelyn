@@ -1,7 +1,6 @@
 // Evelyn's quest talks "Tracks the Wrong Way" (v0.3.0), appended to EM#EVELJ. Her script
 // (bg1/baf/story.baf) starts the dialogue when EM#QTalk is 1, 2 or 3; the later tasks of the
-// quest set it. State 3 is a placeholder for now (one short line and one reply that sets EM#QTalk back to 0).
-// States 1 (the farm clues) and 2 (after the camp fight) are written (below). Text: bg1_story.tra (@2014 and up).
+// quest set it. States 1 (the farm clues), 2 (after the camp fight) and 3 (the closing talk) are written (below). Text: bg1_story.tra (@2014 and up).
 //
 // WEIGHT #-5 puts each state before every ordinary talk (weight 0) and before talk 9
 // (weight -1), so a ready quest talk is never taken by another talk. Every start state carries
@@ -148,9 +147,105 @@ IF ~~ THEN BEGIN em_q_t2_fault
   IF ~!Global("EM#QGrath","GLOBAL",2) Global("EM#QJoram","GLOBAL",3)~ THEN DO ~SetGlobal("EM#Q","GLOBAL",6) SetGlobal("EM#QTalk","GLOBAL",0) AddJournalEntry(@2113,QUEST)~ EXIT
 END
 
-// EM#QTalk 3 (step 6, Task 7): still a placeholder.
-IF WEIGHT #-5 ~Global("EM#QTalk","GLOBAL",3) GlobalLT("CHAPTER","GLOBAL",8) Global("SOD_fromimport","GLOBAL",0)~ THEN BEGIN em_q_talk3
-  SAY @2016
-  IF ~~ THEN REPLY @2019 DO ~SetGlobal("EM#QTalk","GLOBAL",0)~ EXIT
+// EM#QTalk 3 (step 6, Task 7): the closing talk, once the close in Beregost is done (or the party left Beregost). Three
+// opening states, exclusive on EM#QGrath and EM#QJoram and together covering every end the quest can reach at EM#Q 7:
+// Joram dead (EM#QJoram 1 or 3), Joram in the Fist's cells (2), and the dark end (the party attacked Grath, EM#QGrath 2).
+// The good ends laugh at herself first (Grath alive, Grath fell, or never met when Joram was killed before the reveal),
+// the dark end is sombre and she says she is not leaving. If the v0.2.0 talk about trusting the wrong man has played
+// (EM#Talk above 19: talk 10 is ready at 19) one sentence refers back to it. Then what she will do differently and
+// what she will not give up, two replies, her answer, and the end: EM#Q 8, EM#QTalk 0, every open journal entry
+// erased (%em_q_erase%, lib/story.tpa) and the close entry of the outcome (QUEST_DONE). Elara and Isolde speak once each
+// at the two shared closing states (story_elara.d, story_isolde.d). Text: @2138-@2158.
+IF WEIGHT #-5 ~Global("EM#QTalk","GLOBAL",3) !Global("EM#QGrath","GLOBAL",2) OR(2) Global("EM#QJoram","GLOBAL",1) Global("EM#QJoram","GLOBAL",3) GlobalLT("CHAPTER","GLOBAL",8) Global("SOD_fromimport","GLOBAL",0)~ THEN BEGIN em_q_talk3
+  SAY @2138
+  IF ~Global("EM#QGrath","GLOBAL",1)~ THEN GOTO em_q_t3_laugh1
+  IF ~Global("EM#QGrath","GLOBAL",3)~ THEN GOTO em_q_t3_laugh3
+  IF ~Global("EM#QGrath","GLOBAL",0)~ THEN GOTO em_q_t3_laugh0
+END
+
+IF WEIGHT #-5 ~Global("EM#QTalk","GLOBAL",3) !Global("EM#QGrath","GLOBAL",2) Global("EM#QJoram","GLOBAL",2) GlobalLT("CHAPTER","GLOBAL",8) Global("SOD_fromimport","GLOBAL",0)~ THEN BEGIN em_q_talk3_fist
+  SAY @2139
+  IF ~Global("EM#QGrath","GLOBAL",1)~ THEN GOTO em_q_t3_laugh1
+  IF ~Global("EM#QGrath","GLOBAL",3)~ THEN GOTO em_q_t3_laugh3
+  IF ~Global("EM#QGrath","GLOBAL",0)~ THEN GOTO em_q_t3_laugh0
+END
+
+IF WEIGHT #-5 ~Global("EM#QTalk","GLOBAL",3) Global("EM#QGrath","GLOBAL",2) GlobalLT("CHAPTER","GLOBAL",8) Global("SOD_fromimport","GLOBAL",0)~ THEN BEGIN em_q_talk3_dark
+  SAY @2140
+  IF ~GlobalGT("EM#Talk","GLOBAL",19)~ THEN GOTO em_q_t3_wrong
+  IF ~!GlobalGT("EM#Talk","GLOBAL",19)~ THEN GOTO em_q_t3_plan_dark
+END
+
+// She laughs at herself: Grath alive, Grath fell, never met (Joram was killed before the reveal).
+IF ~~ THEN BEGIN em_q_t3_laugh1
+  SAY @2141
+  IF ~GlobalGT("EM#Talk","GLOBAL",19)~ THEN GOTO em_q_t3_wrong
+  IF ~!GlobalGT("EM#Talk","GLOBAL",19)~ THEN GOTO em_q_t3_plan
+END
+
+IF ~~ THEN BEGIN em_q_t3_laugh3
+  SAY @2142
+  IF ~GlobalGT("EM#Talk","GLOBAL",19)~ THEN GOTO em_q_t3_wrong
+  IF ~!GlobalGT("EM#Talk","GLOBAL",19)~ THEN GOTO em_q_t3_plan
+END
+
+IF ~~ THEN BEGIN em_q_t3_laugh0
+  SAY @2143
+  IF ~GlobalGT("EM#Talk","GLOBAL",19)~ THEN GOTO em_q_t3_wrong
+  IF ~!GlobalGT("EM#Talk","GLOBAL",19)~ THEN GOTO em_q_t3_plan
+END
+
+// v0.2.0's talk about the man she trusted too far (talk 10) has played: one sentence refers back to it.
+IF ~~ THEN BEGIN em_q_t3_wrong
+  SAY @2144
+  IF ~Global("EM#QGrath","GLOBAL",2)~ THEN GOTO em_q_t3_plan_dark
+  IF ~!Global("EM#QGrath","GLOBAL",2)~ THEN GOTO em_q_t3_plan
+END
+
+// What she will do differently and what she will not give up.
+IF ~~ THEN BEGIN em_q_t3_plan
+  SAY @2145
+  IF ~~ THEN REPLY @2147 GOTO em_q_t3_ans_a
+  IF ~~ THEN REPLY @2148 GOTO em_q_t3_ans_b
+END
+
+IF ~~ THEN BEGIN em_q_t3_plan_dark
+  SAY @2146
+  IF ~~ THEN REPLY @2149 GOTO em_q_t3_ans_c
+  IF ~~ THEN REPLY @2150 GOTO em_q_t3_ans_d
+END
+
+// Her answers end the quest: EM#Q 8, EM#QTalk 0, every open entry erased, the close entry of the outcome.
+IF ~~ THEN BEGIN em_q_t3_ans_a
+  SAY @2151
+  IF ~!Global("EM#QJoram","GLOBAL",2)~ THEN DO ~SetGlobal("EM#Q","GLOBAL",8) SetGlobal("EM#QTalk","GLOBAL",0) %em_q_erase% AddJournalEntry(@2159,QUEST_DONE)~ GOTO em_q_t3_tail1
+  IF ~Global("EM#QJoram","GLOBAL",2)~ THEN DO ~SetGlobal("EM#Q","GLOBAL",8) SetGlobal("EM#QTalk","GLOBAL",0) %em_q_erase% AddJournalEntry(@2160,QUEST_DONE)~ GOTO em_q_t3_tail1
+END
+
+IF ~~ THEN BEGIN em_q_t3_ans_b
+  SAY @2152
+  IF ~!Global("EM#QJoram","GLOBAL",2)~ THEN DO ~SetGlobal("EM#Q","GLOBAL",8) SetGlobal("EM#QTalk","GLOBAL",0) %em_q_erase% AddJournalEntry(@2159,QUEST_DONE)~ GOTO em_q_t3_tail1
+  IF ~Global("EM#QJoram","GLOBAL",2)~ THEN DO ~SetGlobal("EM#Q","GLOBAL",8) SetGlobal("EM#QTalk","GLOBAL",0) %em_q_erase% AddJournalEntry(@2160,QUEST_DONE)~ GOTO em_q_t3_tail1
+END
+
+IF ~~ THEN BEGIN em_q_t3_ans_c
+  SAY @2153
+  IF ~~ THEN DO ~SetGlobal("EM#Q","GLOBAL",8) SetGlobal("EM#QTalk","GLOBAL",0) %em_q_erase% AddJournalEntry(@2161,QUEST_DONE)~ GOTO em_q_t3_tail1
+END
+
+IF ~~ THEN BEGIN em_q_t3_ans_d
+  SAY @2154
+  IF ~~ THEN DO ~SetGlobal("EM#Q","GLOBAL",8) SetGlobal("EM#QTalk","GLOBAL",0) %em_q_erase% AddJournalEntry(@2161,QUEST_DONE)~ GOTO em_q_t3_tail1
+END
+
+// The two shared closing states: Elara hooks the first, Isolde the second (story_elara.d, story_isolde.d).
+IF ~~ THEN BEGIN em_q_t3_tail1
+  SAY @2155
+  IF ~~ THEN GOTO em_q_t3_tail2
+END
+
+IF ~~ THEN BEGIN em_q_t3_tail2
+  SAY @2156
+  IF ~~ THEN EXIT
 END
 END

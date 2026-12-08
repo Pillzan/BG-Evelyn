@@ -98,3 +98,28 @@ THEN
   RESPONSE #100
     ChangeEnemyAlly(Myself,NEUTRAL)
 END
+
+// The close in Beregost (Task 7): Grath, created by Evelyn's script when the party spared him (EM#QGrath 1) and
+// came back at EM#Q 7, opens the talk himself when the party comes near, once (LOCALS latch EM#COpened, a new
+// creature has its own). If the talk is interrupted he does not repeat it; the player can still click him.
+IF
+  GlobalLT("CHAPTER","GLOBAL",8)
+  Global("SOD_fromimport","GLOBAL",0)
+  Name("EM#GRATH",Myself)
+  AreaCheck("%em_q_close_area%")
+  Global("EM#Q","GLOBAL",7)
+  Global("EM#QGrath","GLOBAL",1)
+  Global("EM#QGClose","GLOBAL",0)
+  Global("EM#COpened","LOCALS",0)
+  InParty("EM#EVELY")
+  IsValidForPartyDialogue("EM#EVELY")
+  IsValidForPartyDialogue(Player1)
+  See(Player1)
+  Range(Player1,12)
+  CombatCounter(0)
+  !See([ENEMY])
+THEN
+  RESPONSE #100
+    SetGlobal("EM#COpened","LOCALS",1)
+    Dialogue(Player1)
+END

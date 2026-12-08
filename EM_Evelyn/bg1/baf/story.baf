@@ -389,3 +389,219 @@ THEN
     SetGlobal("EM#Q","GLOBAL",7)
     AddJournalEntry(@2111,QUEST)
 END
+
+// Step 6 (Task 7), the close in Beregost. The party comes back to Beregost with the cave done (EM#Q 7).
+// First the arrival is written down (EM#QArr), so that leaving Beregost later raises the closing talk even if some
+// part of the close was never played.
+IF
+  InParty(Myself)
+  GlobalLT("CHAPTER","GLOBAL",8)
+  Global("SOD_fromimport","GLOBAL",0)
+  AreaCheck("%em_q_close_area%")
+  Global("EM#Q","GLOBAL",7)
+  Global("EM#QArr","GLOBAL",0)
+THEN
+  RESPONSE #100
+    SetGlobal("EM#QArr","GLOBAL",1)
+END
+
+// The creatures of the close, each in its own block with its own latch (EM#QSp5*), set in the same response, so a
+// dismissed and re-recruited Evelyn never creates one twice. Grath only if the party spared him and he is alive
+// (EM#QGrath 1); the Tessans (the living ones: !Dead on each, so no dead one is created) if he was spared, even if he
+// fell in the fight (1 or 3); the Flaming Fist guard only if Joram was handed over (EM#QJoram 2). Nothing is created
+// if the party attacked Grath (EM#QGrath 2). Each opens its own talk (EM#GFOE.baf, EM#TESSA.baf, EM#QFIST.baf).
+IF
+  InParty(Myself)
+  GlobalLT("CHAPTER","GLOBAL",8)
+  Global("SOD_fromimport","GLOBAL",0)
+  AreaCheck("%em_q_close_area%")
+  Global("EM#Q","GLOBAL",7)
+  Global("EM#QSp5","GLOBAL",0)
+  Global("EM#QGrath","GLOBAL",1)
+  !Dead("EM#GRATH")
+THEN
+  RESPONSE #100
+    SetGlobal("EM#QSp5","GLOBAL",1)
+    CreateCreature("EM#GRATH",[%em_q_close_grath_x%.%em_q_close_grath_y%],%em_q_close_grath_face%)
+END
+
+IF
+  InParty(Myself)
+  GlobalLT("CHAPTER","GLOBAL",8)
+  Global("SOD_fromimport","GLOBAL",0)
+  AreaCheck("%em_q_close_area%")
+  Global("EM#Q","GLOBAL",7)
+  Global("EM#QSp5T","GLOBAL",0)
+  OR(2)
+    Global("EM#QGrath","GLOBAL",1)
+    Global("EM#QGrath","GLOBAL",3)
+  !Dead("EM#TESSA")
+THEN
+  RESPONSE #100
+    SetGlobal("EM#QSp5T","GLOBAL",1)
+    CreateCreature("EM#TESSA",[%em_q_close_tess1_x%.%em_q_close_tess1_y%],%em_q_close_tess1_face%)
+END
+
+IF
+  InParty(Myself)
+  GlobalLT("CHAPTER","GLOBAL",8)
+  Global("SOD_fromimport","GLOBAL",0)
+  AreaCheck("%em_q_close_area%")
+  Global("EM#Q","GLOBAL",7)
+  Global("EM#QSp5S","GLOBAL",0)
+  OR(2)
+    Global("EM#QGrath","GLOBAL",1)
+    Global("EM#QGrath","GLOBAL",3)
+  !Dead("EM#TESS2")
+THEN
+  RESPONSE #100
+    SetGlobal("EM#QSp5S","GLOBAL",1)
+    CreateCreature("EM#TESS2",[%em_q_close_tess2_x%.%em_q_close_tess2_y%],%em_q_close_tess2_face%)
+END
+
+IF
+  InParty(Myself)
+  GlobalLT("CHAPTER","GLOBAL",8)
+  Global("SOD_fromimport","GLOBAL",0)
+  AreaCheck("%em_q_close_area%")
+  Global("EM#Q","GLOBAL",7)
+  Global("EM#QSp5D","GLOBAL",0)
+  OR(2)
+    Global("EM#QGrath","GLOBAL",1)
+    Global("EM#QGrath","GLOBAL",3)
+  !Dead("EM#TESS3")
+THEN
+  RESPONSE #100
+    SetGlobal("EM#QSp5D","GLOBAL",1)
+    CreateCreature("EM#TESS3",[%em_q_close_tess3_x%.%em_q_close_tess3_y%],%em_q_close_tess3_face%)
+END
+
+IF
+  InParty(Myself)
+  GlobalLT("CHAPTER","GLOBAL",8)
+  Global("SOD_fromimport","GLOBAL",0)
+  AreaCheck("%em_q_close_area%")
+  Global("EM#Q","GLOBAL",7)
+  Global("EM#QSp5F","GLOBAL",0)
+  Global("EM#QJoram","GLOBAL",2)
+  !Dead("EM#QFIST")
+THEN
+  RESPONSE #100
+    SetGlobal("EM#QSp5F","GLOBAL",1)
+    CreateCreature("EM#QFIST",[%em_q_close_fist_x%.%em_q_close_fist_y%],%em_q_close_fist_face%)
+END
+
+// A part is skipped when the one who plays it is dead (killed by the party, or dead before): Grath (alive when the
+// party spared him, EM#QGrath 1), the farmer (when Grath fell, EM#QGrath 3: he has the thanks alone), the Fist guard,
+// Pell (or when he never met Evelyn: EM#Pell 0). Skipped means done: the latch is set, so the closing talk is not held back.
+IF
+  InParty(Myself)
+  GlobalLT("CHAPTER","GLOBAL",8)
+  Global("SOD_fromimport","GLOBAL",0)
+  Global("EM#Q","GLOBAL",7)
+  Global("EM#QGrath","GLOBAL",1)
+  Global("EM#QGClose","GLOBAL",0)
+  Dead("EM#GRATH")
+THEN
+  RESPONSE #100
+    SetGlobal("EM#QGClose","GLOBAL",1)
+END
+
+IF
+  InParty(Myself)
+  GlobalLT("CHAPTER","GLOBAL",8)
+  Global("SOD_fromimport","GLOBAL",0)
+  Global("EM#Q","GLOBAL",7)
+  Global("EM#QGrath","GLOBAL",3)
+  Global("EM#QGClose","GLOBAL",0)
+  Dead("EM#TESSA")
+THEN
+  RESPONSE #100
+    SetGlobal("EM#QGClose","GLOBAL",1)
+END
+
+IF
+  InParty(Myself)
+  GlobalLT("CHAPTER","GLOBAL",8)
+  Global("SOD_fromimport","GLOBAL",0)
+  Global("EM#Q","GLOBAL",7)
+  Global("EM#QJoram","GLOBAL",2)
+  Global("EM#QFClose","GLOBAL",0)
+  Dead("EM#QFIST")
+THEN
+  RESPONSE #100
+    SetGlobal("EM#QFClose","GLOBAL",1)
+END
+
+IF
+  InParty(Myself)
+  GlobalLT("CHAPTER","GLOBAL",8)
+  Global("SOD_fromimport","GLOBAL",0)
+  Global("EM#Q","GLOBAL",7)
+  Global("EM#QPell","GLOBAL",0)
+  OR(2)
+    Dead("EM#PELL")
+    Global("EM#Pell","GLOBAL",0)
+THEN
+  RESPONSE #100
+    SetGlobal("EM#QPell","GLOBAL",1)
+END
+
+// The closing talk (EM#QTalk 3) is raised once (latch EM#QSp6, set in the same response), when every part that
+// applies is done, in Beregost: Grath and the farmer (EM#QGClose 1, or none: the party attacked Grath), the Fist
+// guard (EM#QFClose 1, or Joram was not handed over), Pell (EM#QPell 1). Or, below, when the party leaves
+// Beregost with the close not finished. Never twice: both blocks need EM#QSp6 0.
+IF
+  InParty(Myself)
+  GlobalLT("CHAPTER","GLOBAL",8)
+  Global("SOD_fromimport","GLOBAL",0)
+  AreaCheck("%em_q_close_area%")
+  Global("EM#Q","GLOBAL",7)
+  Global("EM#QSp6","GLOBAL",0)
+  Global("EM#QTalk","GLOBAL",0)
+  OR(2)
+    Global("EM#QGrath","GLOBAL",2)
+    Global("EM#QGClose","GLOBAL",1)
+  OR(2)
+    !Global("EM#QJoram","GLOBAL",2)
+    Global("EM#QFClose","GLOBAL",1)
+  Global("EM#QPell","GLOBAL",1)
+THEN
+  RESPONSE #100
+    SetGlobal("EM#QSp6","GLOBAL",1)
+    SetGlobal("EM#QTalk","GLOBAL",3)
+END
+
+// The party left Beregost (an outdoor area that is not Beregost, after the arrival) at EM#Q 7: the closing talk
+// comes now, and the unplayed parts of the close are lost.
+IF
+  InParty(Myself)
+  GlobalLT("CHAPTER","GLOBAL",8)
+  Global("SOD_fromimport","GLOBAL",0)
+  !AreaCheck("%em_q_close_area%")
+  AreaType(OUTDOOR)
+  Global("EM#Q","GLOBAL",7)
+  Global("EM#QArr","GLOBAL",1)
+  Global("EM#QSp6","GLOBAL",0)
+  Global("EM#QTalk","GLOBAL",0)
+THEN
+  RESPONSE #100
+    SetGlobal("EM#QSp6","GLOBAL",1)
+    SetGlobal("EM#QTalk","GLOBAL",3)
+END
+
+// The end of BG1 (Review Focus 4): SoD, SoA and ToB reach BG1 areas again, and the quest's journal entries must not
+// stay open in the Chapter 8 journal. When the chapter passes 7 with the quest started and not closed (EM#Q 1 to
+// 7), every open entry is erased, once (latch EM#QEnd). The one block of the quest that does not need the BG1
+// gates; it creates nothing and starts no talk.
+IF
+  InParty(Myself)
+  GlobalGT("CHAPTER","GLOBAL",7)
+  GlobalGT("EM#Q","GLOBAL",0)
+  GlobalLT("EM#Q","GLOBAL",8)
+  Global("EM#QEnd","GLOBAL",0)
+THEN
+  RESPONSE #100
+    SetGlobal("EM#QEnd","GLOBAL",1)
+    %em_q_erase%
+END

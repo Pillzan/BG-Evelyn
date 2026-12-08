@@ -362,7 +362,7 @@ def check_driver(decomp, mode):
     for v in (1, 2, 3):
         pat = 'Global("EM#QTalk","GLOBAL",%d)' % v
         hits = [x for x in starts if pat in x[1]]
-        want = 2 if v == 2 else 1   # the after-fight talk has one opening state per EM#QGrath branch (Task 6)
+        want = {2: 2, 3: 3}.get(v, 1)   # the after-fight talk has one opening state per EM#QGrath branch (Task 6), the closing talk three (Task 7)
         if len(hits) != want:
             err("EM#EVELJ has %d start states for EM#QTalk %d, want %d" % (len(hits), v, want))
             continue
@@ -462,7 +462,7 @@ def check_step1(decomp, tlk):
     # Pell's warning block in his script.
     pb = read_blocks(decomp, "EM#PELL.baf")
     if pb is not None:
-        warn = [b for b in pb if "StartDialogueNoSet(Player1)" in b or "Dialogue(Player1)" in b]
+        warn = [b for b in pb if ("StartDialogueNoSet(Player1)" in b or "Dialogue(Player1)" in b) and 'Global("EM#Q","GLOBAL",7)' not in b]
         if len(warn) != 1:
             err("EM#PELL.baf has %d blocks that start his warning, want 1" % len(warn))
         for b in warn:
@@ -841,7 +841,7 @@ def check_step3(decomp, tlk, mod, ov):
             for n in BG1:
                 if n not in b:
                     err("an EM#GFOE block lacks %s: %s" % (n, b[:100]))
-        opens = [b for b in gb if "Dialogue(Player1)" in b or "StartDialogueNoSet(Player1)" in b]
+        opens = [b for b in gb if ("Dialogue(Player1)" in b or "StartDialogueNoSet(Player1)" in b) and 'Global("EM#Q","GLOBAL",7)' not in b]
         if len(opens) != 1:
             err("EM#GFOE.baf has %d blocks that start Grath's talk, want 1" % len(opens))
         for b in opens:
@@ -871,7 +871,7 @@ def check_step3(decomp, tlk, mod, ov):
     gsays = say_map(decomp, "EM#GRATH.d", get)
     tsays = say_map(decomp, "EM#TESSA.d", get)
     esays = say_map(decomp, "EM#EVELJ.d", get)
-    allstarts = [k for k, v in states.items() if k[0] == "EM#GRATH" and v["trig"]]
+    allstarts = [k for k, v in states.items() if k[0] == "EM#GRATH" and v["trig"] and 'Global("EM#Q","GLOBAL",7)' not in v["trig"]]
     starts = [k for k in allstarts if 'Global("EM#QGrath","GLOBAL",0)' in states[k]["trig"]]
     if len(starts) != 1:
         err("EM#GRATH has %d start states for EM#QGrath 0, want 1" % len(starts))
@@ -891,7 +891,7 @@ def check_step3(decomp, tlk, mod, ov):
     for k in starts:
         if 'Global("EM#Q","GLOBAL",4)' not in states[k]["trig"]:
             err("Grath's first start state lacks EM#Q 4")
-    tstarts = [k for k, v in states.items() if k[0] == "EM#TESSA" and v["trig"]]
+    tstarts = [k for k, v in states.items() if k[0] == "EM#TESSA" and v["trig"] and 'Global("EM#Q","GLOBAL",7)' not in v["trig"]]
     if sorted(('Global("EM#Q","GLOBAL",4)' in states[k]["trig"], 'Global("EM#Q","GLOBAL",5)' in states[k]["trig"]) for k in tstarts) != [(False, True), (True, False)]:
         err("EM#TESSA wants one start state at EM#Q 4 and one at EM#Q 5")
     for k in tstarts:
@@ -1294,6 +1294,402 @@ def check_step45(decomp, tlk, mod, ov):
             err("@%d does not mention the cave" % num)
 
 
+# --- check_close (Task 7): a tiny evaluator for the squashed triggers of decompiled files ---------------------------
+
+ATOM = re.compile(r"(!?)(\w+)\(([^()]*)\)")
+
+
+def atom_true(neg, name, args, world):
+    """Value of one trigger atom in a world: {'g': globals, 'items': held items, 'dead': dead names}. Atoms the
+    world knows nothing about (InParty, AreaCheck, IsValidForPartyDialogue ...) hold."""
+    parts = [a.strip().strip('"') for a in args.split(",")]
+    val = None
+    if name in ("Global", "GlobalGT", "GlobalLT"):
+        have = world["g"].get(parts[0], 0)
+        want = int(parts[2])
+        val = have == want if name == "Global" else have > want if name == "GlobalGT" else have < want
+    elif name == "PartyHasItem":
+        val = parts[0] in world["items"]
+    elif name == "Dead":
+        val = parts[0] in world["dead"]
+    elif name == "Exists":
+        val = parts[0] not in world["dead"]
+    if val is None:
+        return True
+    return (not val) if neg else val
+
+
+def cond_true(cond, world):
+    atoms = [(m.group(1) == "!", m.group(2), m.group(3)) for m in ATOM.finditer(cond)]
+    i = 0
+    while i < len(atoms):
+        neg, name, args = atoms[i]
+        if name == "OR" and not neg:
+            n = int(args)
+            val = any(atom_true(a[0], a[1], a[2], world) for a in atoms[i + 1:i + 1 + n])
+            i += 1 + n
+        else:
+            val = atom_true(neg, name, args, world)
+            i += 1
+        if not val:
+            return False
+    return True
+
+
+def walk_world(states, start, world, what, limit=400):
+    """Every path (nodes, actions) from a start state in one world: only the transitions whose condition holds."""
+    out = []
+
+    def go(node, nodes, acts):
+        if len(out) > limit:
+            return
+        st = states.get(node)
+        if st is None or node in nodes:
+            out.append((nodes, acts))
+            return
+        edges = [e for e in st["edges"] if cond_true(e["cond"], world)]
+        plain = [e for e in edges if not e["reply"]]
+        if len(plain) > 1:
+            # The engine takes the last true transition of a state. A CHAIN line with a condition is entered by its
+            # conditional transition (to another speaker's state, possibly of another file); the unconditional one is
+            # the fallback that skips the line. Two true conditional transitions to states of the same file are ours,
+            # and a bug: they must be exclusive.
+            cond = [e for e in plain if e["cond"]]
+            if len([e for e in cond if e["to"] and e["to"][0] == node[0]]) > 1:
+                err("%s: two transitions of %s hold at once (not exclusive)" % (what, node[1]))
+            take = cond[-1] if cond else plain[-1]
+            edges = [e for e in edges if e["reply"] or e is take]
+        if not edges:
+            out.append((nodes + [node], acts))
+            return
+        for e in edges:
+            if e["to"]:
+                go(e["to"], nodes + [node], acts + [e["act"]])
+            else:
+                out.append((nodes + [node], acts + [e["act"]]))
+    go(start, [], [])
+    return out
+
+
+def world_of(items=(), dead=(), **g):
+    base = {"CHAPTER": 4, "SOD_fromimport": 0, "EM#Q": 7, "EM#QGrath": 1, "EM#QJoram": 1, "EM#Talk": 19}
+    base.update({k.replace("__", "#"): v for k, v in g.items()})
+    return {"g": base, "items": set(items), "dead": set(dead)}
+
+
+def check_close(decomp, tlk, mod, ov):
+    get = tlk_loader(tlk)
+    tra = tra_loader(os.path.join(mod, "tra", "english", "bg1_story.tra"))
+    close = 'AreaCheck("BG3300")'
+    blocks = read_blocks(decomp, "EM#EVELY.baf")
+    if blocks is not None:
+        # The creation blocks of the close (Beregost, EM#Q 7), each latched by an EM#QSp5* global in its own response.
+        made = [b for b in blocks if "CreateCreature(" in b and close in b and 'Global("EM#Q","GLOBAL",7)' in b]
+        want = {"EM#GRATH": 'Global("EM#QGrath","GLOBAL",1)', "EM#QFIST": 'Global("EM#QJoram","GLOBAL",2)'}
+        for t in ("EM#TESSA", "EM#TESS2", "EM#TESS3"):
+            want[t] = 'OR(2)Global("EM#QGrath","GLOBAL",1)Global("EM#QGrath","GLOBAL",3)'
+        if len(made) != len(want):
+            err("EM#EVELY.baf has %d creation blocks at the close, want %d" % (len(made), len(want)))
+        for res, cond in want.items():
+            mine = [b for b in made if 'CreateCreature("%s"' % res in b]
+            if len(mine) != 1:
+                err("EM#EVELY.baf has %d blocks that create %s at the close, want 1" % (len(mine), res))
+                continue
+            b = mine[0]
+            for n in BG1 + ("InParty(Myself)", cond):
+                if n not in b:
+                    err("the close block that creates %s lacks %s" % (res, n))
+            m = re.search(r'Global\("(EM#QSp5\w*)","GLOBAL",0\)', b)
+            if not m or 'SetGlobal("%s","GLOBAL",1)' % m.group(1) not in b:
+                err("the close block that creates %s has no EM#QSp5 latch set in its own response" % res)
+            if res.startswith("EM#TESS") and '!Dead("%s")' % res not in b:
+                err("the close block that creates %s does not check !Dead" % res)
+        # Re-recruit (Review Focus 1): every CreateCreature of the script sits in a response that sets an EM#QSp*
+        # latch which the same block tests 0.
+        for b in blocks:
+            if "CreateCreature(" not in b or "EM#" not in b:
+                continue
+            m = re.search(r'Global\("(EM#QSp\w*)","GLOBAL",0\)', b)
+            if not m or 'SetGlobal("%s","GLOBAL",1)' % m.group(1) not in b:
+                err("a creation block has no EM#QSp latch tested 0 and set in its own response: " + b[:100])
+            if "GlobalLT(\"CHAPTER\",\"GLOBAL\",8)" not in b:
+                err("a creation block lacks the chapter gate: " + b[:100])
+        # The closing talk is raised exactly twice over: when the parts are done in Beregost, or when the party
+        # leaves Beregost; both latched by EM#QSp6 in the same response, both at EM#Q 7 with EM#QTalk 0.
+        raise3 = [b for b in blocks if 'SetGlobal("EM#QTalk","GLOBAL",3)' in b]
+        if len(raise3) != 2:
+            err("EM#EVELY.baf has %d blocks that raise EM#QTalk 3, want 2" % len(raise3))
+        for b in raise3:
+            for n in BG1 + ("InParty(Myself)", 'Global("EM#Q","GLOBAL",7)', 'Global("EM#QTalk","GLOBAL",0)',
+                            'Global("EM#QSp6","GLOBAL",0)', 'SetGlobal("EM#QSp6","GLOBAL",1)'):
+                if n not in b:
+                    err("a block that raises EM#QTalk 3 lacks " + n)
+        parts = [b for b in raise3 if close in b and "!" + close not in b]
+        leave = [b for b in raise3 if "!" + close in b]
+        if len(parts) != 1 or len(leave) != 1:
+            err("the closing talk wants one block for the parts done in Beregost and one for leaving it")
+        for b in parts:
+            for n in ('Global("EM#QPell","GLOBAL",1)', 'Global("EM#QGClose","GLOBAL",1)', 'Global("EM#QFClose","GLOBAL",1)',
+                      'Global("EM#QGrath","GLOBAL",2)'):
+                if n not in b:
+                    err("the closing talk's parts block lacks " + n)
+        for b in leave:
+            if 'Global("EM#QArr","GLOBAL",1)' not in b:
+                err("the closing talk's leaving block does not need the arrival in Beregost (EM#QArr 1)")
+        arr = [b for b in blocks if 'SetGlobal("EM#QArr","GLOBAL",1)' in b]
+        if len(arr) != 1 or close not in arr[0] or 'Global("EM#Q","GLOBAL",7)' not in arr[0]:
+            err("EM#EVELY.baf wants one arrival block (BG3300, EM#Q 7) that sets EM#QArr")
+        # Skipped parts: Grath, the farmer, the guard, Pell are dead or absent.
+        for latch, who in (("EM#QPell", "EM#PELL"), ("EM#QFClose", "EM#QFIST"), ("EM#QGClose", "EM#GRATH"), ("EM#QGClose", "EM#TESSA")):
+            skip = [b for b in blocks if 'Dead("%s")' % who in b and 'SetGlobal("%s","GLOBAL",1)' % latch in b and "CreateCreature(" not in b]
+            if not skip:
+                err("no block skips the part of %s (Dead(%s) sets %s)" % (who, who, latch))
+        # No creation or EM#QTalk block lacks the chapter gate; the end of BG1 is the one block that works after it.
+        for b in blocks:
+            if ('SetGlobal("EM#QTalk"' in b or 'GlobalGT("EM#QTalk"' in b) and not all(n in b for n in BG1):
+                err("an EM#QTalk block lacks the BG1 gates: " + b[:100])
+        ends = [b for b in blocks if 'GlobalGT("CHAPTER","GLOBAL",7)' in b and "EraseJournalEntry(" in b]
+        if len(ends) != 1:
+            err("EM#EVELY.baf has %d end-of-BG1 journal blocks, want 1" % len(ends))
+        for b in ends:
+            for n in ("InParty(Myself)", 'GlobalGT("EM#Q","GLOBAL",0)', 'GlobalLT("EM#Q","GLOBAL",8)',
+                      'Global("EM#QEnd","GLOBAL",0)', 'SetGlobal("EM#QEnd","GLOBAL",1)'):
+                if n not in b:
+                    err("the end-of-BG1 block lacks " + n)
+            if "CreateCreature(" in b or "StartDialog" in b or 'GlobalLT("CHAPTER"' in b:
+                err("the end-of-BG1 block creates or talks, or keeps the BG1 chapter gate")
+    # The journal entries of the quest: the erase list is every open entry, the three close entries are written
+    # as QUEST_DONE and listed in ADD_JOURNAL.
+    tpa = open(os.path.join(mod, "lib", "story.tpa"), encoding="utf-8").read()
+    jl = re.search(r"ADD_JOURNAL\s+TITLE[^\n]*", tpa)
+    nums = [int(x) for x in re.findall(r"@(\d+)", jl.group(0))] if jl else []
+    openn = [n for n in nums if n in (2021, 2052, 2079, 2080, 2098, 2099, 2109, 2110, 2111, 2112, 2113, 2114)]
+    closen = [n for n in nums if n not in openn and n != 2020]
+    if len(closen) != 3:
+        err("ADD_JOURNAL lists %d close entries, want 3" % len(closen))
+    erased = set()
+    if blocks:
+        for b in blocks:
+            if 'GlobalGT("CHAPTER","GLOBAL",7)' in b and "EraseJournalEntry(" in b:
+                erased = {get(int(x)) for x in re.findall(r"EraseJournalEntry\(#?(\d+)\)", b)}
+    if erased != {tra.get(n) for n in openn}:
+        err("the end-of-BG1 block does not erase exactly the %d open quest entries" % len(openn))
+    # Dialogues.
+    walkmod = load_walk()
+    states = walkmod.load_dir(decomp)
+    esays = say_map(decomp, "EM#EVELJ.d", get)
+    sm = {"EM#EVELJ": esays}
+    for f in ("EM#GRATH", "EM#TESSA", "EM#QFIST", "EM#PELL"):
+        sm[f] = say_map(decomp, f + ".d", get)
+
+    def path_text(nodes):
+        return " ".join(sm.get(n[0], {}).get(n[1], "") for n in nodes)
+
+    # Grath's close, the bow, the farmer's thanks.
+    gs = [k for k, v in states.items() if k[0] == "EM#GRATH" and 'Global("EM#Q","GLOBAL",7)' in v["trig"]]
+    if len(gs) != 1:
+        err("EM#GRATH has %d start states at EM#Q 7, want 1" % len(gs))
+    else:
+        t = states[gs[0]]["trig"]
+        for n in BG1 + ('Global("EM#QGrath","GLOBAL",1)', 'Global("EM#QGClose","GLOBAL",0)', 'InParty("EM#EVELY")'):
+            if n not in t:
+                err("Grath's close start state lacks " + n)
+        for label, items, dead in (("with the bow", {"EM#BOW"}, ()), ("without the bow", (), ()),
+                                   ("with the farmer dead", {"EM#BOW"}, {"EM#TESSA"})):
+            w = world_of(items=items, dead=dead)
+            paths = walk_world(states, gs[0], w, "Grath's close " + label)
+            if len(paths) != 1:
+                err("Grath's close %s has %d paths, want 1" % (label, len(paths)))
+                continue
+            nodes, acts = paths[0]
+            a, text = " ".join(acts), path_text(nodes)
+            for n in ('GiveItemCreate("EM#BOW2","EM#EVELY",0,0,0)', 'SetGlobal("EM#QGClose","GLOBAL",1)', "EscapeAreaDestroy("):
+                if n not in a:
+                    err("Grath's close %s never reaches %s" % (label, n))
+            if "good wood" not in text.lower() or "dogs" not in text:
+                err("Grath's close %s lacks his bow line or his dog line" % label)
+            if "EM#BOW" in items:
+                for n in ('TakePartyItem("EM#BOW")', 'DestroyItem("EM#BOW")'):
+                    if n not in a:
+                        err("Grath's close %s never reaches %s" % (label, n))
+                if "This is made the same way" in text:
+                    err("Grath's close %s says the line for no bow" % label)
+            else:
+                if "TakePartyItem" in a or "DestroyItem" in a:
+                    err("Grath's close %s takes or destroys an item" % label)
+                if "I would have liked to see the old one. This is made the same way." not in text:
+                    err("Grath's close %s has not his other line" % label)
+            if "farmer dead" in label:
+                if "you gave us our lives" in text:
+                    err("the farmer thanks them in Grath's close although he is dead")
+            elif "you gave us our lives" not in text:
+                err("the farmer does not thank them in Grath's close %s" % label)
+    # The farmer's own thanks when Grath fell, and the Flaming Fist guard.
+    fs = [k for k, v in states.items() if k[0] == "EM#TESSA" and 'Global("EM#QGrath","GLOBAL",3)' in v["trig"]]
+    if len(fs) != 1:
+        err("EM#TESSA has %d start states for EM#QGrath 3, want 1" % len(fs))
+    else:
+        t = states[fs[0]]["trig"]
+        for n in BG1 + ('Global("EM#Q","GLOBAL",7)', 'Global("EM#QGClose","GLOBAL",0)'):
+            if n not in t:
+                err("the farmer's close start state lacks " + n)
+        paths = walk_world(states, fs[0], world_of(EM__QGrath=3), "the farmer's close")
+        if not paths or any('SetGlobal("EM#QGClose","GLOBAL",1)' not in " ".join(a) for _n, a in paths) \
+                or not all("Grath" in path_text(n) for n, _a in paths):
+            err("the farmer's close does not name Grath and set EM#QGClose 1")
+    fi = [k for k, v in states.items() if k[0] == "EM#QFIST"]
+    starts = [k for k in fi if states[k]["trig"]]
+    if len(starts) != 1:
+        err("EM#QFIST has %d start states, want 1" % len(starts))
+    else:
+        t = states[starts[0]]["trig"]
+        for n in BG1 + ('Global("EM#Q","GLOBAL",7)', 'Global("EM#QJoram","GLOBAL",2)', 'Global("EM#QFClose","GLOBAL",0)'):
+            if n not in t:
+                err("the Fist guard's start state lacks " + n)
+        paths = walk_world(states, starts[0], world_of(EM__QJoram=2), "the Fist guard's talk")
+        if not paths or any('SetGlobal("EM#QFClose","GLOBAL",1)' not in " ".join(a) or "EscapeAreaDestroy(" not in " ".join(a)
+                            for _n, a in paths) or not all("cells" in path_text(n) for n, _a in paths):
+            err("the Fist guard's talk lacks 'cells', EM#QFClose 1 or his leaving")
+    # Pell's close.
+    ps = [k for k, v in states.items() if k[0] == "EM#PELL" and 'Global("EM#QPell","GLOBAL",0)' in v["trig"]]
+    if len(ps) != 2:
+        err("EM#PELL has %d close start states, want 2" % len(ps))
+    for k in ps:
+        t = states[k]["trig"]
+        for n in BG1 + ('OR(2)Global("EM#Q","GLOBAL",7)Global("EM#Q","GLOBAL",8)',):
+            if n not in t:
+                err("a Pell close start state lacks " + n)
+    for val, gold in ((2, True), (1, False)):
+        mine = [k for k in ps if 'Global("EM#Pell","GLOBAL",%d)' % val in states[k]["trig"]]
+        if len(mine) != 1:
+            err("EM#PELL has %d close states for EM#Pell %d, want 1" % (len(mine), val))
+            continue
+        paths = walk_world(states, mine[0], world_of(EM__Pell=val, EM__QPell=0), "Pell's close")
+        if not paths:
+            err("Pell's close for EM#Pell %d has no path" % val)
+        for nodes, acts in paths:
+            a, text = " ".join(acts), path_text(nodes)
+            if 'SetGlobal("EM#QPell","GLOBAL",1)' not in a:
+                err("Pell's close for EM#Pell %d never sets EM#QPell 1" % val)
+            if ("GiveGoldForce(9)" in a) != gold:
+                err("Pell's close for EM#Pell %d %s GiveGoldForce(9)" % (val, "lacks" if gold else "has"))
+            if "You were right. It won't cost you anything to hear it, for once." not in text:
+                err("Pell's close for EM#Pell %d has no apology from her" % val)
+            if gold and "difference between twelve and three" not in text:
+                err("Pell's close for EM#Pell 2 does not say the difference between twelve and three")
+            if not gold and "told you so" not in text.lower():
+                err("Pell's close for EM#Pell 1 has no 'told you so'")
+    # The closing talk: three exclusive opening states; every world reaches EM#Q 8, EM#QTalk 0 and the right entry.
+    starts = [k for k, v in states.items() if k[0] == "EM#EVELJ" and 'Global("EM#QTalk","GLOBAL",3)' in v["trig"]]
+    if len(starts) != 3:
+        err("EM#EVELJ has %d closing-talk start states, want 3" % len(starts))
+    for k in starts:
+        for n in BG1:
+            if n not in states[k]["trig"]:
+                err("a closing-talk start state lacks " + n)
+    entries = {n: tra.get(n, "") for n in closen}
+    for g in (0, 1, 2, 3):
+        for j in (1, 2, 3):
+            for t in (19, 20):
+                w = world_of(EM__QGrath=g, EM__QJoram=j, EM__Talk=t, EM__QTalk=3)
+                what = "the closing talk (QGrath %d, QJoram %d, Talk %d)" % (g, j, t)
+                hit = [k for k in starts if cond_true(states[k]["trig"], w)]
+                if len(hit) != 1:
+                    err("%s opens with %d start states, want 1" % (what, len(hit)))
+                    continue
+                paths = walk_world(states, hit[0], w, what)
+                if not paths:
+                    err(what + " has no path")
+                for nodes, acts in paths:
+                    a, text = " ".join(acts), path_text(nodes)
+                    for n in ('SetGlobal("EM#Q","GLOBAL",8)', 'SetGlobal("EM#QTalk","GLOBAL",0)', "AddJournalEntry("):
+                        if n not in a:
+                            err("%s never reaches %s" % (what, n))
+                    if not (re.findall(r"EraseJournalEntry\(#?(\d+)\)", a) and
+                            {get(int(x)) for x in re.findall(r"EraseJournalEntry\(#?(\d+)\)", a)} == {tra.get(n) for n in openn}):
+                        err("%s does not erase every open quest entry" % what)
+                    m = re.search(r"AddJournalEntry\(#?(\d+),QUEST_DONE\)", a)
+                    j_text = (get(int(m.group(1))) or "") if m else ""
+                    if not m:
+                        err("%s writes no QUEST_DONE entry" % what)
+                    want = "Grath was an honest man" if g == 2 else "Flaming Fist" if j == 2 else "Joram is dead"
+                    if want not in j_text:
+                        err("%s writes the wrong close entry (wants '%s')" % (what, want))
+                    if g == 2:
+                        if "Mother will be thrilled" in text or "I am not leaving" not in text:
+                            err(what + " is not the sombre talk that stays in the party")
+                    else:
+                        if "Mother will be thrilled" not in text:
+                            err(what + " lacks her laugh at herself")
+                        if g == 1 and "only honest man in the woods" not in text:
+                            err(what + " lacks the joke about the only honest man in the woods")
+                        if g == 3 and "Grath is dead" not in text:
+                            err(what + " does not mention that Grath is dead")
+                        if j == 2 and "cells" not in text:
+                            err(what + " does not mention Joram taken away")
+                    if (t > 19) != ("man on the ridge" in text):
+                        err(what + " refers to talk 10 wrongly (only when it has played)")
+                    if not any(e["reply"] for n in nodes for e in states[n]["edges"]):
+                        err(what + " offers no reply")
+                    for word in ("lol", "haha"):
+                        if word in text.lower():
+                            err(what + " has a joke word")
+    for n, t in entries.items():
+        if not t.startswith("Tracks the Wrong Way"):
+            err("@%d does not start with the quest title" % n)
+    # Elara and Isolde: one line each in the closing talk, only with their joined dialogues.
+    have_e = os.path.isfile(os.path.join(ov, "ED#ELARJ.DLG")) or os.path.isfile(os.path.join(ov, "ED#ELARJ.dlg"))
+    have_i = os.path.isfile(os.path.join(ov, "IS#ISOLJ.DLG")) or os.path.isfile(os.path.join(ov, "IS#ISOLJ.dlg"))
+    tail1 = [("EM#EVELJ", lab) for lab, t in esays.items() if "Thank you for walking all of it with me" in t]
+    tail2 = [("EM#EVELJ", lab) for lab, t in esays.items() if "The road is long" in t]
+    sleeping = '!StateCheck("%s",STATE_SLEEPING)'
+    for have, who, dlg, target, name in ((have_e, "ED#ELARA", "ED#E2J", tail1, "EM#QElara2"),
+                                         (have_i, "IS#ISOL", "IS#I2J", tail2, "EM#QIsolde2")):
+        if len(target) != 1:
+            err("the closing talk has %d states for %s's hook, want 1" % (len(target), dlg))
+            continue
+        mine = [e for e in states[target[0]]["edges"] if e["to"] and e["to"][0] == dlg]
+        if have:
+            if len(mine) != 1:
+                err("%s has %d lines in the closing talk, want 1" % (dlg, len(mine)))
+            for e in mine:
+                for n in ('InParty("%s")' % who, 'IsValidForPartyDialogue("%s")' % who, sleeping % who,
+                          'Global("%s","GLOBAL",0)' % name, 'GlobalLT("CHAPTER","GLOBAL",8)', 'Global("SOD_fromimport","GLOBAL",0)'):
+                    if n not in e["cond"]:
+                        err("%s's closing line lacks %s" % (dlg, n))
+                if 'SetGlobal("%s","GLOBAL",1)' % name not in e["act"]:
+                    err("%s's closing line does not set %s" % (dlg, name))
+                if 'SetGlobal("ED#' in e["act"] or 'SetGlobal("IS#' in e["act"]:
+                    err("a closing line writes an ED# or IS# global")
+        elif mine:
+            err("%s is not installed but its closing line is compiled" % dlg)
+    # No ED# or IS# names in the new quest files without those mods.
+    for name in ("EM#QFIST.d", "EM#QFIST.baf", "EM#TESSA.baf", "EM#GRATH.d"):
+        path = os.path.join(decomp, name)
+        if os.path.isfile(path):
+            text = open(path, encoding="latin-1").read()
+            for pre, have in (("ED#", have_e), ("IS#", have_i)):
+                if not have and pre in text:
+                    err("%s mentions %s without that mod" % (name, pre))
+    # The scripts that open the talks: the BG1 gates, the quest values, a latch, the dialogue started.
+    for fname, needs in (("EM#GFOE.baf", ('Global("EM#Q","GLOBAL",7)', 'Global("EM#QGrath","GLOBAL",1)', 'Global("EM#QGClose","GLOBAL",0)')),
+                         ("EM#TESSA.baf", ('Global("EM#Q","GLOBAL",7)', 'Global("EM#QGrath","GLOBAL",3)', 'Global("EM#QGClose","GLOBAL",0)')),
+                         ("EM#QFIST.baf", ('Global("EM#Q","GLOBAL",7)', 'Global("EM#QJoram","GLOBAL",2)', 'Global("EM#QFClose","GLOBAL",0)')),
+                         ("EM#PELL.baf", ('Global("EM#Q","GLOBAL",7)', 'Global("EM#QPell","GLOBAL",0)'))):
+        bl = read_blocks(decomp, fname)
+        if bl is None:
+            continue
+        op = [b for b in bl if all(n in b for n in needs) and re.search(r"Dialog|StartDialog", b)]
+        if len(op) != 1:
+            err("%s has %d blocks that open the close talk, want 1" % (fname, len(op)))
+            continue
+        for n in BG1 + ("CombatCounter(0)", "!See([ENEMY])", "Range(Player1,"):
+            if n not in op[0]:
+                err("%s's close block lacks %s" % (fname, n))
+        if not re.search(r'SetGlobal\("EM#\w+","(LOCALS|GLOBAL)",1\)', op[0]):
+            err("%s's close block sets no latch" % fname)
+
+
 def main(argv):
     if len(argv) not in (4, 6):
         print(__doc__, file=sys.stderr)
@@ -1306,6 +1702,7 @@ def main(argv):
         check_step2(argv[4], tlk, mod)
         check_step3(argv[4], tlk, mod, ov)
         check_step45(argv[4], tlk, mod, ov)
+        check_close(argv[4], tlk, mod, ov)
     return 1 if bad else 0
 
 

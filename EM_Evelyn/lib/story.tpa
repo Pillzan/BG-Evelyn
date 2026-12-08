@@ -38,6 +38,14 @@ COPY ~EM_Evelyn/bg1/baf/EM#QFOE.baf~ ~override/EM#QFOE.BCS~
 // when attacked, fights for the party when Joram's men come, neutral again afterwards (Task 5).
 COMPILE EVALUATE_BUFFER ~EM_Evelyn/bg1/baf/EM#GFOE.baf~
 
+// The close in Beregost (Task 7): the farmer and the Flaming Fist guard open their own talks when the party comes
+// near (EM#TESSA.BCS, EM#QFIST.BCS). em_q_erase is the list of journal entries Evelyn erases at the end of the quest
+// (one list, used by her script and her closing talk: every open entry of the quest; @2021 the offer, @2052 the
+// clues, @2079 and @2080 Larswood, @2098 and @2099 the after-fight talk, @2109-@2111 the cave, @2112-@2114 its variants).
+COMPILE EVALUATE_BUFFER ~EM_Evelyn/bg1/baf/EM#TESSA.baf~
+                        ~EM_Evelyn/bg1/baf/EM#QFIST.baf~
+OUTER_SPRINT em_q_erase ~EraseJournalEntry(@2021) EraseJournalEntry(@2052) EraseJournalEntry(@2079) EraseJournalEntry(@2080) EraseJournalEntry(@2098) EraseJournalEntry(@2099) EraseJournalEntry(@2109) EraseJournalEntry(@2110) EraseJournalEntry(@2111) EraseJournalEntry(@2112) EraseJournalEntry(@2113) EraseJournalEntry(@2114)~
+
 // -----------------------------------------------------------------------------
 // Items. Copies of vanilla or of her own items, so icons and sounds are vanilla.
 // -----------------------------------------------------------------------------
@@ -214,7 +222,7 @@ LAF EM_QUEST_MAN
           sv1 = 16 sv2 = 18 sv3 = 17 sv4 = 20 sv5 = 19 anim = 0xc900 class = 155 align = 0x21
           sstr = 13 sint = 10 wis = 11 dex = 10 con = 13 cha = 10 morale = 5 mbreak = 3
           metal = 30 minor = 38 major = 92 skin = 1 leather = 92 armor_col = 38 hair = 100
-  STR_VAR cre = ~EM#TESSA~ script = ~EM#TESSA~ ovr = ~~ defscript = ~~ dialog = ~EM#TESSA~
+  STR_VAR cre = ~EM#TESSA~ script = ~EM#TESSA~ ovr = ~EM#TESSA~ defscript = ~~ dialog = ~EM#TESSA~
 END
 LAF EM_QUEST_MAN
   INT_VAR name = RESOLVE_STR_REF(@2004) level = 1 hp = 10 thac0 = 20 xp = 0
@@ -304,7 +312,7 @@ END
 // -----------------------------------------------------------------------------
 // The Flaming Fist guard (EM#QFIST) who takes Joram away in Beregost: level 5
 // human fighter, neutral, long sword, chain mail, helmet, red tabard colours.
-// No dialogue and no script: the quest script moves him.
+// A short dialogue (EM#QFIST, story_grath.d) and an override script that opens it (EM#QFIST.baf).
 // -----------------------------------------------------------------------------
 LAF EM_QUEST_MAN
   INT_VAR name = RESOLVE_STR_REF(@2009) level = 5 hp = 46 thac0 = 16
@@ -312,7 +320,7 @@ LAF EM_QUEST_MAN
           xp = 0 sstr = 16 sint = 10 wis = 10 dex = 12 con = 15 cha = 10 morale = 15 mbreak = 0 align = 0x11
           metal = 27 minor = 46 major = 46 skin = 1 leather = 66 armor_col = 27 hair = 136
           prof1 = 90 pips1 = 2
-  STR_VAR cre = ~EM#QFIST~ script = ~EM#QFIST~ ovr = ~~ defscript = ~WTASIGHT~ dialog = ~~
+  STR_VAR cre = ~EM#QFIST~ script = ~EM#QFIST~ ovr = ~EM#QFIST~ defscript = ~WTASIGHT~ dialog = ~EM#QFIST~
           weapon = ~SW1H04~ armor = ~CHAN01~ helm = ~HELM01~
 END
 
@@ -373,18 +381,24 @@ COMPILE EVALUATE_BUFFER ~EM_Evelyn/bg1/dlg/story_grath.d~
 ACTION_IF (FILE_EXISTS_IN_GAME ~ED#ELARJ.DLG~ OR FILE_EXISTS_IN_GAME ~IS#ISOLJ.DLG~) BEGIN
   OUTER_SET em_q_st_reveal = (0 - 1)
   OUTER_SET em_q_st_ready  = (0 - 1)
+  OUTER_SET em_q_st_tail1  = (0 - 1)
+  OUTER_SET em_q_st_tail2  = (0 - 1)
   COPY_EXISTING ~EM#EVELJ.DLG~ ~override~
     READ_LONG 0x08 em_q_ns
     READ_LONG 0x0c em_q_so
     SET em_q_n_reveal = 0
     SET em_q_n_ready = 0
+    SET em_q_n_tail1 = 0
+    SET em_q_n_tail2 = 0
     FOR (em_q_i = 0; em_q_i < em_q_ns; ++em_q_i) BEGIN
       READ_LONG (em_q_so + 16 * em_q_i) em_q_ref
       PATCH_IF (em_q_ref = RESOLVE_STR_REF(@2072)) BEGIN SET em_q_st_reveal = em_q_i SET em_q_n_reveal += 1 END
       PATCH_IF (em_q_ref = RESOLVE_STR_REF(@2076)) BEGIN SET em_q_st_ready = em_q_i SET em_q_n_ready += 1 END
+      PATCH_IF (em_q_ref = RESOLVE_STR_REF(@2155)) BEGIN SET em_q_st_tail1 = em_q_i SET em_q_n_tail1 += 1 END
+      PATCH_IF (em_q_ref = RESOLVE_STR_REF(@2156)) BEGIN SET em_q_st_tail2 = em_q_i SET em_q_n_tail2 += 1 END
     END
-    PATCH_IF (em_q_n_reveal != 1 OR em_q_n_ready != 1) BEGIN
-      PATCH_FAIL ~EM_Evelyn: Evelyn's twist states are not (exactly once) in EM#EVELJ.DLG~
+    PATCH_IF (em_q_n_reveal != 1 OR em_q_n_ready != 1 OR em_q_n_tail1 != 1 OR em_q_n_tail2 != 1) BEGIN
+      PATCH_FAIL ~EM_Evelyn: Evelyn's twist and closing states are not (exactly once) in EM#EVELJ.DLG~
     END
     BUT_ONLY
 END
@@ -399,6 +413,6 @@ END
 // Journal: BG:EE groups the entries under the quest title (WeiDU writes them into BGEE.LUA).
 // Each entry's first line repeats the title. The later tasks add their entries to this list.
 // @2021 is the first entry, written when Joram's offer is accepted; @2052 closes step 2, @2079 and @2080 are the two ways of step 3,
-// @2098 and @2099 the after-fight talk (good and dark branch), @2109-@2111 the three ends of the cave, @2112 the early-kill fallback, @2113 and @2114 the after-fight talk when Joram is already dead.
+// @2098 and @2099 the after-fight talk (good and dark branch), @2109-@2111 the three ends of the cave, @2112 the early-kill fallback, @2113 and @2114 the after-fight talk when Joram is already dead, @2159-@2161 the close (Joram dead, Joram in the Fist's cells, the dark end), written as QUEST_DONE.
 // -----------------------------------------------------------------------------
-ADD_JOURNAL TITLE (@2020) @2021 @2052 @2079 @2080 @2098 @2099 @2109 @2110 @2111 @2112 @2113 @2114
+ADD_JOURNAL TITLE (@2020) @2021 @2052 @2079 @2080 @2098 @2099 @2109 @2110 @2111 @2112 @2113 @2114 @2159 @2160 @2161

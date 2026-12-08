@@ -41,3 +41,22 @@ gate_blocks_none() {
     END { printf "%d\n", n }' "$1")
   [ "$r" = 0 ] || fail "$3: $r blocks contain $4"
 }
+
+# gate_quest_blocks FILE.baf LABEL: every IF..END block of FILE that creates a creature or raises or tests an
+# EM#QTalk (the quest's talk driver and the closing talk) must carry both BG1 gates. A file without such a block
+# passes.
+gate_quest_blocks() {
+  [ -f "$1" ] || { fail "$2: $1 was not decompiled"; return; }
+  r=$(/usr/bin/awk '
+    function done_block() {
+      if (inblk && (index(blk, "CreateCreature(") > 0 || index(blk, "SetGlobal(\"EM#QTalk\"") > 0 || index(blk, "GlobalGT(\"EM#QTalk\"") > 0)) {
+        if (index(blk, "GlobalLT(\"CHAPTER\",\"GLOBAL\",8)") == 0 || index(blk, "Global(\"SOD_fromimport\",\"GLOBAL\",0)") == 0) bad++
+      }
+      inblk = 0; blk = ""
+    }
+    /^IF/ { done_block(); inblk = 1 }
+    inblk { blk = blk $0 "\n" }
+    /^END/ { done_block() }
+    END { printf "%d\n", bad }' "$1")
+  [ "$r" = 0 ] || fail "$2: $r blocks create a creature or raise EM#QTalk without the BG1 chapter gates"
+}

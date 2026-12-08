@@ -23,7 +23,8 @@ fail() { echo "check: $1"; FAILED=1; }
 
 # Decompile work folder: the game's data is linked in, output goes to $TMP/out.
 TMP=$(mktemp -d)
-trap 'rm -rf "$TMP"' EXIT
+# EM_KEEP=DIR keeps a copy of the decompiled files ($TMP/t3) for debugging a failed check.
+trap '[ -z "${EM_KEEP:-}" ] || cp -R "$TMP/t3" "$EM_KEEP"; rm -rf "$TMP"' EXIT
 for x in chitin.key data lang; do ln -s "$GAME_DIR/$x" "$TMP/$x"; done
 mkdir "$TMP/out"
 
@@ -577,6 +578,16 @@ done
 [ -f "$T3/EM#GRATH.d" ] || fail "could not decompile EM#GRATH.DLG"
 [ -f "$T3/EM#TESSA.d" ] || fail "could not decompile EM#TESSA.DLG"
 [ -s "$T3/EM#GFOE.baf" ] || fail "could not decompile EM#GFOE.BCS"
+# Task 7: step 6, the close in Beregost. The Flaming Fist guard's dialogue and script and the farmer's script are
+# decompiled into $T3 too (check_close reads them with Grath's, Pell's and Evelyn's).
+for f in EM#QFIST.DLG EM#QFIST.BCS EM#TESSA.BCS; do
+  if [ -f "$OV/$f" ]; then cp "$OV/$f" "$T3/$f"; else fail "override/$f is missing"; fi
+done
+(cd "$TMP" && printf 't3/EM#QFIST.DLG\0t3/EM#QFIST.BCS\0t3/EM#TESSA.BCS\0' |
+  xargs -0 "$WEIDU" --game . --use-lang en_US --noautoupdate --nofrom --out t3 >"$TMP/decompile3f.log" 2>&1)
+[ -f "$T3/EM#QFIST.d" ] || fail "could not decompile EM#QFIST.DLG"
+[ -s "$T3/EM#QFIST.baf" ] || fail "could not decompile EM#QFIST.BCS"
+[ -s "$T3/EM#TESSA.baf" ] || fail "could not decompile EM#TESSA.BCS"
 # --- Story quest "Tracks the Wrong Way" (v0.3.0) ---------------------------------
 # Task 1: quest creatures, items and points (tools/tests/story_check.py).
 python3 -I "$REPO_DIR/tools/tests/story_check.py" "$OV" "$GAME_DIR/lang/en_US/dialog.tlk" "$REPO_DIR/EM_Evelyn" "$T3" "$MODE" || FAILED=1
@@ -587,6 +598,12 @@ python3 -I "$DW" "$T3" replies EM#JORAM 'Global\("EM#Q","GLOBAL",1\)' '' 2 || FA
 python3 -I "$DW" "$T3" some EM#JORAM 'Global\("EM#Q","GLOBAL",1\)' 'SetGlobal("EM#Q","GLOBAL",2)' || FAILED=1
 python3 -I "$DW" "$T3" via EM#JORAM 'SetGlobal("EM#Q","GLOBAL",2)' 'AddJournalEntry' 3 || FAILED=1
 python3 -I "$DW" "$T3" via EM#JORAM 'SetGlobal("EM#Q","GLOBAL",1)' 'SetGlobal("EM#QDecl","GLOBAL",1)' 2 || FAILED=1
+
+# Task 7: no creation block and no EM#QTalk block of any quest script lacks the BG1 chapter gates (the end of BG1
+# is the one block that erases the journal after the chapter; it creates nothing and starts no talk).
+for f in EM#EVELY EM#JORAM EM#GFOE EM#PELL EM#TESSA EM#QFIST; do
+  gate_quest_blocks "$T3/$f.baf" "$f.baf quest blocks"
+done
 
 # --- Later tasks append checks here ---------------------------------------------
 

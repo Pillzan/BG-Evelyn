@@ -1,0 +1,24 @@
+// The Flaming Fist guard's override script (EM#QFIST.BCS), the close in Beregost (Task 7). He is created by Evelyn's
+// script when Joram was handed over (EM#QJoram 2) and opens his one short talk when the party comes near, once
+// (LOCALS latch EM#COpened). If it is interrupted he does not repeat it; the player can still click him. Every block
+// carries the BG1 gates. Compiled with EVALUATE_BUFFER (lib/story.tpa).
+IF
+  GlobalLT("CHAPTER","GLOBAL",8)
+  Global("SOD_fromimport","GLOBAL",0)
+  AreaCheck("%em_q_close_area%")
+  Global("EM#Q","GLOBAL",7)
+  Global("EM#QJoram","GLOBAL",2)
+  Global("EM#QFClose","GLOBAL",0)
+  Global("EM#COpened","LOCALS",0)
+  InParty("EM#EVELY")
+  IsValidForPartyDialogue("EM#EVELY")
+  IsValidForPartyDialogue(Player1)
+  See(Player1)
+  Range(Player1,12)
+  CombatCounter(0)
+  !See([ENEMY])
+THEN
+  RESPONSE #100
+    SetGlobal("EM#COpened","LOCALS",1)
+    Dialogue(Player1)
+END

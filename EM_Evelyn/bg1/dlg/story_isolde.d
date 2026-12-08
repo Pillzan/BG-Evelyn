@@ -9,3 +9,10 @@
 I_C_T EM#EVELJ %em_q_st_ready% EM#QIsolde
   == IS#ISOLJ IF ~InParty("%em_isolde_dv%") IsValidForPartyDialogue("%em_isolde_dv%") !StateCheck("%em_isolde_dv%",STATE_SLEEPING) GlobalLT("CHAPTER","GLOBAL",8) Global("SOD_fromimport","GLOBAL",0)~ THEN @2075
 END
+
+// Isolde's line in the closing talk (text: bg1_story.tra @2158), on Evelyn's second shared closing state, so that she has
+// a state of her own to hook (as at the reveal). Once (EM#QIsolde2), only while she is in the party, awake and able to
+// talk, only in BG1; never writes her globals.
+I_C_T EM#EVELJ %em_q_st_tail2% EM#QIsolde2
+  == IS#ISOLJ IF ~InParty("%em_isolde_dv%") IsValidForPartyDialogue("%em_isolde_dv%") !StateCheck("%em_isolde_dv%",STATE_SLEEPING) GlobalLT("CHAPTER","GLOBAL",8) Global("SOD_fromimport","GLOBAL",0)~ THEN @2158
+END

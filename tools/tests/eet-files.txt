@@ -91,3 +91,8 @@ EM#JORAM.DLG
 EM#GFOE.BCS
 EM#GRATH.DLG
 EM#TESSA.DLG
+
+# Story quest, step 6: the close in Beregost
+EM#QFIST.DLG
+EM#QFIST.BCS
+EM#TESSA.BCS

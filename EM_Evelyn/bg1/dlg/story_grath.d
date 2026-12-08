@@ -13,6 +13,8 @@
 // joined dialogues exist). Every start state carries the BG1 gates.
 BEGIN ~EM#GRATH~
 BEGIN ~EM#TESSA~
+// The Flaming Fist guard of the close in Beregost (Task 7), below: a CHAIN with Evelyn.
+BEGIN ~EM#QFIST~
 
 // Grath meets the party. Evelyn found his camp herself.
 CHAIN IF ~Global("EM#Q","GLOBAL",4) Global("EM#QGrath","GLOBAL",0) InParty("EM#EVELY") GlobalLT("CHAPTER","GLOBAL",8) Global("SOD_fromimport","GLOBAL",0)~ THEN EM#GRATH g_open
@@ -97,5 +99,87 @@ END
 IF ~Global("EM#QGrath","GLOBAL",1) Global("EM#Q","GLOBAL",5) GlobalLT("CHAPTER","GLOBAL",8) Global("SOD_fromimport","GLOBAL",0)~ THEN BEGIN g_after
   SAY @2083
   IF ~~ THEN EXIT
+END
+END
+
+// -----------------------------------------------------------------------------
+// The close in Beregost, step 6 (Task 7), text @2117-@2131. Every start state carries the BG1 gates.
+//
+// Grath (EM#QGrath 1, created by Evelyn's script, opens the talk himself: EM#GFOE.baf): the farmer thanks them if
+// he is alive, then Grath asks for her father's bow, "good wood, tired string". If the party holds it
+// (PartyHasItem EM#BOW) it is taken, destroyed and replaced by EM#BOW2, Marlowe's Hunting Bow, Restrung, which only
+// Evelyn can use; if not, he says another line and gives her the same bow. The two transitions are exclusive. Then
+// the dog line she will remember, and he leaves (EscapeAreaDestroy, and the Tessans with him).
+// -----------------------------------------------------------------------------
+CHAIN IF ~Global("EM#Q","GLOBAL",7) Global("EM#QGrath","GLOBAL",1) Global("EM#QGClose","GLOBAL",0) InParty("EM#EVELY") GlobalLT("CHAPTER","GLOBAL",8) Global("SOD_fromimport","GLOBAL",0)~ THEN EM#GRATH g_close
+  @2117
+  == EM#EVELJ IF ~InParty("EM#EVELY") IsValidForPartyDialogue("EM#EVELY")~ THEN @2119
+  == EM#TESSA IF ~Exists("EM#TESSA") !Dead("EM#TESSA")~ THEN @2118
+END EM#GRATH g_ask
+
+APPEND EM#GRATH
+
+IF ~~ THEN BEGIN g_ask
+  SAY @2120
+  IF ~PartyHasItem("EM#BOW")~ THEN DO ~TakePartyItem("EM#BOW") DestroyItem("EM#BOW") GiveItemCreate("EM#BOW2","EM#EVELY",0,0,0)~ GOTO g_bow_a
+  IF ~!PartyHasItem("EM#BOW")~ THEN DO ~GiveItemCreate("EM#BOW2","EM#EVELY",0,0,0)~ GOTO g_bow_b
+END
+
+IF ~~ THEN BEGIN g_bow_a
+  SAY @2121
+  IF ~~ THEN GOTO g_dog
+END
+
+IF ~~ THEN BEGIN g_bow_b
+  SAY @2122
+  IF ~~ THEN GOTO g_dog
+END
+
+IF ~~ THEN BEGIN g_dog
+  SAY @2123
+  IF ~~ THEN EXTERN EM#EVELJ em_q_c_dog
+END
+
+// The end of Grath's close: done (EM#QGClose 1), and he leaves with the Tessans.
+IF ~~ THEN BEGIN g_done
+  SAY @2125
+  IF ~~ THEN DO ~SetGlobal("EM#QGClose","GLOBAL",1) ActionOverride("EM#TESSA",EscapeAreaDestroy(30)) ActionOverride("EM#TESS2",EscapeAreaDestroy(30)) ActionOverride("EM#TESS3",EscapeAreaDestroy(30)) EscapeAreaDestroy(30)~ EXIT
+END
+END
+
+APPEND EM#EVELJ
+
+// Her one line about the dogs.
+IF ~~ THEN BEGIN em_q_c_dog
+  SAY @2124
+  IF ~~ THEN EXTERN EM#GRATH g_done
+END
+END
+
+// The farmer alone, when Grath fell in the fight (EM#QGrath 3): he has the thanks to give, and Grath's name. His own
+// script opens the talk (EM#TESSA.baf). The Tessans leave afterwards.
+CHAIN IF ~Global("EM#Q","GLOBAL",7) Global("EM#QGrath","GLOBAL",3) Global("EM#QGClose","GLOBAL",0) InParty("EM#EVELY") GlobalLT("CHAPTER","GLOBAL",8) Global("SOD_fromimport","GLOBAL",0)~ THEN EM#TESSA f_close
+  @2126
+  == EM#EVELJ IF ~InParty("EM#EVELY") IsValidForPartyDialogue("EM#EVELY")~ THEN @2127
+END EM#TESSA f_close_end
+
+APPEND EM#TESSA
+IF ~~ THEN BEGIN f_close_end
+  SAY @2128
+  IF ~~ THEN DO ~SetGlobal("EM#QGClose","GLOBAL",1) ActionOverride("EM#TESS2",EscapeAreaDestroy(30)) ActionOverride("EM#TESS3",EscapeAreaDestroy(30)) EscapeAreaDestroy(30)~ EXIT
+END
+END
+
+// The Flaming Fist guard (EM#QJoram 2, created by Evelyn's script): Joram is in the cells. One short exchange, then he
+// leaves.
+CHAIN IF ~Global("EM#Q","GLOBAL",7) Global("EM#QJoram","GLOBAL",2) Global("EM#QFClose","GLOBAL",0) InParty("EM#EVELY") GlobalLT("CHAPTER","GLOBAL",8) Global("SOD_fromimport","GLOBAL",0)~ THEN EM#QFIST f_open
+  @2129
+  == EM#EVELJ IF ~InParty("EM#EVELY") IsValidForPartyDialogue("EM#EVELY")~ THEN @2130
+END EM#QFIST f_done
+
+APPEND EM#QFIST
+IF ~~ THEN BEGIN f_done
+  SAY @2131
+  IF ~~ THEN DO ~SetGlobal("EM#QFClose","GLOBAL",1) EscapeAreaDestroy(30)~ EXIT
 END
 END
