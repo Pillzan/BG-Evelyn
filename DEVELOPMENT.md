@@ -43,7 +43,7 @@ tools/
 | `EM#EVELY.DLG` | The meeting, recruitment and the "back again" offer | `bg1/dlg/EM#EVELY.d` |
 | `EM#EVELP.DLG` | Post dialogue (dismissed): stay, wait here, go back to Beregost; rejoin | `bg1/dlg/EM#EVELP.d` |
 | `EM#EVELJ.DLG` | Joined dialogue: talks 1 to 14, talk 9 (Chapter 7), the five world dialogues, the interjection helper states, and with component 1 the jokes and scenes | `EM#EVELY.d` creates it; `talks.d`, `talk9.d`, `world.d`, `interjections.d`, `mature.d` append |
-| `EM#EVELB.DLG` | Her banter file, empty; `elara.d`, `isolde.d`, `trio.d` append their openings | `EM#EVELB.d`, `lib/banters.tpa` |
+| `EM#EVELB.DLG` | Her banter file, empty; `elara.d`, `isolde.d`, `trio.d`, `vanilla_banters.d` append their openings | `EM#EVELB.d`, `lib/banters.tpa` |
 | `EM#EVELY.BCS` | Override script: SoD exit and clean-up, talk scheduler, and at the bottom (`EXTEND_BOTTOM`) the world comments. Component 1 puts its blocks on top (`EXTEND_TOP`) | `bg1/baf/EM#EVELY.baf`, `world.baf`, `mature.baf` |
 | `EM#EVELD.BCS` | Dream script, empty (`BGDIALOG.2DA` column) | `EM#EVELD.baf` |
 | `EM#BOW.ITM` | Marlowe's Hunting Bow: a copy of `BOW03` (Long Bow), own name and description; opcode 319, power 1, parameter 2 = 11, resource `EM#EVELY` | `lib/evelyn.tpa` |
@@ -82,7 +82,7 @@ Patched in place, restored on uninstall:
   | `RIELTA` | 1 | `EM#IRieltar` |
   | `RAMAZI` | 15 | `EM#IRamazith` |
   | `BRIELB` | 5 | `EM#IBrielbara` |
-  | `FLAM5` | 0 | `EM#IArrest` |
+  | `FLAM5` | 2 | `EM#IArrest` |
   | `SHOAL` | 0 | `EM#IShoal` |
   | `ELMINS` | 0 | `EM#IElminster` |
   | `KARLAT` | 0 | `EM#IKarlat` |
@@ -111,7 +111,7 @@ All `GLOBAL`.
 | `EM#VImoen`, `EM#VJaheira`, ... | Banters played with each vanilla BG1 companion: 0 to 2 (0 to 1 for the nine with one banter) |
 | `EM#BTimer` | Real-time delay between banters (`em_banter_delay`, 1200 s), shared by all |
 | `EM#I<Name>` | Interjection played (table above) |
-| `EM#W<Name>` | World one-liner played, 0/1 each (29, one per place or event, set only when the line plays) |
+| `EM#W<Name>` | World one-liner played, 0/1 each (30, one per place or event, set only when the line plays) |
 | `EM#WD<Name>` | World dialogue (`Nashkel`, `Cloakwood`, `Baldur`, `Candle`, `Durlag`): 0 not yet, 1 ready, 2 done |
 | `EM#WTimer`, `EM#WTimerStarted` | Real-time gap between world comments (`em_w_gap`, 60 s; `em_w_gap2`, 120 s after a dialogue); `EM#WTimerStarted` 1 once the gap has been started on her first pass in the party |
 | `EM#Mature` | Component 1: 1 joke 1 ready, 2 done, 3 joke 2 ready, 4 done |
@@ -210,7 +210,7 @@ Install with `EM_MATURE=1 tools/dev-install.sh ~/Games/EET/bg2ee-evelyn`, so tha
 
 ## World comments
 
-`bg1/baf/world.baf` is added to the bottom of `EM#EVELY.BCS` (`EXTEND_BOTTOM`, compiled with `EVALUATE_BUFFER` by `lib/evelyn.tpa`), so the SoD exit, the talk blocks and component 1's blocks keep their places and run first. 29 one-liners (`DisplayStringHead`, no dialogue window, tied to a BG1 area, an event or resting) and 5 small dialogues (`world.d`, appended to `EM#EVELJ`: Nashkel, the Cloakwood, Baldur's Gate, Candlekeep in Chapter 6, Durlag's Tower; a raise block on the first visit, a start block once it is safe). Every block needs `EM#WTimer` expired (a line restarts it), `em_w_safe` (in party, no combat, no enemy in sight, valid for dialogue, no talk or talk 9 ready, `CHAPTER` below 8, `SOD_fromimport` 0) and its own once-global, set only when the line plays. The areas used are listed in the header of `world.baf`. The world dialogues never touch `EM#Talk`, `EM#Flirt` or `EM#FlirtEnd`.
+`bg1/baf/world.baf` is added to the bottom of `EM#EVELY.BCS` (`EXTEND_BOTTOM`, compiled with `EVALUATE_BUFFER` by `lib/evelyn.tpa`), so the SoD exit, the talk blocks and component 1's blocks keep their places and run first. 30 one-liners (`DisplayStringHead`, no dialogue window, tied to a BG1 area, an event or resting) and 5 small dialogues (`world.d`, appended to `EM#EVELJ`: Nashkel, the Cloakwood, Baldur's Gate, Candlekeep in Chapter 6, Durlag's Tower; a raise block on the first visit, a start block once it is safe). Every block needs `EM#WTimer` expired (a line restarts it), `em_w_safe` (in party, no combat, no enemy in sight, valid for dialogue, no talk or talk 9 ready, `CHAPTER` below 8, `SOD_fromimport` 0) and its own once-global, set only when the line plays. The areas used are listed in the header of `world.baf`. The world dialogues never touch `EM#Talk`, `EM#Flirt` or `EM#FlirtEnd`.
 
 ## Banters with vanilla BG1 companions
 

@@ -82,13 +82,32 @@ def main():
         for g in BASE + [dw.squash(x) for x in GATES[n]]:
             if g not in trig:
                 err(f"talk {n} start state lacks {g}")
-        # A start state with several SAY parts (SAY @a = @b) is a chain of single GOTOs.
-        last = s
-        while len(states[last]["edges"]) == 1 and not states[last]["edges"][0]["reply"] and states[last]["edges"][0]["to"] in states:
-            last = states[last]["edges"][0]["to"]
-        replies = [e for e in states[last]["edges"] if e["reply"]]
-        if not 2 <= len(replies) <= 4:
-            err(f"talk {n} start state has {len(replies)} replies, want 2 to 4")
+        # A start state with several SAY parts (SAY @a = @b) is a chain of single GOTOs; one
+        # that branches on EM#FlirtEnd (talk 14) has mutually exclusive non-reply GOTOs,
+        # each leading to a state of its own with the opening replies.
+        reply_states, todo, seen = [], [s], set()
+        while todo:
+            k = todo.pop()
+            if k in seen or k not in states:
+                continue
+            seen.add(k)
+            if any(e["reply"] for e in states[k]["edges"]):
+                reply_states.append(k)
+                continue
+            plain = [e for e in states[k]["edges"] if e["to"]]
+            if len(plain) > 1:
+                fe = [re.search(r'Global\("EM#FlirtEnd","GLOBAL",\d\)', e["cond"]) for e in plain]
+                if not all(fe) or len({m.group(0) for m in fe}) != len(plain):
+                    err(f"talk {n}: branches of {k[1]} are not told apart by distinct EM#FlirtEnd values")
+            todo.extend(e["to"] for e in plain)
+        if not reply_states:
+            err(f"talk {n} has no state with opening replies")
+        replies = []
+        for k in reply_states:
+            rs = [e for e in states[k]["edges"] if e["reply"]]
+            if not 2 <= len(rs) <= 4:
+                err(f"talk {n} start state has {len(rs)} replies, want 2 to 4")
+            replies.extend(rs)
         for e in replies:
             if 'IncrementGlobal("EM#Talk","GLOBAL",1)' not in e["act"] or 'RealSetGlobalTimer("EM#TalkTimer","GLOBAL",' not in e["act"]:
                 err(f"talk {n}: an opening reply does not raise EM#Talk and restart EM#TalkTimer")

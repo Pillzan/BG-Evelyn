@@ -80,6 +80,8 @@ Global("SOD_fromimport","GLOBAL",0)
 InParty("JAHEIRA")
 IsValidForPartyDialogue("JAHEIRA")
 See("JAHEIRA")
+InParty("KHALID")
+IsValidForPartyDialogue("KHALID")
 GlobalGT("CHAPTER","GLOBAL",2)
 Global("EM#VJaheira","GLOBAL",1)
 RealGlobalTimerExpired("EM#BTimer","GLOBAL")~ THEN ~EM#EVELB~ em_vb_jaheira2

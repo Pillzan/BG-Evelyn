@@ -106,7 +106,7 @@ IF ~~ THEN BEGIN mature_s1_f
   IF ~~ THEN EXIT
 END
 
-// --- Scene 2: When We Get There (outdoors, after talk 9 and the kiss) ---
+// --- Scene 2: When We Get There (outdoors, after the Chapter 7 talk and the kiss) ---
 IF ~Global("EM#Scene2","GLOBAL",1) GlobalLT("CHAPTER","GLOBAL",8) Global("SOD_fromimport","GLOBAL",0)
 Gender(Player1,MALE)
 Global("EM#FlirtEnd","GLOBAL",1)

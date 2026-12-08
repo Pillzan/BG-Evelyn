@@ -6,7 +6,7 @@
 //   EM#Scene1, EM#Scene2, EM#Scene3  0 none, 1 ready, 2 played
 //
 // Raise blocks (set "ready") need a fresh expiry of EM#TalkTimer and no other
-// talk ready (EM#Talk even), and no talk 9 ready (hers, Elara's or Isolde's);
+// talk ready (EM#Talk even), and no Chapter 7 talk ready (hers, Elara's or Isolde's);
 // that is em_mat_safe, built in lib/mature.tpa. Each raise also restarts EM#TalkTimer, so her
 // ordinary talk cannot take the slot between the raise and the start. The start
 // blocks carry the same safety conditions. All blocks carry CHAPTER below 8 and
@@ -17,12 +17,12 @@
 // WHY ON TOP: her ordinary talks (bg1/baf/EM#EVELY.baf) raise on every timer
 // expiry while one is left and allowed by the chapter, and they sit above
 // anything added at the bottom: the jokes and scenes would only get a turn once
-// all eight talks were done. On top, a ready joke or scene goes first; the
+// all fourteen talks were done. On top, a ready joke or scene goes first; the
 // ordinary talks go on afterwards, one timer later.
 //
 // Rules from the author: romance active is EM#Flirt 3 or more and EM#FlirtEnd not
 // 2. The scenes are for a male protagonist. Scene 1 (inn, CHAPTER 4-7, after the
-// river joke); scene 2 (outdoors, after talk 9 and the kiss, EM#FlirtEnd 1);
+// river joke); scene 2 (outdoors, after the Chapter 7 talk and the kiss, EM#FlirtEnd 1);
 // scene 3 (inn, after scene 2, EM#FlirtEnd 1). Scenes 2 and 3 have no chapter
 // of their own beyond the BG1 gate.
 
@@ -127,7 +127,7 @@ THEN
     RealSetGlobalTimer("EM#TalkTimer","GLOBAL",%em_talk_delay%)
 END
 
-// --- Raise: scene 2 (talk 9 done and the kiss, outdoors) ---
+// --- Raise: scene 2 (the Chapter 7 talk done and the kiss, outdoors) ---
 IF
   %em_mat_safe%
   RealGlobalTimerExpired("EM#TalkTimer","GLOBAL")

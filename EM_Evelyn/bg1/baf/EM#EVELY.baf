@@ -6,7 +6,7 @@
 //
 //   EM#Talk       even = waiting, odd = talk ready (2n-1 = talk n), 28 = all 14 done
 //   EM#TalkTimer  real-time delay between talks (%em_talk_delay% s)
-//   EM#Talk9, EM#Talk9Timer  talk 9 (Chapter 7), see its blocks below
+//   EM#Talk9, EM#Talk9Timer  the Chapter 7 talk, see its blocks below
 //
 // Talks 1-5 can happen any time, talks 6-10 need CHAPTER 3+, talks 11-14 CHAPTER 5+.
 //
@@ -164,7 +164,7 @@ THEN
     IncrementGlobal("EM#Talk","GLOBAL",1)
 END
 
-// Talk 9 (bg1/dlg/talk9.d): her answer to the Bhaal reveal, Chapter 7 only. It
+// The Chapter 7 talk (bg1/dlg/talk9.d): her answer to the Bhaal reveal, Chapter 7 only. It
 // has its own timer (EM#Talk9Timer, %em_talk9_delay% s), because the ordinary
 // delay is long and Chapter 7 is short. The timer starts on her first pass in
 // Chapter 7 once talk 6 is done (EM#Talk > 11: EM#Talk 12 means talk 6 is over;
@@ -204,7 +204,7 @@ THEN
     SetGlobal("EM#Talk9","GLOBAL",1)
 END
 
-// Talk 9 is ready: start it once it is safe to talk. Review Focus 1: while
+// The Chapter 7 talk is ready: start it once it is safe to talk. Review Focus 1: while
 // Elara's talk 9 (ED#ElaraTalk9) or Isolde's (IS#Talk9) is 1, hers goes first
 // and this one waits (two dialogues never start together). An unset global of
 // an absent mod reads 0 and does not block. The weight of its dialogue state

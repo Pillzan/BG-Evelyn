@@ -9,7 +9,7 @@
 //    block needs the shared timer EM#WTimer (em_w_gap seconds, real time), which each
 //    line restarts. One-liners are never played in combat, with an enemy in sight,
 //    while she or the player cannot take part in a dialogue, while a talk is ready
-//    (EM#Talk odd) or either talk 9 is ready (em_w_safe in lib/evelyn.tpa).
+//    (EM#Talk odd) or either Chapter 7 talk is ready (em_w_safe in lib/evelyn.tpa).
 //  - Each comment has its own once-global EM#W<Name>, set only when the line plays:
 //    a visit during combat, or before she joined, does not use it up. A place is
 //    "visited" when the party stands in the area with her, so the comment plays on
@@ -28,8 +28,8 @@
 //   BG1800 Cloakwood Mines        BG1008 Ice Island         BG1200 the docks (south
 //   BG0146 Undercity (below the Guild)  BG0153 Thieves' Guild  BG0705 Elfsong Tavern
 //   Small dialogues: Nashkel BG4800; Cloakwood BG2200/2100/1600/1700; Baldur's Gate
-//   BG0100 0200 0300 0600 0700 0800 1100 1200 1300; Candlekeep return BG2626 (the
-//   Chapter 6 Candlekeep); Durlag's Tower BG0500.
+//   BG0100 0200 0300 0600 0700 0800 1100 1300 (1200 is the docks
+//   one-liner); Candlekeep return BG2626 (the Chapter 6 Candlekeep); Durlag's Tower BG0500.
 // Dropped (no place or not safely identifiable): Beregost (she is recruited there), the
 // Iron Throne tower and the High Hall (no area could be pinned down), a separate
 // Fishing Village (Ulgoth's Beard is the fishing village).
@@ -443,7 +443,7 @@ END
 
 // --- Small dialogues: raise (sets EM#WD<Name> 1 on the first visit) ---
 // The same safety as a one-liner and the shared timer. The raise also needs
-// EM#Talk even and no talk 9 ready (both in em_w_safe), so it never takes the
+// EM#Talk even and no Chapter 7 talk ready (both in em_w_safe), so it never takes the
 // place of a talk that is ready. The raise sets a 3 s timer, so the start block
 // below fires on the next passes.
 
@@ -479,7 +479,7 @@ END
 IF
   %em_w_safe%
   RealGlobalTimerExpired("EM#WTimer","GLOBAL")
-  OR(9)
+  OR(8)
     AreaCheck("%em_ar%0100")
     AreaCheck("%em_ar%0200")
     AreaCheck("%em_ar%0300")
@@ -487,7 +487,6 @@ IF
     AreaCheck("%em_ar%0700")
     AreaCheck("%em_ar%0800")
     AreaCheck("%em_ar%1100")
-    AreaCheck("%em_ar%1200")
     AreaCheck("%em_ar%1300")
   Global("EM#WDBaldur","GLOBAL",0)
 THEN

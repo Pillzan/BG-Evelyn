@@ -74,13 +74,13 @@
 @1022 = ~(Very quietly, once he has finished.) A bracelet for us. A person, for powder, for him. (She does not look at you. She is angry, but not with you.) I will not forgive him for it. I'm not sure I'll forgive myself soon. Whatever we do next, I want it to be better than that.~
 
 // Brielbara's offer: no hesitation, no joke
-@1023 = ~A child slowly wasting away, and her mother offers every coin she has. (Warm and certain.) Say yes. I don't care about the gold. If there is anything I can do with a bow, a lie or a very polite knock on a very large door, I'm yours to send.~
+@1023 = ~A child slowly wasting away, and her mother offers every coin she has. (Warm and certain.) Say yes. I don't care about the gold. If there is anything I can do with a bow or a steady hand, I'm yours to send.~
 
 // The Flaming Fist arrests the party for banditry: steady, no joke
-@1024 = ~(Calm, and a half-step in front of you.) We have robbed nobody on this road, and I will say so to every one of them. (Quieter.) Let's hear what they think they have first. If it comes to steel, I'd like it to be their choice and not ours.~
+@1024 = ~(Calm, and a half-step in front of you.) We have robbed nobody on this road, and I will say so to every one of them. (Quieter.) Let them ask their questions and let's answer them plainly. If it comes to steel, I'd like it to be their choice and not ours.~
 
-// Shoal the nereid wants a kiss: flirt
-@1025 = ~(Watching the nereid with open fascination, then glancing at you.) She said "dry land" like it was a swear word. (Her smile says she's teasing, mostly.) A kiss from a stranger in the woods is how the very best bad stories begin. If you're in need of one, I'm right here, and I haven't a single hidden spell.~
+// Shoal the nereid is alone in the woods: wary, teasing, no kiss yet
+@1025 = ~(Watching the nereid with open fascination, then glancing at you.) She said "dry-land" like it was a swear word. (Her smile says she is teasing, mostly.) A stranger alone in the woods, asking the first people she meets for help. Either she is exactly as lost as she says, or she is very good at it. Let us be kind, and keep one hand near the bow.~
 
 // Elminster's riddle: a cheeky hint
 @1026 = ~(Under her breath, grinning.) It's you. The fourth child is whoever's answering, so say your own name. My brothers did riddles like this at supper until somebody threw bread. (Louder, and very innocent.) What a lovely old wanderer.~

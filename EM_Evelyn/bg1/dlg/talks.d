@@ -424,8 +424,34 @@ IF ~~ THEN BEGIN talk13_food
 END
 
 // --- Talk 14 ---
+// The shared opener (@580) leads to one of three second lines, chosen by EM#FlirtEnd (0, 1, 2:
+// mutually exclusive). Before the Chapter 7 talk she only hints, so that talk stays the real
+// confession; after the kiss, or in friendship, she says what she would say to that person.
 IF ~Global("EM#Talk","GLOBAL",27) GlobalLT("CHAPTER","GLOBAL",8) Global("SOD_fromimport","GLOBAL",0) GlobalGT("CHAPTER","GLOBAL",4)~ THEN BEGIN talk14
-  SAY @580 = @581
+  SAY @580
+  IF ~Global("EM#FlirtEnd","GLOBAL",0)~ THEN GOTO talk14_hint
+  IF ~Global("EM#FlirtEnd","GLOBAL",1)~ THEN GOTO talk14_kissed
+  IF ~Global("EM#FlirtEnd","GLOBAL",2)~ THEN GOTO talk14_friend
+END
+
+IF ~~ THEN BEGIN talk14_hint
+  SAY @581
+  IF ~~ THEN REPLY @582 DO ~IncrementGlobal("EM#Talk","GLOBAL",1) RealSetGlobalTimer("EM#TalkTimer","GLOBAL",%em_talk_delay%)~ GOTO talk14_here
+  IF ~Global("EM#FlirtEnd","GLOBAL",0)~ THEN REPLY @583 DO ~IncrementGlobal("EM#Talk","GLOBAL",1) RealSetGlobalTimer("EM#TalkTimer","GLOBAL",%em_talk_delay%) IncrementGlobal("EM#Flirt","GLOBAL",1)~ GOTO talk14_flirt
+  IF ~~ THEN REPLY @584 DO ~IncrementGlobal("EM#Talk","GLOBAL",1) RealSetGlobalTimer("EM#TalkTimer","GLOBAL",%em_talk_delay%)~ GOTO talk14_careful
+  IF ~Global("EM#FlirtEnd","GLOBAL",0)~ THEN REPLY @585 DO ~IncrementGlobal("EM#Talk","GLOBAL",1) RealSetGlobalTimer("EM#TalkTimer","GLOBAL",%em_talk_delay%) SetGlobal("EM#FlirtEnd","GLOBAL",2)~ GOTO talk14_friends
+END
+
+IF ~~ THEN BEGIN talk14_kissed
+  SAY @590
+  IF ~~ THEN REPLY @582 DO ~IncrementGlobal("EM#Talk","GLOBAL",1) RealSetGlobalTimer("EM#TalkTimer","GLOBAL",%em_talk_delay%)~ GOTO talk14_here
+  IF ~Global("EM#FlirtEnd","GLOBAL",0)~ THEN REPLY @583 DO ~IncrementGlobal("EM#Talk","GLOBAL",1) RealSetGlobalTimer("EM#TalkTimer","GLOBAL",%em_talk_delay%) IncrementGlobal("EM#Flirt","GLOBAL",1)~ GOTO talk14_flirt
+  IF ~~ THEN REPLY @584 DO ~IncrementGlobal("EM#Talk","GLOBAL",1) RealSetGlobalTimer("EM#TalkTimer","GLOBAL",%em_talk_delay%)~ GOTO talk14_careful
+  IF ~Global("EM#FlirtEnd","GLOBAL",0)~ THEN REPLY @585 DO ~IncrementGlobal("EM#Talk","GLOBAL",1) RealSetGlobalTimer("EM#TalkTimer","GLOBAL",%em_talk_delay%) SetGlobal("EM#FlirtEnd","GLOBAL",2)~ GOTO talk14_friends
+END
+
+IF ~~ THEN BEGIN talk14_friend
+  SAY @591
   IF ~~ THEN REPLY @582 DO ~IncrementGlobal("EM#Talk","GLOBAL",1) RealSetGlobalTimer("EM#TalkTimer","GLOBAL",%em_talk_delay%)~ GOTO talk14_here
   IF ~Global("EM#FlirtEnd","GLOBAL",0)~ THEN REPLY @583 DO ~IncrementGlobal("EM#Talk","GLOBAL",1) RealSetGlobalTimer("EM#TalkTimer","GLOBAL",%em_talk_delay%) IncrementGlobal("EM#Flirt","GLOBAL",1)~ GOTO talk14_flirt
   IF ~~ THEN REPLY @584 DO ~IncrementGlobal("EM#Talk","GLOBAL",1) RealSetGlobalTimer("EM#TalkTimer","GLOBAL",%em_talk_delay%)~ GOTO talk14_careful

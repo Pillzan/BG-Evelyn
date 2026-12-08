@@ -10,8 +10,9 @@
 // (the named global EM#I<Name> is set by WeiDU), only while she is in the party
 // and able to talk, and only in BG1: the chapter gate and SOD_fromimport 0 keep
 // it out of SoD, SoA and ToB, where the party can return to these dialogues.
-// Task 4 of v0.2.0 adds fifteen more (side quests and nature). Elara and Isolde interject on most of the old states; each I_C_T adds its own
-// transition to the state, so all chains stay reachable (tools/tests/interjections_check.py walks every one).
+// v0.2.0 adds fifteen more (side quests and nature). Elara and Isolde interject on most of the old
+// states; each I_C_T adds its own transition to the state, so all chains stay reachable
+// (tools/tests/interjections_check.py walks every one).
 //
 // The dialogue names come from lib/platform.tpa (%em_dlg_<NAME>%): on EET the BG1
 // versions of NEB and TAZOK are NEB_ and TAZOK_. State numbers were checked against
@@ -144,12 +145,15 @@ I_C_T2 ~%em_dlg_BRIELB%~ 5 EM#IBrielbara
   == ~EM#EVELJ~ IF ~InParty("EM#EVELY") IsValidForPartyDialogue("EM#EVELY") GlobalLT("CHAPTER","GLOBAL",8) Global("SOD_fromimport","GLOBAL",0)~ THEN @1023
 END
 
-// A Flaming Fist patrol arrests the party for banditry on the Coast Way. No joke. The Enemy() actions of the replies stay with the patrol.
-I_C_T2 ~%em_dlg_FLAM5%~ 0 EM#IArrest
+// A Flaming Fist patrol arrests the party for banditry on the Coast Way. No joke. Hooked on state 2
+// ("Really now, why should we believe you?"), whose replies carry no actions: state 0's replies carry
+// the Enemy() actions of the fight, which I_C_T2 would move off the player's reply.
+I_C_T2 ~%em_dlg_FLAM5%~ 2 EM#IArrest
   == ~EM#EVELJ~ IF ~InParty("EM#EVELY") IsValidForPartyDialogue("EM#EVELY") GlobalLT("CHAPTER","GLOBAL",8) Global("SOD_fromimport","GLOBAL",0)~ THEN @1024
 END
 
-// Shoal the nereid is alone on dry land and wants a kiss as thanks.
+// Shoal the nereid is alone in the woods and asks for help. (States 1 and 2 cannot be hooked: their
+// replies carry ReallyForceSpellRES and Enemy().)
 I_C_T2 ~%em_dlg_SHOAL%~ 0 EM#IShoal
   == ~EM#EVELJ~ IF ~InParty("EM#EVELY") IsValidForPartyDialogue("EM#EVELY") GlobalLT("CHAPTER","GLOBAL",8) Global("SOD_fromimport","GLOBAL",0)~ THEN @1025
 END

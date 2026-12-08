@@ -20,7 +20,7 @@ What is done, what comes next and what comes later. Every task that changes the 
 
 ### v0.2.0
 
-- [x] World comments: twenty-nine one-liners and five small dialogues tied to places, events and resting.
+- [x] World comments: thirty one-liners and five small dialogues tied to places, events and resting.
 - [x] Six more talks with the player: fourteen in all, plus the Chapter 7 talk. Talks 1 to 5 any time, 6 to 10 from Chapter 3, 11 to 14 from Chapter 5.
 - [x] Twenty-five banters with seventeen companions of the original game.
 - [x] Fifteen more interjections: twenty-nine in twenty-seven BG1 dialogues in all.

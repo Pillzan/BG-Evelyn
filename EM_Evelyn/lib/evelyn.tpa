@@ -241,7 +241,7 @@ END
 OUTER_SPRINT em_w_inn ~OR(%em_w_inn_count%)%em_w_inn_list%~
 
 // Shared by every world block: she is in the party, the BG1 gates, safe to take
-// part in a dialogue, no combat and no enemy in sight, no talk 9 ready (hers,
+// part in a dialogue, no combat and no enemy in sight, no Chapter 7 talk ready (hers,
 // Elara's, Isolde's) and no ordinary talk ready (EM#Talk even), so a world comment
 // never takes the place of a talk. Same safety as the talks and component 1.
 OUTER_SPRINT em_w_safe ~InParty(Myself)

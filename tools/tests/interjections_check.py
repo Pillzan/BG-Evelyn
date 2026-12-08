@@ -15,7 +15,12 @@ Isolde's mods are installed. For each target state:
   dialogue) is still reached, with the same action and target, from the chain
   of Evelyn's line AND from the chain of every Elara or Isolde interjection on
   the same state (so all lines stay reachable);
-- the original transitions are still there, unchanged in number.
+- the original transitions are still there, unchanged in number;
+- the player replies of the hooked state carry the same action on every reply. I_C_T2
+  moves a reply's action onto the interjection transition, where the original speaker
+  runs it whatever the player chose, so replies whose actions differ (a fight on one
+  reply, nothing on another) would lose their meaning. State-level (non-reply)
+  transitions are not affected.
 Exit 0 = pass.
 """
 import os
@@ -41,12 +46,17 @@ TARGETS = [
     ("RIELTA", "1", "Rieltar"),
     ("RAMAZI", "15", "Ramazith"),
     ("BRIELB", "5", "Brielbara"),
-    ("FLAM5", "0", "Arrest"),
+    ("FLAM5", "2", "Arrest"),
     ("SHOAL", "0", "Shoal"),
     ("ELMINS", "0", "Elminster"),
     ("KARLAT", "0", "Karlat"),
 ]
 HELPERS = {"EM#EVELJ", "ED#E2J", "IS#I2J"}
+# States whose replies differ in their actions on purpose, with the reason.
+# FALDOR 0: the only difference is EraseJournalEntry(227470) (journal clean-up, no
+# game effect). FALDOR state 3 ("Sure, we'll help you" target) runs it again, so
+# running it for every reply is harmless. No other FALDOR state fits her line.
+DIFFERING_REPLIES_OK = {("FALDOR", "0")}
 sq = W.squash
 
 
@@ -110,6 +120,11 @@ def main():
                     todo.append(e["to"])
         inter = [e for e in st["edges"] if e["to"] and e["to"][0] in HELPERS]
         orig = [e for e in st["edges"] if e not in inter]
+        reply_acts = {e["act"] for e in orig if e["reply"]}
+        if len(reply_acts) > 1 and (name.upper(), label) not in DIFFERING_REPLIES_OK:
+            err(f"{name} {label}: player replies carry different actions "
+                f"({len(reply_acts)} variants); I_C_T2 would move them off the replies, hook a state "
+                f"whose replies share one action")
         if not orig:
             err(f"{name} {label}: no original transition left")
         for e in inter:

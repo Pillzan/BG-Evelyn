@@ -43,7 +43,7 @@ OUTER_SPRINT em_mature_inn ~OR(%em_inn_count%)%em_inn_list%~
 
 // The conditions every raise and start block shares: she is in the party, the
 // chapter and SoD gates, safe to talk (valid, awake, no combat, no enemy in sight),
-// no talk 9 ready (hers, Elara's, Isolde's), and no other talk ready (EM#Talk even).
+// no Chapter 7 talk ready (hers, Elara's, Isolde's), and no other talk ready (EM#Talk even).
 OUTER_SPRINT em_mat_safe ~InParty(Myself)
 GlobalLT("CHAPTER","GLOBAL",8)
 Global("SOD_fromimport","GLOBAL",0)
