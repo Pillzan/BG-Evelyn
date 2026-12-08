@@ -21,8 +21,9 @@ Evelyn exists only on EET. She has no BG:EE and no BG2:EE component. Install ord
 | Post (dismissed) / joined / banter dialogue | `EM#EVELP.DLG`, `EM#EVELJ.DLG`, `EM#EVELB.DLG` |
 | Override script, dream script (empty) | `EM#EVELY.BCS`, `EM#EVELD.BCS` |
 | Marlowe's Hunting Bow | `EM#BOW.ITM`, restricted by opcode 319 to `EM#EVELY` |
+| Marlowe's Hunting Bow, Restrung | `EM#BOW2.ITM`, the quest's reward, same restriction; it replaces `EM#BOW` for her |
 | Pell the trader | `EM#PELL.CRE`, `EM#PELL.DLG`, `EM#PELL.BCS`, script name `EM#PELL` |
-| Portraits | `EM#EVELL`, `EM#EVELM`, `EM#EVELS` (BMP) |
+| Portraits | `EM#EVELL`, `EM#EVELM`, `EM#EVELS` (BMP); the quest's characters have `EM#JORAL/S`, `EM#GRATL/S`, `EM#ALDOL/S`, `EM#PELLL/S` |
 
 The `EM#` prefix is on every new resource and global. Her rows are in `BGDIALOG.2DA` and `BGBANTER.2DA` (EET's BG1 tables), key `EM#EVELY`. SoD, SoA and ToB have no row for her: she is gone before them (see below).
 
@@ -51,6 +52,16 @@ All in `GLOBAL`. Read them, never write them.
 | `EM#Talk9` | Talk 9 (Chapter 7): 0 not ready, 1 ready, 2 done |
 | `EM#BElara`, `EM#BIsolde` | Banters with Elara and Isolde played: 0 to 6 |
 | `EM#BTrio` | Banters with both played: 0 to 2 |
+
+The quest globals (v0.3.0, *Tracks the Wrong Way*), also read only:
+
+| Global | Meaning |
+|---|---|
+| `EM#Q` | The quest: 0 not started, 1 declined, 2 accepted, 3 to 7 under way, 8 closed (the quest is over; closing talk played) |
+| `EM#QGrath` | What the player did with Grath: 0 not met, 1 spared, 2 attacked or killed, 3 spared but he fell in the fight |
+| `EM#QJoram` | Joram's end: 0 alive or not yet, 1 killed in the cave, 2 handed over to the Flaming Fist, 3 killed before the cave |
+
+`EM#Q` 8 means the quest is closed. `EM#QGrath` 1 and 3 are the good branch, 2 the dark one. `EM#QJoram` is 1 to 3 only once Joram's end is decided. Use `GlobalLT("CHAPTER","GLOBAL",8)` as for everything else: a quest left open when BG1 ends is dropped. The creatures and items of the quest (`EM#JORAM`, `EM#GRATH`, `EM#BOW2`, ...) are not part of the stable names.
 
 The other globals (`EM#TalkTimer*`, `EM#Talk9Timer*`, `EM#BTimer`, `EM#BQueueE`, `EM#BQueueI`, `EM#V<Name>` (banters with vanilla BG1 companions), `EM#W<Name>`, `EM#WD<Name>`, `EM#WTimer*` (world comments), the interjection globals `EM#I<Name>`, `EM#Mature`, `EM#Scene1` to `EM#Scene3`) are bookkeeping and may change meaning.
 

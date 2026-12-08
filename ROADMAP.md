@@ -25,11 +25,20 @@ What is done, what comes next and what comes later. Every task that changes the 
 - [x] Twenty-five banters with seventeen companions of the original game.
 - [x] Fifteen more interjections: twenty-nine in twenty-seven BG1 dialogues in all.
 
-Not yet: any content after Baldur's Gate, and a personal quest.
+### v0.3.0
+
+- [x] **A personal quest**, *Tracks the Wrong Way*: six steps on four vanilla areas (Beregost, the Coast Way, Larswood and the cave off the South Beregost Road), three fights, journal entries, three outcomes and an early-kill fallback.
+- [x] Marlowe's Hunting Bow, Restrung, her father's bow made better, as the reward.
+- [x] New characters: Joram, Grath and his dogs, the Tessans, raiders and a Flaming Fist guard.
+- [x] Portraits of the quest's characters: Joram, Grath, Aldo Tessan and Pell.
+- [x] Evelyn's skin is now light, matching her portrait.
+- [x] One line each from Elara and Isolde in the quest, if their mods are installed.
+
+Not yet: any content after Baldur's Gate.
 
 ## Next
 
-- [ ] **v0.3: a personal quest** for Evelyn in Baldur's Gate, with its own journal entries and her father's bow, restrung, as the reward. Design in `docs/superpowers/specs/`.
+Nothing is planned for Baldur's Gate. The next part is the one below.
 
 ## Later
 

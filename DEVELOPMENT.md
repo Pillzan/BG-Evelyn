@@ -2,7 +2,7 @@
 
 Technical notes for working on the mod. For players, see `README.md`; for other mods, `CROSSMOD.md`; for what is planned, `ROADMAP.md`. The story is in `Evelyn-Marlowe-Companion-Design.md`, the approved tone in `docs/dialogues.md`, the design of version 1 in `docs/superpowers/specs/`. The layout follows Elara's and Roderick's notes.
 
-The mod (`EM_Evelyn/EM_Evelyn.tp2`, version v0.2.0) has two components in one installer:
+The mod (`EM_Evelyn/EM_Evelyn.tp2`, version v0.3.0) has two components in one installer:
 
 - Component 0, `EM_Evelyn_EET` (`GAME_IS eet`, refused once `EET_end` is installed): everything below, except the 18+ part.
 - Component 1, `EM_Evelyn_Mature` (optional, needs component 0): two jokes and three scenes. Its text, `EM_Evelyn/tra/english/bg1_mature.tra`, and its source document, `docs/dialogues_mature.md`, are local only: both are in `.gitignore` and are never committed or packaged. The component refuses to install when the tra file is missing (the file test comes first, so the refusal shows whether or not component 0 is installed). The repository and the zips stay SFW: no committed file names explicit words. `tools/tests/mature_leak.py` enforces it.
@@ -18,15 +18,20 @@ EM_Evelyn/
     config.tpa           settings: spawn and wait points (with their checks), voice, timers
     platform.tpa         EET variables (BG1 areas, dialogue names, tables, partners' script names); includes config.tpa
     evelyn.tpa           creature, bow, Pell, NPC rows, scripts and dialogues, the spawn block, the world comments (em_w_* settings)
+    story.tpa            the story quest (v0.3.0): creatures, items, scripts, dialogues, portraits, journal
     banters.tpa          EM#EVELB, the banters with Elara and Isolde (guarded by their files) and with the vanilla companions
     mature.tpa           component 1: the inn list, em_mat_safe, mature.d, mature.baf
   bg1/dlg/               EM#EVELY.d (meeting, recruitment, EM#EVELJ), EM#EVELP.d, EM#EVELB.d, EM#PELL.d,
                          talks.d, talk9.d, world.d, elara.d, isolde.d, trio.d, vanilla_banters.d,
-                         interjections.d, mature.d
-  bg1/baf/               EM#EVELY.baf, EM#EVELD.baf, EM#PELL.baf, spawn.baf, world.baf, mature.baf
+                         interjections.d, mature.d, and the quest: story_evelyn.d, story_joram.d,
+                         story_grath.d, story_pell.d, story_elara.d, story_isolde.d
+  bg1/baf/               EM#EVELY.baf, EM#EVELD.baf, EM#PELL.baf, spawn.baf, world.baf, mature.baf, and the
+                         quest: story.baf, story_pell.baf, EM#JORAM.baf, EM#GFOE.baf, EM#QFOE.baf,
+                         EM#TESSA.baf, EM#QFIST.baf
   tra/english/           setup, bg1_evelyn, bg1_talks, bg1_banters, bg1_vbanters, bg1_interjections,
-                         bg1_world (+ local bg1_mature)
-  portraits/             EM#EVELL/M/S.bmp
+                         bg1_world, bg1_story (+ local bg1_mature)
+  portraits/             EM#EVELL/M/S.bmp, and the quest's EM#JORAL/S, EM#GRATL/S, EM#ALDOL/S, EM#PELLL/S
+portraits/               the four source PNGs of the quest NPCs (Joram, Grath, Aldo, Pell); not packaged
 tools/
   weidu/                 WeiDU v251 for macOS (arm64) and Windows, with COPYING
   dev-install.sh         copy the mod into an EET folder and (re)install it, EET_end wrapped around it
@@ -132,6 +137,7 @@ All player-visible text is in `tra/english/*.tra`; none in `.tp2`, `.tpa`, `.d` 
 | `@1000-@1199` | `bg1_interjections.tra` | the interjections (in use: 1000 to 1027) |
 | `@1200-@1499` | `bg1_world.tra` | world one-liners and the five world dialogues (in use: 1200 to 1345; dialogues from 1300) |
 | `@1500-@1999` | `bg1_vbanters.tra` | Banters with vanilla BG1 companions, 16 numbers each (in use: 1500 to 1889) |
+| `@2000-@2999` | `bg1_story.tra` | the story quest (in use: 2000 to 2161; free from 2162) |
 | `@5000-@5299` | `bg1_mature.tra` | component 1, local only (in use: 5000 to 5219) |
 
 ## Talks and the flirt track
@@ -178,7 +184,7 @@ Its structure is public; its text is not. `mature.baf` goes on top of `EM#EVELY.
 
 ## Testing
 
-All scripts are POSIX shell or Python 3 (run with `-I`), in `tools/tests/`. Game folders are `~/Games/EET/bg2ee-evelyn` (EET, Elara, Isolde, `EET_end`) and `~/Games/EET/bg2ee-evelyn-bare` (EET and `EET_end` only). Never install into the other `bg2ee-*` folders.
+All scripts are POSIX shell or Python 3 (run with `-I`), in `tools/tests/`. Game folders are `~/Games/EET/bg2ee-evelyn` (EET, Elara, Isolde, `EET_end`) and `~/Games/EET/bg2ee-evelyn-bare` (EET and `EET_end` only); the story quest was built and tested on clones of them, `bg2ee-evelyn-story` and `bg2ee-evelyn-story-bare`. Never install into the other `bg2ee-*` folders.
 
 ```bash
 # Main run: installs, checks, uninstalls, reinstalls, checks that patched files are restored
@@ -191,7 +197,7 @@ EM_MATURE=1 tools/tests/check-install.sh ~/Games/EET/bg2ee-evelyn tools/tests/ee
 
 Each takes minutes. `check-install.sh` leaves the folder as it found it. `eet-checks.sh` calls the Python checkers (`cre.py`, `cre_fx.py`, `talks_check.py`, `banter_states.py`, `interjections_check.py`, `mature_check.py`, `dlg_walk.py`, `mature_leak.py`) on dialogue and scripts decompiled from the installed game, and `chapter-gate.sh` for the chapter gates. Test hooks of `dev-install.sh`: `EM_MATURE=1` installs component 1, `EM_TEST_BAD_COMPONENT=N` checks failure reporting, `EM_TEST_SKIP_EET_END=1` leaves `EET_end` off (to read the state before it).
 
-Packaging: commit, then `tools/package.sh`. It builds `dist/EM_Evelyn-v0.2.0.zip` from `HEAD` only, so nothing untracked ships. `unzip -l` must show no `bg1_mature.tra`, no `dialogues_mature.md` and no `.pages` file.
+Packaging: commit, then `tools/package.sh`. It builds `dist/EM_Evelyn-v0.3.0.zip` from `HEAD` only, so nothing untracked ships. `unzip -l` must show `bg1_story.tra` and the eight quest portrait BMPs (`EM#JORAL/S`, `EM#GRATL/S`, `EM#ALDOL/S`, `EM#PELLL/S`), and no top-level `portraits/*.png` sources, no `bg1_mature.tra`, no `dialogues_mature.md` and no `.pages` file.
 
 ## In-game checklist
 
@@ -215,3 +221,122 @@ Install with `EM_MATURE=1 tools/dev-install.sh ~/Games/EET/bg2ee-evelyn`, so tha
 ## Banters with vanilla BG1 companions
 
 `bg1/dlg/vanilla_banters.d`: 25 banters (two each with Imoen, Jaheira, Khalid, Minsc, Kivan, Coran, Viconia, Edwin; one each with Dynaheir, Branwen, Ajantis, Safana, Garrick, Xzar, Montaron, Kagain, Tiax). Evelyn's openings are appended to `EM#EVELB`, the companion's to its own BG1 banter file (BGBANTER.2DA; `BMINSC_` and `BEDWIN_` on EET). Counter `EM#V<Name>`; banter 2 needs `CHAPTER` above 2. `lib/platform.tpa` sets `em_vb_o_<FILE>` / `em_vb_c_<FILE>` to nothing when the file exists and to `/*` `*/` when not, so the companion's part is commented out of the .d and the pair is skipped without an error.
+
+## Story quest (v0.3.0): "Tracks the Wrong Way"
+
+Evelyn's own quest in BG1, in six steps on four vanilla areas. The design is in `docs/superpowers/specs/2026-12-08-evelyn-bg1-story-design.md`, the plan in `docs/superpowers/plans/`. Everything is built by `lib/story.tpa`, which `EM_Evelyn.tp2` includes after `banters.tpa` (its `bg1_story.tra` and the include are in their own commented blocks). No vanilla area script is patched or created, so `eet-files.txt` has no new `patched:` line.
+
+The steps, with the area, the value of `EM#Q` that marks it and the journal entry:
+
+| Step | Area | Happens | `EM#Q` after |
+|---|---|---|---|
+| 1 Joram | Beregost `BG3300` | Joram offers the job (Chapters 2 to 6, Evelyn in the party). Pell warns if he is asked on the way | 2 accepted (1 if declined) |
+| 2 The farm | Coast Way `BG2800` | Four raiders, then Joram, then the clue talk (`EM#QTalk` 1) | 3 |
+| 3 The camp | Larswood `BG2900` | Grath, two dogs and three Tessans; Grath's dialogue; raiders arrive; fight | 4, 5 when the fight is over |
+| 4 After the fight | any | Evelyn's talk (`EM#QTalk` 2); she names the cave | 6 |
+| 5 The cave | South Beregost Road cave `BG3802` | Six raiders, Joram last; he talks, fights or surrenders | 7 when the raiders are dead |
+| 6 The close | Beregost `BG3300` | Grath, the Tessans, a Flaming Fist guard, Pell; Evelyn's closing talk (`EM#QTalk` 3) | 8 |
+
+### Resources
+
+| Resource | What | Made by |
+|---|---|---|
+| `EM#JORAM.CRE/.DLG/.BCS` | Joram: human fighter level 6, neutral. His script walks him to the party, opens his talks, leaves areas (`EscapeAreaDestroy`), handles surrender (25% HP) | `lib/story.tpa`, `story_joram.d`, `EM#JORAM.baf` |
+| `EM#GRATH.CRE/.DLG` | Grath: half-orc fighter level 5, neutral. Script `EM#GFOE.BCS`, shared with the dogs | `story.tpa`, `story_grath.d`, `EM#GFOE.baf` |
+| `EM#GDOG.CRE` | War dog (two are created), a copy of vanilla `DOGWA` with a new name and script name | `story.tpa` |
+| `EM#TESSA.CRE/.DLG/.BCS`, `EM#TESS2.CRE`, `EM#TESS3.CRE` | The Tessans: Aldo (the farmer, speaks) and his son and daughter, class INNOCENT, neutral good | `story.tpa`, `story_grath.d`, `EM#TESSA.baf` |
+| `EM#QS1/QA1`, `EM#QS2/QA2/QRLD`, `EM#QS3/QA3` (`.CRE`) | Raider swordsmen (S), archers (A) of the farm, camp and cave, and the camp captain (RLD) who carries the order. Script names `EM#QF1`, `EM#QF2`, `EM#QF3` (a fight shares one) | `story.tpa` |
+| `EM#QFOE.BCS` | Raiders' script: neutral until they see the party or are attacked, then hostile (LOCALS `EM#Hostile`) | `EM#QFOE.baf` |
+| `EM#QFIST.CRE/.DLG/.BCS` | The Flaming Fist guard who takes Joram away | `story.tpa`, `story_grath.d`, `EM#QFIST.baf` |
+| `EM#BOW2.ITM` | Marlowe's Hunting Bow, Restrung: a copy of `EM#BOW`, +1, +2 THAC0 and +2 damage in all, opcode 319 for `EM#EVELY` kept | `story.tpa` |
+| `EM#ORDER.ITM` | Joram's order (a copy of `SCRL2L`), names the cave; on the captain and on Joram | `story.tpa` |
+| `EM#JORAL/S`, `EM#GRATL/S`, `EM#ALDOL/S`, `EM#PELLL/S` (BMP) | Portraits of Joram, Grath, Aldo Tessan and Pell (210x330 and 54x84, 24-bit), from `portraits/*.png` with `tools/make_portraits.py`. `EM#PELL.CRE` is patched to use Pell's | `story.tpa` (end block "Portraits (v0.3.0)") |
+
+Patched or extended in place, restored on uninstall: `EM#EVELY.BCS` (`EXTEND_TOP` with `story.baf`: the quest blocks and the talk driver), `EM#EVELJ.DLG` (quest states appended), `EM#PELL.BCS` (`story_pell.baf`) and `EM#PELL.DLG`. With Elara or Isolde installed, `I_C_T` hooks on their EM#EVELJ-lines (below). Journal: `ADD_JOURNAL` with 15 entries in `story.tpa`.
+
+Light skin: Evelyn's CRE byte 0x2f (skin colour) is now 12, as Jaheira's and Safana's, instead of 1, to match her portrait (`lib/evelyn.tpa`). New games only; an existing save keeps the CRE it has.
+
+### Globals
+
+All `GLOBAL` unless noted. Only the quest's own scripts and dialogues write them. The quest never writes an `ED#` or `IS#` global.
+
+| Global | Meaning |
+|---|---|
+| `EM#Q` | 0 not started; 1 Joram met, declined; 2 accepted (go to the Coast Way); 3 farm cleared, clues talked (go to Larswood); 4 camp reached; 5 camp fight over; 6 cave known; 7 cave done; 8 closed |
+| `EM#QTalk` | Quest talk ready: 0 none, 1 farm clues, 2 after the fight, 3 closing talk |
+| `EM#QGrath` | 0 not met; 1 talked (spared); 2 attacked or killed by the party; 3 spared but fell in the fight with Joram's men |
+| `EM#QJoram` | 0 alive; 1 killed in the cave; 2 handed over to the Fist; 3 killed before the cave |
+| `EM#QDecl` | 1 once Evelyn's "hear him out" line has played |
+| `EM#QSp1` to `EM#QSp5` | Creation latches: Joram in Beregost, the farm raiders, the camp (Grath, dogs, Tessans), the cave, Grath at the close |
+| `EM#QSp2J` | Joram arrives at the farm |
+| `EM#QSp3R` | The camp raiders (and Joram) have arrived |
+| `EM#QSp3F` | The Tessans have fled (the attack way) |
+| `EM#QSp5T`, `EM#QSp5S`, `EM#QSp5D`, `EM#QSp5F` | Close latches: the farmer, his son, his daughter, the Fist guard |
+| `EM#QSp6` | The closing talk has been raised |
+| `EM#QArr` | The party arrived in Beregost for the close (leaving it later raises the closing talk) |
+| `EM#QGClose`, `EM#QFClose` | Grath's part and the Fist guard's part of the close are done (or skipped) |
+| `EM#QPellW` | Pell's warning: 0 not started, 1 started by Pell's script, 2 played |
+| `EM#QPellC`, `EM#QPell` | Pell's close started (script latch), and played (nine gold or "told you so") |
+| `EM#QRep` | The reputation loss (-2) for killing Grath has been applied |
+| `EM#QElara`, `EM#QIsolde`, `EM#QElara2`, `EM#QIsolde2` | Elara's and Isolde's lines at the twist and at the close have played |
+| `EM#QEnd` | The end-of-BG1 clean-up of the journal has run |
+
+`LOCALS` (on a creature): `EM#Opened` (Joram, Grath, the dogs: has opened his talk), `EM#COpened` (Grath and the farmer: opened the close talk), `EM#Raised` (Joram at the farm: raised `EM#QTalk` 1), `EM#Surr` (Joram: surrendered), `EM#Hostile` (raiders). Do not read these from other mods.
+
+### Points
+
+All in `lib/config.tpa` as `em_q_<place>_<who>_x/_y/_face` and `em_q_<place>_area` (the first place, Joram in Beregost, is `em_q_joram_x/_y/_face`). Each was checked against the area's search map, actors, doors, entrances and regions, with the method and numbers in the config comments.
+
+| Area | Points |
+|---|---|
+| Beregost `BG3300` | Joram [2392.2394]; the close: Grath [3560.2460], Tessans [3512.2420] [3512.2500] [3464.2460], the Fist guard [3640.2500] |
+| Coast Way `BG2800` | Raiders [1008.2394] [1056.2442] [1104.2394] [1056.2346]; Joram arrives on the road at [816.3100] |
+| Larswood `BG2900` | Grath [1752.1404], dogs [1800.1356] [1800.1452], Tessans [1656.1380] [1656.1428] [1608.1404], hiding point [1640.1560]; six raiders on the north-west track [1368.1200] to [1320.1224]; Joram at the edge [1992.1236] |
+| Cave `BG3802` | Six raiders [360.198] to [408.216]; Joram at the west end [216.222] |
+
+### Talk driver and the 18+ guard
+
+Quest talks work like the ordinary talks. A quest block in `EM#EVELY.BCS` (or Joram's script at the farm) raises `EM#QTalk`. One start block, on top of the script, starts the dialogue (`StartDialogueNoSet(Player1)`) when `EM#QTalk` is above 0, Evelyn and the player are valid for dialogue, she is awake, no combat, no enemy in sight, and neither Elara's nor Isolde's talk 9 is ready. It is above every block that raises or starts an ordinary talk (`story_check.py` finds those by pattern, not by `EM#Talk` number). Its dialogue states in `EM#EVELJ` are start states with `WEIGHT #-5`, below talk 9's weight so they win, and every one carries `GlobalLT("CHAPTER","GLOBAL",8)` and `Global("SOD_fromimport","GLOBAL",0)`. Every path that ends a quest talk sets `EM#QTalk` 0.
+
+Component 1: `em_mat_safe` (in `lib/mature.tpa`) has `Global("EM#QTalk","GLOBAL",0)`, so no joke or scene starts while a quest talk is ready. `story_check.py` asserts it on every block that mentions `EM#Mature` or `EM#Scene` when component 1 is installed.
+
+### Elara and Isolde lines
+
+Elara and Isolde comment once each at the twist in Larswood and once each at the close (`story_elara.d`, `story_isolde.d`), only if `ED#ELARJ.DLG` / `IS#ISOLJ.DLG` exist when Evelyn is installed (`ACTION_IF FILE_EXISTS_IN_GAME`). They are `I_C_T`, not `I_C_T2`: neither hooked state has an action-bearing transition. WeiDU forgets symbolic state labels after the first `I_C_T` of a `COMPILE`, so `story.tpa` looks up the four states by number at install time: it reads the state table of `EM#EVELJ.DLG` and finds the states whose text is the twist (`@2072`), the line after it (`@2076`) and the two shared closing states (`@2155`, `@2156`). Each must match exactly once, or the install fails (`PATCH_FAIL`). The numbers are passed to the `.d` files as variables. Two `I_C_T` on one state add two transitions and only one is taken, so Elara and Isolde hook two different states each time. On EET their lines decompile in `ED#E2J` / `IS#I2J`, not in the BG1 stubs. Each line is gated on the woman being in the party, valid for dialogue and awake, with its own latch (`EM#QElara`, `EM#QIsolde`, and the `2` ones at the close), and writes no `ED#` or `IS#` global.
+
+### Talk 10 back-reference
+
+The closing talk has one sentence that refers to v0.2.0's quarrel about the man she trusted too far (talk 10). The condition is `GlobalGT("EM#Talk","GLOBAL",19)`: the counter is 19 while talk 10 is ready and 20 or more once it has played. Every branch of the closing talk shares the one sentence (`@2144`). Never test other `EM#Talk` values from quest code.
+
+### Rulings and known limits
+
+- A mid-quest dismissal and re-recruit creates nothing twice: every creation block has its own latch, set in the same response as the `CreateCreature`. The quest resumes where it stopped.
+- Nothing spawns early: the farm needs `EM#Q` 2, the camp 3, the cave 6, the close 7.
+- Joram killed before the cave (`EM#QJoram` 3): fallback in Evelyn's script. If it happens while `EM#Q` is below 4, `EM#Q` goes to 6, `EM#QTalk` is reset to 0, the party loses 2 reputation on top of the engine's own, and the journal says so (`@2112`). In Larswood only `EM#QJoram` is set and the quest goes on, the cave without him.
+- Killing Grath (`EM#QGrath` 2) costs 2 reputation once (`EM#QRep`).
+- `EM#QGrath` 3 stays on the good branch, but with no bow restrung by Grath for the dead man; the close for 3 is the farmer alone.
+- Evelyn's closing talk has a variant for each outcome, and one for "Grath never met" (Joram killed early).
+- The end-of-BG1 clean-up (`EM#QEnd`, on `CHAPTER` above 7) erases the open journal entries (12 of them, `%em_q_erase%` in `story.tpa`). It runs in Evelyn's script, so it only runs if her script runs: she must be in the party or in a loaded area. It does not need her in the party. No creature is created and no quest talk starts from Chapter 8.
+- The closing talk is raised when the parts of the close are done in Beregost, or when the party leaves Beregost after arriving (`!AreaCheck` plus `AreaType(OUTDOOR)`). A second outdoor area named Beregost would count as leaving.
+- The close in Beregost needs the party to enter `BG3300` with the quest at 7. Camp copies of Grath, the dogs and the Tessans destroy themselves in Larswood once `EM#Q` is above 6.
+- Pell's close needs his warning to have played (`EM#QPellW` 2). If it has not, his close is skipped. `EM#Pell` 2 (watched) gives the nine gold, `EM#Pell` 1 (helped) "told you so".
+- There is no XP award. Pell's nine gold and Grath's bow are the only rewards.
+- Parked: the Tessans may spawn for a moment if Grath dies before they arrive on the talking way.
+- Not tested in game (compile, install and decompile checks only): the approach and opening of the talks by script (`Dialogue(Player1)` at range 12), Pell's warning from his stall, `ChangeEnemyAlly` making the dogs fight the raiders, Joram's surrender dialogue in the middle of a fight, `GiveGoldForce(9)` from a dialogue action, the search-map points on screen, and the EET areas' behaviour on arrival in Larswood (it has no entrance).
+
+### In-game checklist (story)
+
+Install with `EM_MATURE=1 tools/dev-install.sh ~/Games/EET/bg2ee-evelyn`. Start a new game, in Chapter 2 or later (`CLUAConsole:SetGlobal("CHAPTER","GLOBAL",3)`), with Evelyn in the party, and use `CLUAConsole:SetGlobal("NAME","GLOBAL",N)` for the shortcuts. Open the journal after each step. Save before each step so the branches can be repeated.
+
+1. **Joram.** Walk in Beregost. Joram walks up and opens the talk. Teasing, accepting and declining all work. Decline: `EM#Q` 1, Evelyn's "hear him out" line once (`EM#QDecl` 1), and he offers again if you click him; decline twice (no second Evelyn line); then accept. Accept: `EM#Q` 2, journal entry, Joram leaves. Talk to Pell before you go: he warns once (`EM#QPellW` 2). Skip Pell on another run.
+2. **The farm.** Go to the Coast Way with `EM#Q` 2: four raiders turn hostile on sight. With `EM#Q` 0 or 1, nothing spawns. Joram walks in after the fight and Evelyn's clue talk starts (shortcut: `EM#Q` 2, `EM#QSp2` 1, `EM#QSp2J` 1, then `EM#QTalk` 1 with Joram in the area). Answer both ways. `EM#Q` 3, journal.
+3. **The camp, talking.** Larswood with `EM#Q` 3. Grath opens his dialogue. Talk: Elara's and Isolde's lines play if they are in the party, `EM#QGrath` 1, journal; six raiders and Joram arrive, the dogs and Grath fight with you. When the six are dead, `EM#Q` 5, `EM#QTalk` 2. Repeat: let Grath die in the fight, `EM#QGrath` 3 and the line about it in the after-fight talk.
+4. **The camp, attacking.** Reload before Grath's talk and attack him: `EM#QGrath` 2, the Tessans flee, you lose reputation once when he dies (`EM#QRep`), the raiders still arrive.
+5. **After the fight.** Evelyn's talk (`EM#QTalk` 2), the good version, the dark version (`EM#QGrath` 2), all three replies. `EM#Q` 6, journal.
+6. **The cave.** `BG3802` with `EM#Q` 6: six raiders and Joram. His "Evelyn. You know me." and her answer. Three outcomes of the cave: (a) kill him (or let him fall): `EM#QJoram` 1; (b) bring him under 25% and choose to spare him, then take him to Beregost: `EM#QJoram` 2; (c) Joram killed before the cave (see 8). `EM#Q` 7 when the six are dead.
+7. **The close, three outcomes.** (A) Grath spared, Joram killed: Beregost `BG3300`, Grath, the Tessans and Pell wait; Grath restrings the bow (`EM#BOW2` replaces `EM#BOW`, check +2 THAC0 and +2 damage); Pell pays nine gold if `EM#Pell` was 2, says "told you so" if it was 1; the closing talk starts, with the talk-10 sentence when `EM#Talk` is above 19. (B) Grath spared, Joram handed over: the Fist guard takes him away, the rest as (A). (C) Grath killed: no Grath, no bow, Evelyn's closing talk is sombre and she stays in the party. In each, `EM#Q` 8 and the close journal entry; the open entries are gone. Also: Grath fell in the fight (`EM#QGrath` 3), and Grath never met (`EM#QGrath` 0 with `EM#QJoram` 3).
+8. **Early-kill fallback.** Kill Joram in Beregost, on the Coast Way (also before and after the clue talk is raised) and in Larswood: the quest goes on to the cave with a note in the journal; in Beregost and on the Coast Way you lose 2 extra reputation.
+9. **Dismissed mid-quest.** Dismiss and re-recruit Evelyn at each step: nothing is created twice, and the step goes on where it stopped.
+10. **Component 1.** With `EM#QTalk` 1, 2 or 3 pending, no 18+ joke or scene starts.
+11. **End of BG1.** Set `CHAPTER` to 8 with the quest at 3 to 7: no creature appears, no talk starts, the journal entries are gone (`EM#QEnd` 1).
+12. **Uninstall.** The patched files and `EM#EVELJ`, `EM#PELL.*` are restored.

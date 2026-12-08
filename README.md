@@ -20,10 +20,11 @@ Evelyn is for the Baldur's Gate part of the trilogy. She joins in Beregost and l
 - **She notices the world.** Thirty short remarks that float over her head as the party travels, and five small conversations in places like Nashkel, the Cloakwood, Baldur's Gate, Candlekeep and Durlag's Tower (see *Comments on the road*).
 - **Banters with the Sword Coast's companions.** Twenty-five banters with seventeen companions of the original game, from Imoen and Jaheira to Tiax (see *Evelyn and the original companions*).
 - **Banters with Elara and Isolde.** If you also play the Elara Dawnshield and Isolde Ashveil mods, Evelyn has six banters with each, two with both, and a short one for each woman about the line the three of them are standing in (see *Evelyn, Elara and Isolde*).
+- **A story of her own.** "Tracks the Wrong Way": a hired tracker asks Evelyn for help in Beregost, and a raided farm on the Coast Way is where it starts. It starts in Chapters 2 to 6 (see *The quest*).
 - **Comments on the story.** She speaks up in twenty-nine places in twenty-seven conversations of the Baldur's Gate main story and side quests, fifteen of them new in this version.
 - **Easy to recruit and re-recruit.** Dismiss her where you stand or send her back to Beregost, and bring her back whenever you like.
 - **An optional 18+ component.** It is not part of the public download (see *The 18+ component*).
-- **Fits the original game.** She has her own portrait and uses a built-in female voice. All her dialogue is written text, in the style of the original game.
+- **Fits the original game.** She has her own portrait, and her skin is light, to match it and uses a built-in female voice. All her dialogue is written text, in the style of the original game.
 - **Safe to install.** The mod patches the game files instead of replacing them, and you can uninstall it cleanly.
 
 ## Meeting Evelyn
@@ -38,6 +39,18 @@ Either way she introduces herself and offers to travel with you. You can say yes
 If you part ways later, you can tell her to wait where you are (not inside Candlekeep, which closes behind you) or to go back to Beregost, and recruit her again at any time before Chapter 8.
 
 **Installing it.** Start a new game, or load a save from before you first walk into Beregost. A game in which you have already been in Beregost does not get her: she is made the first time you enter the area after installing.
+
+## The quest
+
+*Tracks the Wrong Way* is Evelyn's own story in Baldur's Gate. It begins in Chapters 2 to 6, when Evelyn is in your party in Beregost.
+
+- **Beregost.** A man called Joram is in the streets, looking for a good tracker. He sees Evelyn's bow and makes her an offer. You can hear him out, tease her about it, or turn him down. If you turn him down, he asks again later.
+- **The Coast Way.** Once you say yes, a farm on the Coast Way has been raided. Evelyn reads the ground, and she and Joram try to work out who did it.
+- **The rest.** It goes on from there, and what happens depends on what you choose to do. It has more than one ending. It stays out of your way: you can walk away from it, and it waits.
+
+Evelyn is still cheerful, but the quest is not all jokes. It has its own journal entries, and Evelyn comments on it as you go.
+
+It has to be finished before Chapter 8. If you reach the end of Baldur's Gate with it still open, it is dropped and its journal entries are removed.
 
 ## Talks
 
@@ -107,7 +120,7 @@ You need the Enhanced Edition Trilogy (EET), installed and working. Evelyn canno
 
 The order is: **EET, then Elara Dawnshield, then Isolde Ashveil, then Evelyn Marlowe, then EET_end.** If you do not play Elara or Isolde, leave them out; Evelyn installs and works without either.
 
-1. From the latest release, download `EM_Evelyn-v0.2.0.zip`.
+1. From the latest release, download `EM_Evelyn-v0.3.0.zip`.
 2. Unzip it into your game folder, the one that contains `chitin.key`.
 3. Run the installer:
    - On Windows, double-click `setup-EM_Evelyn.exe`. It is the official WeiDU v251 and is included in the zip.
@@ -128,14 +141,14 @@ If you write content that involves Evelyn, see [CROSSMOD.md](CROSSMOD.md): her s
 
 ## Planned
 
-A personal quest for Evelyn in Baldur's Gate comes next, and a Shadows of Amn and Throne of Bhaal part later. See [ROADMAP.md](ROADMAP.md).
+A Shadows of Amn and Throne of Bhaal part comes later. See [ROADMAP.md](ROADMAP.md).
 
 ## About this version
 
-Version 0.2.0 adds thirty comments on the road and five small conversations, six more talks (fourteen in all, plus the one in Chapter 7), twenty-five banters with the original companions and fifteen more story comments (twenty-nine in all). Version 0.1.0 was the first release: Evelyn in Baldur's Gate on EET, with her meeting, nine talks, banters with Elara and Isolde, fourteen story comments and the optional 18+ component.
+Version 0.3.0 adds Evelyn's quest, *Tracks the Wrong Way*, with new characters, their portraits, journal entries and her father's bow restrung as the reward. Her skin is now light, to match her portrait. It is a quest of its own: your talks, banters and comments are as they were. Version 0.2.0 added thirty comments on the road and five small conversations, six more talks (fourteen in all, plus the one in Chapter 7), twenty-five banters with the original companions and fifteen more story comments (twenty-nine in all). Version 0.1.0 was the first release: Evelyn in Baldur's Gate on EET, with her meeting, nine talks, banters with Elara and Isolde, fourteen story comments and the optional 18+ component.
 
 ## Credits and licence
 
-Evelyn Marlowe is a fan creation by [Pillzan](https://github.com/Pillzan) for the Enhanced Edition Trilogy, as a companion piece to the Elara Dawnshield and Isolde Ashveil mods. Her writing, portrait and code are the mod author's own. Baldur's Gate and all related names belong to their owners.
+Evelyn Marlowe is a fan creation by [Pillzan](https://github.com/Pillzan) for the Enhanced Edition Trilogy, as a companion piece to the Elara Dawnshield and Isolde Ashveil mods. Her writing, portraits (hers and those of the quest's characters) and code are the mod author's own. Baldur's Gate and all related names belong to their owners.
 
 The installer is [WeiDU](https://github.com/WeiDUorg/weidu), released under the GPL (the licence text is `WeiDU-COPYING` in the zip).
