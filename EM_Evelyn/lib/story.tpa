@@ -34,6 +34,10 @@
 COPY ~EM_Evelyn/bg1/baf/EM#QFOE.baf~ ~override/EM#QFOE.BCS~
   COMPILE_BAF_TO_BCS
 
+// Grath's and his dogs' script (EM#GFOE.BCS, bg1/baf/EM#GFOE.baf): opens Grath's talk, turns them hostile
+// when attacked, fights for the party when Joram's men come, neutral again afterwards (Task 5).
+COMPILE EVALUATE_BUFFER ~EM_Evelyn/bg1/baf/EM#GFOE.baf~
+
 // -----------------------------------------------------------------------------
 // Items. Copies of vanilla or of her own items, so icons and sounds are vanilla.
 // -----------------------------------------------------------------------------
@@ -181,7 +185,7 @@ END
 // -----------------------------------------------------------------------------
 // Grath (EM#GRATH): the half-orc trapper of Larswood. Level 5 fighter, battle
 // axe and leather armour, green-grey skin. Neutral, and honest. Dialogue
-// EM#GRATH (written by later tasks).
+// EM#GRATH and override script EM#GFOE (Task 5).
 // -----------------------------------------------------------------------------
 LAF EM_QUEST_MAN
   INT_VAR name = RESOLVE_STR_REF(@2001) level = 5 hp = 56 thac0 = 16
@@ -190,7 +194,7 @@ LAF EM_QUEST_MAN
           morale = 15 mbreak = 0 align = 0x12
           metal = 30 minor = 93 major = 100 skin = 34 leather = 93 armor_col = 100 hair = 136
           prof1 = 92 pips1 = 2
-  STR_VAR cre = ~EM#GRATH~ script = ~EM#GRATH~ ovr = ~~ defscript = ~WTASIGHT~ dialog = ~EM#GRATH~
+  STR_VAR cre = ~EM#GRATH~ script = ~EM#GRATH~ ovr = ~EM#GFOE~ defscript = ~WTASIGHT~ dialog = ~EM#GRATH~
           weapon = ~AX1H01~ armor = ~LEAT01~
 END
 
@@ -310,7 +314,7 @@ END
 // -----------------------------------------------------------------------------
 // War dogs (EM#GDOG, created twice): a copy of the vanilla war dog (DOGWA: the
 // DOG_WAR animation 0x7401, its bite and its stats), with a new name, neutral,
-// no dialogue and no override script. Created neutral; the quest script turns
+// no dialogue and the override script EM#GFOE. Created neutral; the quest script turns
 // them against the raiders (ChangeEnemyAlly) when the fight starts. Their
 // default script WTASIGHT fights for them.
 // -----------------------------------------------------------------------------
@@ -318,7 +322,7 @@ COPY_EXISTING ~DOGWA.CRE~ ~override/EM#GDOG.CRE~
   WRITE_LONG  0x08 RESOLVE_STR_REF(@2002)
   WRITE_LONG  0x0c RESOLVE_STR_REF(@2002)
   WRITE_LONG  0x14 40                   // XP value
-  WRITE_ASCII 0x248 ~~ #8               // override script: none
+  WRITE_ASCII 0x248 ~EM#GFOE~ #8        // override script: Grath's and the dogs' (EM#GFOE.baf)
   WRITE_BYTE  0x270 128                 // EA: NEUTRAL
   WRITE_ASCII 0x280 ~EM#GDOG~ #32       // script name / death variable
   WRITE_ASCII 0x2cc ~~ #8               // dialogue: none
@@ -349,8 +353,44 @@ COMPILE EVALUATE_BUFFER ~EM_Evelyn/bg1/dlg/story_pell.d~
 COMPILE EVALUATE_BUFFER ~EM_Evelyn/bg1/dlg/story_evelyn.d~
 
 // -----------------------------------------------------------------------------
+// Step 3 in Larswood (Task 5): Grath's and the farmer's dialogues (CHAINs into EM#EVELJ, so after
+// story_evelyn.d), and one line each from Elara and Isolde on the reveal, only if their joined
+// dialogues exist (as lib/banters.tpa): then no ED# or IS# name appears anywhere without them.
+// Grath's script (EM#GFOE.BCS) is compiled with the items above; Joram's Larswood block is in
+// EM#JORAM.baf and the creation, arrival and end-of-fight blocks in story.baf.
+// -----------------------------------------------------------------------------
+COMPILE EVALUATE_BUFFER ~EM_Evelyn/bg1/dlg/story_grath.d~
+
+// WeiDU keeps the symbolic state labels of a D file only until its first I_C_T, so the two I_C_T files cannot
+// name Evelyn's twist states by label. They name them by number: the states of EM#EVELJ whose text is the twist
+// (@2072, Elara speaks after it) and Evelyn's answer to Grath (@2076, Isolde speaks after it) are found by their
+// string. The read changes nothing (BUT_ONLY), and it is done only when one of the two mods is installed.
+ACTION_IF (FILE_EXISTS_IN_GAME ~ED#ELARJ.DLG~ OR FILE_EXISTS_IN_GAME ~IS#ISOLJ.DLG~) BEGIN
+  OUTER_SET em_q_st_reveal = (0 - 1)
+  OUTER_SET em_q_st_ready  = (0 - 1)
+  COPY_EXISTING ~EM#EVELJ.DLG~ ~override~
+    READ_LONG 0x08 em_q_ns
+    READ_LONG 0x0c em_q_so
+    FOR (em_q_i = 0; em_q_i < em_q_ns; ++em_q_i) BEGIN
+      READ_LONG (em_q_so + 16 * em_q_i) em_q_ref
+      PATCH_IF (em_q_ref = RESOLVE_STR_REF(@2072)) BEGIN SET em_q_st_reveal = em_q_i END
+      PATCH_IF (em_q_ref = RESOLVE_STR_REF(@2076)) BEGIN SET em_q_st_ready = em_q_i END
+    END
+    PATCH_IF (em_q_st_reveal < 0 OR em_q_st_ready < 0) BEGIN
+      PATCH_FAIL ~EM_Evelyn: Evelyn's twist states are not in EM#EVELJ.DLG~
+    END
+    BUT_ONLY
+END
+ACTION_IF FILE_EXISTS_IN_GAME ~ED#ELARJ.DLG~ BEGIN
+  COMPILE EVALUATE_BUFFER ~EM_Evelyn/bg1/dlg/story_elara.d~
+END
+ACTION_IF FILE_EXISTS_IN_GAME ~IS#ISOLJ.DLG~ BEGIN
+  COMPILE EVALUATE_BUFFER ~EM_Evelyn/bg1/dlg/story_isolde.d~
+END
+
+// -----------------------------------------------------------------------------
 // Journal: BG:EE groups the entries under the quest title (WeiDU writes them into BGEE.LUA).
 // Each entry's first line repeats the title. The later tasks add their entries to this list.
-// @2021 is the first entry, written when Joram's offer is accepted; @2052 closes step 2.
+// @2021 is the first entry, written when Joram's offer is accepted; @2052 closes step 2, @2079 and @2080 are the two ways of step 3.
 // -----------------------------------------------------------------------------
-ADD_JOURNAL TITLE (@2020) @2021 @2052
+ADD_JOURNAL TITLE (@2020) @2021 @2052 @2079 @2080

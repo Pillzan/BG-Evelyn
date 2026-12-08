@@ -86,3 +86,8 @@ EM#ORDER.ITM
 # Story quest, step 1: Joram's script and dialogue
 EM#JORAM.BCS
 EM#JORAM.DLG
+
+# Story quest, step 3: Larswood
+EM#GFOE.BCS
+EM#GRATH.DLG
+EM#TESSA.DLG

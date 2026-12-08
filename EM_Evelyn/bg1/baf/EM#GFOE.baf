@@ -1,0 +1,97 @@
+// The override script of Grath and his two war dogs (EM#GFOE.BCS), step 3 in Larswood. They
+// are created neutral. It opens Grath's talk, turns all three hostile when the party attacks
+// one of them or the talk goes the hostile way, makes them fight for the party when Joram's
+// men come after the talk, and neutral again afterwards. Every block carries the BG1 gates
+// (CHAPTER below 8, SOD_fromimport 0). Compiled with EVALUATE_BUFFER (lib/story.tpa).
+//
+// EM#QGrath 0 not met, 1 talked, 2 attacked (by the party, before or instead of the talk).
+
+// Grath opens the talk himself, once (LOCALS latch EM#Opened, set in the same response), when
+// the party has come near and it is quiet (the dogs are neutral, so !See([ENEMY]) holds). If the
+// talk is interrupted he does not repeat it; the player can still click him.
+IF
+  GlobalLT("CHAPTER","GLOBAL",8)
+  Global("SOD_fromimport","GLOBAL",0)
+  Name("EM#GRATH",Myself)
+  AreaCheck("%em_q_camp_area%")
+  Global("EM#Q","GLOBAL",4)
+  Global("EM#QGrath","GLOBAL",0)
+  Global("EM#Opened","LOCALS",0)
+  InParty("EM#EVELY")
+  IsValidForPartyDialogue("EM#EVELY")
+  IsValidForPartyDialogue(Player1)
+  See(Player1)
+  Range(Player1,12)
+  CombatCounter(0)
+  !See([ENEMY])
+THEN
+  RESPONSE #100
+    SetGlobal("EM#Opened","LOCALS",1)
+    Dialogue(Player1)
+END
+
+// The party attacks Grath or a dog before the talk: that is the attack way (EM#QGrath 2). The
+// other two turn hostile from the next block. The Tessans flee from Evelyn's script.
+IF
+  GlobalLT("CHAPTER","GLOBAL",8)
+  Global("SOD_fromimport","GLOBAL",0)
+  AreaCheck("%em_q_camp_area%")
+  Global("EM#Q","GLOBAL",4)
+  Global("EM#QGrath","GLOBAL",0)
+  AttackedBy([GOODCUTOFF],DEFAULT)
+THEN
+  RESPONSE #100
+    SetGlobal("EM#QGrath","GLOBAL",2)
+    Enemy()
+END
+
+// A neutral one of them is attacked at any other time: it turns hostile.
+IF
+  GlobalLT("CHAPTER","GLOBAL",8)
+  Global("SOD_fromimport","GLOBAL",0)
+  Allegiance(Myself,NEUTRAL)
+  AttackedBy([GOODCUTOFF],DEFAULT)
+THEN
+  RESPONSE #100
+    Enemy()
+END
+
+// The attack way, from the hostile reply or from the block above: all three are hostile.
+IF
+  GlobalLT("CHAPTER","GLOBAL",8)
+  Global("SOD_fromimport","GLOBAL",0)
+  AreaCheck("%em_q_camp_area%")
+  Global("EM#QGrath","GLOBAL",2)
+  !Allegiance(Myself,ENEMY)
+THEN
+  RESPONSE #100
+    Enemy()
+END
+
+// The talking way: when Joram's men have come (EM#QSp3R 1, set by Evelyn's script), the three of
+// them fight for the party.
+IF
+  GlobalLT("CHAPTER","GLOBAL",8)
+  Global("SOD_fromimport","GLOBAL",0)
+  AreaCheck("%em_q_camp_area%")
+  Global("EM#Q","GLOBAL",4)
+  Global("EM#QGrath","GLOBAL",1)
+  Global("EM#QSp3R","GLOBAL",1)
+  Allegiance(Myself,NEUTRAL)
+THEN
+  RESPONSE #100
+    ChangeEnemyAlly(Myself,ALLY)
+END
+
+// The fight is over (EM#Q 5 or more): they are neutral again, so they follow nobody and turn on
+// nobody.
+IF
+  GlobalLT("CHAPTER","GLOBAL",8)
+  Global("SOD_fromimport","GLOBAL",0)
+  AreaCheck("%em_q_camp_area%")
+  GlobalGT("EM#Q","GLOBAL",4)
+  Allegiance(Myself,ALLY)
+THEN
+  RESPONSE #100
+    ChangeEnemyAlly(Myself,NEUTRAL)
+END

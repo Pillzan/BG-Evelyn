@@ -83,11 +83,26 @@ END
 
 // The clue talk is over (EM#Q 3): he leaves the Coast Way. EscapeAreaDestroy removes him after 90
 // seconds if he cannot path out, so only one EM#JORAM ever exists (the cave creates the next one).
+// "From EM#Q 3 on": if the party left before he had gone and comes back later, he still goes.
 IF
   GlobalLT("CHAPTER","GLOBAL",8)
   Global("SOD_fromimport","GLOBAL",0)
   AreaCheck("%em_q_farm_area%")
-  Global("EM#Q","GLOBAL",3)
+  GlobalGT("EM#Q","GLOBAL",2)
+THEN
+  RESPONSE #100
+    EscapeAreaDestroy(90)
+END
+
+// Step 3 (Task 5), in Larswood. Evelyn's script creates him at the edge of the camp together with
+// his men (EM#QSp3R 1). He does not fight: he leaves at once, as in the Coast Way.
+// EscapeAreaDestroy removes him after 90 seconds if he cannot path out.
+IF
+  GlobalLT("CHAPTER","GLOBAL",8)
+  Global("SOD_fromimport","GLOBAL",0)
+  AreaCheck("%em_q_camp_area%")
+  Global("EM#Q","GLOBAL",4)
+  Global("EM#QSp3R","GLOBAL",1)
 THEN
   RESPONSE #100
     EscapeAreaDestroy(90)

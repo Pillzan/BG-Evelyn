@@ -558,6 +558,25 @@ done
   xargs -0 "$WEIDU" --game . --use-lang en_US --noautoupdate --nofrom --out t3 >"$TMP/decompile3j.log" 2>&1)
 [ -s "$T3/EM#JORAM.baf" ] || fail "could not decompile EM#JORAM.BCS"
 [ -f "$T3/EM#JORAM.d" ] || fail "could not decompile EM#JORAM.DLG"
+# Task 5: step 3 in Larswood. Grath's and the farmer's dialogues and Grath's script are decompiled into $T3
+# too, with Elara's and Isolde's interjection dialogues when their mods are installed (check_step3 reads them).
+for f in EM#GRATH.DLG EM#TESSA.DLG EM#GFOE.BCS; do
+  if [ -f "$OV/$f" ]; then cp "$OV/$f" "$T3/$f"; else fail "override/$f is missing"; fi
+done
+# Elara's and Isolde's lines are I_C_T lines "== ED#ELARJ" and "== IS#ISOLJ"; on EET those names are the BG1 stubs
+# and WeiDU files the lines in ED#E2J and IS#I2J, which are decompiled here.
+for f in ED#E2J IS#I2J; do
+  [ -f "$OV/$f.DLG" ] && cp "$OV/$f.DLG" "$T3/$f.DLG"
+done
+(cd "$TMP" && printf 't3/EM#GRATH.DLG\0t3/EM#TESSA.DLG\0t3/EM#GFOE.BCS\0' |
+  xargs -0 "$WEIDU" --game . --use-lang en_US --noautoupdate --nofrom --out t3 >"$TMP/decompile3g.log" 2>&1)
+for f in ED#E2J IS#I2J; do
+  [ -f "$T3/$f.DLG" ] && (cd "$TMP" && printf "t3/$f.DLG\0" |
+    xargs -0 "$WEIDU" --game . --use-lang en_US --noautoupdate --nofrom --out t3 >"$TMP/decompile3$f.log" 2>&1)
+done
+[ -f "$T3/EM#GRATH.d" ] || fail "could not decompile EM#GRATH.DLG"
+[ -f "$T3/EM#TESSA.d" ] || fail "could not decompile EM#TESSA.DLG"
+[ -s "$T3/EM#GFOE.baf" ] || fail "could not decompile EM#GFOE.BCS"
 # --- Story quest "Tracks the Wrong Way" (v0.3.0) ---------------------------------
 # Task 1: quest creatures, items and points (tools/tests/story_check.py).
 python3 -I "$REPO_DIR/tools/tests/story_check.py" "$OV" "$GAME_DIR/lang/en_US/dialog.tlk" "$REPO_DIR/EM_Evelyn" "$T3" "$MODE" || FAILED=1

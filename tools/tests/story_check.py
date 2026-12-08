@@ -30,6 +30,14 @@ block of the farm raiders, Joram's script (walks to the party, raises EM#QTalk 1
 near, leaves at EM#Q 3), his EM#Q 3 start state, and Evelyn's clue talk walked in Python
 (every path sets EM#Q 3, EM#QTalk 0 and a journal entry; one reply reaches "Now you sound
 like Pell").
+
+check_step3 (Task 5, same decompiled folder plus the override folder, which tells whether Elara's and Isolde's
+joined dialogues are installed): Evelyn's creation block for Grath's camp (BG2900, EM#Q 3, latch
+EM#QSp3), the two arrival blocks (talk way, attack way; latch EM#QSp3R; six camp raiders with the captain,
+Joram at the edge, Tessans hidden on the talk way), the Tessans' flight and the end-of-fight block
+(EM#Q 5, EM#QTalk 2), Joram's, the raiders' and Grath's scripts, Grath's talk walked in Python (the
+talking way reaches the Tessan account, the twist, EM#QGrath 1 and the journal; the hostile way
+EM#QGrath 2 and Enemy()), and the Elara and Isolde lines (only with their joined dialogues).
 """
 import os
 import re
@@ -116,7 +124,7 @@ PLACES = {  # place -> (area, who)
     "joram": ("BG3300", [None]),
     "farm": ("BG2800", ["r1", "r2", "r3", "r4", "joram"]),
     "camp": ("BG2900", ["grath", "dog1", "dog2", "tess1", "tess2", "tess3",
-                        "r1", "r2", "r3", "r4", "r5", "r6", "joram"]),
+                        "r1", "r2", "r3", "r4", "r5", "r6", "joram", "hide"]),
     "cave": ("BG3802", ["r1", "r2", "r3", "r4", "r5", "r6", "joram"]),
     "close": ("BG3300", ["grath", "tess1", "tess2", "tess3", "fist"]),
 }
@@ -402,7 +410,8 @@ def check_step1(decomp, tlk):
     # Evelyn's creation block: once, in Beregost, Chapters 2 to 6, with her in the party.
     blocks = read_blocks(decomp, "EM#EVELY.baf")
     if blocks is not None:
-        made = [b for b in blocks if 'CreateCreature("EM#JORAM"' in b and 'AreaCheck("BG2800")' not in b]
+        made = [b for b in blocks if 'CreateCreature("EM#JORAM"' in b and 'AreaCheck("BG2800")' not in b
+                and 'AreaCheck("BG2900")' not in b]
         if len(made) != 1:
             err("EM#EVELY.baf has %d blocks that create EM#JORAM, want 1" % len(made))
         for b in made:
@@ -606,7 +615,7 @@ def check_step2(decomp, tlk, mod):
     qfoe = read_file(os.path.join(mod, "bg1", "baf", "EM#QFOE.baf"))
     if qfoe is not None:
         qb = blocks_of(qfoe.decode("latin-1"))
-        sight = [b for b in qb if "See([PC])" in b]
+        sight = [b for b in qb if "See([PC])" in b.replace("!See([PC])", "")]
         if len(sight) != 1:
             err("EM#QFOE.baf has %d hostile-on-sight blocks, want 1" % len(sight))
         for b in sight:
@@ -614,8 +623,8 @@ def check_step2(decomp, tlk, mod):
                             'SetGlobal("EM#Hostile","LOCALS",1)', "Enemy()"):
                 if n not in b:
                     err("the hostile-on-sight block lacks " + n)
-        if any(("EM#QF2" in b or "EM#QF3" in b) for b in qb):
-            err("EM#QFOE.baf changes the fight 2 or 3 behaviour")
+        if any("EM#QF3" in b for b in qb):
+            err("EM#QFOE.baf changes the fight 3 behaviour")
     # Joram's script.
     jb = read_blocks(decomp, "EM#JORAM.baf")
     if jb is not None:
@@ -638,8 +647,8 @@ def check_step2(decomp, tlk, mod):
                     err("Joram's EM#QTalk block lacks " + n)
             if "!Range(Player1," in b:
                 err("Joram's EM#QTalk block fires when he is not near Player1")
-        if len(leave) != 1 or 'Global("EM#Q","GLOBAL",3)' not in leave[0]:
-            err("Joram's script has no EscapeAreaDestroy(90) block at EM#Q 3 on the Coast Way")
+        if len(leave) != 1 or 'GlobalGT("EM#Q","GLOBAL",2)' not in leave[0]:
+            err("Joram's script has no EscapeAreaDestroy(90) block from EM#Q 3 on the Coast Way")
     # Dialogues.
     walkmod = load_walk()
     states = walkmod.load_dir(decomp)
@@ -666,7 +675,7 @@ def check_step2(decomp, tlk, mod):
             if n not in a:
                 err("a path of the clue talk never reaches " + n)
                 break
-        m = re.search(r"AddJournalEntry\(#(\d+)", a)
+        m = re.search(r"AddJournalEntry\(#?(\d+)", a)
         if m:
             j = get(int(m.group(1))) or ""
             for w in ("Coast Way", "Larswood", "boots", "Joram"):
@@ -691,6 +700,284 @@ def check_step2(decomp, tlk, mod):
         err("the clue talk sends Joram to Larswood: Evelyn tracks Grath alone")
 
 
+def blocks_with(blocks, *needles):
+    return [b for b in blocks if all(n in b for n in needles)]
+
+
+def check_step3(decomp, tlk, mod, ov):
+    get = tlk_loader(tlk)
+    tra = tra_loader(os.path.join(mod, "tra", "english", "bg1_story.tra"))
+    camp = 'AreaCheck("BG2900")'
+    blocks = read_blocks(decomp, "EM#EVELY.baf")
+    if blocks is not None:
+        # Nothing is created in Larswood before EM#Q 3, and every creation block is latched in its own response.
+        for b in blocks:
+            if camp in b and "CreateCreature(" in b and not ('Global("EM#Q","GLOBAL",3)' in b or 'Global("EM#Q","GLOBAL",4)' in b):
+                err("a block creates something in BG2900 below EM#Q 3: " + b[:120])
+        made = blocks_with(blocks, camp, 'CreateCreature("EM#GRATH"')
+        if len(made) != 1:
+            err("EM#EVELY.baf has %d blocks that create Grath, want 1" % len(made))
+        for b in made:
+            for n in BG1 + ('InParty(Myself)', 'Global("EM#Q","GLOBAL",3)', 'Global("EM#QSp3","GLOBAL",0)',
+                            'SetGlobal("EM#QSp3","GLOBAL",1)', 'SetGlobal("EM#Q","GLOBAL",4)'):
+                if n not in b:
+                    err("Grath's creation block lacks " + n)
+            for res, count in (("EM#GRATH", 1), ("EM#GDOG", 2), ("EM#TESSA", 1), ("EM#TESS2", 1), ("EM#TESS3", 1)):
+                if b.count('CreateCreature("%s"' % res) != count:
+                    err("Grath's creation block does not create %d of %s" % (count, res))
+            if b.count("CreateCreature(") != 6:
+                err("Grath's creation block creates %d creatures, want 6" % b.count("CreateCreature("))
+        # The two arrival blocks: the talking way (QGrath 1) and the attack way (QGrath 2).
+        arrive = blocks_with(blocks, camp, 'CreateCreature("EM#QRLD"')
+        if len(arrive) != 2:
+            err("EM#EVELY.baf has %d blocks that create the camp raiders, want 2 (talk way, attack way)" % len(arrive))
+        for b in arrive:
+            for n in BG1 + ('InParty(Myself)', 'Global("EM#Q","GLOBAL",4)', 'Global("EM#QSp3R","GLOBAL",0)',
+                            'SetGlobal("EM#QSp3R","GLOBAL",1)', 'CreateCreature("EM#JORAM"'):
+                if n not in b:
+                    err("an arrival block lacks " + n)
+            raiders = sum(b.count('CreateCreature("%s"' % r) for r in ("EM#QS2", "EM#QA2", "EM#QRLD"))
+            if raiders != 6 or b.count('CreateCreature("EM#QRLD"') != 1:
+                err("an arrival block creates %d raiders (%d captains), want 6 with 1 captain" % (raiders, b.count('CreateCreature("EM#QRLD"')))
+            if b.count("CreateCreature(") != 7:
+                err("an arrival block creates %d creatures, want 7 (six raiders and Joram)" % b.count("CreateCreature("))
+        talk_way = [b for b in arrive if 'Global("EM#QGrath","GLOBAL",1)' in b]
+        hit_way = [b for b in arrive if 'Global("EM#QGrath","GLOBAL",2)' in b]
+        if len(talk_way) != 1 or len(hit_way) != 1:
+            err("the arrival blocks are not one for EM#QGrath 1 and one for EM#QGrath 2")
+        for b in talk_way:
+            for who in ("EM#TESSA", "EM#TESS2", "EM#TESS3"):
+                if not re.search(r'ActionOverride\("%s",MoveToPoint\(\[\d+\.\d+\]\)\)' % who, b):
+                    err("the talk-way arrival does not move %s to the hiding point" % who)
+            m = re.findall(r"MoveToPoint\(\[(\d+)\.(\d+)\]\)", b)
+            if len(set(m)) != 1:
+                err("the Tessans do not all move to the same hiding point")
+        for b in hit_way:
+            for n in ('Dead("EM#GRATH")', 'NumDeadGT("EM#GDOG",1)', "!Exists(", "AddJournalEntry("):
+                if n not in b:
+                    err("the attack-way arrival lacks " + n)
+            if "MoveToPoint" in b:
+                err("the attack-way arrival moves the Tessans (they have fled)")
+            m = re.search(r"AddJournalEntry\(#?(\d+)", b)
+            if m and "Larswood" not in (get(int(m.group(1))) or ""):
+                err("the attack-way journal entry does not mention Larswood")
+        flee = blocks_with(blocks, camp, 'Global("EM#QGrath","GLOBAL",2)', "EscapeAreaDestroy(")
+        flee = [b for b in flee if "CreateCreature(" not in b]
+        if len(flee) != 1:
+            err("EM#EVELY.baf has %d blocks that make the Tessans flee, want 1" % len(flee))
+        for b in flee:
+            for n in BG1 + ('Global("EM#Q","GLOBAL",4)', 'Global("EM#QSp3F","GLOBAL",0)', 'SetGlobal("EM#QSp3F","GLOBAL",1)',
+                            'ActionOverride("EM#TESSA",EscapeAreaDestroy(', 'ActionOverride("EM#TESS2",EscapeAreaDestroy(',
+                            'ActionOverride("EM#TESS3",EscapeAreaDestroy('):
+                if n not in b:
+                    err("the Tessans' flight block lacks " + n)
+        over = blocks_with(blocks, 'NumDeadGT("EM#QF2",5)')
+        if len(over) != 1:
+            err("EM#EVELY.baf has %d end-of-fight blocks (NumDeadGT EM#QF2 5), want 1" % len(over))
+        for b in over:
+            for n in BG1 + (camp, 'InParty(Myself)', 'Global("EM#Q","GLOBAL",4)', 'Global("EM#QSp3R","GLOBAL",1)',
+                            'SetGlobal("EM#Q","GLOBAL",5)', 'SetGlobal("EM#QTalk","GLOBAL",2)'):
+                if n not in b:
+                    err("the end-of-fight block lacks " + n)
+        dead = blocks_with(blocks, 'Dead("EM#GRATH")', 'SetGlobal("EM#QGrath","GLOBAL",2)')
+        dead = [b for b in dead if "CreateCreature(" not in b]
+        if len(dead) != 1 or 'Global("EM#QGrath","GLOBAL",1)' not in dead[0]:
+            err("EM#EVELY.baf has no block that marks Grath dead after the talking way (EM#QGrath 1 -> 2)")
+        for b in dead:
+            for n in BG1 + ('InParty(Myself)',):
+                if n not in b:
+                    err("the Grath-dead block lacks " + n)
+    # Joram leaves.
+    jb = read_blocks(decomp, "EM#JORAM.baf")
+    if jb is not None:
+        leave = blocks_with(jb, camp, "EscapeAreaDestroy(90)")
+        if len(leave) != 1:
+            err("EM#JORAM.baf has %d blocks that make him leave Larswood, want 1" % len(leave))
+        for b in leave:
+            for n in BG1 + ('Global("EM#Q","GLOBAL",4)', 'Global("EM#QSp3R","GLOBAL",1)'):
+                if n not in b:
+                    err("Joram's Larswood block lacks " + n)
+    # The raiders turn hostile on arrival and walk to the party.
+    qfoe = read_file(os.path.join(mod, "bg1", "baf", "EM#QFOE.baf"))
+    if qfoe is not None:
+        qb = blocks_of(qfoe.decode("latin-1"))
+        arr = blocks_with(qb, 'Name("EM#QF2",Myself)', 'Global("EM#QSp3R","GLOBAL",1)')
+        if len(arr) != 1:
+            err("EM#QFOE.baf has %d hostile-on-arrival blocks for EM#QF2, want 1" % len(arr))
+        for b in arr:
+            for n in BG1 + ('Global("EM#Hostile","LOCALS",0)', 'SetGlobal("EM#Hostile","LOCALS",1)', "Enemy()"):
+                if n not in b:
+                    err("the EM#QF2 hostile-on-arrival block lacks " + n)
+        walk = blocks_with(qb, 'Name("EM#QF2",Myself)', "MoveToObject(Player1)")
+        if len(walk) != 1 or '!See([PC])' not in walk[0] or 'Global("EM#Hostile","LOCALS",1)' not in walk[0]:
+            err("EM#QFOE.baf has no block that walks the hostile camp raiders to the party")
+        for b in qb:
+            for n in BG1:
+                if n not in b:
+                    err("an EM#QFOE block lacks %s: %s" % (n, b[:100]))
+    # Grath's and the dogs' script.
+    gb = read_blocks(decomp, "EM#GFOE.baf")
+    if gb is not None:
+        for b in gb:
+            for n in BG1:
+                if n not in b:
+                    err("an EM#GFOE block lacks %s: %s" % (n, b[:100]))
+        opens = [b for b in gb if "Dialogue(Player1)" in b or "StartDialogueNoSet(Player1)" in b]
+        if len(opens) != 1:
+            err("EM#GFOE.baf has %d blocks that start Grath's talk, want 1" % len(opens))
+        for b in opens:
+            for n in ('Name("EM#GRATH",Myself)', camp, 'Global("EM#Q","GLOBAL",4)', 'Global("EM#QGrath","GLOBAL",0)',
+                      'InParty("EM#EVELY")', 'IsValidForPartyDialogue("EM#EVELY")', 'CombatCounter(0)', '!See([ENEMY])',
+                      'Global("EM#Opened","LOCALS",0)', 'SetGlobal("EM#Opened","LOCALS",1)'):
+                if n not in b:
+                    err("Grath's talk block lacks " + n)
+        first = blocks_with(gb, "AttackedBy(", 'SetGlobal("EM#QGrath","GLOBAL",2)')
+        if len(first) != 1 or 'Global("EM#QGrath","GLOBAL",0)' not in first[0] or "Enemy()" not in first[0]:
+            err("Grath's script has no block that turns an attack before the talk into EM#QGrath 2 and Enemy()")
+        if not blocks_with(gb, 'Global("EM#QGrath","GLOBAL",2)', "Enemy()", "!Allegiance(Myself,ENEMY)", camp):
+            err("Grath's script does not turn him and the dogs hostile on EM#QGrath 2")
+        ally = blocks_with(gb, "ChangeEnemyAlly(Myself,ALLY)")
+        if len(ally) != 1:
+            err("Grath's script has %d blocks that make him and the dogs fight for the party, want 1" % len(ally))
+        for b in ally:
+            for n in ('Global("EM#QGrath","GLOBAL",1)', 'Global("EM#QSp3R","GLOBAL",1)', 'Global("EM#Q","GLOBAL",4)', camp):
+                if n not in b:
+                    err("the ally block lacks " + n)
+        back = blocks_with(gb, "ChangeEnemyAlly(Myself,NEUTRAL)")
+        if len(back) != 1 or 'GlobalGT("EM#Q","GLOBAL",4)' not in back[0]:
+            err("Grath's script has no block that makes them neutral again once EM#Q is above 4")
+    # Dialogues.
+    walkmod = load_walk()
+    states = walkmod.load_dir(decomp)
+    gsays = say_map(decomp, "EM#GRATH.d", get)
+    tsays = say_map(decomp, "EM#TESSA.d", get)
+    esays = say_map(decomp, "EM#EVELJ.d", get)
+    starts = [k for k, v in states.items() if k[0] == "EM#GRATH" and v["trig"]]
+    if len(starts) != 1:
+        err("EM#GRATH has %d start states, want 1" % len(starts))
+    for k in starts:
+        for n in BG1 + ('Global("EM#Q","GLOBAL",4)', 'Global("EM#QGrath","GLOBAL",0)', 'InParty("EM#EVELY")'):
+            if n not in states[k]["trig"]:
+                err("Grath's start state lacks " + n)
+    tstarts = [k for k, v in states.items() if k[0] == "EM#TESSA" and v["trig"]]
+    for k in tstarts:
+        for n in BG1:
+            if n not in states[k]["trig"]:
+                err("EM#TESSA start state %s lacks %s" % (k[1], n))
+    if starts:
+        paths = walk_paths(states, starts[0])
+        talk, hit = 0, 0
+        for nodes, acts in paths:
+            a = " ".join(acts)
+            way1 = 'SetGlobal("EM#QGrath","GLOBAL",1)' in a
+            way2 = 'SetGlobal("EM#QGrath","GLOBAL",2)' in a
+            if way1 == way2:
+                err("a path of Grath's talk sets EM#QGrath %s" % ("1 and 2" if way1 else "neither 1 nor 2"))
+                continue
+            text = " ".join(
+                {"EM#GRATH": gsays, "EM#TESSA": tsays, "EM#EVELJ": esays}.get(n[0], {}).get(n[1], "") for n in nodes)
+            if way1:
+                talk += 1
+                if not any(n[0] == "EM#TESSA" for n in nodes):
+                    err("a talking path never reaches the Tessan account (EM#TESSA)")
+                if "AddJournalEntry(" not in a:
+                    err("a talking path has no journal entry")
+                for w in ("Joram", "tracker", "never needed Grath"):
+                    if w not in text:
+                        err("a talking path never says '%s'" % w)
+                m = re.search(r"AddJournalEntry\(#?(\d+)", a)
+                if m:
+                    j = get(int(m.group(1))) or ""
+                    for w in ("Larswood", "Joram", "tracker"):
+                        if w not in j:
+                            err("the talk-way journal entry does not mention " + w)
+            else:
+                hit += 1
+                if "Enemy()" not in a:
+                    err("a hostile path of Grath's talk never reaches Enemy()")
+                if any(n[0] == "EM#TESSA" for n in nodes):
+                    err("a hostile path reaches the Tessan account")
+        if talk == 0 or hit == 0:
+            err("Grath's talk has %d talking paths and %d hostile paths, want both" % (talk, hit))
+    # The Tessan who is clicked later: no jokes, nothing new.
+    # Elara and Isolde: one line each at the reveal, only with their joined dialogues.
+    have_e = os.path.isfile(os.path.join(ov, "ED#ELARJ.DLG")) or os.path.isfile(os.path.join(ov, "ED#ELARJ.dlg"))
+    have_i = os.path.isfile(os.path.join(ov, "IS#ISOLJ.DLG")) or os.path.isfile(os.path.join(ov, "IS#ISOLJ.dlg"))
+    # Decompiled states have numbers for labels: find the two by their text (Elara speaks after Evelyn's twist,
+    # Isolde after her answer to Grath's warning, so that each has a state of her own to hook).
+    evel = [("EM#EVELJ", lab) for lab, t in esays.items() if "never needed Grath" in t]
+    ready = [("EM#EVELJ", lab) for lab, t in esays.items() if "I will fix it" in t]
+    sleeping = '!StateCheck("%s",STATE_SLEEPING)'
+    # On EET WeiDU files "== ED#ELARJ" / "== IS#ISOLJ" lines in ED#E2J / IS#I2J (the BG1 names are stubs).
+    for have, who, dlg, target, name in ((have_e, "ED#ELARA", "ED#E2J", evel, "EM#QElara"),
+                                         (have_i, "IS#ISOL", "IS#I2J", ready, "EM#QIsolde")):
+        mine = []
+        if len(target) == 1:
+            mine = [e for e in states[target[0]]["edges"] if e["to"] and e["to"][0] == dlg]
+        if have:
+            if len(target) != 1:
+                err("the reveal state for %s's line is missing" % dlg)
+            elif len(mine) != 1:
+                err("%s has %d lines on the reveal, want 1" % (dlg, len(mine)))
+            for e in mine:
+                for n in ('InParty("%s")' % who, 'IsValidForPartyDialogue("%s")' % who, sleeping % who,
+                          'Global("%s","GLOBAL",0)' % name, 'GlobalLT("CHAPTER","GLOBAL",8)', 'Global("SOD_fromimport","GLOBAL",0)'):
+                    if n not in e["cond"]:
+                        err("%s's line on the reveal lacks %s" % (dlg, n))
+                if 'SetGlobal("%s","GLOBAL",1)' % name not in e["act"]:
+                    err("%s's line does not set %s" % (dlg, name))
+                if 'SetGlobal("ED#' in e["act"] or 'SetGlobal("IS#' in e["act"]:
+                    err("an interjection writes an ED# or IS# global")
+            # Both chains reach the end of the talk.
+            if len(target) == 1 and mine:
+                reach = {n for nodes, _a in (walk_paths(states, starts[0]) if starts else []) for n in nodes}
+                if mine[0]["to"] not in reach:
+                    err("%s's line is not on any path of Grath's talk" % dlg)
+        elif mine:
+            err("%s is not installed but its line is compiled" % dlg)
+    if have_e:
+        ed = say_map(decomp, "ED#E2J.d", get)
+        if not any("The fault is in the lie" in t for t in ed.values()):
+            err("ED#E2J has no text 'The fault is in the lie'")
+    if have_i:
+        isd = say_map(decomp, "IS#I2J.d", get)
+        if not any("sent a tracker ahead" in t for t in isd.values()):
+            err("IS#I2J has no text 'sent a tracker ahead'")
+    # Without Elara's or Isolde's mod, no ED# or IS# name in any decompiled quest file of this task.
+    for name in ("EM#GRATH.d", "EM#TESSA.d", "EM#GFOE.baf"):
+        path = os.path.join(decomp, name)
+        if os.path.isfile(path):
+            text = open(path, encoding="latin-1").read()
+            for pre, have in (("ED#", have_e), ("IS#", have_i)):
+                if not have and pre in text:
+                    err("%s mentions %s without that mod" % (name, pre))
+    path = os.path.join(decomp, "EM#EVELJ.d")
+    if os.path.isfile(path):
+        text = open(path, encoding="latin-1").read()
+        for names, have in ((("ED#E2J", "ED#ELARJ"), have_e), (("IS#I2J", "IS#ISOLJ"), have_i)):
+            for pre in names:
+                if not have and pre in text:
+                    err("EM#EVELJ.d mentions %s without that mod" % pre)
+    # The captain's order can be dropped (item and creature slot), so the party can pick it up.
+    order = need(os.path.join(ov, "EM#ORDER.ITM"))
+    if order is not None and not u32(order, 0x18) & 0x04:
+        err("EM#ORDER is not droppable")
+    ld = cre(ov, "EM#QRLD")
+    if ld is not None:
+        off, n = u32(ld, 0x2bc), u32(ld, 0x2c0)
+        for i in range(n):
+            if cstr(ld, off + 20 * i, 8) == "EM#ORDER" and u32(ld, off + 20 * i + 0x10) & 0x08:
+                err("EM#QRLD carries EM#ORDER as undroppable")
+    # Journal: both Step 3 entries are in the quest's journal list.
+    tpa = open(os.path.join(mod, "lib", "story.tpa"), encoding="utf-8").read()
+    jl = re.search(r"ADD_JOURNAL\s+TITLE[^\n]*", tpa)
+    for num in (2079, 2080):
+        if not jl or "@%d" % num not in jl.group(0):
+            err("ADD_JOURNAL does not list @%d" % num)
+        if tra.get(num) is None or "Larswood" not in tra[num]:
+            err("@%d is missing or does not mention Larswood" % num)
+
+
 def main(argv):
     if len(argv) not in (4, 6):
         print(__doc__, file=sys.stderr)
@@ -701,6 +988,7 @@ def main(argv):
         check_driver(argv[4], argv[5])
         check_step1(argv[4], tlk)
         check_step2(argv[4], tlk, mod)
+        check_step3(argv[4], tlk, mod, ov)
     return 1 if bad else 0
 
 

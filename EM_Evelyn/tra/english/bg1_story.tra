@@ -93,3 +93,43 @@ The Tessan farm on the Coast Way was a looted camp more than a burned farm: raid
 
 // Joram, EM#Q 3: if he is clicked before he leaves the Coast Way. Nothing new.
 @2053 = ~The trail is Evelyn's to follow, friends, not mine. Find Grath. I shall be in Beregost when you do.~
+
+// --- Step 3, Larswood (@2060-@2099): Grath's camp, the witnesses, the twist, the attack ---
+// Grath opens the talk (EM#GRATH, EM#Q 4). Evelyn found his camp herself.
+@2060 = ~(Two big dogs rise from the leaves at the edge of the clearing, hackles up, a low rumble in both chests. A half-orc steps out between the trees with an axe hanging loose from one hand.) That is far enough. The dogs do not like strangers, and I like them less. Nobody finds this camp by accident. Who are you?~
+@2061 = ~Evelyn Marlowe, archer. And we did not find it by accident, I am sorry to say. A snapped hazel two miles back, a deer-sinew snare on the east side of every second stump, a little track where the dogs went round in a circle after something. (She winces.) And the smoke of a very small fire, which is where you should be more careful. Your snares are lovely, by the way. I mean that.~
+@2062 = ~(He looks at her for a long moment. The dogs keep growling.) Followed my snares. Through my own woods, and the dogs heard you only when you were standing on top of them. Then you are very good, girl, or I am getting old. Say what you came for, and say it quickly. There are people here who need quiet, and you are making them nervous.~
+@2063 = ~A man named Joram says you raided the Tessan farm on the Coast Way. We came to hear your side.~
+@2064 = ~We followed the trail from the Tessan farm, and it ends at your camp. Hand over what you took, or we take it.~
+
+// The talking way: Grath shows the Tessans, the farmer tells it, Evelyn understands.
+@2065 = ~Joram. (He says it slowly and spits to one side.) I do not know the name. I know the farm. Five nights ago I found the people who lived there, half dead in a ditch beside the road, and I have kept them alive since. If you think they are my loot, you may ask them yourself. Come. Keep your hands where the dogs can see them.~
+@2066 = ~(A weathered man in a torn coat sits by a low fire with a young man and a young woman wrapped in blankets behind him. He starts when he sees the strangers, then sees Grath nod, and the fear goes out of his shoulders by half an inch.) The half-orc says nobody is following us. He says it every night, and every night he sits up with that axe across his knees. Who are you? You wear no tabards, so you are not the Fist.~
+@2067 = ~(She kneels by the fire, so that she is not looking down at them.) My name is Evelyn. We were told the farm was raided, and we were told a great many things about it. Please tell us what really happened. Only as much as you can bear.~
+@2068 = ~They came at dusk, ten of them on foot, with a cart of their own. They took the grain, the harness, the tools, everything we had put by for the winter. My boy stood in the barn door with a pitchfork and they put him down like a sack. Then they drove off with our own cart and left us in the yard, and we crawled to the road. The half-orc's dogs found us in the ditch before dawn.~
+@2069 = ~The man who led them did not even cover his face. He stood in my yard and counted the sacks as they came out of the barn, like a man doing his accounts. And I knew him. I sold him my grain for six autumns. He sat at my table and brought my girl a ribbon from Baldur's Gate.~
+@2070 = ~Who was he?~
+@2071 = ~Joram. Captain Joram, who runs caravans on this coast. He saw me look at him, and he smiled at me. Then he told his men to leave nobody alive who had seen his face.~
+
+// The twist. No jokes from here on.
+@2072 = ~(She does not move. The color has gone out of her face.) Joram. (It is not a question.) The boots. The ruts. The empty barn. He had an answer ready for every one of them, and I said it fitted so well it almost felt like cheating. It was cheating. (Her voice is very quiet.) He never needed Grath. He needed someone who could find the people who had seen his face. A tracker. He said I was the only one who could follow the trail, and that was the one true thing he told me. And I said yes. I was so pleased to be asked.~
+// Elara (ED#ELARJ), after Evelyn's line.
+@2073 = ~(Elara has not taken her eyes off Evelyn. Now she steps forward and lays a hand on her shoulder.) Evelyn, look at me. You read every sign correctly, and he explained each one away. The fault is in the lie, not in the one who read it. These people are alive because Grath's dogs found them, and they are still alive because you found Grath. Hold on to that. Then we will make him answer for it.~
+@2074 = ~(Both dogs have gone quite still, heads up, staring back along the trail you came by. Then the growling starts again, lower than before.) Then he followed you here, girl. That is what the dogs hear: men, many of them, coming through the trees from the north-west, in no hurry, because they know where we are. (He swings the axe up.) Stop looking at your boots. You will mend this by standing in front of these people, not by staring at the ground. Farmer, take your children back behind the trees. Now.~
+// Isolde (IS#ISOLJ), after Evelyn's answer to Grath's warning.
+@2075 = ~(Isolde has not looked away from the trail. Her voice is flat and very calm.) He sent a tracker ahead and walked behind her. It is a clean plan, and I have seen it done to better people. Do not spend this on shame, Evelyn. There will be time for that after. Now there are three people behind you who will not see the morning if you hesitate.~
+@2076 = ~(She draws an arrow. Her hand is perfectly steady, and she does not look at anyone.) Yes. I will fix it.~
+
+// The hostile way: Grath and his dogs attack.
+@2077 = ~(The growl behind him turns into a snarl. He does not raise the axe. He does not need to.) So that is what you came for. I have been called many things in that town, and thief is the cheapest. Dogs!~
+
+// The farmer, if he is clicked once the raiders are on their way (EM#Q 4 or 5).
+@2078 = ~(Aldo does not take his eyes off the trees.) Go. Please. Keep those men away from my children. I will not forget it, whatever happens.~
+
+// Journal: the talking way (written at the reveal) and the hostile way (written when the raiders arrive).
+@2079 = ~Tracks the Wrong Way
+
+Evelyn followed Grath's snares through Larswood to his camp, and he met us with his axe and his dogs. He is no raider. He pulled the Tessans out of a ditch on the Coast Way and has kept them hidden since. The farmer told us who led the raid: Joram, who sat at his table for six autumns and then ordered his men to leave nobody alive who had seen his face. Joram never needed Grath. He needed a tracker to find the witnesses, and Evelyn's trail has led his men straight to this camp. Joram himself has slipped away. His men are coming through the trees.~
+@2080 = ~Tracks the Wrong Way
+
+In Larswood we found Grath's camp and forced the fight before he could explain himself. He and his dogs fought us, and the people he was sheltering ran into the woods. Now armed men are coming through the trees, and the story Joram told us in Beregost has stopped fitting.~

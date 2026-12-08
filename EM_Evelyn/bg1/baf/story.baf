@@ -92,3 +92,138 @@ THEN
     SetGlobal("EM#QSp2J","GLOBAL",1)
     CreateCreature("EM#JORAM",[%em_q_farm_joram_x%.%em_q_farm_joram_y%],%em_q_farm_joram_face%)
 END
+
+// Step 3 (Task 5), Larswood. When Evelyn is in the party at Grath's camp with the Coast Way clues
+// talked (EM#Q 3), Grath, his two dogs and the three Tessans are created once, at the points of
+// lib/config.tpa (em_q_camp_*). The latch EM#QSp3 and EM#Q 4 are set in the same response, so a
+// dismissed and re-recruited Evelyn never creates them twice. Nothing is created in BG2900 below
+// EM#Q 3, so walking through Larswood early spawns nothing. Grath opens the talk himself (EM#GFOE.baf).
+IF
+  InParty(Myself)
+  GlobalLT("CHAPTER","GLOBAL",8)
+  Global("SOD_fromimport","GLOBAL",0)
+  AreaCheck("%em_q_camp_area%")
+  Global("EM#Q","GLOBAL",3)
+  Global("EM#QSp3","GLOBAL",0)
+THEN
+  RESPONSE #100
+    SetGlobal("EM#QSp3","GLOBAL",1)
+    SetGlobal("EM#Q","GLOBAL",4)
+    CreateCreature("EM#GRATH",[%em_q_camp_grath_x%.%em_q_camp_grath_y%],%em_q_camp_grath_face%)
+    CreateCreature("EM#GDOG",[%em_q_camp_dog1_x%.%em_q_camp_dog1_y%],%em_q_camp_dog1_face%)
+    CreateCreature("EM#GDOG",[%em_q_camp_dog2_x%.%em_q_camp_dog2_y%],%em_q_camp_dog2_face%)
+    CreateCreature("EM#TESSA",[%em_q_camp_tess1_x%.%em_q_camp_tess1_y%],%em_q_camp_tess1_face%)
+    CreateCreature("EM#TESS2",[%em_q_camp_tess2_x%.%em_q_camp_tess2_y%],%em_q_camp_tess2_face%)
+    CreateCreature("EM#TESS3",[%em_q_camp_tess3_x%.%em_q_camp_tess3_y%],%em_q_camp_tess3_face%)
+END
+
+// Step 3, the talking way: Grath's talk is over (EM#QGrath 1, the Tessans have told it). Joram's six
+// men (EM#QF2: swordsmen, archers and their captain EM#QRLD, who carries EM#ORDER) come in on the
+// north-west track at the points em_q_camp_r1..r6, hostile on arrival (EM#QFOE.baf), and Joram
+// stands at the north-east edge of the camp; his own script sends him away (EM#JORAM.baf). The
+// Tessans go to the hiding point at the back of the camp. Grath and the dogs fight for the party
+// (EM#GFOE.baf). The latch EM#QSp3R is set in the same response.
+IF
+  InParty(Myself)
+  GlobalLT("CHAPTER","GLOBAL",8)
+  Global("SOD_fromimport","GLOBAL",0)
+  AreaCheck("%em_q_camp_area%")
+  Global("EM#Q","GLOBAL",4)
+  Global("EM#QGrath","GLOBAL",1)
+  Global("EM#QSp3R","GLOBAL",0)
+THEN
+  RESPONSE #100
+    SetGlobal("EM#QSp3R","GLOBAL",1)
+    CreateCreature("EM#QS2",[%em_q_camp_r1_x%.%em_q_camp_r1_y%],%em_q_camp_r1_face%)
+    CreateCreature("EM#QA2",[%em_q_camp_r2_x%.%em_q_camp_r2_y%],%em_q_camp_r2_face%)
+    CreateCreature("EM#QS2",[%em_q_camp_r3_x%.%em_q_camp_r3_y%],%em_q_camp_r3_face%)
+    CreateCreature("EM#QA2",[%em_q_camp_r4_x%.%em_q_camp_r4_y%],%em_q_camp_r4_face%)
+    CreateCreature("EM#QRLD",[%em_q_camp_r5_x%.%em_q_camp_r5_y%],%em_q_camp_r5_face%)
+    CreateCreature("EM#QS2",[%em_q_camp_r6_x%.%em_q_camp_r6_y%],%em_q_camp_r6_face%)
+    CreateCreature("EM#JORAM",[%em_q_camp_joram_x%.%em_q_camp_joram_y%],%em_q_camp_joram_face%)
+    ActionOverride("EM#TESSA",MoveToPoint([%em_q_camp_hide_x%.%em_q_camp_hide_y%]))
+    ActionOverride("EM#TESS2",MoveToPoint([%em_q_camp_hide_x%.%em_q_camp_hide_y%]))
+    ActionOverride("EM#TESS3",MoveToPoint([%em_q_camp_hide_x%.%em_q_camp_hide_y%]))
+END
+
+// Step 3, the attack way: the party attacked Grath (EM#QGrath 2, from the hostile reply or from his
+// own script) before Joram's men are there. The Tessans flee into the woods once; they are gone for
+// good (EscapeAreaDestroy). (Grath dying later, on the talking way, does not send them away.)
+IF
+  InParty(Myself)
+  GlobalLT("CHAPTER","GLOBAL",8)
+  Global("SOD_fromimport","GLOBAL",0)
+  AreaCheck("%em_q_camp_area%")
+  Global("EM#Q","GLOBAL",4)
+  Global("EM#QGrath","GLOBAL",2)
+  Global("EM#QSp3R","GLOBAL",0)
+  Global("EM#QSp3F","GLOBAL",0)
+THEN
+  RESPONSE #100
+    SetGlobal("EM#QSp3F","GLOBAL",1)
+    ActionOverride("EM#TESSA",EscapeAreaDestroy(30))
+    ActionOverride("EM#TESS2",EscapeAreaDestroy(30))
+    ActionOverride("EM#TESS3",EscapeAreaDestroy(30))
+END
+
+// Step 3, the attack way, the arrival: once Grath and both dogs are dead or gone, Joram's men
+// arrive anyway (the same men, the same latch EM#QSp3R). The truth comes from the captain's
+// order (Task 6). The journal entry for this way is written here.
+IF
+  InParty(Myself)
+  GlobalLT("CHAPTER","GLOBAL",8)
+  Global("SOD_fromimport","GLOBAL",0)
+  AreaCheck("%em_q_camp_area%")
+  Global("EM#Q","GLOBAL",4)
+  Global("EM#QGrath","GLOBAL",2)
+  Global("EM#QSp3R","GLOBAL",0)
+  OR(2)
+    Dead("EM#GRATH")
+    !Exists("EM#GRATH")
+  OR(2)
+    NumDeadGT("EM#GDOG",1)
+    !Exists("EM#GDOG")
+THEN
+  RESPONSE #100
+    SetGlobal("EM#QSp3R","GLOBAL",1)
+    AddJournalEntry(@2080,QUEST)
+    CreateCreature("EM#QS2",[%em_q_camp_r1_x%.%em_q_camp_r1_y%],%em_q_camp_r1_face%)
+    CreateCreature("EM#QA2",[%em_q_camp_r2_x%.%em_q_camp_r2_y%],%em_q_camp_r2_face%)
+    CreateCreature("EM#QS2",[%em_q_camp_r3_x%.%em_q_camp_r3_y%],%em_q_camp_r3_face%)
+    CreateCreature("EM#QA2",[%em_q_camp_r4_x%.%em_q_camp_r4_y%],%em_q_camp_r4_face%)
+    CreateCreature("EM#QRLD",[%em_q_camp_r5_x%.%em_q_camp_r5_y%],%em_q_camp_r5_face%)
+    CreateCreature("EM#QS2",[%em_q_camp_r6_x%.%em_q_camp_r6_y%],%em_q_camp_r6_face%)
+    CreateCreature("EM#JORAM",[%em_q_camp_joram_x%.%em_q_camp_joram_y%],%em_q_camp_joram_face%)
+END
+
+// Step 3, the end of the fight: when all six camp raiders are dead (NumDeadGT on their shared script
+// name EM#QF2, as Elara's Ravine Road), the fight is over on both ways. EM#Q 5 and the after-fight
+// talk (EM#QTalk 2, Task 6) in one block, latched by EM#Q 4 -> 5. It does not wait for EM#QTalk to be 0.
+IF
+  InParty(Myself)
+  GlobalLT("CHAPTER","GLOBAL",8)
+  Global("SOD_fromimport","GLOBAL",0)
+  AreaCheck("%em_q_camp_area%")
+  Global("EM#Q","GLOBAL",4)
+  Global("EM#QSp3R","GLOBAL",1)
+  NumDeadGT("EM#QF2",5)
+THEN
+  RESPONSE #100
+    SetGlobal("EM#Q","GLOBAL",5)
+    SetGlobal("EM#QTalk","GLOBAL",2)
+END
+
+// Step 3, Grath dies on the talking way (the raiders kill him, or the party does): EM#QGrath 2,
+// "attacked or killed", so the close (Task 7) knows there is no Grath to restring the bow.
+IF
+  InParty(Myself)
+  GlobalLT("CHAPTER","GLOBAL",8)
+  Global("SOD_fromimport","GLOBAL",0)
+  GlobalGT("EM#Q","GLOBAL",3)
+  GlobalLT("EM#Q","GLOBAL",6)
+  Global("EM#QGrath","GLOBAL",1)
+  Dead("EM#GRATH")
+THEN
+  RESPONSE #100
+    SetGlobal("EM#QGrath","GLOBAL",2)
+END

@@ -40,3 +40,30 @@ THEN
     SetGlobal("EM#Hostile","LOCALS",1)
     Enemy()
 END
+
+// The camp raiders (Task 5, script name EM#QF2): Evelyn's script creates them when Joram's men
+// come to Grath's camp (EM#QSp3R 1), and they are hostile from that moment. They have not seen
+// anyone yet, so a hostile one that sees no party member walks to Player1 (the party is at the
+// camp); once it sees someone, the vanilla default script fights for it.
+IF
+  GlobalLT("CHAPTER","GLOBAL",8)
+  Global("SOD_fromimport","GLOBAL",0)
+  Name("EM#QF2",Myself)
+  Global("EM#QSp3R","GLOBAL",1)
+  Global("EM#Hostile","LOCALS",0)
+THEN
+  RESPONSE #100
+    SetGlobal("EM#Hostile","LOCALS",1)
+    Enemy()
+END
+
+IF
+  GlobalLT("CHAPTER","GLOBAL",8)
+  Global("SOD_fromimport","GLOBAL",0)
+  Name("EM#QF2",Myself)
+  Global("EM#Hostile","LOCALS",1)
+  !See([PC])
+THEN
+  RESPONSE #100
+    MoveToObject(Player1)
+END

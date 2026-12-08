@@ -84,7 +84,7 @@ OUTER_SET    em_banter_delay = 1200    // between her banters with Elara and Iso
 //   close  Beregost again, the close of the quest (BG3300)
 // Who: joram, grath, dog1, dog2, tess1 (the farmer), tess2 (his son), tess3
 // (his daughter), r1 to r6 (raiders; r1 is the swordsman or archer closest to
-// the party), fist (the Flaming Fist guard). em_q_joram_x/_y/_face is the one
+// the party), hide (where the Tessans hide at the camp), fist (the Flaming Fist guard). em_q_joram_x/_y/_face is the one
 // point of the first place. Facing is DIR.IDS (S 0, SW 2, W 4, NW 6, N 8,
 // NE 10, E 12, SE 14).
 // =============================================================================
@@ -162,6 +162,10 @@ OUTER_SET    em_q_farm_joram_face = 8   // N
 // Joram stands at the north-east edge of the camp, 290 px from Grath, on
 // open grass in the other direction from the raiders:
 //   joram [1992.1236] cell 15, 5x5 all 15; actor 804, region 2981, spawn 661.
+// The Tessans hide at the back of the camp, south of them and away from both
+// the raiders' track (north-west) and Joram (north-east), when the raiders come:
+//   hide  [1640.1560] cell 15, 5x5 all 15; actor 838, region 3244, spawn 673;
+//     180 px from the nearest Tessan point and 320 px from the nearest raider.
 // All of these are in the largest walkable component, which also holds every
 // edge of the map.
 // -----------------------------------------------------------------------------
@@ -205,6 +209,9 @@ OUTER_SET    em_q_camp_r6_face    = 14
 OUTER_SET    em_q_camp_joram_x    = 1992
 OUTER_SET    em_q_camp_joram_y    = 1236
 OUTER_SET    em_q_camp_joram_face = 2   // SW, towards the camp
+OUTER_SET    em_q_camp_hide_x     = 1640
+OUTER_SET    em_q_camp_hide_y     = 1560
+OUTER_SET    em_q_camp_hide_face  = 8   // N, towards the camp
 
 // -----------------------------------------------------------------------------
 // The cave off the South Beregost Road (BG3802, 640 x 516 px, a big room with
