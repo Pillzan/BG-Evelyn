@@ -418,7 +418,7 @@ def check_step1(decomp, tlk):
                          '!See([ENEMY])', 'Global("EM#Opened","LOCALS",0)', 'SetGlobal("EM#Opened","LOCALS",1)'):
                 if need not in b:
                     err("Joram's talk block lacks " + need)
-        leave = [b for b in jb if "EscapeArea()" in b]
+        leave = [b for b in jb if "EscapeAreaDestroy(90)" in b]
         if len(leave) != 1 or 'Global("EM#Q","GLOBAL",2)' not in leave[0] or 'AreaCheck("BG3300")' not in leave[0]:
             err("EM#JORAM.baf has no block that makes him leave Beregost once the quest is accepted (EM#Q 2)")
         for b in jb:
@@ -434,7 +434,7 @@ def check_step1(decomp, tlk):
             err("EM#PELL.baf has %d blocks that start his warning, want 1" % len(warn))
         for b in warn:
             for need in BG1 + ('Global("EM#Q","GLOBAL",2)', 'Global("EM#QSp1","GLOBAL",1)', 'Global("EM#QPellW","GLOBAL",0)',
-                               'InParty("EM#EVELY")', 'CombatCounter(0)', '!See([ENEMY])'):
+                               'SetGlobal("EM#QPellW","GLOBAL",1)', 'InParty("EM#EVELY")', 'CombatCounter(0)', '!See([ENEMY])'):
                 if need not in b:
                     err("Pell's warning block lacks " + need)
     # Dialogues.
@@ -491,7 +491,7 @@ def check_step1(decomp, tlk):
     if len(pstarts) != 1:
         err("EM#PELL has %d start states for EM#Q 2, want 1" % len(pstarts))
     for (_f, label), v in pstarts:
-        for need in BG1 + ('Global("EM#QSp1","GLOBAL",1)', 'Global("EM#QPellW","GLOBAL",0)'):
+        for need in BG1 + ('Global("EM#QSp1","GLOBAL",1)', 'Global("EM#QPellW","GLOBAL",1)'):
             if need not in v["trig"]:
                 err("Pell's warning start state lacks " + need)
         reach, todo = set(), [("EM#PELL", label)]
@@ -501,13 +501,27 @@ def check_step1(decomp, tlk):
                 continue
             reach.add(n)
             todo += [e["to"] for e in states[n]["edges"] if e["to"]]
-        sets = any('SetGlobal("EM#QPellW","GLOBAL",1)' in e["act"] for n in reach for e in states[n]["edges"])
+        sets = any('SetGlobal("EM#QPellW","GLOBAL",2)' in e["act"] for n in reach for e in states[n]["edges"])
         if not sets:
-            err("Pell's warning never sets EM#QPellW 1")
+            err("Pell's warning never sets EM#QPellW 2 when it ends")
         says = say_map(decomp, "EM#EVELJ.d", get)
         reply = [n for n in reach if n[0] == "EM#EVELJ" and "twelve gold for the warning" in says.get(n[1], "")]
         if not reply:
             err("Pell's warning does not reach Evelyn's 'twelve gold for the warning' line (EM#EVELJ)")
+    # Pell's warning comes before his older start states in the compiled order.
+    ppath = os.path.join(decomp, "EM#PELL.d")
+    if os.path.isfile(ppath):
+        ptext = re.sub(r"/\*.*?\*/", "", open(ppath, encoding="latin-1").read(), flags=re.S)
+        order = []
+        for m in re.finditer(r"IF\s+(?:WEIGHT\s+#(?P<w>-?\d+)\s*)?~(?P<t>[^~]*)~\s+THEN\s+BEGIN\s+(?P<l>\S+)", ptext):
+            t = re.sub(r"\s+", "", m.group("t"))
+            if t:
+                w = int(m.group("w")) if m.group("w") is not None else int(m.group("l")) if m.group("l").isdigit() else 0
+                order.append((w, t))
+        mine = [w for w, t in order if 'Global("EM#QPellW","GLOBAL",1)' in t]
+        older = [w for w, t in order if 'EM#QPellW' not in t]
+        if not mine or not older or max(mine) >= min(older):
+            err("Pell's warning start state is not before his older start states (%s vs %s)" % (mine, older))
     # Joram's first talk: the praise and Evelyn's answer to the teasing.
     jsays = say_map(decomp, "EM#JORAM.d", get)
     alltext = " ".join(list(jsays.values()) + list(say_map(decomp, "EM#EVELJ.d", get).values()))

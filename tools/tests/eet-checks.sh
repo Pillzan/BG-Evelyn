@@ -557,9 +557,9 @@ done
 # --- Story quest "Tracks the Wrong Way" (v0.3.0) ---------------------------------
 # Task 1: quest creatures, items and points (tools/tests/story_check.py).
 python3 -I "$REPO_DIR/tools/tests/story_check.py" "$OV" "$GAME_DIR/lang/en_US/dialog.tlk" "$REPO_DIR/EM_Evelyn" "$T3" "$MODE" || FAILED=1
-# Task 2: the EM#QTalk driver in her script, the three quest start states in EM#EVELJ, and component 1 waiting for them
-# (story_check.py check_driver; $T3 and $MODE are set above).
-
+# Tasks 2 and 3: the EM#QTalk driver in her script, the three quest start states in EM#EVELJ, component 1
+# waiting for them (check_driver), and step 1 (check_step1); $T3 and $MODE are set above.
+# Task 3 walks:
 python3 -I "$DW" "$T3" replies EM#JORAM 'Global\("EM#Q","GLOBAL",1\)' '' 2 || FAILED=1
 python3 -I "$DW" "$T3" some EM#JORAM 'Global\("EM#Q","GLOBAL",1\)' 'SetGlobal("EM#Q","GLOBAL",2)' || FAILED=1
 python3 -I "$DW" "$T3" via EM#JORAM 'SetGlobal("EM#Q","GLOBAL",2)' 'AddJournalEntry' 3 || FAILED=1

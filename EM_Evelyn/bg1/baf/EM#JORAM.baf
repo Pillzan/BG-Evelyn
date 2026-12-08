@@ -36,8 +36,9 @@ THEN
     Dialogue(Player1)
 END
 
-// The offer is accepted (EM#Q 2): he leaves Beregost. He comes back at the farm in Task 4,
-// by a separate creation, so only one Joram exists at a time.
+// The offer is accepted (EM#Q 2): he leaves Beregost. EscapeAreaDestroy removes him after 90
+// seconds if he cannot path out, so no Joram is left in Beregost when Task 4 creates one at
+// the farm (only one exists at a time).
 IF
   GlobalLT("CHAPTER","GLOBAL",8)
   Global("SOD_fromimport","GLOBAL",0)
@@ -45,5 +46,5 @@ IF
   Global("EM#Q","GLOBAL",2)
 THEN
   RESPONSE #100
-    EscapeArea()
+    EscapeAreaDestroy(90)
 END
