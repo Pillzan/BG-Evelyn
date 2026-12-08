@@ -2,7 +2,7 @@
 
 Technical notes for working on the mod. For players, see `README.md`; for other mods, `CROSSMOD.md`; for what is planned, `ROADMAP.md`. The story is in `Evelyn-Marlowe-Companion-Design.md`, the approved tone in `docs/dialogues.md`, the design of version 1 in `docs/superpowers/specs/`. The layout follows Elara's and Roderick's notes.
 
-The mod (`EM_Evelyn/EM_Evelyn.tp2`, version v0.1.0) has two components in one installer:
+The mod (`EM_Evelyn/EM_Evelyn.tp2`, version v0.2.0) has two components in one installer:
 
 - Component 0, `EM_Evelyn_EET` (`GAME_IS eet`, refused once `EET_end` is installed): everything below, except the 18+ part.
 - Component 1, `EM_Evelyn_Mature` (optional, needs component 0): two jokes and three scenes. Its text, `EM_Evelyn/tra/english/bg1_mature.tra`, and its source document, `docs/dialogues_mature.md`, are local only: both are in `.gitignore` and are never committed or packaged. The component refuses to install when the tra file is missing (the file test comes first, so the refusal shows whether or not component 0 is installed). The repository and the zips stay SFW: no committed file names explicit words. `tools/tests/mature_leak.py` enforces it.
@@ -17,13 +17,15 @@ EM_Evelyn/
   lib/
     config.tpa           settings: spawn and wait points (with their checks), voice, timers
     platform.tpa         EET variables (BG1 areas, dialogue names, tables, partners' script names); includes config.tpa
-    evelyn.tpa           creature, bow, Pell, NPC rows, scripts and dialogues, the spawn block
-    banters.tpa          EM#EVELB and the banters with Elara and Isolde (guarded by their files)
+    evelyn.tpa           creature, bow, Pell, NPC rows, scripts and dialogues, the spawn block, the world comments (em_w_* settings)
+    banters.tpa          EM#EVELB, the banters with Elara and Isolde (guarded by their files) and with the vanilla companions
     mature.tpa           component 1: the inn list, em_mat_safe, mature.d, mature.baf
   bg1/dlg/               EM#EVELY.d (meeting, recruitment, EM#EVELJ), EM#EVELP.d, EM#EVELB.d, EM#PELL.d,
-                         talks.d, talk9.d, elara.d, isolde.d, trio.d, interjections.d, mature.d
-  bg1/baf/               EM#EVELY.baf, EM#EVELD.baf, EM#PELL.baf, spawn.baf, mature.baf
-  tra/english/           setup, bg1_evelyn, bg1_talks, bg1_banters, bg1_interjections (+ local bg1_mature)
+                         talks.d, talk9.d, world.d, elara.d, isolde.d, trio.d, vanilla_banters.d,
+                         interjections.d, mature.d
+  bg1/baf/               EM#EVELY.baf, EM#EVELD.baf, EM#PELL.baf, spawn.baf, world.baf, mature.baf
+  tra/english/           setup, bg1_evelyn, bg1_talks, bg1_banters, bg1_vbanters, bg1_interjections,
+                         bg1_world (+ local bg1_mature)
   portraits/             EM#EVELL/M/S.bmp
 tools/
   weidu/                 WeiDU v251 for macOS (arm64) and Windows, with COPYING
@@ -40,9 +42,9 @@ tools/
 | `EM#EVELY.CRE` | Human female Ranger (Archer kit `FERALAN`, 0x4007) 1, NG, 12 HP, STR 15 INT 12 WIS 14 DEX 18 CON 16 CHA 13, voice `BGFEML3`. `CREATE CRE`, nothing inherited | `lib/evelyn.tpa` |
 | `EM#EVELY.DLG` | The meeting, recruitment and the "back again" offer | `bg1/dlg/EM#EVELY.d` |
 | `EM#EVELP.DLG` | Post dialogue (dismissed): stay, wait here, go back to Beregost; rejoin | `bg1/dlg/EM#EVELP.d` |
-| `EM#EVELJ.DLG` | Joined dialogue: talks 1 to 14, talk 9 (Chapter 7), the interjection helper states, and with component 1 the jokes and scenes | `EM#EVELY.d` creates it; `talks.d`, `talk9.d`, `interjections.d`, `mature.d` append |
+| `EM#EVELJ.DLG` | Joined dialogue: talks 1 to 14, talk 9 (Chapter 7), the five world dialogues, the interjection helper states, and with component 1 the jokes and scenes | `EM#EVELY.d` creates it; `talks.d`, `talk9.d`, `world.d`, `interjections.d`, `mature.d` append |
 | `EM#EVELB.DLG` | Her banter file, empty; `elara.d`, `isolde.d`, `trio.d` append their openings | `EM#EVELB.d`, `lib/banters.tpa` |
-| `EM#EVELY.BCS` | Override script: SoD exit and clean-up, talk scheduler. Component 1 puts its blocks on top (`EXTEND_TOP`) | `bg1/baf/EM#EVELY.baf`, `mature.baf` |
+| `EM#EVELY.BCS` | Override script: SoD exit and clean-up, talk scheduler, and at the bottom (`EXTEND_BOTTOM`) the world comments. Component 1 puts its blocks on top (`EXTEND_TOP`) | `bg1/baf/EM#EVELY.baf`, `world.baf`, `mature.baf` |
 | `EM#EVELD.BCS` | Dream script, empty (`BGDIALOG.2DA` column) | `EM#EVELD.baf` |
 | `EM#BOW.ITM` | Marlowe's Hunting Bow: a copy of `BOW03` (Long Bow), own name and description; opcode 319, power 1, parameter 2 = 11, resource `EM#EVELY` | `lib/evelyn.tpa` |
 | `EM#PELL.CRE/.DLG/.BCS` | Pell the trader: `MTOWBE` (a Beregost commoner) with name, script, dialogue reset; the script destroys him from Chapter 8 | `lib/evelyn.tpa`, `EM#PELL.d`, `EM#PELL.baf` |
@@ -109,6 +111,9 @@ All `GLOBAL`.
 | `EM#VImoen`, `EM#VJaheira`, ... | Banters played with each vanilla BG1 companion: 0 to 2 (0 to 1 for the nine with one banter) |
 | `EM#BTimer` | Real-time delay between banters (`em_banter_delay`, 1200 s), shared by all |
 | `EM#I<Name>` | Interjection played (table above) |
+| `EM#W<Name>` | World one-liner played, 0/1 each (29, one per place or event, set only when the line plays) |
+| `EM#WD<Name>` | World dialogue (`Nashkel`, `Cloakwood`, `Baldur`, `Candle`, `Durlag`): 0 not yet, 1 ready, 2 done |
+| `EM#WTimer`, `EM#WTimerStarted` | Real-time gap between world comments (`em_w_gap`, 60 s; `em_w_gap2`, 120 s after a dialogue); `EM#WTimerStarted` 1 once the gap has been started on her first pass in the party |
 | `EM#Mature` | Component 1: 1 joke 1 ready, 2 done, 3 joke 2 ready, 4 done |
 | `EM#Scene1`, `EM#Scene2`, `EM#Scene3` | Component 1: 0 none, 1 ready, 2 played |
 
@@ -124,8 +129,9 @@ All player-visible text is in `tra/english/*.tra`; none in `.tp2`, `.tpa`, `.d` 
 | `@100-@299` | `bg1_evelyn.tra` | creature name and bio, the bow, the meeting and Pell, the post dialogue (in use: 100 to 214) |
 | `@300-@699` | `bg1_talks.tra` | talks 1 to 14 and the Chapter 7 talk (in use: 300 to 589; the Chapter 7 talk from 450) |
 | `@700-@999` | `bg1_banters.tra` | Elara 700 to 799, Isolde 800 to 899, trio and queue 900 to 999 (in use: 700 to 955) |
-| `@1500-@1999` | `bg1_vbanters.tra` | Banters with vanilla BG1 companions, 16 numbers each (in use: 1500 to 1899) |
-| `@1000-@1199` | `bg1_interjections.tra` | the interjections (in use: 1000 to 1012) |
+| `@1000-@1199` | `bg1_interjections.tra` | the interjections (in use: 1000 to 1027) |
+| `@1200-@1499` | `bg1_world.tra` | world one-liners and the five world dialogues (in use: 1200 to 1345; dialogues from 1300) |
+| `@1500-@1999` | `bg1_vbanters.tra` | Banters with vanilla BG1 companions, 16 numbers each (in use: 1500 to 1889) |
 | `@5000-@5299` | `bg1_mature.tra` | component 1, local only (in use: 5000 to 5219) |
 
 ## Talks and the flirt track
@@ -185,7 +191,7 @@ EM_MATURE=1 tools/tests/check-install.sh ~/Games/EET/bg2ee-evelyn tools/tests/ee
 
 Each takes minutes. `check-install.sh` leaves the folder as it found it. `eet-checks.sh` calls the Python checkers (`cre.py`, `cre_fx.py`, `talks_check.py`, `banter_states.py`, `interjections_check.py`, `mature_check.py`, `dlg_walk.py`, `mature_leak.py`) on dialogue and scripts decompiled from the installed game, and `chapter-gate.sh` for the chapter gates. Test hooks of `dev-install.sh`: `EM_MATURE=1` installs component 1, `EM_TEST_BAD_COMPONENT=N` checks failure reporting, `EM_TEST_SKIP_EET_END=1` leaves `EET_end` off (to read the state before it).
 
-Packaging: commit, then `tools/package.sh`. It builds `dist/EM_Evelyn-v0.1.0.zip` from `HEAD` only, so nothing untracked ships. `unzip -l` must show no `bg1_mature.tra`, no `dialogues_mature.md` and no `.pages` file.
+Packaging: commit, then `tools/package.sh`. It builds `dist/EM_Evelyn-v0.2.0.zip` from `HEAD` only, so nothing untracked ships. `unzip -l` must show no `bg1_mature.tra`, no `dialogues_mature.md` and no `.pages` file.
 
 ## In-game checklist
 
@@ -201,6 +207,10 @@ Install with `EM_MATURE=1 tools/dev-install.sh ~/Games/EET/bg2ee-evelyn`, so tha
 8. **SoD transition.** Reach `BG0125` with Evelyn in the party and kill Sarevok. In `BD0120` she must leave without a dialogue and be gone. Load a save with her dismissed in a BG1 area, then enter SoD: no copy may stand in any BG1 area after Chapter 8.
 9. **Component 1.** The two jokes, then the three scenes with a male protagonist (set `EM#Mature`, `EM#Scene1` to `EM#Scene3` as needed); nothing plays with a female protagonist.
 10. **Uninstall.** Uninstall `EET_end`, then Evelyn, then reinstall `EET_end`; `BGDIALOG.2DA`, `BGBANTER.2DA`, `BG3300.BCS` and the patched dialogues must be as before.
+
+## World comments
+
+`bg1/baf/world.baf` is added to the bottom of `EM#EVELY.BCS` (`EXTEND_BOTTOM`, compiled with `EVALUATE_BUFFER` by `lib/evelyn.tpa`), so the SoD exit, the talk blocks and component 1's blocks keep their places and run first. 29 one-liners (`DisplayStringHead`, no dialogue window, tied to a BG1 area, an event or resting) and 5 small dialogues (`world.d`, appended to `EM#EVELJ`: Nashkel, the Cloakwood, Baldur's Gate, Candlekeep in Chapter 6, Durlag's Tower; a raise block on the first visit, a start block once it is safe). Every block needs `EM#WTimer` expired (a line restarts it), `em_w_safe` (in party, no combat, no enemy in sight, valid for dialogue, no talk or talk 9 ready, `CHAPTER` below 8, `SOD_fromimport` 0) and its own once-global, set only when the line plays. The areas used are listed in the header of `world.baf`. The world dialogues never touch `EM#Talk`, `EM#Flirt` or `EM#FlirtEnd`.
 
 ## Banters with vanilla BG1 companions
 

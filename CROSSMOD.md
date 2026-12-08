@@ -52,7 +52,7 @@ All in `GLOBAL`. Read them, never write them.
 | `EM#BElara`, `EM#BIsolde` | Banters with Elara and Isolde played: 0 to 6 |
 | `EM#BTrio` | Banters with both played: 0 to 2 |
 
-The other globals (`EM#TalkTimer*`, `EM#Talk9Timer*`, `EM#BTimer`, `EM#BQueueE`, `EM#BQueueI`, the interjection globals `EM#I<Name>`, `EM#Mature`, `EM#Scene1` to `EM#Scene3`) are bookkeeping and may change meaning.
+The other globals (`EM#TalkTimer*`, `EM#Talk9Timer*`, `EM#BTimer`, `EM#BQueueE`, `EM#BQueueI`, `EM#V<Name>` (banters with vanilla BG1 companions), `EM#W<Name>`, `EM#WD<Name>`, `EM#WTimer*` (world comments), the interjection globals `EM#I<Name>`, `EM#Mature`, `EM#Scene1` to `EM#Scene3`) are bookkeeping and may change meaning.
 
 To ask whether she is in the party, use `InParty("EM#EVELY")`. To ask whether the romance with the player is confirmed, use `Global("EM#FlirtEnd","GLOBAL",1)`.
 
@@ -65,7 +65,7 @@ Only these, and only to wait her turn or to name who she lost to. She never writ
 | `ED#ElaraFlirt`, `ED#ElaraFlirtEnd`, `ED#ElaraTalk9` | Elara Dawnshield (`ED#ELARA`, banter file `ED#ELARB`) | The queue banter, talk 9's ending, and her talk 9 waiting for Elara's |
 | `IS#Flirt`, `IS#FlirtEnd`, `IS#Talk9` | Isolde Ashveil (`IS#ISOL`, banter file `IS#ISOLB`) | The same |
 
-Her banters with Elara and Isolde are appended with `CHAIN` to `ED#ELARB` and `IS#ISOLB` and compile only if that file exists when Evelyn is installed. If you install Evelyn first, they are left out.
+Her banters with the vanilla BG1 companions are appended the same way to their own banter files, when those exist. Her banters with Elara and Isolde are appended with `CHAIN` to `ED#ELARB` and `IS#ISOLB` and compile only if that file exists when Evelyn is installed. If you install Evelyn first, they are left out.
 
 ## Writing a banter with Evelyn
 
@@ -75,4 +75,4 @@ Do not start a dialogue with her while `EM#Talk9` is 1 (her talk 9 is ready) or 
 
 ## Dialogue names on EET
 
-On EET the BG1 dialogues that clash with BG2 names are renamed with a trailing `_`. Evelyn's resources have no clash and keep their names. The vanilla dialogues she patches (`TARNES`, `BRAGE`, `BASSIL`, `NEB_`, `PRISM`, `MULAHE`, `TRANZI`, `TAZOK_`, `DAVAEO`, `KOVERA`, `BELT`, `SAREVO`) are resolved at install time, the way `lib/platform.tpa` does it. Install her before `EET_end`: the component refuses once it is there.
+On EET the BG1 dialogues that clash with BG2 names are renamed with a trailing `_`. Evelyn's resources have no clash and keep their names. The vanilla dialogues she patches (`TARNES`, `BRAGE`, `BASSIL`, `NEB_`, `PRISM`, `MULAHE`, `TRANZI`, `TAZOK_`, `DAVAEO`, `KOVERA`, `BELT`, `SAREVO` and fifteen more, listed in `DEVELOPMENT.md`) are resolved at install time, the way `lib/platform.tpa` does it. Install her before `EET_end`: the component refuses once it is there.
