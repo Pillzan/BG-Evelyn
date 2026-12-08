@@ -1,0 +1,34 @@
+// Evelyn Marlowe - installation settings.
+//
+// Coordinates are area pixels (the same numbers as in BAF scripts); the facing
+// is a DIR.IDS number (S 0, SW 2, W 4, NW 6, N 8, NE 10, E 12, SE 14). Areas
+// are written as BG1 areas (BGxxxx): EET's names.
+
+// -----------------------------------------------------------------------------
+// Where the player meets her: Beregost, outside an inn (BG3300 on EET).
+// PROVISIONAL: the point below is a placeholder. Task 3 checks it against
+// BG3300SR.BMP, the actors, doors and entrances and writes the evidence here.
+// -----------------------------------------------------------------------------
+OUTER_SPRINT em_spawn_area   ~BG3300~
+OUTER_SET    em_spawn_x      = 1500
+OUTER_SET    em_spawn_y      = 1300
+OUTER_SET    em_spawn_face   = 4
+
+// Where she waits when the player sends her back (also provisional).
+OUTER_SPRINT em_wait_area    ~BG3300~
+OUTER_SET    em_wait_x       = 1500
+OUTER_SET    em_wait_y       = 1300
+
+// -----------------------------------------------------------------------------
+// Voice: a BG1 player voice column of EET's merged CHARSND.2DA (BGFEML1 to
+// BGFEML6, 13 lines each). Elara uses BGFEML8 and Isolde BGFEML7, so Evelyn's
+// is different. The author can change it to any of BGFEML1 to BGFEML6.
+// -----------------------------------------------------------------------------
+OUTER_SPRINT em_voice        ~BGFEML3~
+
+// -----------------------------------------------------------------------------
+// Timers, in the units of SetGlobalTimer (game seconds).
+// -----------------------------------------------------------------------------
+OUTER_SET    em_talk_delay   = 2700    // between her joined talks
+OUTER_SET    em_talk9_delay  = 600     // talk 9 waits this long after Elara's or Isolde's
+OUTER_SET    em_banter_delay = 1200    // between her banters with Elara and Isolde

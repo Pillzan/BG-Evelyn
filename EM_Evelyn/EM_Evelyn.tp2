@@ -1,0 +1,39 @@
+// =============================================================================
+// Evelyn Marlowe, the Hunter - a joinable Ranger NPC for Baldur's Gate in the
+// Enhanced Edition Trilogy (EET). She joins in Beregost and travels through
+// Baldur's Gate and Siege of Dragonspear's start; she leaves before Siege of
+// Dragonspear proper.
+//
+// Resource prefix: EM#   (every new resource and global uses it)
+//
+// EET only: there is no BG:EE or BG2:EE component. Install this mod after
+// Elara Dawnshield (ED_Elara) and Isolde Ashveil (IS_Isolde) if you want the
+// content she shares with them, and before EET_end.
+//
+// Component 0, EET (lib/platform.tpa, lib/config.tpa)
+// Component 1, EET, optional 18+ text (added in a later release)
+//
+// Files: EM#EVELL/M/S.BMP  portraits (210x330, 169x266, 54x84), from Evelyn.png
+// =============================================================================
+
+BACKUP ~weidu_external/backup/EM_Evelyn~
+SUPPORT ~See README.md~
+VERSION ~v0.1.0~
+
+AUTO_TRA ~EM_Evelyn/tra/%s~
+
+// Add every new .tra file here as it is written (WeiDU stops on a missing one).
+LANGUAGE ~English~ ~english~
+  ~EM_Evelyn/tra/english/setup.tra~
+
+BEGIN @1
+DESIGNATED 0
+LABEL ~EM_Evelyn_EET~
+REQUIRE_PREDICATE GAME_IS ~eet~ @2
+REQUIRE_PREDICATE !MOD_IS_INSTALLED ~EET_END/EET_END.TP2~ ~0~ @3
+
+INCLUDE ~EM_Evelyn/lib/platform.tpa~   // also includes lib/config.tpa
+
+ACTION_FOR_EACH em_size IN L M S BEGIN
+  COPY ~EM_Evelyn/portraits/EM#EVEL%em_size%.bmp~ ~override/EM#EVEL%em_size%.BMP~
+END

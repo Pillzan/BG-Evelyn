@@ -1,0 +1,45 @@
+// Evelyn Marlowe - platform variables.
+//
+// Evelyn exists only for EET (Enhanced Edition Trilogy: BG1, SoD, SoA and ToB
+// in one BG2:EE install), so these are the EET values; there is no stand-alone
+// branch. The .tpa, .d and .baf code uses the variables instead of the literal
+// names, and every .d/.baf that names one is compiled with EVALUATE_BUFFER. A
+// text that holds a %variable% and is written into a resource uses
+// WRITE_ASCIIE, never WRITE_ASCII.
+//
+//   Variable          EET value
+//   em_ar             BG   (prefix of the BG1 areas: BG3300 is Beregost)
+//   em_dlg_<NAME>     <NAME>_ if that file exists, else <NAME>
+//                     (BG1 dialogues that EET renamed; NAME in the list below)
+//   em_imoen          IMOEN2 (Imoen's BG1 script name on EET)
+//   em_bg1_pdialog    BGDIALOG (BG1's post/join/dream table)
+//   em_bg1_interdia   BGBANTER (BG1's banter table)
+//   em_ch_<n>         n (BG1 chapters 1-7 keep their number; the chapter gate
+//                     in the dialogue is GlobalLT("CHAPTER","GLOBAL",8))
+//
+// Elara's and Isolde's script names are ED#ELARA and IS#ISOL on EET. This file
+// includes lib/config.tpa.
+//
+// Source: EET's Modder's Notes and BG1 reference table (areas AR -> BG; a BG1
+// resource whose name clashes with a BG2 one gets a "_" suffix).
+INCLUDE ~EM_Evelyn/lib/config.tpa~
+
+OUTER_SPRINT em_ar           ~BG~
+OUTER_SPRINT em_imoen        ~IMOEN2~
+OUTER_SPRINT em_bg1_pdialog  ~BGDIALOG~
+OUTER_SPRINT em_bg1_interdia ~BGBANTER~
+OUTER_SPRINT em_elara_dv     ~ED#ELARA~
+OUTER_SPRINT em_isolde_dv    ~IS#ISOL~
+
+// The BG1 dialogues the mod patches whose names change on EET. Later tasks add
+// the names they patch (resolve each target with FILE_EXISTS_IN_GAME).
+ACTION_FOR_EACH em_name IN BEDWIN BMINSC NEB TAZOK BEGIN
+  OUTER_SPRINT $em_dlg(~%em_name%~) ~%em_name%~
+  ACTION_IF (FILE_EXISTS_IN_GAME ~%em_name%_.DLG~) BEGIN
+    OUTER_SPRINT $em_dlg(~%em_name%~) ~%em_name%_~
+  END
+END
+
+OUTER_FOR (em_n = 1; em_n <= 7; ++em_n) BEGIN
+  OUTER_SET $em_ch(~%em_n%~) = em_n
+END

@@ -1,0 +1,4 @@
+// Component names and install requirements (strings 1-99).
+@1 = ~Evelyn Marlowe, the Hunter, for the Enhanced Edition Trilogy (EET)~
+@2 = ~Evelyn Marlowe needs the Enhanced Edition Trilogy (EET). Install her in an EET game.~
+@3 = ~EET_end is already installed. Uninstall it, install Evelyn Marlowe, then install EET_end again: EET_end must be the last mod.~
