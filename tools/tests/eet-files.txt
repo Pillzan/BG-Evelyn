@@ -31,6 +31,38 @@ EM#PELL.DLG
 # patched: KOVERA.DLG
 # patched: BELT.DLG
 # patched: SAREVO.DLG
+# patched: FALDOR.DLG
+# patched: DRUIDC.DLG
+# patched: FIREBE.DLG
+# patched: CHARLE.DLG
+# patched: MENDA1.DLG
+# patched: DRIENN.DLG
+# patched: ALBERT.DLG
+# patched: OGRMA3.DLG
+# patched: RIELTA.DLG
+# patched: RAMAZI.DLG
+# patched: BRIELB.DLG
+# patched: FLAM5.DLG
+# patched: SHOAL.DLG
+# patched: ELMINS.DLG
+# patched: KARLAT.DLG
+# patched: BIMOEN.DLG
+# patched: BJAHEI.DLG
+# patched: BKHALI.DLG
+# patched: BMINSC_.DLG
+# patched: BKIVAN.DLG
+# patched: BCORAN.DLG
+# patched: BVICON.DLG
+# patched: BEDWIN_.DLG
+# patched: BDYNAH.DLG
+# patched: BBRANW.DLG
+# patched: BAJANT.DLG
+# patched: BSAFAN.DLG
+# patched: BGARRI.DLG
+# patched: BXZAR.DLG
+# patched: BMONTA.DLG
+# patched: BKAGAI.DLG
+# patched: BTIAX.DLG
 
 # Story quest (v0.3.0): creatures, items and the shared raider script
 EM#JORAM.CRE

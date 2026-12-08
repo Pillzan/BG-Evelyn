@@ -34,7 +34,7 @@ END
 // --- Cloakwood: her element, with a flirt option ---
 IF ~Global("EM#WDCloakwood","GLOBAL",1) GlobalLT("CHAPTER","GLOBAL",8) Global("SOD_fromimport","GLOBAL",0)~ THEN BEGIN wd_cloak
   SAY @1310 = @1311
-  IF ~~ THEN REPLY @1312 DO ~SetGlobal("EM#WDCloakwood","GLOBAL",2) RealSetGlobalTimer("EM#WTimer","GLOBAL",%em_w_gap2%)~ GOTO wd_cloak_flirt
+  IF ~!Global("EM#FlirtEnd","GLOBAL",2)~ THEN REPLY @1312 DO ~SetGlobal("EM#WDCloakwood","GLOBAL",2) RealSetGlobalTimer("EM#WTimer","GLOBAL",%em_w_gap2%)~ GOTO wd_cloak_flirt
   IF ~~ THEN REPLY @1313 DO ~SetGlobal("EM#WDCloakwood","GLOBAL",2) RealSetGlobalTimer("EM#WTimer","GLOBAL",%em_w_gap2%)~ GOTO wd_cloak_plain
 END
 

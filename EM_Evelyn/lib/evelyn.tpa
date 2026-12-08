@@ -241,7 +241,7 @@ END
 OUTER_SPRINT em_w_inn ~OR(%em_w_inn_count%)%em_w_inn_list%~
 
 // Shared by every world block: she is in the party, the BG1 gates, safe to take
-// part in a dialogue, no combat and no enemy in sight, no talk 9 ready (hers,
+// part in a dialogue, no combat and no enemy in sight, no Chapter 7 talk ready (hers,
 // Elara's, Isolde's) and no ordinary talk ready (EM#Talk even), so a world comment
 // never takes the place of a talk. Same safety as the talks and component 1.
 OUTER_SPRINT em_w_safe ~InParty(Myself)
@@ -259,7 +259,7 @@ OR(2)
 !Global("IS#Talk9","GLOBAL",1)
 !IsValidForPartyDialogue("IS#ISOL")
 !Global("EM#Talk9","GLOBAL",1)
-OR(9)
+OR(15)
 Global("EM#Talk","GLOBAL",0)
 Global("EM#Talk","GLOBAL",2)
 Global("EM#Talk","GLOBAL",4)
@@ -268,7 +268,13 @@ Global("EM#Talk","GLOBAL",8)
 Global("EM#Talk","GLOBAL",10)
 Global("EM#Talk","GLOBAL",12)
 Global("EM#Talk","GLOBAL",14)
-Global("EM#Talk","GLOBAL",16)~
+Global("EM#Talk","GLOBAL",16)
+Global("EM#Talk","GLOBAL",18)
+Global("EM#Talk","GLOBAL",20)
+Global("EM#Talk","GLOBAL",22)
+Global("EM#Talk","GLOBAL",24)
+Global("EM#Talk","GLOBAL",26)
+Global("EM#Talk","GLOBAL",28)~
 
 COMPILE EVALUATE_BUFFER ~EM_Evelyn/bg1/baf/EM#EVELY.baf~
                         ~EM_Evelyn/bg1/baf/EM#PELL.baf~

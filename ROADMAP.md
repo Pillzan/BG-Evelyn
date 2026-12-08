@@ -18,12 +18,18 @@ What is done, what comes next and what comes later. Every task that changes the 
 - [x] Component 1: two jokes and three scenes (18+), with text that is not distributed.
 - [x] `README.md`, `CROSSMOD.md`, `DEVELOPMENT.md`, the packaging script, and the install and check scripts.
 
-Not in version 1: any content after Baldur's Gate, banters with the vanilla companions, and a personal quest.
+### v0.2.0
+
+- [x] World comments: thirty one-liners and five small dialogues tied to places, events and resting.
+- [x] Six more talks with the player: fourteen in all, plus the Chapter 7 talk. Talks 1 to 5 any time, 6 to 10 from Chapter 3, 11 to 14 from Chapter 5.
+- [x] Twenty-five banters with seventeen companions of the original game.
+- [x] Fifteen more interjections: twenty-nine in twenty-seven BG1 dialogues in all.
+
+Not yet: any content after Baldur's Gate, and a personal quest.
 
 ## Next
 
-- [ ] **Banters with the vanilla BG1 companions.** Added to their banter files with `CHAIN`, like the ones with Elara and Isolde, and gated the same way.
-- [ ] **A personal quest** for Evelyn, with its own journal entries.
+- [ ] **v0.3: a personal quest** for Evelyn in Baldur's Gate, with its own journal entries and her father's bow, restrung, as the reward. Design in `docs/superpowers/specs/`.
 
 ## Later
 

@@ -1,10 +1,11 @@
-// Talk 9: Evelyn's answer to the Bhaal reveal, Chapter 7. Appended to EM#EVELJ
+// The Chapter 7 talk (talk9.d): Evelyn's answer to the Bhaal reveal, Chapter 7. Appended to EM#EVELJ
 // (compiled after talks.d; text: bg1_talks.tra @450-). Started by
 // bg1/baf/EM#EVELY.baf (EM#Talk9 1).
 //
 // She cares about the person, not the blood. The WEIGHT puts this state before
-// the ordinary talks: with talk 9 and talk 7 or 8 ready together, talk 9 plays
-// (her start block in the script also waits for Elara's and Isolde's talk 9).
+// the ordinary talks: with the Chapter 7 talk and one of talks 11 to 14 ready together,
+// the Chapter 7 talk plays (her start block in the script also waits for Elara's and
+// Isolde's talk 9).
 //
 // Three endings, all words (and one kiss):
 //   kiss        EM#Flirt 3 or more, EM#FlirtEnd 0, neither ED#ElaraFlirtEnd nor

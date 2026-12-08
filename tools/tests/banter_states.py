@@ -117,6 +117,30 @@ for p, g, q in (("elara", "ED#ElaraFlirt", "EM#BQueueE"), ("isolde", "IS#Flirt",
                     f'GlobalGT("{g}","GLOBAL",1)', 'GlobalGT("EM#Flirt","GLOBAL",0)'],
             f"{PART[p][3]} queue banter", extra_act=f'SetGlobal("{q}","GLOBAL",1)')
 
+# Banters with the vanilla BG1 companions (bg1/dlg/vanilla_banters.d): per companion
+# the banter file (EET names), script name and who opens each banter (E = Evelyn in
+# EM#EVELB, C = the companion's own file). Banter 2 of a pair needs CHAPTER 3+.
+VANILLA = {
+    "Imoen": ("BIMOEN", "IMOEN2", "EC"), "Jaheira": ("BJAHEI", "JAHEIRA", "CE"),
+    "Khalid": ("BKHALI", "KHALID", "CE"), "Minsc": ("BMINSC_", "MINSC", "CE"),
+    "Kivan": ("BKIVAN", "KIVAN", "CE"), "Coran": ("BCORAN", "CORAN", "CE"),
+    "Viconia": ("BVICON", "VICONIA", "CE"), "Edwin": ("BEDWIN_", "EDWIN", "CE"),
+    "Dynaheir": ("BDYNAH", "DYNAHEIR", "C"), "Branwen": ("BBRANW", "BRANWEN", "E"),
+    "Ajantis": ("BAJANT", "AJANTIS", "C"), "Safana": ("BSAFAN", "SAFANA", "E"),
+    "Garrick": ("BGARRI", "GARRICK", "C"), "Xzar": ("BXZAR", "XZAR", "C"),
+    "Montaron": ("BMONTA", "MONTARON", "E"), "Kagain": ("BKAGAI", "KAGAIN", "C"),
+    "Tiax": ("BTIAX", "TIAX", "E"),
+}
+for name, (vfile, dv, order) in VANILLA.items():
+    if not any(k[0] == vfile for k in states) and not any(f"EM#V{name}" in v["trig"] for v in states.values()):
+        continue  # the companion's banter file is not in the game: the pair is left out
+    for n, who in enumerate(order):
+        partner = dv if who == "E" else "EM#EVELY"
+        wants = BASE + [f'IsValidForPartyDialogue("{partner}")', f'See("{partner}")', f'InParty("{partner}")', TIMER]
+        if n == 1:
+            wants.append('GlobalGT("CHAPTER","GLOBAL",2)')
+        opening(f"EM#V{name}", n, "EM#EVELB" if who == "E" else vfile, wants, f"{name} banter {n + 1}")
+
 # The partner's mod is absent: no banter state, no reference to its banter file.
 for p in ("elara", "isolde"):
     if p in PARTNERS:

@@ -1,11 +1,11 @@
 #!/usr/bin/env python3
-"""Check Evelyn's eight BG1 talks in the decompiled EM#EVELJ.d.
+"""Check Evelyn's fourteen BG1 talks in the decompiled EM#EVELJ.d.
 
 Usage: talks_check.py DIR      (DIR holds the decompiled .d files)
 
 EM#Talk odd value 2n-1 starts talk n. For each: exactly one start state with
 the chapter gates of the table; 2 to 4 replies, every opening reply raises
-EM#Talk by 1 and restarts EM#TalkTimer; the flirt talks (2, 3, 5, 6) offer
+EM#Talk by 1 and restarts EM#TalkTimer; the flirt talks (2, 5, 7, 8, 9, 14) offer
 EM#Flirt and EM#FlirtEnd 2 only behind EM#FlirtEnd 0, the others never touch
 either global.
 """
@@ -17,9 +17,12 @@ import sys
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import dlg_walk as dw  # noqa: E402
 
-GATES = {1: [], 2: [], 3: [], 4: ["GlobalGT(\"CHAPTER\",\"GLOBAL\",2)"], 5: ["GlobalGT(\"CHAPTER\",\"GLOBAL\",2)"],
-         6: ["GlobalGT(\"CHAPTER\",\"GLOBAL\",2)"], 7: ["GlobalGT(\"CHAPTER\",\"GLOBAL\",4)"], 8: ["GlobalGT(\"CHAPTER\",\"GLOBAL\",4)"]}
-FLIRT = {2, 3, 5, 6}
+G3 = ["GlobalGT(\"CHAPTER\",\"GLOBAL\",2)"]
+G5 = ["GlobalGT(\"CHAPTER\",\"GLOBAL\",4)"]
+GATES = {n: [] for n in range(1, 6)}
+GATES.update({n: G3 for n in range(6, 11)})
+GATES.update({n: G5 for n in range(11, 15)})
+FLIRT = {2, 5, 7, 8, 9, 14}
 BASE = ['GlobalLT("CHAPTER","GLOBAL",8)', 'Global("SOD_fromimport","GLOBAL",0)']
 
 
@@ -67,7 +70,7 @@ def main():
         print("talks_check: " + m)
         bad = 1
 
-    for n in range(1, 9):
+    for n in range(1, 15):
         v = 2 * n - 1
         pat = re.compile(r'(?<![A-Za-z!])Global\("EM#Talk","GLOBAL",%d\)' % v)
         starts = [k for k, s in states.items() if k[0] == "EM#EVELJ" and pat.search(s["trig"])]
@@ -79,13 +82,32 @@ def main():
         for g in BASE + [dw.squash(x) for x in GATES[n]]:
             if g not in trig:
                 err(f"talk {n} start state lacks {g}")
-        # A start state with several SAY parts (SAY @a = @b) is a chain of single GOTOs.
-        last = s
-        while len(states[last]["edges"]) == 1 and not states[last]["edges"][0]["reply"] and states[last]["edges"][0]["to"] in states:
-            last = states[last]["edges"][0]["to"]
-        replies = [e for e in states[last]["edges"] if e["reply"]]
-        if not 2 <= len(replies) <= 4:
-            err(f"talk {n} start state has {len(replies)} replies, want 2 to 4")
+        # A start state with several SAY parts (SAY @a = @b) is a chain of single GOTOs; one
+        # that branches on EM#FlirtEnd (talk 14) has mutually exclusive non-reply GOTOs,
+        # each leading to a state of its own with the opening replies.
+        reply_states, todo, seen = [], [s], set()
+        while todo:
+            k = todo.pop()
+            if k in seen or k not in states:
+                continue
+            seen.add(k)
+            if any(e["reply"] for e in states[k]["edges"]):
+                reply_states.append(k)
+                continue
+            plain = [e for e in states[k]["edges"] if e["to"]]
+            if len(plain) > 1:
+                fe = [re.search(r'Global\("EM#FlirtEnd","GLOBAL",\d\)', e["cond"]) for e in plain]
+                if not all(fe) or len({m.group(0) for m in fe}) != len(plain):
+                    err(f"talk {n}: branches of {k[1]} are not told apart by distinct EM#FlirtEnd values")
+            todo.extend(e["to"] for e in plain)
+        if not reply_states:
+            err(f"talk {n} has no state with opening replies")
+        replies = []
+        for k in reply_states:
+            rs = [e for e in states[k]["edges"] if e["reply"]]
+            if not 2 <= len(rs) <= 4:
+                err(f"talk {n} start state has {len(rs)} replies, want 2 to 4")
+            replies.extend(rs)
         for e in replies:
             if 'IncrementGlobal("EM#Talk","GLOBAL",1)' not in e["act"] or 'RealSetGlobalTimer("EM#TalkTimer","GLOBAL",' not in e["act"]:
                 err(f"talk {n}: an opening reply does not raise EM#Talk and restart EM#TalkTimer")

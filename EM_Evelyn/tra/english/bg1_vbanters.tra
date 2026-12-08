@@ -1,0 +1,221 @@
+// Banters with the vanilla BG1 companions (bg1/dlg/vanilla_banters.d).
+// Range @1500-@1999, 16 numbers per banter. Evelyn is warm, cheeky and stops
+// joking when it hurts; the companions sound like themselves. "E opens" = the
+// first line is Evelyn's (EM#EVELB); "C opens" = the companion's own banter file.
+// Text only.
+
+// --- Imoen 1 (E opens) ---
+@1500 = ~Imoen, can you pick a lock? A real one, not a door that was only closed.~
+@1501 = ~Can I pick a lock? Evelyn, I've picked locks Gorion didn't know existed. Why? What's in it?~
+@1502 = ~A chest. And a note on it that says DO NOT OPEN. Which is just a request, really.~
+@1503 = ~Ha! I like you more every day. Let me get my picks. If it explodes it was your idea, though.~
+@1504 = ~My idea, and I'll shoot whatever goes boom.~
+@1505 = ~You can't shoot a trap, silly. (A pause.) ...Can you?~
+@1506 = ~I once shot a wasp's nest off a branch at sixty paces. A trap doesn't stand a chance.~
+
+// --- Imoen 2 (C opens, Chapter 3+) ---
+@1516 = ~Evelyn, tell me about your brothers. The loud ones.~
+@1517 = ~Why, so you can warn them? They'd steal your picks and hide them in the flour.~
+@1518 = ~That's exactly why. (Quieter.) I grew up with Gorion and a lot of old books. Nobody ever hid anything in my flour.~
+@1519 = ~...Then when this is over you come to Trademeet. I'll introduce you. They'll adore you and ruin your life.~
+@1520 = ~Do you mean it? (She laughs, then softer.) Don't tell anyone, but I'd like that. Very much.~
+@1521 = ~Your secret's safe. I'm terrible at secrets, but I'll try. For you.~
+
+// --- Jaheira 1 (C opens) ---
+@1532 = ~You, ranger. You stepped over that root without looking at it. Who taught you?~
+@1533 = ~My father. And a lot of tripping when I was six.~
+@1534 = ~Hm. You do not leave the trail where it needs no leaving. Many who carry a bow cannot say as much.~
+@1535 = ~Is that a compliment? From Jaheira? Someone write it down.~
+@1536 = ~Do not let it go to your head. You trust too easily. The woods do not lie, girl. People do.~
+@1537 = ~Then I'll keep my arrows for the people, and my trust for the woods.~
+@1538 = ~...That is not the lesson. But it is not a bad start.~
+
+// --- Jaheira 2 (E opens, Chapter 3+) ---
+@1548 = ~Jaheira, may I ask something personal? You can say no. You'll probably say no.~
+@1549 = ~Ask. I will say what I wish.~
+@1550 = ~You and Khalid. How did you know it was him?~
+@1551 = ~I did not. I was told. The Harpers arranged it, and I was furious for a year.~
+@1552 = ~A year! And then?~
+@1553 = ~And then he made me tea after a hard day and said nothing at all, which was the only thing that would have worked. Love does not always come as lightning, child. Sometimes it comes as tea.~
+@1554 = ~That is lovely. I'm going to make someone tea and look at them meaningfully.~
+@1555 = ~Do not look meaningfully. Just make the tea.~
+
+// --- Khalid 1 (C opens) ---
+@1564 = ~E-Evelyn? I wanted to s-say, your shooting is remarkable. I can barely hit the broad side of a barn.~
+@1565 = ~Khalid, you fight in plate armour. Hitting things is what you do.~
+@1566 = ~Y-yes, but they are c-closer. Distance frightens me.~
+@1567 = ~Come here. Feet apart, breathe out, and don't think about the arrow. Think about where it's already going.~
+@1568 = ~Like this? (He loosens a shaky shot.) Oh. Oh my. It went... somewhere.~
+@1569 = ~That was the barn. The broad side of the barn. Khalid, you hit the barn!~
+@1570 = ~I did, d-didn't I? Jaheira will never believe it.~
+
+// --- Khalid 2 (E opens, Chapter 3+) ---
+@1580 = ~Khalid, are you ever scared? Properly. Before a fight.~
+@1581 = ~A-always. My knees knock like a woodpecker.~
+@1582 = ~You never show it. Jaheira says you're the bravest man she knows. She'd deny it, mind.~
+@1583 = ~She s-said that? (He is quiet a moment.) I have always thought courage is going on while afraid. If you are not afraid, there is nothing to be brave about.~
+@1584 = ~Then I'm hardly brave at all. I'm mostly just excited. My father says that's how people get hurt.~
+@1585 = ~Your father sounds wise. Be a little afraid, Evelyn. For me. It lets the rest of us sleep.~
+@1586 = ~A little afraid. For you. I can manage that.~
+
+// --- Minsc 1 (C opens) ---
+@1596 = ~Ranger Evelyn! Boo says you have good aim and a kind heart. Boo is never wrong about hearts. Sometimes wrong about enemies.~
+@1597 = ~Boo said that? I'm honoured. May I say hello to him?~
+@1598 = ~Of course! Boo, this is Evelyn. She shoots things from far away so that Minsc may stomp them up close. A fine arrangement.~
+@1599 = ~Pleased to meet you, Boo. (She leans closer.) He's very small, and very brave-looking. Would he like a nut?~
+@1600 = ~Boo accepts! Boo is a miniature giant space hamster. He eats what he likes.~
+@1601 = ~A what? I'm going to need that explained. But not right now.~
+
+// --- Minsc 2 (E opens, Chapter 3+) ---
+@1612 = ~Minsc, how do you know when you're doing the right thing? Truly. It all looks so simple for you.~
+@1613 = ~Minsc asks Boo. Then Minsc asks his heart. If both say kick, Minsc kicks.~
+@1614 = ~And if they disagree?~
+@1615 = ~Then Minsc asks which of them is hungry. (He laughs, a sound like a landslide, then turns serious.) Evil is easy to see, little ranger. The hard part is to hit it without becoming it.~
+@1616 = ~That is the wisest thing anyone has said all week.~
+@1617 = ~Boo says so too. Boo says you may have the next nut.~
+
+// --- Kivan 1 (C opens) ---
+@1628 = ~Your elbow drops when you draw. Not much. Enough that the arrow wanders.~
+@1629 = ~Does it? (She tries.) ...It does. Why did nobody tell me?~
+@1630 = ~Because nobody was watching closely enough. You are good, for a human. Better than most I have seen.~
+@1631 = ~Not as good as you, though.~
+@1632 = ~No.~
+@1633 = ~That was almost a joke, Kivan. Was it a joke?~
+@1634 = ~Elves do not joke.~
+@1635 = ~Then you've been practising. I'll fix the elbow.~
+
+// --- Kivan 2 (E opens, Chapter 3+) ---
+@1644 = ~May I sit? I'm not going to talk about anything. Unless you'd like me to.~
+@1645 = ~Sit. The fire is not mine.~
+@1646 = ~I won't say I know how you feel. I don't. But I'd rather ask than pretend I haven't noticed. Tell me about Deheriana.~
+@1647 = ~...She sang. Badly. She thought no one could hear. I could always hear.~
+@1648 = ~That sounds worth missing.~
+@1649 = ~It is. Tell me of your family instead. Hold them close, Evelyn. Write to them, while they can still read what you send.~
+@1650 = ~I will. And Kivan? When you find the ones who did it, I'd like to be standing next to you. With a bow.~
+@1651 = ~...That may be. Rest now.~
+
+// --- Coran 1 (C opens) ---
+@1660 = ~Evelyn, my lovely! A wager. Five targets, sixty paces, and the loser buys the winner a drink in Baldur's Gate.~
+@1661 = ~Coran, you say that to everyone.~
+@1662 = ~Only to those I would be delighted to lose to.~
+@1663 = ~You're not planning to lose at all.~
+@1664 = ~A man may hope to be surprised. (He bows.) Though if I win, you owe me a dance as well.~
+@1665 = ~And if I win, you carry my quiver for a week. Deal.~
+@1666 = ~Ah. Now I am almost afraid. Almost.~
+
+// --- Coran 2 (E opens, Chapter 3+) ---
+@1676 = ~Coran. Admit it. My third arrow split yours.~
+@1677 = ~A trick of the light.~
+@1678 = ~The light was behind you.~
+@1679 = ~Then it was a very flattering trick. You're better than you let on, you know. Most archers who shoot like you grow tired of the road. I did, once, and I never stopped walking.~
+@1680 = ~I don't want to stop. I want to see all of it. Every last hill.~
+@1681 = ~Then see it with a clever companion. Preferably a handsome one.~
+@1682 = ~I'll keep an eye out for one. (She grins.) Keep your flirting in the quiver, Coran. I haven't decided where I'm aiming yet.~
+
+// --- Viconia 1 (C opens) ---
+@1692 = ~Surface girl. You smile at everything. Does it never tire you?~
+@1693 = ~Smiling? No. It's the best thing I know how to do. You should try it. (A beat.) Not right now.~
+@1694 = ~A smile is how the weak show their throats.~
+@1695 = ~Or how they show they've nothing to hide. My name is Evelyn, Viconia. Not surface girl. I know yours.~
+@1696 = ~...You are a fool, Evelyn. A bright one, but a fool.~
+
+// --- Viconia 2 (E opens, Chapter 3+) ---
+@1708 = ~Here. Don't say anything yet. It's chamomile and a little valerian. You've been sleeping badly.~
+@1709 = ~I do not take gifts from strangers.~
+@1710 = ~I'm not a stranger. I've been shooting beside you for weeks. I'll drink first, if you like.~
+@1711 = ~Shar sees all I do, Evelyn. Even this.~
+@1712 = ~I'm sure she does. Mielikki has seen me fall out of trees.~
+@1713 = ~Do not compare your goddess to mine.~
+@1714 = ~I'm not. I'm only saying, they both watch. Drink your tea.~
+@1715 = ~(Silence, then the clink of a cup.) ...It is bitter.~
+@1716 = ~It's meant to be.~
+
+// --- Edwin 1 (C opens) ---
+@1724 = ~You there, child with the stick. A moment of your time, if you can spare it from the burdens of being adorable.~
+@1725 = ~It's a bow, Edwin. And you're not subtle.~
+@1726 = ~Subtlety is for those who have not yet conquered the Realm. I merely wished to record that you are no longer entirely useless.~
+@1727 = ~No longer entirely useless! That's practically a love letter.~
+@1728 = ~It is nothing of the sort. (Hastily.) Do not repeat that. It is a statement of fact regarding your marksmanship.~
+
+// --- Edwin 2 (E opens, Chapter 3+) ---
+@1740 = ~Edwin, teach me one spell. One tiny one. Lighting a candle.~
+@1741 = ~Fool. It takes years of study to light a candle properly.~
+@1742 = ~Then I'll be improperly lit. Please? I'll say you're magnificent in front of the others.~
+@1743 = ~You will anyway, I hope. Very well. Observe. (A dull flash, and a smell of singed hair.)~
+@1744 = ~That's... that's it?~
+@1745 = ~That is the glorious beginning of a glorious career. Do not tell the others I was patient with you.~
+
+// --- Dynaheir 1 (C opens) ---
+@1756 = ~You carry a heavy bow for one so young. In Rashemen, the spirits favour those who listen before they speak.~
+@1757 = ~I mostly talk to squirrels. They never answer.~
+@1758 = ~That is patience. The spirits of the land speak to those who wait.~
+@1759 = ~Then I'll wait. Do the spirits in Rashemen like archers?~
+@1760 = ~They like anyone who does not take more than she needs. You are a hunter, I think, and not a butcher. That is much.~
+@1761 = ~Thank you, Dynaheir. That might be the nicest thing a witch has said to me.~
+
+// --- Branwen 1 (E opens) ---
+@1772 = ~Branwen, I've never been in a proper battle. Not one that mattered. Does it get easier?~
+@1773 = ~No. You get better at it. Tempus honours the courageous, not the fearless. Feel the fear. Then strike anyway.~
+@1774 = ~Mielikki is more about the quiet things. Tracks. Weather. Waiting.~
+@1775 = ~Both need a steady hand. Tempus would love you if you stopped waiting so much.~
+@1776 = ~I'll keep that in mind. You could be carved on a statue, you know. A very fierce one.~
+@1777 = ~A statue would be less trouble. (A rare smile.) Keep your arrows flying, girl.~
+
+// --- Ajantis 1 (C opens) ---
+@1788 = ~Lady Evelyn! A question of honour. Why do you keep looking at my armour?~
+@1789 = ~Ajantis, do you ever take it off? To sleep, I mean. You clank.~
+@1790 = ~I do not clank. I... resound.~
+@1791 = ~You resound all night. I had a dream about a bell.~
+@1792 = ~...I will endeavour to resound more quietly. For the sake of the party.~
+@1793 = ~And for me. I'm very fond of sleep.~
+
+// --- Safana 1 (E opens) ---
+@1804 = ~Safana, can you teach me to flirt? Properly. I keep giggling at the wrong moment.~
+@1805 = ~Darling, the giggle is half the weapon. What goes wrong?~
+@1806 = ~I look away first. Every time.~
+@1807 = ~Then don't look away. Look at him, then at his mouth, then back at his eyes, and smile like you know something he doesn't.~
+@1808 = ~I do know something he doesn't. I know I'm going to giggle.~
+@1809 = ~Then giggle like you mean it. A confident giggle is a very dangerous thing.~
+
+// --- Garrick 1 (C opens) ---
+@1820 = ~Evelyn, I've begun a ballad. Evelyn the Archer, who shoots from the shadows and never misses. Do you like it?~
+@1821 = ~It's lovely, Garrick. But I do miss, now and then. And I rarely shoot from shadows.~
+@1822 = ~Ballads are not for accuracy. They are for effect. (A nervous laugh.) Do you think we will fight today? I only ask for the verse.~
+@1823 = ~Stay behind me. I'll make sure the verse has a happy ending.~
+@1824 = ~I tell grand stories because I'm afraid of living them. You know that, don't you?~
+@1825 = ~You came along. That's more than most would. Come on, sing the middle bit again.~
+
+// --- Xzar 1 (C opens) ---
+@1836 = ~Do you hear the worms? They have opinions about your arrows.~
+@1837 = ~Do they like them?~
+@1838 = ~They say your fletching is tidy. Tidy, tidy, tidy.~
+@1839 = ~Tell the worms thank you. I take care of my arrows.~
+@1840 = ~...Nobody thanks the worms. They will be insufferable.~
+
+// --- Montaron 1 (E opens) ---
+@1852 = ~Montaron, you don't say much. Does it bother you that I do?~
+@1853 = ~Don't care.~
+@1854 = ~Do you ever get tired of not trusting anyone?~
+@1855 = ~Trust gets you stabbed.~
+@1856 = ~Not trusting gets you lonely.~
+@1857 = ~Lonely is alive.~
+@1858 = ~Then be alive next to me for a bit. I'll try not to stab you.~
+@1859 = ~Hmph. Don't sneak up on me.~
+
+// --- Kagain 1 (C opens) ---
+@1868 = ~Those arrows of yours. Fine fletching. Sell them to me, I'll mark them up and we split it.~
+@1869 = ~They're not for sale.~
+@1870 = ~Everything is for sale, lass. Name your price.~
+@1871 = ~What's yours, Kagain?~
+@1872 = ~Gold. Ale. Maybe a quiet hold in the mountains where nobody asks questions.~
+@1873 = ~That's two prices and a dream.~
+@1874 = ~...Don't tell anyone about the last one.~
+
+// --- Tiax 1 (E opens) ---
+@1884 = ~Your Majesty! A humble subject wishes to make a petition.~
+@1885 = ~Tiax rules all! Speak, peasant!~
+@1886 = ~Could Your Majesty please stop putting his hand in my quiver?~
+@1887 = ~Tiax is merely inspecting the royal arrows! They are... acceptable. Tiax will keep one.~
+@1888 = ~Tiax will not. (She takes it back, grinning.) Your Majesty may have a biscuit instead.~
+@1889 = ~A biscuit! Tiax accepts. Tiax rules all, including biscuits!~
+

@@ -5,6 +5,11 @@
 //   elara.d        six banters and a queue banter with Elara, only with ED#ELARB.DLG
 //   isolde.d       six banters and a queue banter with Isolde, only with IS#ISOLB.DLG
 //   trio.d         two banters with both, only when both files exist
+//   vanilla_banters.d  25 banters with the BG1 companions (Imoen, Jaheira, Khalid,
+//                  Minsc, Kivan, Coran, Viconia, Edwin twice; Dynaheir, Branwen,
+//                  Ajantis, Safana, Garrick, Xzar, Montaron, Kagain, Tiax once).
+//                  A companion whose banter file is not in the game is left
+//                  out by lib/platform.tpa (em_vb_o_ / em_vb_c_ comments).
 //
 // Install order on EET: Elara, Isolde, Evelyn, EET_end. If Elara's or Isolde's mod
 // is not installed (or comes later), the file of theirs is not there when this
@@ -28,3 +33,5 @@ END
 ACTION_IF (FILE_EXISTS_IN_GAME ~ED#ELARB.DLG~ AND FILE_EXISTS_IN_GAME ~IS#ISOLB.DLG~) BEGIN
   COMPILE EVALUATE_BUFFER ~EM_Evelyn/bg1/dlg/trio.d~
 END
+
+COMPILE EVALUATE_BUFFER ~EM_Evelyn/bg1/dlg/vanilla_banters.d~

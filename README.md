@@ -15,10 +15,12 @@ Evelyn is for the Baldur's Gate part of the trilogy. She joins in Beregost and l
 - **A young Ranger archer.** She is level 1 when she joins, with her father's hunting bow, a quiver of forty arrows, a short sword, leather armor and two Potions of Healing. She grows with the party like any other companion.
 - **Marlowe's Hunting Bow.** A plain longbow with her family's name on it. Only Evelyn can use it.
 - **A meeting in Beregost.** Outside Feldepost's Inn you find her haggling with a trader called Pell. You can step in, stand back or walk away, and she offers to travel with you whichever you choose (see *Meeting Evelyn*).
-- **Talks with you.** Eight talks while she travels with you, one at a time, about why she left home, her father's bow, Candlekeep and Gorion, the poor quarter of Baldur's Gate, and the night after a fight that went too far. Some of your answers are remembered (see *Talks*).
-- **A romance, or a friendship.** She flirts with a male or female protagonist alike. Whether it becomes a romance, or stays a friendship, is decided in a ninth talk in Chapter 7 (see *Romance*).
+- **Talks with you.** Fourteen talks while she travels with you, one at a time, about why she left home, her father's bow, Candlekeep and Gorion, teaching you to track, a quarrel after she trusted the wrong man, the poor quarter of Baldur's Gate, your dreams and a near miss in a fight. Some of your answers are remembered (see *Talks*).
+- **A romance, or a friendship.** She flirts with a male or female protagonist alike. Whether it becomes a romance, or stays a friendship, is decided in one more talk in Chapter 7 (see *Romance*).
+- **She notices the world.** Thirty short remarks that float over her head as the party travels, and five small conversations in places like Nashkel, the Cloakwood, Baldur's Gate, Candlekeep and Durlag's Tower (see *Comments on the road*).
+- **Banters with the Sword Coast's companions.** Twenty-five banters with seventeen companions of the original game, from Imoen and Jaheira to Tiax (see *Evelyn and the original companions*).
 - **Banters with Elara and Isolde.** If you also play the Elara Dawnshield and Isolde Ashveil mods, Evelyn has six banters with each, two with both, and a short one for each woman about the line the three of them are standing in (see *Evelyn, Elara and Isolde*).
-- **Comments on the story.** She speaks up in fourteen places in twelve conversations of the Baldur's Gate main story and side quests.
+- **Comments on the story.** She speaks up in twenty-nine places in twenty-seven conversations of the Baldur's Gate main story and side quests, fifteen of them new in this version.
 - **Easy to recruit and re-recruit.** Dismiss her where you stand or send her back to Beregost, and bring her back whenever you like.
 - **An optional 18+ component.** It is not part of the public download (see *The 18+ component*).
 - **Fits the original game.** She has her own portrait and uses a built-in female voice. All her dialogue is written text, in the style of the original game.
@@ -39,11 +41,11 @@ If you part ways later, you can tell her to wait where you are (not inside Candl
 
 ## Talks
 
-Evelyn talks to your main character as a friend, whatever your gender or class. There are eight talks, and a ninth in Chapter 7.
+Evelyn talks to your main character as a friend, whatever your gender or class. There are fourteen talks, and one more in Chapter 7.
 
-- **When.** The first comes about 45 minutes of real time after she joins, and the next ones follow the same distance apart, when you and she can both talk, with no fight under way and no enemy in sight. The later talks wait for later chapters: the fourth to the sixth for Chapter 3, the seventh and eighth for Chapter 5.
-- **What about.** Why she left home and the nickname she was given for it; her father's bow and the wager that went with it; a campfire joke; Gorion, and being fooled; the letters she writes home; the night watch, and her goddess Mielikki; Baldur's Gate and its poor quarter; her fear after a hard fight.
-- **Your answers.** You pick how you reply. Four of the talks have a flirting reply, and the number of times you chose it is remembered.
+- **When.** The first comes about 45 minutes of real time after she joins, and the next ones follow the same distance apart, when you and she can both talk, with no fight under way and no enemy in sight. The first five can come at any time. The later talks wait for later chapters: the sixth to the tenth for Chapter 3, the eleventh to the fourteenth for Chapter 5.
+- **What about.** Why she left home and the nickname she was given for it; her father's bow and the wager that went with it; a song by the fire; a letter to her brothers; a campfire joke; Gorion, and being fooled; the letters she writes home; the night watch, and her goddess Mielikki; teaching you to track; a quarrel after she trusted the wrong man; Baldur's Gate and its poor quarter; her fear after a hard fight; your dreams; a near miss in a fight.
+- **Your answers.** You pick how you reply. Six of the talks have a flirting reply, and the number of times you chose it is remembered.
 - **When BG1 is over.** Talks you have not heard by the end of Chapter 7 simply stop. She does not come to Siege of Dragonspear.
 
 ## Romance
@@ -53,6 +55,16 @@ Evelyn's romance is open to every protagonist. Flirt with her in her talks, and 
 - **A kiss.** If you flirted enough, and neither Elara nor Isolde has already confirmed a romance with you, and you say yes.
 - **A fair loss.** If you flirted but one of the other two has confirmed a romance first, she jokes that she lost the race fair and square. She names Elara, or Isolde if it was her. Nothing else about them.
 - **Friendship.** In every other case, or if you decline. Warm, no pressure.
+
+## Comments on the road
+
+Now and then Evelyn says something out loud as the party travels, a line over her head with no dialogue window: a friendly inn, a gnoll stronghold, a lonely peak, a mine, the docks, the Thieves' Guild, or a night in the open or at an inn. Each comes once, the first time the party visits the place with her, and never during a fight or when an enemy is in sight. There are thirty of them, at least a minute of real time apart.
+
+Five places also have a short conversation: Nashkel, the Cloakwood, Baldur's Gate, Candlekeep when you return in Chapter 6, and Durlag's Tower. They play once each.
+
+## Evelyn and the original companions
+
+Evelyn has twenty-five banters with seventeen companions of the original game. Imoen, Jaheira, Khalid, Minsc, Kivan, Coran, Viconia and Edwin have two each; Dynaheir, Branwen, Ajantis, Safana, Garrick, Xzar, Montaron, Kagain and Tiax have one. They play when the two are in the party together, in a fixed order, with no fight under way and no enemy in sight, and at least twenty minutes of real time apart. The second banter with a companion waits for Chapter 3. Nothing in the other companions' own dialogue changes, and no other mod is needed.
 
 ## Evelyn, Elara and Isolde
 
@@ -95,7 +107,7 @@ You need the Enhanced Edition Trilogy (EET), installed and working. Evelyn canno
 
 The order is: **EET, then Elara Dawnshield, then Isolde Ashveil, then Evelyn Marlowe, then EET_end.** If you do not play Elara or Isolde, leave them out; Evelyn installs and works without either.
 
-1. From the latest release, download `EM_Evelyn-v0.1.0.zip`.
+1. From the latest release, download `EM_Evelyn-v0.2.0.zip`.
 2. Unzip it into your game folder, the one that contains `chitin.key`.
 3. Run the installer:
    - On Windows, double-click `setup-EM_Evelyn.exe`. It is the official WeiDU v251 and is included in the zip.
@@ -116,11 +128,11 @@ If you write content that involves Evelyn, see [CROSSMOD.md](CROSSMOD.md): her s
 
 ## Planned
 
-A Shadows of Amn and Throne of Bhaal part, banters with the vanilla companions and a personal quest are planned. See [ROADMAP.md](ROADMAP.md).
+A personal quest for Evelyn in Baldur's Gate comes next, and a Shadows of Amn and Throne of Bhaal part later. See [ROADMAP.md](ROADMAP.md).
 
 ## About this version
 
-Version 0.1.0 is the first release: Evelyn in Baldur's Gate on EET, with her meeting, nine talks, banters with Elara and Isolde, fourteen story comments and the optional 18+ component.
+Version 0.2.0 adds thirty comments on the road and five small conversations, six more talks (fourteen in all, plus the one in Chapter 7), twenty-five banters with the original companions and fifteen more story comments (twenty-nine in all). Version 0.1.0 was the first release: Evelyn in Baldur's Gate on EET, with her meeting, nine talks, banters with Elara and Isolde, fourteen story comments and the optional 18+ component.
 
 ## Credits and licence
 

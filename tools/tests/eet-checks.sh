@@ -276,15 +276,15 @@ for pair in 'OR(2)!Global("ED#ElaraTalk9","GLOBAL",1)!IsValidForPartyDialogue("E
     END { printf "%d %d\n", n, bad }' "$EBAF")
   [ "${r% *}" -gt 0 ] && [ "${r#* }" = 0 ] || fail "EM#EVELY.baf start blocks ($r blocks, bad): missing $pair"
 done
-# The start block names every ready value (1, 3, ... 15).
-for v in 1 3 5 7 9 11 13 15; do
+# The start block names every ready value (1, 3, ... 27).
+for v in 1 3 5 7 9 11 13 15 17 19 21 23 25 27; do
   gate_blocks "$EBAF" '!Global("EM#Talk9"' "EM#EVELY.baf start block for EM#Talk $v" "Global(\"EM#Talk\",\"GLOBAL\",$v)"
 done
-# The raise blocks of talks 4-6 need chapter 3+, 7-8 chapter 5+.
-for w in 6 8 10; do
+# The raise blocks of talks 6-10 need chapter 3+, 11-14 chapter 5+.
+for w in 10 12 14 16 18; do
   gate_blocks "$EBAF" "Global(\"EM#Talk\",\"GLOBAL\",$w)" "EM#EVELY.baf raise of talk after EM#Talk $w" 'GlobalGT("CHAPTER","GLOBAL",2)'
 done
-for w in 12 14; do
+for w in 20 22 24 26; do
   gate_blocks "$EBAF" "Global(\"EM#Talk\",\"GLOBAL\",$w)" "EM#EVELY.baf raise of talk after EM#Talk $w" 'GlobalGT("CHAPTER","GLOBAL",4)'
 done
 # First pass in the party starts the first timer and marks her as having joined.
@@ -316,7 +316,7 @@ done
   index($0, "DestroySelf()") { d = 1 }
   /^END/ { if (n && t && g && d) found = 1 }
   END { exit !found }' "$EBAF" || fail "EM#EVELY.BCS does not destroy a dismissed Evelyn after chapter 7 (!InPartyAllowDead, EM#TalkTimerStarted 1)"
-# The eight talks: start states, gates, replies, flirt counter and friendship ending.
+# The fourteen talks: start states, gates, replies, flirt counter and friendship ending.
 python3 -I "$REPO_DIR/tools/tests/talks_check.py" "$T3" || FAILED=1
 # No hard-coded text in the talk dialogue.
 if grep -E 'SAY[[:space:]]+~|REPLY[[:space:]]+~' "$REPO_DIR/EM_Evelyn/bg1/dlg/talks.d" 2>/dev/null; then
@@ -324,11 +324,11 @@ if grep -E 'SAY[[:space:]]+~|REPLY[[:space:]]+~' "$REPO_DIR/EM_Evelyn/bg1/dlg/ta
 fi
 
 # --- Talk 9, Chapter 7 (Task 5) ------------------------------------------------
-# Timer: starts only in Chapter 7 once talk 8 is under way (EM#Talk >= 8); the
+# Timer: starts only in Chapter 7 once talk 6 is done (EM#Talk >= 12); the
 # raise block carries the safety conditions; the start block waits for Elara's
 # and Isolde's talk 9 (unset globals of an absent mod read 0 and do not block).
 for need in 'InParty(Myself)' 'GlobalLT("CHAPTER","GLOBAL",8)' 'Global("SOD_fromimport","GLOBAL",0)' \
-            'Global("CHAPTER","GLOBAL",7)' 'GlobalGT("EM#Talk","GLOBAL",7)' 'Global("EM#Talk9","GLOBAL",0)'; do
+            'Global("CHAPTER","GLOBAL",7)' 'GlobalGT("EM#Talk","GLOBAL",11)' 'Global("EM#Talk9","GLOBAL",0)'; do
   gate_blocks "$EBAF" 'RealSetGlobalTimer("EM#Talk9Timer"' "EM#EVELY.baf talk 9 timer start" "$need"
   gate_blocks "$EBAF" 'RealGlobalTimerExpired("EM#Talk9Timer"' "EM#EVELY.baf talk 9 raise" "$need"
 done
@@ -417,6 +417,10 @@ PARTNERS=""
 for f in EM#EVELB ED#ELARB IS#ISOLB; do
   [ -f "$OV/$f.DLG" ] && cp "$OV/$f.DLG" "$T6/$f.DLG"
 done
+# Vanilla BG1 companions' banter files (banters with them, bg1/dlg/vanilla_banters.d).
+for f in BIMOEN BJAHEI BKHALI BMINSC_ BKIVAN BCORAN BVICON BEDWIN_ BDYNAH BBRANW BAJANT BSAFAN BGARRI BXZAR BMONTA BKAGAI BTIAX; do
+  [ -f "$OV/$f.DLG" ] && cp "$OV/$f.DLG" "$T6/$f.DLG"
+done
 if [ -f "$T6/EM#EVELB.DLG" ]; then
   (cd "$TMP" && ls t6 | sed 's|^|t6/|' | tr '\n' '\0' |
     xargs -0 "$WEIDU" --game . --use-lang en_US --noautoupdate --nofrom --out t6 >"$TMP/decompile6.log" 2>&1)
@@ -443,7 +447,7 @@ if grep -rnE '(SetGlobal|IncrementGlobal|SetGlobalTimer|RealSetGlobalTimer)\("(E
   fail "EM_Evelyn writes a global of Elara's or Isolde's mod"
 fi
 # Banter text only in .tra files; the compile steps are guarded by the existence of the partner's file.
-for f in elara isolde trio; do
+for f in elara isolde trio vanilla_banters; do
   if grep -E 'SAY[[:space:]]+~|REPLY[[:space:]]+~' "$REPO_DIR/EM_Evelyn/bg1/dlg/$f.d" 2>/dev/null; then
     fail "$f.d has text outside the .tra files"
   fi
@@ -499,14 +503,14 @@ fi
 python3 -I "$REPO_DIR/tools/tests/mature_check.py" "$T3" "$MODE" || FAILED=1
 
 # --- Interjections into BG1 dialogues (Task 7) -----------------------------------
-# Fourteen I_C_T2 lines from EM#EVELJ. Each patched dialogue is decompiled from the
+# Twenty-nine I_C_T2 lines from EM#EVELJ. Each patched dialogue is decompiled from the
 # installed override (under a ZZ name, since WeiDU prefers a same-named BG2 resource
 # in the game's BIFs, then renamed back) and checked by interjections_check.py:
 # one Evelyn transition per target state, her gates, and every original transition
 # (and every Elara or Isolde chain on the same state) still reached.
 T7="$TMP/t7"
 mkdir -p "$T7/in"
-for n in TARNES BRAGE BASSIL NEB PRISM MULAHE TRANZI TAZOK DAVAEO KOVERA BELT SAREVO; do
+for n in TARNES BRAGE BASSIL NEB PRISM MULAHE TRANZI TAZOK DAVAEO KOVERA BELT SAREVO FALDOR DRUIDC FIREBE CHARLE MENDA1 DRIENN ALBERT OGRMA3 RIELTA RAMAZI BRIELB FLAM5 SHOAL ELMINS KARLAT; do
   r=$n; [ -f "$OV/${n}_.DLG" ] && r=${n}_
   if [ -f "$OV/$r.DLG" ]; then
     cp "$OV/$r.DLG" "$T7/in/ZZ$r.DLG"
@@ -532,8 +536,8 @@ python3 -I "$REPO_DIR/tools/tests/interjections_check.py" "$T7" || FAILED=1
 # Every interjection is an I_C_T2 from EM#EVELJ with the chapter gate (chapter-gate.sh style).
 IJD="$REPO_DIR/EM_Evelyn/bg1/dlg/interjections.d"
 if [ -f "$IJD" ]; then
-  [ "$(grep -c '^I_C_T2 ' "$IJD")" = 14 ] || fail "interjections.d does not hold exactly 14 I_C_T2 blocks"
-  [ "$(grep -c '== ~EM#EVELJ~ IF ~InParty("EM#EVELY") IsValidForPartyDialogue("EM#EVELY") GlobalLT("CHAPTER","GLOBAL",8) Global("SOD_fromimport","GLOBAL",0)~ THEN @' "$IJD")" = 14 ] \
+  [ "$(grep -c '^I_C_T2 ' "$IJD")" = 29 ] || fail "interjections.d does not hold exactly 29 I_C_T2 blocks"
+  [ "$(grep -c '== ~EM#EVELJ~ IF ~InParty("EM#EVELY") IsValidForPartyDialogue("EM#EVELY") GlobalLT("CHAPTER","GLOBAL",8) Global("SOD_fromimport","GLOBAL",0)~ THEN @' "$IJD")" = 29 ] \
     || fail "interjections.d: not every line carries InParty, IsValidForPartyDialogue and the chapter gates"
   if grep -E 'SAY[[:space:]]+~|THEN[[:space:]]+~' "$IJD" 2>/dev/null; then
     fail "interjections.d has text outside the .tra files"
@@ -541,7 +545,7 @@ if [ -f "$IJD" ]; then
 else
   fail "EM_Evelyn/bg1/dlg/interjections.d is missing"
 fi
-for r in $(seq 1000 1012); do
+for r in $(seq 1000 1027); do
   grep -q "^@$r = " "$REPO_DIR/EM_Evelyn/tra/english/bg1_interjections.tra" 2>/dev/null || fail "bg1_interjections.tra has no @$r"
 done
 
