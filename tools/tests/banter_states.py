@@ -108,6 +108,41 @@ if len(PARTNERS) == 2:
         opening("EM#BTrio", n, "EM#EVELB",
                 BASE + both + [TIMER, f'GlobalGT("CHAPTER","GLOBAL",{gate})'], f"trio banter {n + 1}")
 
+# pair2_order: five more banters per partner, keyed on the new counter 0-4 and on
+# the old counter at 6. Evelyn opens 1, 3, 5; the partner 2, 4. Banters 1-2 need
+# CHAPTER above 2, 3-5 above 4.
+GATE2 = {0: 2, 1: 2, 2: 4, 3: 4, 4: 4}
+for p in PARTNERS:
+    counter, pfile, dv, label = PART[p]
+    for n in range(5):
+        evelyn_opens = n % 2 == 0
+        who = "EM#EVELY" if not evelyn_opens else dv
+        wants = BASE + [f'IsValidForPartyDialogue("{who}")', f'See("{who}")', f'InParty("{who}")', TIMER,
+                        f'Global("{counter}","GLOBAL",6)', f'GlobalGT("CHAPTER","GLOBAL",{GATE2[n]})']
+        opening(counter + "2", n, "EM#EVELB" if evelyn_opens else pfile, wants, f"{label} pair2 banter {n + 1}")
+
+# trio2_order: eight more trio banters on EM#BTrio2 0-7, all opened by Evelyn.
+# 1-2 any chapter; 3-4 CHAPTER above 2 and EM#BTrio above 0; 5-8 CHAPTER above 4
+# and EM#BTrio 2. trio_both: every one needs both partners in the party, valid, in sight.
+if len(PARTNERS) == 2:
+    both2 = []
+    for p in ("elara", "isolde"):
+        dv = PART[p][2]
+        both2 += [f'IsValidForPartyDialogue("{dv}")', f'See("{dv}")', f'InParty("{dv}")']
+    for n in range(8):
+        extra = []
+        if n >= 4:
+            extra = ['GlobalGT("CHAPTER","GLOBAL",4)', 'Global("EM#BTrio","GLOBAL",2)']
+        elif n >= 2:
+            extra = ['GlobalGT("CHAPTER","GLOBAL",2)', 'GlobalGT("EM#BTrio","GLOBAL",0)']
+        opening("EM#BTrio2", n, "EM#EVELB", BASE + both2 + [TIMER] + extra, f"trio2 banter {n + 1}")
+    for k, v in states.items():
+        blob = v["trig"] + "".join(e["act"] for e in v["edges"])
+        if "EM#BTrio" in blob and k[0] == "EM#EVELB":
+            for w in both2:
+                if dw.squash(w) not in v["trig"]:
+                    err(f"trio_both: {k[0]} state {k[1]} uses EM#BTrio without {w}")
+
 for p, g, q in (("elara", "ED#ElaraFlirt", "EM#BQueueE"), ("isolde", "IS#Flirt", "EM#BQueueI")):
     if p not in PARTNERS:
         continue
@@ -149,7 +184,7 @@ for p in ("elara", "isolde"):
     q = "EM#BQueueE" if p == "elara" else "EM#BQueueI"
     for k, v in states.items():
         blob = v["trig"] + "".join(e["act"] + str(e["to"]) for e in v["edges"])
-        for bad in (pfile, dv, counter, q):
+        for bad in (pfile, dv, counter, counter + "2", q):
             if bad in blob:
                 err(f"{label} is not installed but {k[0]} state {k[1]} mentions {bad}")
 if len(PARTNERS) < 2:

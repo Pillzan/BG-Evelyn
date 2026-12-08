@@ -112,6 +112,8 @@ All `GLOBAL`.
 | `EM#Talk9Timer`, `EM#Talk9TimerStarted` | Talk 9's own delay (`em_talk9_delay`, 600 s), started in Chapter 7 once talk 6 is done (`EM#Talk` 12 or more) |
 | `EM#BElara`, `EM#BIsolde` | Banters played with each: 0 to 6 |
 | `EM#BTrio` | Trio banters played: 0 to 2 |
+| `EM#BElara2`, `EM#BIsolde2` | The five extra banters with each, after the six: 0 to 5 |
+| `EM#BTrio2` | The eight extra trio banters: 0 to 8 |
 | `EM#BQueueE`, `EM#BQueueI` | 0/1, the queue banter with Elara or Isolde has played |
 | `EM#VImoen`, `EM#VJaheira`, ... | Banters played with each vanilla BG1 companion: 0 to 2 (0 to 1 for the nine with one banter) |
 | `EM#BTimer` | Real-time delay between banters (`em_banter_delay`, 1200 s), shared by all |
@@ -139,6 +141,7 @@ All player-visible text is in `tra/english/*.tra`; none in `.tp2`, `.tpa`, `.d` 
 | `@1500-@1999` | `bg1_vbanters.tra` | Banters with vanilla BG1 companions, 16 numbers each (in use: 1500 to 1889) |
 | `@2000-@2999` | `bg1_story.tra` | the story quest (in use: 2000 to 2161; free from 2162) |
 | `@3000-@3099` | `bg1_group.tra` | the three talks about the group (in use: 3000 to 3026). The group plan named 2000-2099, which the story quest already holds. |
+| `@3100-@3499` | `bg1_group.tra` | pair banters (Elara 3100-3179, Isolde 3200-3279) and trio banters (3300-3419), 16 numbers each |
 | `@5000-@5299` | `bg1_mature.tra` | component 1, local only (in use: 5000 to 5279) |
 
 ## Talks and the flirt track
@@ -160,6 +163,8 @@ Three more talks, `bg1/dlg/talks_group.d`, each with its own once-global: `EM#Ta
 Six with each partner, alternating who opens (Evelyn 1, 3, 5; the partner 2, 4, 6), keyed on `EM#BElara` / `EM#BIsolde` 0 to 5. Banters 3 and 4 need `CHAPTER` above 2, banters 5 and 6 above 4. The two trio banters (`EM#BTrio` 0 and 1) need Chapter 3+ with the first two of each partner, and Chapter 5+ with the first four of each. The queue banters (`EM#BQueueE`, `EM#BQueueI`) need the partner's flirt started (`ED#ElaraFlirt` above 1, or the Isolde equivalent), `EM#Flirt` above 0 and `EM#FlirtEnd` 0 (a ruling: once her own story is decided, the joke is gone); they come first in the file, so they win over a numbered banter that is also ready.
 
 Every opening needs `CHAPTER` below 8, `SOD_fromimport` 0, the partner in the party, valid and in sight, and a fresh `EM#BTimer` expiry. Her openings are appended to `EM#EVELB`, the partner's to `ED#ELARB` / `IS#ISOLB`. If a partner's file is not in the game when Evelyn is installed, that part is not compiled and no reference to the missing file exists on bare EET (`lib/banters.tpa`).
+
+Extra banters (`elara_group.d`, `isolde_group.d`, `trio_group.d`): five with each partner, needing the old counter at 6 and `EM#BElara2` / `EM#BIsolde2` at n-1 (1-2 `CHAPTER` above 2, 3-5 above 4; Evelyn opens 1, 3, 5). Eight trio banters on `EM#BTrio2`: 1-2 any chapter (stiff, polite), 3-4 `CHAPTER` above 2 with `EM#BTrio` above 0, 5-8 above 4 with `EM#BTrio` 2. They mention no quest. Checked by `banter_states.py` (`pair2`, `trio2`, `trio_both`).
 
 ## Siege of Dragonspear (Task 4 finding)
 

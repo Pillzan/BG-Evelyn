@@ -448,7 +448,7 @@ if grep -rnE '(SetGlobal|IncrementGlobal|SetGlobalTimer|RealSetGlobalTimer)\("(E
   fail "EM_Evelyn writes a global of Elara's or Isolde's mod"
 fi
 # Banter text only in .tra files; the compile steps are guarded by the existence of the partner's file.
-for f in elara isolde trio vanilla_banters; do
+for f in elara isolde trio elara_group isolde_group trio_group vanilla_banters; do
   if grep -E 'SAY[[:space:]]+~|REPLY[[:space:]]+~' "$REPO_DIR/EM_Evelyn/bg1/dlg/$f.d" 2>/dev/null; then
     fail "$f.d has text outside the .tra files"
   fi
