@@ -49,3 +49,46 @@ THEN
     SetGlobal("EM#QSp1","GLOBAL",1)
     CreateCreature("EM#JORAM",[%em_q_joram_x%.%em_q_joram_y%],%em_q_joram_face%)
 END
+
+// Step 2 (Task 4), the farm raiders. When Evelyn is in the party on the Coast Way with the
+// quest accepted (EM#Q 2), the four raiders of the farm (EM#QF1: two swordsmen, two archers)
+// are created once, at the points of lib/config.tpa (em_q_farm_r1..r4). The latch EM#QSp2 is set
+// in the same response, so a dismissed and re-recruited Evelyn never creates them twice. Nothing
+// is created while EM#Q is below 2, so walking through the Coast Way early spawns nothing. The
+// raiders are neutral and turn hostile when they see the party (EM#QFOE.baf).
+IF
+  InParty(Myself)
+  GlobalLT("CHAPTER","GLOBAL",8)
+  Global("SOD_fromimport","GLOBAL",0)
+  AreaCheck("%em_q_farm_area%")
+  Global("EM#Q","GLOBAL",2)
+  Global("EM#QSp2","GLOBAL",0)
+THEN
+  RESPONSE #100
+    SetGlobal("EM#QSp2","GLOBAL",1)
+    CreateCreature("EM#QS1",[%em_q_farm_r1_x%.%em_q_farm_r1_y%],%em_q_farm_r1_face%)
+    CreateCreature("EM#QA1",[%em_q_farm_r2_x%.%em_q_farm_r2_y%],%em_q_farm_r2_face%)
+    CreateCreature("EM#QS1",[%em_q_farm_r3_x%.%em_q_farm_r3_y%],%em_q_farm_r3_face%)
+    CreateCreature("EM#QA1",[%em_q_farm_r4_x%.%em_q_farm_r4_y%],%em_q_farm_r4_face%)
+END
+
+// Step 2, Joram's arrival: when all four farm raiders are dead (NumDeadGT on their shared script
+// name EM#QF1, as Elara's Ravine Road), Joram is created once at the edge of the farm
+// (em_q_farm_joram_*). The latch EM#QSp2J is set in the same response. His own script walks him
+// up to the party and raises EM#QTalk 1 (EM#JORAM.baf), because Evelyn's clue talk needs him
+// present to answer.
+IF
+  InParty(Myself)
+  GlobalLT("CHAPTER","GLOBAL",8)
+  Global("SOD_fromimport","GLOBAL",0)
+  AreaCheck("%em_q_farm_area%")
+  Global("EM#Q","GLOBAL",2)
+  Global("EM#QSp2","GLOBAL",1)
+  NumDeadGT("EM#QF1",3)
+  Global("EM#QTalk","GLOBAL",0)
+  Global("EM#QSp2J","GLOBAL",0)
+THEN
+  RESPONSE #100
+    SetGlobal("EM#QSp2J","GLOBAL",1)
+    CreateCreature("EM#JORAM",[%em_q_farm_joram_x%.%em_q_farm_joram_y%],%em_q_farm_joram_face%)
+END

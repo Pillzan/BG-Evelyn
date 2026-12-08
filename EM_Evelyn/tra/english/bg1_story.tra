@@ -38,10 +38,9 @@ A single sheet of cheap paper, folded small, in a quick and tidy hand.
 "Dell. The goods go to the cave off the South Beregost Road, as agreed. Take the farmer's cart there tonight and leave nothing at the farm. If the trapper's tracks lead hunters to the Tessans, finish what we started. I will be at the cave before the week is out. Burn this. J."~
 
 // --- Evelyn's quest talks (placeholders, replaced by the later tasks) ---
-@2014 = ~Hold on a moment. I want a word about those tracks.~
+@2014 = ~Hold on a moment. Before we go anywhere, look at this. (She crouches by a print in the dust.) Boots. Heavy ones, nailed, with a long stride. A trapper walks in soft shoes, hide wrapped round the foot, so the deer do not hear him. I have never met one who clomps.~
 @2015 = ~Hold on a moment. I want a word about what we just did.~
 @2016 = ~Hold on a moment. There is something I should say about all this.~
-@2017 = ~Go on.~
 @2018 = ~I am listening.~
 @2019 = ~Say it, then.~
 
@@ -74,3 +73,23 @@ In Beregost a caravan captain called Joram told us that raiders hit the Tessan f
 @2037 = ~You there, the archer. A word, and it's free, which ought to tell you how serious I am. That captain, the one who talks as if he's selling you something? Don't buy anything from that one.~
 @2038 = ~Are you charging twelve gold for the warning as well?~
 @2039 = ~Free. Today only. Tomorrow it's twelve, plus a fee for having listened.~
+
+// --- Step 2, the Coast Way (@2040-@2059): the clue talk (EM#QTalk 1), the journal, Joram's goodbye ---
+@2040 = ~Sharp eyes, and right as far as it goes. Grath does not raid alone. He hires men, and hired men wear whatever boots they please. The soft shoes are for his own walks in the woods.~
+@2041 = ~Hirelings. (She nods slowly.) That makes sense. One half-orc against a whole barn would need help. (She stands and points along the road.) The ruts, then. Deep, a loaded cart, and they run away from here along the road, not into the trees. If he lives in Larswood, why drive the other way?~
+@2042 = ~Because he is not stupid. A man who drives his loot home leads the Fist straight to his door. He sells it somewhere quiet first, then goes home with the coin. I would do the same, if I were that sort of man.~
+@2043 = ~A careful thief. All right. (She walks to what is left of the barn and looks in.) Last one. Nothing is burned. My brothers say raiders burn what they leave, because fire is loud and makes the point. These men took the grain, the tools, the harness, every sack, and left the walls standing. They carried it off neatly, like a very rude moving company.~
+@2044 = ~Fire brings the Flaming Fist and neighbours with buckets. Grath wants the goods and not the attention. A burned barn becomes a song. An empty one is just a shame, and nobody comes to look into a shame.~
+@2045 = ~(She chews her lip.) When you say it like that, it all fits. Boots, ruts, an empty barn. It fits so well that it almost feels like cheating. But it fits.~
+@2046 = ~Three clues and three answers, each one ready the moment she asks. That is awfully quick, Joram.~
+@2047 = ~Then it is Grath. Where do we look for him?~
+@2048 = ~Now you sound like Pell. (She grins, though it is a small, uncertain grin.) Everyone is lying and every price is a swindle. He answered what I asked, and he did not have to. A liar would have said there was nothing to see.~
+@2049 = ~Ask away. A man who has run caravans for twenty years has answered every question twice. Judge me by what we find in Larswood, not by how fast I speak.~
+@2050 = ~Grath's trail ends in Larswood, and I could not track a deer across a barn floor. The woods would swallow me whole. You are the only one here who could follow it to his camp. Will you? I shall wait for news in Beregost.~
+@2051 = ~Me. The only one here. (She stands very straight and tries to look like someone who is used to being the only one.) Yes. Yes, of course. Larswood. I will find his camp, and you only have to follow my arrow. That sounded heroic, didn't it? I am going to say it again later.~
+@2052 = ~Tracks the Wrong Way
+
+The Tessan farm on the Coast Way was a looted camp more than a burned farm: raiders were still picking through the wreckage, and we fought them off. Evelyn read the ground and noticed three things: nailed boots, where a trapper wears soft shoes; cart ruts leading away from the road; and goods carried off rather than burned. Joram had an answer for each: hired men, a thief who sells his loot before he goes home, a thief who wants no attention. Evelyn is happy to believe him. He asked her to track Grath to his camp, and she was delighted. On to Larswood.~
+
+// Joram, EM#Q 3: if he is clicked before he leaves the Coast Way. Nothing new.
+@2053 = ~The trail is Evelyn's to follow, friends, not mine. Find Grath. I shall be in Beregost when you do.~

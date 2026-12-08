@@ -22,6 +22,14 @@ EM#PELL.baf/.d and EM#EVELJ.d): Evelyn's creation block for Joram, Joram's scrip
 (opens the talk once, leaves after acceptance, goes in Chapter 7 if the quest never
 started), every start state of EM#JORAM and the Pell warning gated on BG1, the
 decline line said once (EM#QDecl), and Pell's warning with Evelyn's reply.
+
+check_step2 (Task 4, same decompiled folder, plus MOD_DIR for the raiders' script source):
+the farm creation block, Joram's arrival block (latch EM#QSp2J), nothing created on the Coast
+Way before EM#Q 2 and every creation block latched in its own response, the hostile-on-sight
+block of the farm raiders, Joram's script (walks to the party, raises EM#QTalk 1 only when
+near, leaves at EM#Q 3), his EM#Q 3 start state, and Evelyn's clue talk walked in Python
+(every path sets EM#Q 3, EM#QTalk 0 and a journal entry; one reply reaches "Now you sound
+like Pell").
 """
 import os
 import re
@@ -43,6 +51,9 @@ def need(path):
         return None
     with open(path, "rb") as fh:
         return fh.read()
+
+
+read_file = need
 
 
 def cstr(d, off, n):
@@ -391,7 +402,7 @@ def check_step1(decomp, tlk):
     # Evelyn's creation block: once, in Beregost, Chapters 2 to 6, with her in the party.
     blocks = read_blocks(decomp, "EM#EVELY.baf")
     if blocks is not None:
-        made = [b for b in blocks if 'CreateCreature("EM#JORAM"' in b]
+        made = [b for b in blocks if 'CreateCreature("EM#JORAM"' in b and 'AreaCheck("BG2800")' not in b]
         if len(made) != 1:
             err("EM#EVELY.baf has %d blocks that create EM#JORAM, want 1" % len(made))
         for b in made:
@@ -418,7 +429,7 @@ def check_step1(decomp, tlk):
                          '!See([ENEMY])', 'Global("EM#Opened","LOCALS",0)', 'SetGlobal("EM#Opened","LOCALS",1)'):
                 if need not in b:
                     err("Joram's talk block lacks " + need)
-        leave = [b for b in jb if "EscapeAreaDestroy(90)" in b]
+        leave = [b for b in jb if "EscapeAreaDestroy(90)" in b and 'AreaCheck("BG3300")' in b]
         if len(leave) != 1 or 'Global("EM#Q","GLOBAL",2)' not in leave[0] or 'AreaCheck("BG3300")' not in leave[0]:
             err("EM#JORAM.baf has no block that makes him leave Beregost once the quest is accepted (EM#Q 2)")
         for b in jb:
@@ -530,6 +541,154 @@ def check_step1(decomp, tlk):
             err("no dialogue line says '%s'" % phrase)
 
 
+def walk_paths(states, start, limit=200):
+    """Every path (list of nodes, list of actions) from a start state to an end."""
+    out = []
+
+    def go(node, nodes, acts):
+        if len(out) > limit:
+            return
+        if node not in states or node in nodes:
+            out.append((nodes, acts))
+            return
+        edges = states[node]["edges"]
+        if not edges:
+            out.append((nodes + [node], acts))
+        for e in edges:
+            if e["to"]:
+                go(e["to"], nodes + [node], acts + [e["act"]])
+            else:
+                out.append((nodes + [node], acts + [e["act"]]))
+    go(start, [], [])
+    return out
+
+
+def check_step2(decomp, tlk, mod):
+    get = tlk_loader(tlk)
+    tra = tra_loader(os.path.join(mod, "tra", "english", "bg1_story.tra"))
+    blocks = read_blocks(decomp, "EM#EVELY.baf")
+    if blocks is not None:
+        # Every creation block is latched in its own response (Review Focus 1), and nothing is
+        # created on the Coast Way before EM#Q 2 (Review Focus 2).
+        for b in blocks:
+            if "CreateCreature(" not in b or "EM#" not in b:
+                continue
+            m = re.search(r'Global\("(EM#QSp\w*)","GLOBAL",0\)', b)
+            if not m or 'SetGlobal("%s","GLOBAL",1)' % m.group(1) not in b:
+                err("a creation block has no latch set in its own response: " + b[:120])
+            if 'AreaCheck("BG2800")' in b and 'Global("EM#Q","GLOBAL",2)' not in b:
+                err("a block creates something in BG2800 without EM#Q 2: " + b[:120])
+        farm = [b for b in blocks if 'AreaCheck("BG2800")' in b and 'CreateCreature("EM#QS1"' in b]
+        if len(farm) != 1:
+            err("EM#EVELY.baf has %d blocks that create the farm raiders, want 1" % len(farm))
+        for b in farm:
+            for need in BG1 + ('InParty(Myself)', 'Global("EM#Q","GLOBAL",2)', 'Global("EM#QSp2","GLOBAL",0)',
+                               'SetGlobal("EM#QSp2","GLOBAL",1)'):
+                if need not in b:
+                    err("the farm raiders' creation block lacks " + need)
+            if b.count('CreateCreature("EM#QS1"') + b.count('CreateCreature("EM#QA1"') != 4:
+                err("the farm creation block does not create 4 raiders")
+            if b.count("CreateCreature(") != 4:
+                err("the farm creation block creates something besides the 4 raiders")
+        arr = [b for b in blocks if 'AreaCheck("BG2800")' in b and 'CreateCreature("EM#JORAM"' in b]
+        if len(arr) != 1:
+            err("EM#EVELY.baf has %d blocks that create Joram on the Coast Way, want 1" % len(arr))
+        for b in arr:
+            for need in BG1 + ('InParty(Myself)', 'Global("EM#Q","GLOBAL",2)', 'Global("EM#QSp2","GLOBAL",1)',
+                               'NumDeadGT("EM#QF1",3)', 'Global("EM#QTalk","GLOBAL",0)',
+                               'Global("EM#QSp2J","GLOBAL",0)', 'SetGlobal("EM#QSp2J","GLOBAL",1)'):
+                if need not in b:
+                    err("Joram's arrival block lacks " + need)
+        for b in blocks:
+            if 'AreaCheck("BG2800")' in b and 'EM#QTalk","GLOBAL",1)' in b and "SetGlobal" in b:
+                err("Evelyn's script raises EM#QTalk 1 on the Coast Way itself (Joram's script does)")
+    # The raiders' script: hostile on sight for the farm raiders only.
+    qfoe = read_file(os.path.join(mod, "bg1", "baf", "EM#QFOE.baf"))
+    if qfoe is not None:
+        qb = blocks_of(qfoe.decode("latin-1"))
+        sight = [b for b in qb if "See([PC])" in b]
+        if len(sight) != 1:
+            err("EM#QFOE.baf has %d hostile-on-sight blocks, want 1" % len(sight))
+        for b in sight:
+            for n in BG1 + ('Name("EM#QF1",Myself)', 'Global("EM#Hostile","LOCALS",0)',
+                            'SetGlobal("EM#Hostile","LOCALS",1)', "Enemy()"):
+                if n not in b:
+                    err("the hostile-on-sight block lacks " + n)
+        if any(("EM#QF2" in b or "EM#QF3" in b) for b in qb):
+            err("EM#QFOE.baf changes the fight 2 or 3 behaviour")
+    # Joram's script.
+    jb = read_blocks(decomp, "EM#JORAM.baf")
+    if jb is not None:
+        farm = [b for b in jb if 'AreaCheck("BG2800")' in b]
+        for b in farm:
+            for n in BG1:
+                if n not in b:
+                    err("a Joram block on the Coast Way lacks %s: %s" % (n, b[:100]))
+        walk = [b for b in farm if "MoveToObject(Player1)" in b]
+        raise_ = [b for b in farm if 'SetGlobal("EM#QTalk","GLOBAL",1)' in b]
+        leave = [b for b in farm if "EscapeAreaDestroy(90)" in b]
+        if len(walk) != 1 or 'Global("EM#Q","GLOBAL",2)' not in walk[0] or "!Range(Player1," not in walk[0]:
+            err("Joram's script has no block that walks him to Player1 at EM#Q 2 when he is not near")
+        if len(raise_) != 1:
+            err("Joram's script has %d blocks that raise EM#QTalk 1 on the Coast Way, want 1" % len(raise_))
+        for b in raise_:
+            for n in ('Global("EM#Q","GLOBAL",2)', 'Global("EM#QTalk","GLOBAL",0)', 'InParty("EM#EVELY")',
+                      "Range(Player1,", 'Global("EM#Raised","LOCALS",0)', 'SetGlobal("EM#Raised","LOCALS",1)'):
+                if n not in b:
+                    err("Joram's EM#QTalk block lacks " + n)
+            if "!Range(Player1," in b:
+                err("Joram's EM#QTalk block fires when he is not near Player1")
+        if len(leave) != 1 or 'Global("EM#Q","GLOBAL",3)' not in leave[0]:
+            err("Joram's script has no EscapeAreaDestroy(90) block at EM#Q 3 on the Coast Way")
+    # Dialogues.
+    walkmod = load_walk()
+    states = walkmod.load_dir(decomp)
+    j3 = [(k, v) for k, v in states.items() if k[0] == "EM#JORAM" and 'Global("EM#Q","GLOBAL",3)' in v["trig"]]
+    if len(j3) != 1:
+        err("EM#JORAM has %d start states for EM#Q 3, want 1" % len(j3))
+    for (_f, label), v in j3:
+        for n in BG1 + ('InParty("EM#EVELY")',):
+            if n not in v["trig"]:
+                err("EM#JORAM's EM#Q 3 start state lacks " + n)
+    says = say_map(decomp, "EM#EVELJ.d", get)
+    jsays = say_map(decomp, "EM#JORAM.d", get)
+    starts = [k for k, v in states.items() if k[0] == "EM#EVELJ" and 'Global("EM#QTalk","GLOBAL",1)' in v["trig"]]
+    if len(starts) != 1:
+        err("EM#EVELJ has %d start states for EM#QTalk 1, want 1" % len(starts))
+        return
+    paths = walk_paths(states, starts[0])
+    pell_paths = 0
+    for nodes, acts in paths:
+        a = " ".join(acts)
+        for n in ('SetGlobal("EM#Q","GLOBAL",3)', 'SetGlobal("EM#QTalk","GLOBAL",0)', 'AddJournalEntry('):
+            if n not in a:
+                err("a path of the clue talk never reaches " + n)
+                break
+        m = re.search(r"AddJournalEntry\(#(\d+)", a)
+        if m:
+            j = get(int(m.group(1))) or ""
+            for w in ("Coast Way", "Larswood", "boots", "Joram"):
+                if w not in j:
+                    err("the step 2 journal entry does not mention " + w)
+        if any("Now you sound like Pell" in (says.get(n[1], "") if n[0] == "EM#EVELJ" else "") for n in nodes):
+            pell_paths += 1
+    if not paths:
+        err("the clue talk has no path")
+    if pell_paths == 0 or pell_paths == len(paths):
+        err("exactly some paths, not all, should reach 'Now you sound like Pell' (%d of %d)" % (pell_paths, len(paths)))
+    # Joram answers every clue: his lines are on the walk (CHAIN parts), and the ask is there.
+    reach = {n for nodes, _a in paths for n in nodes}
+    jr = [n for n in reach if n[0] == "EM#JORAM"]
+    if len(jr) < 4:
+        err("Joram has %d lines in the clue talk, want his three answers and the request" % len(jr))
+    alltext = " ".join(jsays.get(n[1], "") for n in jr) + " " + " ".join(says.get(n[1], "") for n in reach if n[0] == "EM#EVELJ")
+    for phrase in ("only one here who could", "nailed", "Nothing is burned", "ruts", "Now you sound like Pell"):
+        if phrase not in alltext:
+            err("the clue talk never says '%s'" % phrase)
+    if "meet me at Larswood" in alltext.lower():
+        err("the clue talk sends Joram to Larswood: Evelyn tracks Grath alone")
+
+
 def main(argv):
     if len(argv) not in (4, 6):
         print(__doc__, file=sys.stderr)
@@ -539,6 +698,7 @@ def main(argv):
     if len(argv) == 6:
         check_driver(argv[4], argv[5])
         check_step1(argv[4], tlk)
+        check_step2(argv[4], tlk, mod)
     return 1 if bad else 0
 
 

@@ -52,6 +52,13 @@ IF ~~ THEN BEGIN j_decline_again
   SAY @2036
   IF ~~ THEN EXIT
 END
+
+// Step 2: after the clue talk on the Coast Way (EM#Q 3), if he is clicked before he has left.
+// Nothing new. (EM#Q 0, 1 and 3 are mutually exclusive.)
+IF ~Global("EM#Q","GLOBAL",3) InParty("EM#EVELY") GlobalLT("CHAPTER","GLOBAL",8) Global("SOD_fromimport","GLOBAL",0)~ THEN BEGIN j_after_clues
+  SAY @2053
+  IF ~~ THEN EXIT
+END
 END
 
 APPEND EM#EVELJ

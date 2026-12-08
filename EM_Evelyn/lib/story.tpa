@@ -333,7 +333,6 @@ COPY_EXISTING ~DOGWA.CRE~ ~override/EM#GDOG.CRE~
 // dialogues and journal.
 // -----------------------------------------------------------------------------
 EXTEND_TOP ~EM#EVELY.BCS~ ~EM_Evelyn/bg1/baf/story.baf~ EVALUATE_BUFFER
-COMPILE EVALUATE_BUFFER ~EM_Evelyn/bg1/dlg/story_evelyn.d~
 
 // -----------------------------------------------------------------------------
 // Step 1 in Beregost (Task 3): Joram's script and dialogue, Pell's warning. Joram's script and
@@ -345,10 +344,13 @@ COMPILE EVALUATE_BUFFER ~EM_Evelyn/bg1/baf/EM#JORAM.baf~
 EXTEND_TOP ~EM#PELL.BCS~ ~EM_Evelyn/bg1/baf/story_pell.baf~ EVALUATE_BUFFER
 COMPILE EVALUATE_BUFFER ~EM_Evelyn/bg1/dlg/story_pell.d~
                         ~EM_Evelyn/bg1/dlg/story_joram.d~
+// Evelyn's quest talk states. After story_joram.d: the clue talk (Task 4) is a CHAIN with Joram's
+// lines, which needs EM#JORAM.DLG to exist. Their start states have explicit weights (#-5).
+COMPILE EVALUATE_BUFFER ~EM_Evelyn/bg1/dlg/story_evelyn.d~
 
 // -----------------------------------------------------------------------------
 // Journal: BG:EE groups the entries under the quest title (WeiDU writes them into BGEE.LUA).
 // Each entry's first line repeats the title. The later tasks add their entries to this list.
-// @2021 is the first entry, written when Joram's offer is accepted.
+// @2021 is the first entry, written when Joram's offer is accepted; @2052 closes step 2.
 // -----------------------------------------------------------------------------
-ADD_JOURNAL TITLE (@2020) @2021
+ADD_JOURNAL TITLE (@2020) @2021 @2052

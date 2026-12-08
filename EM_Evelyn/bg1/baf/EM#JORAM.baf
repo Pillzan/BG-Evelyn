@@ -48,3 +48,47 @@ THEN
   RESPONSE #100
     EscapeAreaDestroy(90)
 END
+
+// Step 2 (Task 4), on the Coast Way after the farm fight (Evelyn's script creates him there, once,
+// when the raiders are dead). While EM#Q is 2 he walks up to the party. When he is near (Range
+// 10), he raises EM#QTalk 1 once (LOCALS latch EM#Raised, set in the same response): Evelyn's clue
+// talk (EM#EVELJ) needs him in the area to answer her. The talk then sets EM#Q 3.
+IF
+  GlobalLT("CHAPTER","GLOBAL",8)
+  Global("SOD_fromimport","GLOBAL",0)
+  AreaCheck("%em_q_farm_area%")
+  Global("EM#Q","GLOBAL",2)
+  Global("EM#Raised","LOCALS",0)
+  InParty("EM#EVELY")
+  !Range(Player1,10)
+THEN
+  RESPONSE #100
+    MoveToObject(Player1)
+END
+
+IF
+  GlobalLT("CHAPTER","GLOBAL",8)
+  Global("SOD_fromimport","GLOBAL",0)
+  AreaCheck("%em_q_farm_area%")
+  Global("EM#Q","GLOBAL",2)
+  Global("EM#Raised","LOCALS",0)
+  Global("EM#QTalk","GLOBAL",0)
+  InParty("EM#EVELY")
+  Range(Player1,10)
+THEN
+  RESPONSE #100
+    SetGlobal("EM#Raised","LOCALS",1)
+    SetGlobal("EM#QTalk","GLOBAL",1)
+END
+
+// The clue talk is over (EM#Q 3): he leaves the Coast Way. EscapeAreaDestroy removes him after 90
+// seconds if he cannot path out, so only one EM#JORAM ever exists (the cave creates the next one).
+IF
+  GlobalLT("CHAPTER","GLOBAL",8)
+  Global("SOD_fromimport","GLOBAL",0)
+  AreaCheck("%em_q_farm_area%")
+  Global("EM#Q","GLOBAL",3)
+THEN
+  RESPONSE #100
+    EscapeAreaDestroy(90)
+END

@@ -25,3 +25,18 @@ THEN
   RESPONSE #100
     Enemy()
 END
+
+// Hostile on sight (Task 4), the farm raiders only (script name EM#QF1): they are created neutral
+// and turn on the party as soon as they see a party member, as raiders picking through a looted
+// camp would. The camp and the cave raiders (EM#QF2, EM#QF3) are turned by their own steps.
+IF
+  GlobalLT("CHAPTER","GLOBAL",8)
+  Global("SOD_fromimport","GLOBAL",0)
+  Name("EM#QF1",Myself)
+  See([PC])
+  Global("EM#Hostile","LOCALS",0)
+THEN
+  RESPONSE #100
+    SetGlobal("EM#Hostile","LOCALS",1)
+    Enemy()
+END
