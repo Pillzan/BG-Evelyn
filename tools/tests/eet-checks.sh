@@ -502,14 +502,14 @@ fi
 python3 -I "$REPO_DIR/tools/tests/mature_check.py" "$T3" "$MODE" || FAILED=1
 
 # --- Interjections into BG1 dialogues (Task 7) -----------------------------------
-# Fourteen I_C_T2 lines from EM#EVELJ. Each patched dialogue is decompiled from the
+# Twenty-nine I_C_T2 lines from EM#EVELJ. Each patched dialogue is decompiled from the
 # installed override (under a ZZ name, since WeiDU prefers a same-named BG2 resource
 # in the game's BIFs, then renamed back) and checked by interjections_check.py:
 # one Evelyn transition per target state, her gates, and every original transition
 # (and every Elara or Isolde chain on the same state) still reached.
 T7="$TMP/t7"
 mkdir -p "$T7/in"
-for n in TARNES BRAGE BASSIL NEB PRISM MULAHE TRANZI TAZOK DAVAEO KOVERA BELT SAREVO; do
+for n in TARNES BRAGE BASSIL NEB PRISM MULAHE TRANZI TAZOK DAVAEO KOVERA BELT SAREVO FALDOR DRUIDC FIREBE CHARLE MENDA1 DRIENN ALBERT OGRMA3 RIELTA RAMAZI BRIELB FLAM5 SHOAL ELMINS KARLAT; do
   r=$n; [ -f "$OV/${n}_.DLG" ] && r=${n}_
   if [ -f "$OV/$r.DLG" ]; then
     cp "$OV/$r.DLG" "$T7/in/ZZ$r.DLG"
@@ -535,8 +535,8 @@ python3 -I "$REPO_DIR/tools/tests/interjections_check.py" "$T7" || FAILED=1
 # Every interjection is an I_C_T2 from EM#EVELJ with the chapter gate (chapter-gate.sh style).
 IJD="$REPO_DIR/EM_Evelyn/bg1/dlg/interjections.d"
 if [ -f "$IJD" ]; then
-  [ "$(grep -c '^I_C_T2 ' "$IJD")" = 14 ] || fail "interjections.d does not hold exactly 14 I_C_T2 blocks"
-  [ "$(grep -c '== ~EM#EVELJ~ IF ~InParty("EM#EVELY") IsValidForPartyDialogue("EM#EVELY") GlobalLT("CHAPTER","GLOBAL",8) Global("SOD_fromimport","GLOBAL",0)~ THEN @' "$IJD")" = 14 ] \
+  [ "$(grep -c '^I_C_T2 ' "$IJD")" = 29 ] || fail "interjections.d does not hold exactly 29 I_C_T2 blocks"
+  [ "$(grep -c '== ~EM#EVELJ~ IF ~InParty("EM#EVELY") IsValidForPartyDialogue("EM#EVELY") GlobalLT("CHAPTER","GLOBAL",8) Global("SOD_fromimport","GLOBAL",0)~ THEN @' "$IJD")" = 29 ] \
     || fail "interjections.d: not every line carries InParty, IsValidForPartyDialogue and the chapter gates"
   if grep -E 'SAY[[:space:]]+~|THEN[[:space:]]+~' "$IJD" 2>/dev/null; then
     fail "interjections.d has text outside the .tra files"
@@ -544,7 +544,7 @@ if [ -f "$IJD" ]; then
 else
   fail "EM_Evelyn/bg1/dlg/interjections.d is missing"
 fi
-for r in $(seq 1000 1012); do
+for r in $(seq 1000 1027); do
   grep -q "^@$r = " "$REPO_DIR/EM_Evelyn/tra/english/bg1_interjections.tra" 2>/dev/null || fail "bg1_interjections.tra has no @$r"
 done
 

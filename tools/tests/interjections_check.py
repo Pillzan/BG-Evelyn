@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Check Evelyn's fourteen interjections in decompiled dialogues (Task 7).
+"""Check Evelyn's twenty-nine interjections in decompiled dialogues (Task 7).
 
 Usage: interjections_check.py DIR
 
@@ -30,6 +30,21 @@ TARGETS = [
     ("NEB_", "2", "Neb"), ("PRISM", "0", "Prism"), ("MULAHE", "7", "Mulahey"), ("MULAHE", "5", "Mulahey"),
     ("TRANZI", "7", "Tranzig"), ("TAZOK_", "5", "Tazok"), ("DAVAEO", "0", "Davaeorn"),
     ("KOVERA", "3", "Koveras"), ("KOVERA", "9", "Koveras"), ("BELT", "11", "Belt"), ("SAREVO", "7", "Sarevok"),
+    ("FALDOR", "0", "Faldorn"),
+    ("DRUIDC", "1", "DruidGrove"),
+    ("FIREBE", "3", "Firebead"),
+    ("CHARLE", "8", "Nib"),
+    ("MENDA1", "5", "Mendas"),
+    ("DRIENN", "1", "Drienne"),
+    ("ALBERT", "1", "Albert"),
+    ("OGRMA3", "0", "OgreMage"),
+    ("RIELTA", "1", "Rieltar"),
+    ("RAMAZI", "15", "Ramazith"),
+    ("BRIELB", "5", "Brielbara"),
+    ("FLAM5", "0", "Arrest"),
+    ("SHOAL", "0", "Shoal"),
+    ("ELMINS", "0", "Elminster"),
+    ("KARLAT", "0", "Karlat"),
 ]
 HELPERS = {"EM#EVELJ", "ED#E2J", "IS#I2J"}
 sq = W.squash

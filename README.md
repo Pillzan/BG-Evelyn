@@ -18,7 +18,7 @@ Evelyn is for the Baldur's Gate part of the trilogy. She joins in Beregost and l
 - **Talks with you.** Eight talks while she travels with you, one at a time, about why she left home, her father's bow, Candlekeep and Gorion, the poor quarter of Baldur's Gate, and the night after a fight that went too far. Some of your answers are remembered (see *Talks*).
 - **A romance, or a friendship.** She flirts with a male or female protagonist alike. Whether it becomes a romance, or stays a friendship, is decided in a ninth talk in Chapter 7 (see *Romance*).
 - **Banters with Elara and Isolde.** If you also play the Elara Dawnshield and Isolde Ashveil mods, Evelyn has six banters with each, two with both, and a short one for each woman about the line the three of them are standing in (see *Evelyn, Elara and Isolde*).
-- **Comments on the story.** She speaks up in fourteen places in twelve conversations of the Baldur's Gate main story and side quests.
+- **Comments on the story.** She speaks up in twenty-nine places in twenty-seven conversations of the Baldur's Gate main story and side quests.
 - **Easy to recruit and re-recruit.** Dismiss her where you stand or send her back to Beregost, and bring her back whenever you like.
 - **An optional 18+ component.** It is not part of the public download (see *The 18+ component*).
 - **Fits the original game.** She has her own portrait and uses a built-in female voice. All her dialogue is written text, in the style of the original game.

@@ -53,7 +53,7 @@ Patched in place, restored on uninstall:
 - `BGDIALOG.2DA` and `BGBANTER.2DA`: one row each, key `EM#EVELY`. (EET's BG1 tables; no SoD, SoA or ToB rows.)
 - `BG3300.BCS` (Beregost): the spawn block from `spawn.baf`. The script name is read from the ARE header; `EXTEND_TOP`, or created if the area has none. Guard: `EM#Spawned`, plus `CHAPTER` below 8.
 - `ED#ELARB.DLG`, `IS#ISOLB.DLG`: banter states appended with `CHAIN`, only if those files exist at install time.
-- Fourteen `I_C_T2` hooks on twelve BG1 dialogues, each resolved to its EET name (`NEB_`, `TAZOK_`):
+- Twenty-nine `I_C_T2` hooks on twenty-seven BG1 dialogues (the table lists the twelve of v0.1.0 first, then the fifteen of v0.2.0), each resolved to its EET name (`NEB_`, `TAZOK_`):
 
   | Dialogue | States | Global |
   |---|---|---|
@@ -69,6 +69,21 @@ Patched in place, restored on uninstall:
   | `KOVERA` | 3 and 9 | `EM#IKoveras` (one global) |
   | `BELT` | 11 | `EM#IBelt` |
   | `SAREVO` | 7 | `EM#ISarevok` |
+  | `FALDOR` | 0 | `EM#IFaldorn` |
+  | `DRUIDC` | 1 | `EM#IDruidGrove` |
+  | `FIREBE` | 3 | `EM#IFirebead` |
+  | `CHARLE` | 8 | `EM#INib` |
+  | `MENDA1` | 5 | `EM#IMendas` |
+  | `DRIENN` | 1 | `EM#IDrienne` |
+  | `ALBERT` | 1 | `EM#IAlbert` |
+  | `OGRMA3` | 0 | `EM#IOgreMage` |
+  | `RIELTA` | 1 | `EM#IRieltar` |
+  | `RAMAZI` | 15 | `EM#IRamazith` |
+  | `BRIELB` | 5 | `EM#IBrielbara` |
+  | `FLAM5` | 0 | `EM#IArrest` |
+  | `SHOAL` | 0 | `EM#IShoal` |
+  | `ELMINS` | 0 | `EM#IElminster` |
+  | `KARLAT` | 0 | `EM#IKarlat` |
 
   They use `I_C_T2` (`INTERJECT_COPY_TRANS2`), not `I_C_T`: the original transitions of the state are copied so none is lost. Each carries `InParty`, `IsValidForPartyDialogue`, its global 0, `CHAPTER` below 8 and `SOD_fromimport` 0.
 

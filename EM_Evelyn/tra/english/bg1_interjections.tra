@@ -40,3 +40,50 @@
 
 // Mulahey yields and hands over his letters (state 5): @1005 with another opening
 @1012 = ~Your letters, and the poisoned iron. People's tools, their ploughs, their children's... (She stops. When she speaks again, she is not smiling.) No. No jokes. I just want you to know that I'm a very good shot, and I'm looking at you.~
+
+// ---- v0.2.0: @1013-@1027 ----
+
+// Faldorn asks for help against the Iron Throne: she loves the forest, but not her anger
+@1013 = ~(Quietly, so only you hear.) She loves these woods. It's in every word, and I can't say she's wrong about the smoke and the felled trees. (A pause.) But she talks about those men the way I'd talk about weeds. I've seen a fire that was meant to clear one field. It never asked who deserved what. I'll stand with you whatever you choose, but let's keep our eyes on her.~
+
+// The druids' grove: she is a polite guest
+@1014 = ~(Hushed, as if in a temple.) Listen. No birds on the path, and not one tree here is young. Somebody has looked after this place for a very long time. Let's be good guests. I'd like to be the kind of stranger a grove would let back in. (A small smile.) Hats off. Metaphorically. I'm not wearing one.~
+
+// Firebead, who knew Gorion: tender, then a joke at her own expense
+@1015 = ~(Softly, a hand resting a moment on your arm.) He knew Gorion. Of course he did. (She lets go.) I'm sorry. I should have said it when we first met, and I didn't know how. (A breath of a laugh.) And now he's going to talk about books, and I'll nod and say "ah, yes", and hope nobody asks me a question.~
+
+// Charleston Nib at the dig: wonder at a vanished people
+@1016 = ~(She looks at the dig and the broken stone, and her voice goes quiet.) A whole people, gone, and the only thing we know about them is how they ended. (Lighter.) I'd like to believe they were good at something else too. Bad songs. Wonderful soup. Somebody in there must have been cross about the washing up.~
+
+// Mendas and Balduran's wreck: she wants the end of the story
+@1017 = ~A shipwreck on an island, a logbook nobody has read, and two sides who both want it. (Her eyes are bright.) I don't know who is right, and I don't have to. I'd just like to find out how Balduran's story ends. It's rare to be handed a story with an ending in it. Let's go and see.~
+
+// Drienne and her cat: gentle, no joke
+@1018 = ~(She crouches until her eyes are level with the girl's, and speaks in a low, kind voice.) We'll look for her. Properly, all the way down. (To you, very quietly.) A cat that falls in a waterfall is either far downstream and furious, or she isn't. Whichever it is, I'd like to be the one who carries her back.~
+
+// Albert and his dog: naive, then a half-noticed oddity
+@1019 = ~Oh, the poor thing, all on his own out here! Somebody should speak to his parents. (She stops, frowning, and looks at his boots.) ...No mud. Not a speck, on this road, in this weather. Odd. (She shrugs it off.) Well. He's lost his dog, and everyone deserves their dog back. We find the dog.~
+
+// The ogre mage of Gullykin: cold, no joke
+@1020 = ~(Her bow is half-drawn before he finishes talking.) He hurt a village of halflings so that better-paying victims would come and be killed. (Flat and cold.) I've hunted things that kill because they're hungry. He does it because he's bored. We shouldn't keep him waiting.~
+
+// Rieltar's manners: she sees through them
+@1021 = ~"Manners." (She says the word as if she has found a worm in it.) I've met wolves with more honesty in their faces than that smile. (Softer, for you alone.) You'd have said it better, you know. You always find the right words when you're angry.~
+
+// Ramazith over Abela: guilt, no joke
+@1022 = ~(Very quietly, once he has finished.) A bracelet for us. A person, for powder, for him. (She does not look at you. She is angry, but not with you.) I will not forgive him for it. I'm not sure I'll forgive myself soon. Whatever we do next, I want it to be better than that.~
+
+// Brielbara's offer: no hesitation, no joke
+@1023 = ~A child slowly wasting away, and her mother offers every coin she has. (Warm and certain.) Say yes. I don't care about the gold. If there is anything I can do with a bow, a lie or a very polite knock on a very large door, I'm yours to send.~
+
+// The Flaming Fist arrests the party for banditry: steady, no joke
+@1024 = ~(Calm, and a half-step in front of you.) We have robbed nobody on this road, and I will say so to every one of them. (Quieter.) Let's hear what they think they have first. If it comes to steel, I'd like it to be their choice and not ours.~
+
+// Shoal the nereid wants a kiss: flirt
+@1025 = ~(Watching the nereid with open fascination, then glancing at you.) She said "dry land" like it was a swear word. (Her smile says she's teasing, mostly.) A kiss from a stranger in the woods is how the very best bad stories begin. If you're in need of one, I'm right here, and I haven't a single hidden spell.~
+
+// Elminster's riddle: a cheeky hint
+@1026 = ~(Under her breath, grinning.) It's you. The fourth child is whoever's answering, so say your own name. My brothers did riddles like this at supper until somebody threw bread. (Louder, and very innocent.) What a lovely old wanderer.~
+
+// Karlat the assassin: icy
+@1027 = ~"Nothing personal." (She has the arrow nocked before he finishes the line.) It's always personal to the one with the arrow in them. You've said that so often you've stopped hearing it. (Quietly.) Say it to me once, and see how it sounds.~
