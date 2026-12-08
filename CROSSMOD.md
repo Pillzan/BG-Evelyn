@@ -52,6 +52,7 @@ All in `GLOBAL`. Read them, never write them.
 | `EM#Talk9` | Talk 9 (Chapter 7): 0 not ready, 1 ready, 2 done |
 | `EM#BElara`, `EM#BIsolde` | Banters with Elara and Isolde played: 0 to 6 |
 | `EM#BTrio` | Banters with both played: 0 to 2 |
+| `EM#Story1`-`EM#Story8` | Story scenes with the party (Evelyn build): 0 not yet, 1 ready, 2 played, 3 dropped. Read by Isolde's build (`IS#Story1-8` is read here the same way) |
 
 The quest globals (v0.3.0, *Tracks the Wrong Way*), also read only:
 

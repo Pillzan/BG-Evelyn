@@ -106,3 +106,7 @@ EM#ALDOL.BMP
 EM#ALDOS.BMP
 EM#PELLL.BMP
 EM#PELLS.BMP
+# patched: ED#ELARJ.DLG
+# patched: ED#E2J.DLG
+# patched: IS#ISOLJ.DLG
+# patched: IS#I2J.DLG

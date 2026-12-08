@@ -248,7 +248,7 @@ done
 # (the world comment blocks, EM#W..., are checked in their own section; the quest blocks, EM#Q...,
 # by story_check.py).
 EBAF="$T3/EM#EVELY.core.baf"
-/usr/bin/awk '/^IF/ { blk = "" } { blk = blk $0 "\n" } /^END/ { if (index(blk, "EM#Mature") == 0 && index(blk, "EM#Scene") == 0 && index(blk, "EM#W") == 0 && index(blk, "EM#Q") == 0 && index(blk, "EM#TalkE") == 0 && index(blk, "EM#TalkI") == 0 && index(blk, "EM#TalkG") == 0) printf "%s\n", blk }' "$T3/EM#EVELY.baf" > "$EBAF"
+/usr/bin/awk '/^IF/ { blk = "" } { blk = blk $0 "\n" } /^END/ { if (index(blk, "EM#Mature") == 0 && index(blk, "EM#Scene") == 0 && index(blk, "EM#W") == 0 && index(blk, "EM#Q") == 0 && index(blk, "EM#TalkE") == 0 && index(blk, "EM#TalkI") == 0 && index(blk, "EM#TalkG") == 0 && index(blk, "EM#Story") == 0) printf "%s\n", blk }' "$T3/EM#EVELY.baf" > "$EBAF"
 # (WeiDU decompiles StartDialogueNoSet as StartDialogNoSet, so the checks match StartDialog.)
 # Every raise block (timer expired) and every start block carries the chapter
 # gates and every condition that makes it safe to talk.
@@ -369,11 +369,12 @@ fi
 # --- World comments (v0.2.0 Task 1) ----------------------------------------------
 # Every world block (those naming an EM#W... global, except the one that starts the
 # gap) carries InParty(Myself), CombatCounter(0), both BG1 gates and, when it sets its
-# own once-global EM#W<Name> to 1, the test Global("EM#W<Name>","GLOBAL",0). There are
+# own once-global EM#W<Name> to 1, the test Global("EM#W<Name>","GLOBAL",0). The story scene
+# blocks that read EM#WDBaldur / EM#WDCandle are left out (party_story_check.py). There are
 # about 30 one-liners (DisplayStringHead) and 5 small dialogue raise blocks.
 r=$(/usr/bin/awk '
   function done_block(   m, name) {
-    if (inblk && index(blk, "\"EM#W") > 0 && index(blk, "EM#WTimerStarted") == 0) {
+    if (inblk && index(blk, "\"EM#W") > 0 && index(blk, "EM#WTimerStarted") == 0 && index(blk, "EM#Story") == 0) {
       n++
       if (index(blk, "InParty(Myself)") == 0 || index(blk, "CombatCounter(0)") == 0 || index(blk, "GlobalLT(\"CHAPTER\",\"GLOBAL\",8)") == 0 || index(blk, "Global(\"SOD_fromimport\",\"GLOBAL\",0)") == 0) bad++
       if (index(blk, "DisplayStringHead") > 0) lines++
@@ -622,6 +623,18 @@ for f in tease_elara tease_isolde tease_trio; do
     fail "$f.d has text outside the .tra files"
   fi
 done
+
+# --- Story scenes with the party (BG1 group dialogue, Task 12) ----------------------
+# EM#Story1-8 in her script and EM#EVELJ (party_story_check.py); the scenes exist only with Elara or Isolde
+# installed (their join files), none on bare EET.
+STORY_PARTNERS=""
+[ -f "$OV/ED#ELARJ.DLG" ] && STORY_PARTNERS="$STORY_PARTNERS elara"
+[ -f "$OV/IS#ISOLJ.DLG" ] && STORY_PARTNERS="$STORY_PARTNERS isolde"
+# shellcheck disable=SC2086
+python3 -I "$REPO_DIR/tools/tests/party_story_check.py" "$T3" BG $STORY_PARTNERS || FAILED=1
+if grep -E 'SAY[[:space:]]+~|REPLY[[:space:]]+~' "$REPO_DIR/EM_Evelyn/bg1/dlg/party_story.d" 2>/dev/null; then
+  fail "party_story.d has text outside the .tra files"
+fi
 
 # --- Later tasks append checks here ---------------------------------------------
 

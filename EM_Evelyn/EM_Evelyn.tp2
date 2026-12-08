@@ -52,6 +52,9 @@ END
 INCLUDE ~EM_Evelyn/lib/evelyn.tpa~
 INCLUDE ~EM_Evelyn/lib/banters.tpa~
 
+// Eight story scenes with the party (needs Elara or Isolde; above the quest story and below component 1)
+INCLUDE ~EM_Evelyn/lib/party_story.tpa~
+
 // Story quest "Tracks the Wrong Way" (v0.3.0)
 INCLUDE ~EM_Evelyn/lib/story.tpa~
 

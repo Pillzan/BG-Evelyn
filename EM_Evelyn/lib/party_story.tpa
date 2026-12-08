@@ -1,0 +1,65 @@
+// Evelyn Marlowe - the eight story scenes with the party (component 0). Needs lib/platform.tpa
+// (which includes lib/config.tpa) and lib/evelyn.tpa (EM#EVELJ, EM#EVELY.BCS) before it, and
+// lib/banters.tpa; the quest story (lib/story.tpa) and component 1 come after it, so their
+// blocks sit above these on top of her script.
+//
+//   bg1/baf/party_story.baf  raise, drop and start blocks, EXTEND_TOP onto EM#EVELY.BCS
+//   bg1/dlg/party_story.d    the eight scenes, CHAINed into EM#EVELJ with Elara's lines in
+//                            ED#ELARJ and Isolde's in IS#ISOLJ
+//   text                     tra/english/bg1_group.tra @3600-@3919
+//
+// The scenes play when she is in the party with Elara, with Isolde or with both. Each partner's
+// lines exist only when her join file is in the game; without either file (bare EET) nothing
+// is compiled: no block raises a scene, and no ED#ELARJ or IS#ISOLJ name is anywhere.
+// em_st_eo / em_st_ec (Elara) and em_st_io / em_st_ic (Isolde) open and close a comment around
+// a partner's lines in party_story.d when her file is missing, as em_vb_o_ / em_vb_c_ in
+// lib/platform.tpa do for the vanilla banters.
+//
+// Globals: EM#Story1-8, 0 not yet, 1 ready, 2 played, 3 dropped. Read: IS#Story1-8 (the Isolde
+// build's scenes with Elara and Isolde, so a scene plays once), ED#ElaraTalk9, IS#Talk9, EM#Talk9.
+// Elara's and Isolde's globals are only read.
+OUTER_SPRINT em_st_eo ~/*~
+OUTER_SPRINT em_st_ec ~*/~
+OUTER_SPRINT em_st_io ~/*~
+OUTER_SPRINT em_st_ic ~*/~
+ACTION_IF FILE_EXISTS_IN_GAME ~ED#ELARJ.DLG~ BEGIN
+  OUTER_SPRINT em_st_eo ~~
+  OUTER_SPRINT em_st_ec ~~
+END
+ACTION_IF FILE_EXISTS_IN_GAME ~IS#ISOLJ.DLG~ BEGIN
+  OUTER_SPRINT em_st_io ~~
+  OUTER_SPRINT em_st_ic ~~
+END
+
+// Macros of party_story.baf:
+//   em_st_raise  she is in the party with Elara or Isolde, both BG1 gates
+//   em_st_safe   the same, and she and the player can take part in a dialogue, awake, every partner
+//                in the party can too, no combat, no enemy in sight, no talk 9 ready (talk 9 first:
+//                Elara's, Isolde's and her own) and no quest talk ready
+OUTER_SPRINT em_st_raise ~InParty(Myself)
+OR(2)
+InParty("%em_elara_dv%")
+InParty("%em_isolde_dv%")
+GlobalLT("CHAPTER","GLOBAL",8)
+Global("SOD_fromimport","GLOBAL",0)~
+OUTER_SPRINT em_st_safe ~%em_st_raise%
+IsValidForPartyDialogue(Myself)
+IsValidForPartyDialogue(Player1)
+!StateCheck(Myself,STATE_SLEEPING)
+OR(2)
+!InParty("%em_elara_dv%")
+IsValidForPartyDialogue("%em_elara_dv%")
+OR(2)
+!InParty("%em_isolde_dv%")
+IsValidForPartyDialogue("%em_isolde_dv%")
+CombatCounter(0)
+!See([ENEMY])
+!Global("ED#ElaraTalk9","GLOBAL",1)
+!Global("IS#Talk9","GLOBAL",1)
+!Global("EM#Talk9","GLOBAL",1)
+Global("EM#QTalk","GLOBAL",0)~
+
+ACTION_IF (FILE_EXISTS_IN_GAME ~ED#ELARJ.DLG~ OR FILE_EXISTS_IN_GAME ~IS#ISOLJ.DLG~) BEGIN
+  EXTEND_TOP ~EM#EVELY.BCS~ ~EM_Evelyn/bg1/baf/party_story.baf~ EVALUATE_BUFFER
+  COMPILE EVALUATE_BUFFER ~EM_Evelyn/bg1/dlg/party_story.d~
+END
