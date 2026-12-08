@@ -1,0 +1,8 @@
+CLAUDE.md
+dist/
+tools/dl/
+.DS_Store
+__pycache__/
+.superpowers/
+docs/dialogues_mature.md
+EM_Evelyn/tra/english/bg1_mature.tra
