@@ -17,14 +17,18 @@
 //               if it was 0
 // The first matching transition of talk9_choose wins, in that order. Globals of
 // an absent mod are unset and read 0, so they never block.
+//
+// Each opening reply also restarts EM#TalkTimer (%em_talk9_delay% s): the ordinary
+// talks and the optional 18+ scene 2 (component 1) wait that long after her answer
+// instead of following it in the same breath. Compiled with EVALUATE_BUFFER.
 
 APPEND ~EM#EVELJ~
 
 IF WEIGHT #-1 ~Global("EM#Talk9","GLOBAL",1) GlobalLT("CHAPTER","GLOBAL",8) Global("SOD_fromimport","GLOBAL",0)~ THEN BEGIN talk9
   SAY @450 = @451
-  IF ~~ THEN REPLY @452 DO ~SetGlobal("EM#Talk9","GLOBAL",2)~ GOTO talk9_afraid
-  IF ~~ THEN REPLY @453 DO ~SetGlobal("EM#Talk9","GLOBAL",2)~ GOTO talk9_leave
-  IF ~~ THEN REPLY @454 DO ~SetGlobal("EM#Talk9","GLOBAL",2)~ GOTO talk9_matter
+  IF ~~ THEN REPLY @452 DO ~SetGlobal("EM#Talk9","GLOBAL",2) RealSetGlobalTimer("EM#TalkTimer","GLOBAL",%em_talk9_delay%)~ GOTO talk9_afraid
+  IF ~~ THEN REPLY @453 DO ~SetGlobal("EM#Talk9","GLOBAL",2) RealSetGlobalTimer("EM#TalkTimer","GLOBAL",%em_talk9_delay%)~ GOTO talk9_leave
+  IF ~~ THEN REPLY @454 DO ~SetGlobal("EM#Talk9","GLOBAL",2) RealSetGlobalTimer("EM#TalkTimer","GLOBAL",%em_talk9_delay%)~ GOTO talk9_matter
 END
 
 IF ~~ THEN BEGIN talk9_afraid

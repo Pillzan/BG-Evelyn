@@ -237,7 +237,10 @@ done
 
 # --- Talks 1-8, the flirt counter, leaving at the end of BG1 (Task 4) -----------
 . "$REPO_DIR/tools/tests/chapter-gate.sh"
-EBAF="$T3/EM#EVELY.baf"
+# With component 1 installed its blocks sit on top of her script (mature_check.py checks them);
+# the checks below are about the component 0 blocks only, so those are left out of the copy.
+EBAF="$T3/EM#EVELY.core.baf"
+/usr/bin/awk '/^IF/ { blk = "" } { blk = blk $0 "\n" } /^END/ { if (index(blk, "EM#Mature") == 0 && index(blk, "EM#Scene") == 0) printf "%s\n", blk }' "$T3/EM#EVELY.baf" > "$EBAF"
 # (WeiDU decompiles StartDialogueNoSet as StartDialogNoSet, so the checks match StartDialog.)
 # Every raise block (timer expired) and every start block carries the chapter
 # gates and every condition that makes it safe to talk.
@@ -339,6 +342,99 @@ if grep -E 'SAY[[:space:]]+~|REPLY[[:space:]]+~' "$REPO_DIR/EM_Evelyn/bg1/dlg/ta
 fi
 [ -f "$REPO_DIR/EM_Evelyn/bg1/dlg/talk9.d" ] || fail "EM_Evelyn/bg1/dlg/talk9.d is missing"
 # The three endings and EM#Talk9 -> 2 are checked structurally by talks_check.py above.
+
+# --- Banters with Elara and Isolde (Task 6) -------------------------------------
+# EM#EVELB is her banter file. The pieces that need Elara's or Isolde's banter
+# file (ED#ELARB, IS#ISOLB) exist only if that file is in the game: on bare EET
+# nothing references either file and no ED#/IS# resource mentions EM#.
+T6="$TMP/t6"
+mkdir -p "$T6"
+PARTNERS=""
+[ -f "$OV/ED#ELARB.DLG" ] && PARTNERS="$PARTNERS elara"
+[ -f "$OV/IS#ISOLB.DLG" ] && PARTNERS="$PARTNERS isolde"
+for f in EM#EVELB ED#ELARB IS#ISOLB; do
+  [ -f "$OV/$f.DLG" ] && cp "$OV/$f.DLG" "$T6/$f.DLG"
+done
+if [ -f "$T6/EM#EVELB.DLG" ]; then
+  (cd "$TMP" && ls t6 | sed 's|^|t6/|' | tr '\n' '\0' |
+    xargs -0 "$WEIDU" --game . --use-lang en_US --noautoupdate --nofrom --out t6 >"$TMP/decompile6.log" 2>&1)
+  [ -f "$T6/EM#EVELB.d" ] || fail "could not decompile EM#EVELB.DLG"
+  # shellcheck disable=SC2086
+  python3 -I "$REPO_DIR/tools/tests/banter_states.py" "$T6" $PARTNERS || FAILED=1
+else
+  fail "override/EM#EVELB.DLG is missing"
+fi
+if [ -z "$PARTNERS" ]; then
+  # Review Focus 3: bare EET. No other mod's file mentions EM#, and nothing of hers names theirs.
+  for f in "$OV"/ED#* "$OV"/IS#*; do
+    [ -f "$f" ] || continue
+    grep -q 'EM#' "$f" && fail "$(basename "$f") mentions EM# (Elara and Isolde are not installed)"
+  done
+  for f in EM#EVELB EM#EVELJ EM#EVELY; do
+    for t in ED#ELARB IS#ISOLB; do
+      grep -qa "$t" "$OV/$f.DLG" 2>/dev/null && fail "$f.DLG mentions $t on bare EET"
+    done
+  done
+fi
+# She never writes Elara's or Isolde's globals (not in the sources, not in the decompiled banters).
+if grep -rnE '(SetGlobal|IncrementGlobal|SetGlobalTimer|RealSetGlobalTimer)\("(ED|IS)#' "$REPO_DIR/EM_Evelyn" --include='*.d' --include='*.baf' --include='*.tpa' --include='*.tp2'; then
+  fail "EM_Evelyn writes a global of Elara's or Isolde's mod"
+fi
+# Banter text only in .tra files; the compile steps are guarded by the existence of the partner's file.
+for f in elara isolde trio; do
+  if grep -E 'SAY[[:space:]]+~|REPLY[[:space:]]+~' "$REPO_DIR/EM_Evelyn/bg1/dlg/$f.d" 2>/dev/null; then
+    fail "$f.d has text outside the .tra files"
+  fi
+done
+if [ -f "$REPO_DIR/EM_Evelyn/lib/banters.tpa" ]; then
+  grep -q 'FILE_EXISTS_IN_GAME ~ED#ELARB.DLG~' "$REPO_DIR/EM_Evelyn/lib/banters.tpa" || fail "banters.tpa does not guard elara.d with ED#ELARB.DLG"
+  grep -q 'FILE_EXISTS_IN_GAME ~IS#ISOLB.DLG~' "$REPO_DIR/EM_Evelyn/lib/banters.tpa" || fail "banters.tpa does not guard isolde.d with IS#ISOLB.DLG"
+else
+  fail "EM_Evelyn/lib/banters.tpa is missing"
+fi
+
+# --- Optional 18+ component 1 (Task 6) -------------------------------------------
+# The text (bg1_mature.tra) and the source doc are local only. Structure is checked
+# here; with EM_MATURE=1 the component is installed and its blocks and states are
+# checked, otherwise they must be absent.
+RA="$REPO_DIR/EM_Evelyn/tra/english/bg1_mature.tra"
+for f in EM_Evelyn/tra/english/bg1_mature.tra docs/dialogues_mature.md; do
+  git -C "$REPO_DIR" check-ignore -q "$f" || fail "$f is not in .gitignore"
+  [ -z "$(git -C "$REPO_DIR" ls-files -- "$f")" ] || fail "$f is tracked by git"
+done
+git -C "$REPO_DIR" ls-files | grep -qi 'mature\.tra' && fail "git tracks a mature .tra file"
+# The LANGUAGE block (all components) must not list it: component 0 has to install without it.
+grep -E '^[[:space:]]+~EM_Evelyn/tra/english/bg1_mature.tra~[[:space:]]*$' "$REPO_DIR/EM_Evelyn/EM_Evelyn.tp2" >/dev/null &&
+  fail "the LANGUAGE block lists bg1_mature.tra (component 0 would need it)"
+[ -f "$REPO_DIR/EM_Evelyn/bg1/dlg/mature.d" ] || fail "EM_Evelyn/bg1/dlg/mature.d is missing"
+[ -f "$REPO_DIR/EM_Evelyn/bg1/baf/mature.baf" ] || fail "EM_Evelyn/bg1/baf/mature.baf is missing"
+[ -f "$REPO_DIR/EM_Evelyn/lib/mature.tpa" ] || fail "EM_Evelyn/lib/mature.tpa is missing"
+if grep -E 'SAY[[:space:]]+~|REPLY[[:space:]]+~' "$REPO_DIR/EM_Evelyn/bg1/dlg/mature.d" 2>/dev/null; then
+  fail "mature.d has text outside the .tra files"
+fi
+# No text of the 18+ strings in any tracked file (words and phrases are read from the ignored tra).
+python3 -I "$REPO_DIR/tools/tests/mature_leak.py" "$REPO_DIR" || FAILED=1
+# Component 1 refuses without the tra file: WeiDU runs from a scratch folder that has the mod
+# without it; the refusal text is the one in setup.tra (@5). Nothing is installed.
+RT="$TMP/refuse"
+mkdir -p "$RT/EM_Evelyn"
+cp -R "$REPO_DIR/EM_Evelyn/." "$RT/EM_Evelyn/"
+rm -f "$RT/EM_Evelyn/tra/english/bg1_mature.tra"
+cp "$WEIDU" "$RT/setup-EM_Evelyn"
+mkdir -p "$RT/override"
+for x in chitin.key data lang; do ln -s "$GAME_DIR/$x" "$RT/$x"; done
+REFUSAL=$(sed -n 's/^@5 *= *~\(.*\)~.*/\1/p' "$REPO_DIR/EM_Evelyn/tra/english/setup.tra")
+[ -n "$REFUSAL" ] || fail "setup.tra has no @5 (refusal text for component 1)"
+(cd "$RT" && ./setup-EM_Evelyn --language 0 --use-lang en_US --no-exit-pause --noautoupdate \
+  --skip-at-view --log "$RT/refuse.debug" --force-install-list 1 </dev/null >"$RT/out.txt" 2>&1)
+grep -qF "$REFUSAL" "$RT/out.txt" "$RT/refuse.debug" 2>/dev/null || fail "component 1 does not refuse with the @5 text without bg1_mature.tra (see $RT/out.txt)"
+grep -qi '^~EM_EVELYN/EM_EVELYN.TP2~ #0 #1 ' "$LOG" && [ ! -f "$RA" ] && fail "component 1 is in WeiDU.log without bg1_mature.tra"
+if grep -qi '^~EM_EVELYN/EM_EVELYN.TP2~ #0 #1 ' "$LOG"; then
+  MODE=present
+else
+  MODE=absent
+fi
+python3 -I "$REPO_DIR/tools/tests/mature_check.py" "$T3" "$MODE" || FAILED=1
 
 # --- Later tasks append checks here ---------------------------------------------
 

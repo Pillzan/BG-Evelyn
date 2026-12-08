@@ -1,0 +1,70 @@
+// Evelyn Marlowe - component 1: optional 18+ jokes and scenes. Needs
+// lib/platform.tpa (which includes lib/config.tpa) to be included first.
+//
+// The text is tra/english/bg1_mature.tra, which is local only (.gitignore) and
+// never packaged; the tp2 refuses the component without it. This component
+// patches only her own files: it appends to EM#EVELJ.DLG and puts blocks on top
+// of EM#EVELY.BCS, so uninstalling restores them exactly.
+LOAD_TRA ~EM_Evelyn/tra/%LANGUAGE%/bg1_mature.tra~
+
+// -----------------------------------------------------------------------------
+// The BG1 inn floors: where innkeepers sell rooms. BG1 has no inn value in
+// AREATYPE.IDS, so the list is by area. How it was made (EET game folder,
+// override/ and the BIFs, scanned with a script, nothing assumed from memory):
+//   1. every STO whose type (0x08) is Inn (2) and whose room price (0x50) is
+//      above 0 (the inn tables FRIEND, INN0103 ... INN4801, TAV0114 ... TAVBAR11);
+//   2. every DLG with StartStore("<that STO>"), every CRE using such a DLG, and
+//      every BG*.ARE that holds such a creature (an innkeeper or bartender who
+//      sells the rooms);
+//   3. BG2616 and BG2629 (the Candlekeep inn) are left out: Candlekeep closes
+//      after the prologue, and these scenes need Chapter 4+ or later.
+// The BDxxxx areas (SoD) are not in the list: BG1 content stops at CHAPTER 8.
+// Names, from the tooltips of the exterior areas (info points):
+//   0103 Splurging Sturgeon, 0105 Blade and Stars, 0114 Blushing Mermaid,
+//   0116 Helm and Cloak, 0119 Three Old Kegs, 0133 Low Lantern, 0705 Elfsong,
+//   2301 Friendly Arm Inn, 3304 The Jovial Juggler, 3307 The Burning Wizard,
+//   3351 Feldepost's Inn, 3357 (Beregost, bartender BART3), 4801 Nashkel Inn;
+//   the others hold a bartender of the same kind and have no tooltip of their
+//   own: 0154 and 0171, 0165, 0720, 0807, 0808, 1001, 1109, 1110, 1215, 1306.
+// -----------------------------------------------------------------------------
+OUTER_SET em_inn_count = 0
+OUTER_SPRINT em_inn_list ~~
+ACTION_FOR_EACH em_inn IN 0103 0105 0114 0116 0119 0133 0154 0165 0171 0705 0720 0807 0808 1001 1109 1110 1215 1306 2301 3304 3307 3351 3357 4801 BEGIN
+  ACTION_IF FILE_EXISTS_IN_GAME ~%em_ar%%em_inn%.ARE~ BEGIN
+    OUTER_SET em_inn_count += 1
+    OUTER_SPRINT em_inn_list ~%em_inn_list%
+AreaCheck("%em_ar%%em_inn%")~
+  END
+END
+ACTION_IF em_inn_count < 10 BEGIN
+  FAIL ~Only %em_inn_count% BG1 inn areas found in the game (lib/mature.tpa).~
+END
+OUTER_SPRINT em_mature_inn ~OR(%em_inn_count%)%em_inn_list%~
+
+// The conditions every raise and start block shares: she is in the party, the
+// chapter and SoD gates, safe to talk (valid, awake, no combat, no enemy in sight),
+// no talk 9 ready (hers, Elara's, Isolde's), and no other talk ready (EM#Talk even).
+OUTER_SPRINT em_mat_safe ~InParty(Myself)
+GlobalLT("CHAPTER","GLOBAL",8)
+Global("SOD_fromimport","GLOBAL",0)
+IsValidForPartyDialogue(Myself)
+IsValidForPartyDialogue(Player1)
+!StateCheck(Myself,STATE_SLEEPING)
+CombatCounter(0)
+!See([ENEMY])
+!Global("ED#ElaraTalk9","GLOBAL",1)
+!Global("IS#Talk9","GLOBAL",1)
+!Global("EM#Talk9","GLOBAL",1)
+OR(9)
+Global("EM#Talk","GLOBAL",0)
+Global("EM#Talk","GLOBAL",2)
+Global("EM#Talk","GLOBAL",4)
+Global("EM#Talk","GLOBAL",6)
+Global("EM#Talk","GLOBAL",8)
+Global("EM#Talk","GLOBAL",10)
+Global("EM#Talk","GLOBAL",12)
+Global("EM#Talk","GLOBAL",14)
+Global("EM#Talk","GLOBAL",16)~
+
+COMPILE EVALUATE_BUFFER ~EM_Evelyn/bg1/dlg/mature.d~
+EXTEND_TOP ~EM#EVELY.BCS~ ~EM_Evelyn/bg1/baf/mature.baf~ EVALUATE_BUFFER

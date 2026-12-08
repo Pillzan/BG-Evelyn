@@ -1,0 +1,30 @@
+// Evelyn Marlowe - banters with Elara and Isolde (component 0).
+// Needs lib/platform.tpa (which includes lib/config.tpa) to be included first.
+//
+//   EM#EVELB.DLG   her banter file (empty), then
+//   elara.d        six banters and a queue banter with Elara, only with ED#ELARB.DLG
+//   isolde.d       six banters and a queue banter with Isolde, only with IS#ISOLB.DLG
+//   trio.d         two banters with both, only when both files exist
+//
+// Install order on EET: Elara, Isolde, Evelyn, EET_end. If Elara's or Isolde's mod
+// is not installed (or comes later), the file of theirs is not there when this
+// runs, the piece that needs it is not compiled, and no ED#ELARB / IS#ISOLB name
+// appears anywhere in her files. Her own banter state (EM#BElara, EM#BIsolde,
+// EM#BTrio, EM#BQueueE, EM#BQueueI, EM#BTimer) is only ever written by her files;
+// Elara's and Isolde's globals are only read.
+
+// What each banter opening does: count it and restart the shared timer.
+OUTER_SPRINT em_belara_next  ~IncrementGlobal("EM#BElara","GLOBAL",1) RealSetGlobalTimer("EM#BTimer","GLOBAL",%em_banter_delay%)~
+OUTER_SPRINT em_bisolde_next ~IncrementGlobal("EM#BIsolde","GLOBAL",1) RealSetGlobalTimer("EM#BTimer","GLOBAL",%em_banter_delay%)~
+
+COMPILE EVALUATE_BUFFER ~EM_Evelyn/bg1/dlg/EM#EVELB.d~
+
+ACTION_IF FILE_EXISTS_IN_GAME ~ED#ELARB.DLG~ BEGIN
+  COMPILE EVALUATE_BUFFER ~EM_Evelyn/bg1/dlg/elara.d~
+END
+ACTION_IF FILE_EXISTS_IN_GAME ~IS#ISOLB.DLG~ BEGIN
+  COMPILE EVALUATE_BUFFER ~EM_Evelyn/bg1/dlg/isolde.d~
+END
+ACTION_IF (FILE_EXISTS_IN_GAME ~ED#ELARB.DLG~ AND FILE_EXISTS_IN_GAME ~IS#ISOLB.DLG~) BEGIN
+  COMPILE EVALUATE_BUFFER ~EM_Evelyn/bg1/dlg/trio.d~
+END

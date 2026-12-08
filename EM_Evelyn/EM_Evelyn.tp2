@@ -11,7 +11,9 @@
 // content she shares with them, and before EET_end.
 //
 // Component 0, EET (lib/platform.tpa, lib/config.tpa)
-// Component 1, EET, optional 18+ text (added in a later release)
+// Component 1, EET, optional 18+ jokes and scenes (lib/mature.tpa). Its text,
+//   tra/english/bg1_mature.tra, is local only (.gitignore, never packaged); the
+//   component refuses to install without it.
 //
 // Files: EM#EVELL/M/S.BMP  portraits (210x330, 169x266, 54x84), from Evelyn.png
 // =============================================================================
@@ -27,6 +29,7 @@ LANGUAGE ~English~ ~english~
   ~EM_Evelyn/tra/english/setup.tra~
   ~EM_Evelyn/tra/english/bg1_evelyn.tra~
   ~EM_Evelyn/tra/english/bg1_talks.tra~
+  ~EM_Evelyn/tra/english/bg1_banters.tra~
 
 BEGIN @1
 DESIGNATED 0
@@ -41,3 +44,22 @@ ACTION_FOR_EACH em_size IN L M S BEGIN
 END
 
 INCLUDE ~EM_Evelyn/lib/evelyn.tpa~
+INCLUDE ~EM_Evelyn/lib/banters.tpa~
+
+// -----------------------------------------------------------------------------
+// Component 1, optional: 18+ jokes and scenes. Needs component 0. The text is
+// not in the repository or the release zips (bg1_mature.tra is gitignored and
+// not in the LANGUAGE block above, so component 0 never needs it): without the
+// file this component refuses. The file test comes first, so the refusal shows
+// whether or not component 0 is installed.
+// -----------------------------------------------------------------------------
+BEGIN @4
+DESIGNATED 1
+LABEL ~EM_Evelyn_Mature~
+REQUIRE_PREDICATE FILE_EXISTS ~EM_Evelyn/tra/english/bg1_mature.tra~ @5
+REQUIRE_PREDICATE MOD_IS_INSTALLED ~EM_Evelyn/EM_Evelyn.tp2~ ~0~ @6
+REQUIRE_PREDICATE GAME_IS ~eet~ @2
+REQUIRE_PREDICATE !MOD_IS_INSTALLED ~EET_END/EET_END.TP2~ ~0~ @3
+
+INCLUDE ~EM_Evelyn/lib/platform.tpa~   // also includes lib/config.tpa
+INCLUDE ~EM_Evelyn/lib/mature.tpa~

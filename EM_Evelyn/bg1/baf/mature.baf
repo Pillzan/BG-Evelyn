@@ -1,0 +1,166 @@
+// Component 1 (18+): when the jokes and scenes are raised and started. Put on
+// TOP of EM#EVELY.BCS (EXTEND_TOP), compiled with EVALUATE_BUFFER (variables from
+// lib/mature.tpa). Dialogue and text: bg1/dlg/mature.d, tra/english/bg1_mature.tra.
+//
+//   EM#Mature  1 joke 1 ready, 2 done, 3 joke 2 ready, 4 done
+//   EM#Scene1, EM#Scene2, EM#Scene3  0 none, 1 ready, 2 played
+//
+// Raise blocks (set "ready") need a fresh expiry of EM#TalkTimer and no other
+// talk ready (EM#Talk even), and no talk 9 ready (hers, Elara's or Isolde's);
+// that is em_mat_safe, built in lib/mature.tpa. Each raise also restarts EM#TalkTimer, so her
+// ordinary talk cannot take the slot between the raise and the start. The start
+// blocks carry the same safety conditions. All blocks carry CHAPTER below 8 and
+// SOD_fromimport 0, so none can fire together with the SoD-exit block of her
+// script (which needs the opposite). Only one thing is ready at a time:
+// every raise needs EM#Mature not 1 or 3 and no scene ready.
+//
+// WHY ON TOP: her ordinary talks (bg1/baf/EM#EVELY.baf) raise on every timer
+// expiry while one is left and allowed by the chapter, and they sit above
+// anything added at the bottom: the jokes and scenes would only get a turn once
+// all eight talks were done. On top, a ready joke or scene goes first; the
+// ordinary talks go on afterwards, one timer later.
+//
+// Rules from the author: romance active is EM#Flirt 3 or more and EM#FlirtEnd not
+// 2. The scenes are for a male protagonist. Scene 1 (inn, CHAPTER 4-7, after the
+// river joke); scene 2 (outdoors, after talk 9 and the kiss, EM#FlirtEnd 1);
+// scene 3 (inn, after scene 2, EM#FlirtEnd 1). Scenes 2 and 3 have no chapter
+// of their own beyond the BG1 gate.
+
+// --- Start: a joke is ready ---
+IF
+  %em_mat_safe%
+  OR(2)
+    Global("EM#Mature","GLOBAL",1)
+    Global("EM#Mature","GLOBAL",3)
+THEN
+  RESPONSE #100
+    StartDialogueNoSet(Player1)
+END
+
+// --- Start: scene 1 is ready ---
+IF
+  %em_mat_safe%
+  Global("EM#Scene1","GLOBAL",1)
+  Gender(Player1,MALE)
+  GlobalGT("EM#Flirt","GLOBAL",2)
+  !Global("EM#FlirtEnd","GLOBAL",2)
+  Global("EM#Mature","GLOBAL",4)
+  GlobalGT("CHAPTER","GLOBAL",3)
+  %em_mature_inn%
+THEN
+  RESPONSE #100
+    StartDialogueNoSet(Player1)
+END
+
+// --- Start: scene 2 is ready ---
+IF
+  %em_mat_safe%
+  Global("EM#Scene2","GLOBAL",1)
+  Gender(Player1,MALE)
+  Global("EM#FlirtEnd","GLOBAL",1)
+  Global("EM#Talk9","GLOBAL",2)
+  AreaType(OUTDOOR)
+THEN
+  RESPONSE #100
+    StartDialogueNoSet(Player1)
+END
+
+// --- Start: scene 3 is ready ---
+IF
+  %em_mat_safe%
+  Global("EM#Scene3","GLOBAL",1)
+  Gender(Player1,MALE)
+  Global("EM#Scene2","GLOBAL",2)
+  Global("EM#FlirtEnd","GLOBAL",1)
+  %em_mature_inn%
+THEN
+  RESPONSE #100
+    StartDialogueNoSet(Player1)
+END
+
+// --- Raise: joke 1, after talk 3 (EM#Talk 6 or more), flirt started, not friendship ---
+IF
+  %em_mat_safe%
+  RealGlobalTimerExpired("EM#TalkTimer","GLOBAL")
+  Global("EM#Mature","GLOBAL",0)
+  GlobalGT("EM#Flirt","GLOBAL",1)
+  !Global("EM#FlirtEnd","GLOBAL",2)
+  GlobalGT("EM#Talk","GLOBAL",5)
+THEN
+  RESPONSE #100
+    SetGlobal("EM#Mature","GLOBAL",1)
+    RealSetGlobalTimer("EM#TalkTimer","GLOBAL",%em_talk_delay%)
+END
+
+// --- Raise: joke 2 (the river), CHAPTER 4+, after joke 1 ---
+IF
+  %em_mat_safe%
+  RealGlobalTimerExpired("EM#TalkTimer","GLOBAL")
+  Global("EM#Mature","GLOBAL",2)
+  GlobalGT("CHAPTER","GLOBAL",3)
+  GlobalGT("EM#Flirt","GLOBAL",1)
+  !Global("EM#FlirtEnd","GLOBAL",2)
+THEN
+  RESPONSE #100
+    SetGlobal("EM#Mature","GLOBAL",3)
+    RealSetGlobalTimer("EM#TalkTimer","GLOBAL",%em_talk_delay%)
+END
+
+// --- Raise: scene 1 ---
+IF
+  %em_mat_safe%
+  RealGlobalTimerExpired("EM#TalkTimer","GLOBAL")
+  Global("EM#Scene1","GLOBAL",0)
+  !Global("EM#Scene2","GLOBAL",1)
+  !Global("EM#Scene3","GLOBAL",1)
+  !Global("EM#Mature","GLOBAL",1)
+  !Global("EM#Mature","GLOBAL",3)
+  Gender(Player1,MALE)
+  GlobalGT("EM#Flirt","GLOBAL",2)
+  !Global("EM#FlirtEnd","GLOBAL",2)
+  Global("EM#Mature","GLOBAL",4)
+  GlobalGT("CHAPTER","GLOBAL",3)
+  %em_mature_inn%
+THEN
+  RESPONSE #100
+    SetGlobal("EM#Scene1","GLOBAL",1)
+    RealSetGlobalTimer("EM#TalkTimer","GLOBAL",%em_talk_delay%)
+END
+
+// --- Raise: scene 2 (talk 9 done and the kiss, outdoors) ---
+IF
+  %em_mat_safe%
+  RealGlobalTimerExpired("EM#TalkTimer","GLOBAL")
+  Global("EM#Scene2","GLOBAL",0)
+  !Global("EM#Scene1","GLOBAL",1)
+  !Global("EM#Scene3","GLOBAL",1)
+  !Global("EM#Mature","GLOBAL",1)
+  !Global("EM#Mature","GLOBAL",3)
+  Gender(Player1,MALE)
+  Global("EM#FlirtEnd","GLOBAL",1)
+  Global("EM#Talk9","GLOBAL",2)
+  AreaType(OUTDOOR)
+THEN
+  RESPONSE #100
+    SetGlobal("EM#Scene2","GLOBAL",1)
+    RealSetGlobalTimer("EM#TalkTimer","GLOBAL",%em_talk_delay%)
+END
+
+// --- Raise: scene 3 (after scene 2, the kiss, inn) ---
+IF
+  %em_mat_safe%
+  RealGlobalTimerExpired("EM#TalkTimer","GLOBAL")
+  Global("EM#Scene3","GLOBAL",0)
+  !Global("EM#Scene1","GLOBAL",1)
+  !Global("EM#Scene2","GLOBAL",1)
+  !Global("EM#Mature","GLOBAL",1)
+  !Global("EM#Mature","GLOBAL",3)
+  Gender(Player1,MALE)
+  Global("EM#Scene2","GLOBAL",2)
+  Global("EM#FlirtEnd","GLOBAL",1)
+  %em_mature_inn%
+THEN
+  RESPONSE #100
+    SetGlobal("EM#Scene3","GLOBAL",1)
+    RealSetGlobalTimer("EM#TalkTimer","GLOBAL",%em_talk_delay%)
+END

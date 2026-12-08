@@ -1,0 +1,181 @@
+// Banters with Elara Dawnshield and Isolde Ashveil (bg1/dlg/elara.d, isolde.d,
+// trio.d). Range @700-@999: Elara 700-799, Isolde 800-899, trio and queue
+// 900-999. Each banter has its own block of 16 numbers. Text only.
+// Elara's lines sound like Elara (earnest, a little stiff), Isolde's like Isolde
+// (dry, morbid humour); Evelyn is warm and cheeky and stops joking when it hurts.
+// "E" in a heading = Evelyn opens (EM#EVELB), "El" or "Is" = they open (ED#ELARB, IS#ISOLB).
+
+// ===== Elara =====
+
+// --- Elara 1 (E, any time): do paladins have fun (docs/dialogues.md section 3) ---
+@700 = ~Elara? Do paladins ever have fun?~
+@701 = ~Of course we do.~
+@702 = ~Without filling out a report afterwards?~
+@703 = ~Evelyn...~
+@704 = ~I'm taking that as a no.~
+@705 = ~For your information, I once laughed so hard at a festival in Elturel that I had to sit down.~
+@706 = ~What was so funny?~
+@707 = ~A juggler dropped a torch into a water barrel. It hissed. (A pause.) You had to be there.~
+@708 = ~Elara. That is the saddest happy story I've ever heard. I'm going to teach you a game. It involves pinecones and the back of Imoen's collar.~
+@709 = ~I will not throw pinecones at Imoen.~
+@710 = ~You won't have to. You'll just hold the bag, and look innocent. You're built for looking innocent.~
+
+// --- Elara 2 (El, any time): the arrow past a friend's shoulder ---
+@716 = ~Evelyn. A word. Today you loosed an arrow past <CHARNAME>'s shoulder. It passed close enough to part the hair on that side.~
+@717 = ~And it hit the gnoll, which was the point. Close is not the same as wrong.~
+@718 = ~Close is how people die. A hand's breadth is no margin at all. You are too young to be so certain of your aim.~
+@719 = ~Too young? I've been shooting since I could stand. My father put a bow in my hands before I could read.~
+@720 = ~A bow in your hands is not the same as a friend in your line of fire. The first is skill. The second is judgement, and judgement is earned.~
+@721 = ~Then how am I meant to earn it, if everyone keeps telling me I'm too young to have any?~
+@722 = ~(She is quiet for a moment.) ...That is a fair question. Tell me where you mean to shoot before you loose, when there is time. I will tell you whether I am standing there.~
+@723 = ~That I can do. And Elara? I'll even shout first. Something short and respectful. "Duck, please."~
+
+// --- Elara 3 (E, Chapter 3+): "Shiny" ---
+@732 = ~Good morning, Shiny.~
+@733 = ~My name is Elara.~
+@734 = ~I know. Shiny is a term of respect. You could signal ships with that breastplate. It's very useful when I've got something in my teeth.~
+@735 = ~I am not a mirror.~
+@736 = ~You're a mirror with opinions. Shiny.~
+@737 = ~Evelyn, if you call me that in front of a priest of Torm...~
+@738 = ~Then he'll know exactly who to ask for in a crowded temple.~
+@739 = ~(She sighs, but one corner of her mouth has given her away.) I will not answer to it.~
+@740 = ~You just did.~
+
+// --- Elara 4 (El, Chapter 3+): Torm and Mielikki ---
+@748 = ~You pray to Mielikki, I have heard. Does she ask anything of you? Torm asks duty of me. An oath, kept even when it costs.~
+@749 = ~Mielikki doesn't ask much. She asks me to look. Really look. At the tracks, at the wind, at what the forest is telling you. If you do that, the rest follows.~
+@750 = ~That sounds a great deal like prayer.~
+@751 = ~Mostly it's standing very still while something small judges you.~
+@752 = ~And duty? Does the forest have none?~
+@753 = ~Plenty. Take no more than you need. Never leave a fire burning. Never leave a hurt thing to suffer. It's just that nobody stands over you with a rulebook. The forest simply stops feeding you.~
+@754 = ~Then perhaps we serve the same thing from opposite ends. I give my life to a promise. You give yours to a place.~
+@755 = ~And both of us get up too early and talk to something nobody else can see. (She grins.) I'm glad you're the one in the shiny armour.~
+
+// --- Elara 5 (E, Chapter 5+): the scar, and the joke she does not tell ---
+@764 = ~Elara, that scar. Was it a bear? Because I have a very good bear story, and honestly, if it was a bear...~
+@765 = ~Bandits. A caravan I was meant to guard. I did not guard it well enough.~
+@766 = ~(She opens her mouth to say something light, and shuts it again. When she speaks, it is quietly.) I was going to make a joke about bears. I'm not going to.~
+@767 = ~Thank you. I did not expect you to stop.~
+@768 = ~Neither did I. (A pause.) My father says a good tracker knows where a trail goes cold. I think I just found one.~
+@769 = ~It is not cold. It is only old. I carry it so that I remember the names.~
+@770 = ~Then tell me one, some day. I'd like to carry it a little, too.~
+@771 = ~...Perhaps. Not today. But thank you for asking.~
+
+// --- Elara 6 (El, Chapter 5+): she envies Evelyn's lightness ---
+@780 = ~Evelyn, may I admit something? I watch you laugh at things that would crush me. And I envy it.~
+@781 = ~Envy? You? You're the one who's actually good at things. Oaths. Swords. Standing in doorways looking disapproving.~
+@782 = ~Those are the things I was taught. No one taught me how to put the weight down.~
+@783 = ~Nobody taught me either. I just forgot to pick it up. (More gently.) It isn't that I don't feel it, Elara. I just feel the good parts first.~
+@784 = ~Then teach me to look for them. I do not promise to be good at it.~
+@785 = ~You'll be terrible. It'll be wonderful. Lesson one: tomorrow morning, you say something nice about the weather.~
+@786 = ~...The weather is acceptable.~
+@787 = ~That's the spirit. (A beat.) Shiny.~
+
+// ===== Isolde =====
+
+// --- Isolde 1 (E, any time): the optimist bet (docs/dialogues.md section 4) ---
+@800 = ~Isn't it a beautiful morning?~
+@801 = ~Indeed. Another day closer to the grave.~
+@802 = ~You know, one day I'm going to make you an optimist.~
+@803 = ~I admire your willingness to undertake impossible tasks.~
+@804 = ~It's not impossible. You smiled yesterday. I saw it. When the squirrel stole Imoen's biscuit.~
+@805 = ~That was not a smile. That was respect for a professional.~
+@806 = ~It was a smile, and I'm writing it down. One smile. Day four.~
+@807 = ~(Isolde sighs.) Jergal keeps a ledger too, you know. You're competing with a god.~
+@808 = ~Good. He's slow. I'll win.~
+
+// --- Isolde 2 (Is, any time): "who would bury you?" ---
+@816 = ~You speak of your family often. A father, a mother, brothers. Humour me, for the record. If you fell on some road far from them, who would bury you?~
+@817 = ~That is a very Isolde way to ask about my family.~
+@818 = ~It's the question I ask everyone. It tells me who a person thinks of when she is not thinking of herself.~
+@819 = ~(She thinks about it properly, and there is no joke in her voice when she answers.) I'd hope it was you. You'd do it right. You'd say something kind, and you'd make sure nobody dug where the roots would bother me.~
+@820 = ~(For once, Isolde has no dry reply ready.) ...I would. And I would write it down. In both ledgers.~
+@821 = ~There. That wasn't so hard. It was nearly warm.~
+@822 = ~Do not push it.~
+
+// --- Isolde 3 (E, Chapter 3+): a harmless prank, a deadpan revenge ---
+@832 = ~Good morning! Notice anything different about your pack?~
+@833 = ~Someone has tied a yellow ribbon to it. In a bow.~
+@834 = ~Cheerful, isn't it? I'm hoping it catches on.~
+@835 = ~I am sure it will. (She reaches into her satchel.) Hold out your hand, Evelyn.~
+@836 = ~Is this a trick?~
+@837 = ~It is a gift, in return. A very small skull. A mouse, I believe. It died peacefully, in its sleep, of old age. I thought you would find it restful.~
+@838 = ~...That's a skull.~
+@839 = ~Yes. The ribbon stays on my pack. The mouse stays in yours. Keep it close. It means "I'm thinking of you."~
+@840 = ~I'm going to treasure this. Terribly, and quietly, and in a drawer.~
+
+// --- Isolde 4 (Is, Chapter 3+): a clean kill, Jergal's respect ---
+@848 = ~The stag yesterday. One arrow, behind the shoulder. It did not even run.~
+@849 = ~I don't like it when they run. A clean kill is the one thing you owe them.~
+@850 = ~Jergal would approve. A quick death is his idea of courtesy. A slow one is a kind of theft.~
+@851 = ~You're comparing my hunting to your god?~
+@852 = ~I am complimenting it. Do not get used to it.~
+@853 = ~I say a word to them afterwards. Every time. "Thank you, and go gently." Mielikki's way, more or less.~
+@854 = ~Say it louder next time. I will write it down: the stag, and what you said. It is the sort of entry he likes.~
+@855 = ~The dead have a lot of paperwork, don't they?~
+@856 = ~No. The living do. The dead are the ones who get to rest.~
+
+// --- Isolde 5 (E, Chapter 5+): is Isolde afraid of dying? ---
+@864 = ~Isolde, can I ask you something? You talk about death like a neighbour. Are you afraid of it? Your own, I mean.~
+@865 = ~Of course. I would be a poor priestess if I did not understand what I serve.~
+@866 = ~I thought it would be different for you. You know where everyone goes.~
+@867 = ~I know where they are written. That is not the same as knowing how it feels. (A pause.) Yes. I am afraid. Not of the dying. Of being unrecorded. Of an end that nobody notices.~
+@868 = ~I'd notice.~
+@869 = ~...You would make it a joke.~
+@870 = ~I'd make it a joke, and then I'd cry in a corner where you couldn't see which one came first.~
+@871 = ~That is, oddly, the most reassuring thing anyone has said to me this month.~
+
+// --- Isolde 6 (Is, Chapter 5+): Evelyn's smiles are in the ledger ---
+@880 = ~You told me once that you would write down my smiles. I owe you a confession. I wrote yours down first.~
+@881 = ~You... what?~
+@882 = ~Every one of them. In the ledger, beside the weather and the names of the dead. It has become the longest column on the page.~
+@883 = ~(She is, for once, speechless for a moment.) Isolde, that's the nicest thing anyone has ever put in a book.~
+@884 = ~It is accurate. I do not do nice. I do accurate.~
+@885 = ~Then accurate is lovely. Don't stop writing.~
+@886 = ~I was not going to. Jergal would have words.~
+
+// ===== Trio (Evelyn, Elara and Isolde) =====
+
+// --- Trio 1 (E, Chapter 3+): who can make Elara laugh ---
+@900 = ~I have a wager. Isolde, one gold piece says I can make Elara laugh before you can.~
+@901 = ~Accepted. I am told it has not been done since Elturel.~
+@902 = ~I am standing right here.~
+@903 = ~Yes, that's why it's a fair bet. Why did the paladin cross the road?~
+@904 = ~To carry out an errand of mercy.~
+@905 = ~To reach the other side of a sacred oath! Which was further than she thought. ...No? Isolde, your turn.~
+@906 = ~A paladin, a ranger and a priestess of the dead walk into a tavern. The innkeeper asks, "Is this a funeral?" And I say, "Not yet."~
+@907 = ~(A short, surprised sound escapes Elara, and she presses her fingers to her lips.) That was... that was not funny.~
+@908 = ~That was a laugh! I heard it! Isolde wins. (Beat.) Cheater.~
+@909 = ~I never cheat. I only know my audience. A gold piece, Evelyn. Jergal likes accurate accounts.~
+
+// --- Trio 2 (E, Chapter 5+): after the adventure ---
+@916 = ~Right. Nobody sleeps until everyone answers: when this is all over, what do you do?~
+@917 = ~Return to my order. There is always a caravan that needs an escort, and someone to stand at the gate.~
+@918 = ~I would open a small shop near a quiet cemetery. Mourning accessories. A cheerful clientele, mostly late.~
+@919 = ~Isolde, that's the first time you've sounded excited.~
+@920 = ~It is the first time anyone has asked.~
+@921 = ~I'll go home. My mother will pretend she didn't miss me and bake three loaves of bread. My brothers will say "I bet you can't" to something, and I'll do it.~
+@922 = ~That sounds lovely.~
+@923 = ~It sounds like a family. A fine reason to survive.~
+@924 = ~You're both invited. Mother always bakes too much.~
+@925 = ~I would be honoured.~
+@926 = ~I will bring a casserole. The black kind. That was a joke. Mostly.~
+
+// --- Queue, Elara (E, once): "I'll take a number and wait in line" ---
+@932 = ~Elara, I've seen how you look at <CHARNAME> when you think nobody is watching.~
+@933 = ~I... do not know what you mean.~
+@934 = ~Of course you do. It's all right. I've been looking, too. (Gently.) I'm not going to fight you for it.~
+@935 = ~You are not?~
+@936 = ~I'll take a number and wait in line. If it goes your way, I'll be the first to cheer. If it doesn't... well, I'm very patient. (She isn't, and she knows it.)~
+@937 = ~That is more gracious than I deserve, Evelyn. I do not know what to say.~
+@938 = ~Say you'll hold my place if I have to step out for a snack.~
+
+// --- Queue, Isolde (E, once) ---
+@948 = ~Isolde, I know a ledger when I see one. And I know you've written <CHARNAME>'s name in it.~
+@949 = ~I write everyone's name in it. It is a ledger, not a love letter.~
+@950 = ~The page with the little hearts says otherwise.~
+@951 = ~Those are skulls. With ribbons.~
+@952 = ~I'll take a number and wait in line. No fighting. I'd only lose, and you'd write it down, and I'd never hear the end of it from Jergal.~
+@953 = ~How considerate. I will note it under "Unexpected Courtesies."~
+@954 = ~Is that a long page?~
+@955 = ~You are the only entry.~
