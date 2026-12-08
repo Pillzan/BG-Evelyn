@@ -19,3 +19,15 @@ EM#PELL.DLG
 # patched: BGDIALOG.2DA
 # patched: BGBANTER.2DA
 # patched: BG3300.BCS
+# patched: TARNES.DLG
+# patched: BRAGE.DLG
+# patched: BASSIL.DLG
+# patched: NEB_.DLG
+# patched: PRISM.DLG
+# patched: MULAHE.DLG
+# patched: TRANZI.DLG
+# patched: TAZOK_.DLG
+# patched: DAVAEO.DLG
+# patched: KOVERA.DLG
+# patched: BELT.DLG
+# patched: SAREVO.DLG

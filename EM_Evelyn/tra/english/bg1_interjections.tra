@@ -1,0 +1,39 @@
+// Evelyn's interjections into BG1 dialogues (bg1/dlg/interjections.d). Range @1000-@1199.
+// One line each, spoken from EM#EVELJ. @1005 (Mulahey) and @1001 (Brage) are the
+// approved texts of docs/dialogues.md sections 5 and 6. Neb and Mulahey carry no joke.
+
+// Tarnesh at the Friendly Arm Inn: startled bravado
+@1000 = ~(Her bow is up before anyone asked her to raise it.) Easy, easy. That's a very sudden way to say hello, stranger. I only drew because... because it's a lovely bow and it wanted some air. Hands where I can see them, please.~
+
+// Brage, freed from the cursed sword: quiet, protective (section 6)
+@1001 = ~(Quietly, to the protagonist.) Don't let anyone make fun of him. Not the guards, not anyone. Whatever was in that sword, it wasn't him. (A pause.) I'm going to sit with him for a moment. You don't have to wait.~
+
+// Bassilus and his undead "family": disgust, then a nervous joke
+@1002 = ~(She gags, and covers her mouth.) Those were people. Somebody's mother, somebody's son, and he talks to them as if they could hear. (A shaky laugh.) I'd say I've met worse hosts, but then I'd have to remember one.~
+
+// Neb, boasting of the children he killed: cold, no joke
+@1003 = ~(Her voice is flat and quiet, and not hers at all.) Say that again. No, don't. I heard you. (She does not look away from him.) I have hunted things that killed because they were hungry. You don't even have that excuse.~
+
+// Prism and his statue: delighted, then sad
+@1004 = ~(Her whole face lights up.) Look at her! Every line of the face, the way the head turns, and the eyes... he carved all of this alone, in a cave! (Slower.) And he gave up his shop, his name, everything he had to finish her. I can't decide whether to hug him or cry.~
+
+// Mulahey, yielding: no joke (section 5)
+@1005 = ~You poisoned the iron? People's tools, their ploughs, their children's... (She stops. When she speaks again, she is not smiling.) No. No jokes. I just want you to know that I'm a very good shot, and I'm looking at you.~
+
+// Tranzig gives up: cheeky threat
+@1006 = ~Oh, now it's "please". Careful, Tranzig. I have a long memory and a short temper, and an arrow for each. Talk fast, and keep those hands where I can count the fingers.~
+
+// Tazok: she sizes him up as prey
+@1007 = ~(Quietly, looking him over like a deer at the edge of a clearing.) Big. Slow on the left, and he's favouring that knee. All that shouting means he's frightened. The loud ones are the easiest to bring down. It's the quiet ones I worry about.~
+
+// Davaeorn in the Cloakwood mines: the slaves come first
+@1008 = ~"Dispose of us"? He keeps people in chains down in these tunnels and he's the one who wants to talk about corpses. Whatever happens in here, they come first. We get them out, and then we deal with him. Agreed?~
+
+// Koveras offers the ring: trusting, then betrayed
+@1009 = ~(Warmly.) A man who carried your father's messages all the way from Waterdeep, and kept a promise this long? Take it. (She frowns, just a little.) ...That's what a friend of the family would do. Isn't it?~
+
+// Duke Belt at the Ducal Palace: awed by the city's power
+@1010 = ~(Her eyes go from the carved ceiling to the guards at the doors.) One room, and a whole city does what it says. At home, the loudest voice I knew was my mother calling us in for supper. (Softer.) I hope the people in this hall use theirs better than most.~
+
+// Sarevok's speech: the protagonist is not his blood to her
+@1011 = ~(Low, so only you can hear.) He's your brother, by blood, and look what that bought anyone. I'm no kin of yours, and I'd still stand in front of an arrow for you. Blood is what you're handed. Staying is what you choose.~

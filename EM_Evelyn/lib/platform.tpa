@@ -31,9 +31,9 @@ OUTER_SPRINT em_bg1_interdia ~BGBANTER~
 OUTER_SPRINT em_elara_dv     ~ED#ELARA~
 OUTER_SPRINT em_isolde_dv    ~IS#ISOL~
 
-// The BG1 dialogues the mod patches whose names change on EET. Later tasks add
-// the names they patch (resolve each target with FILE_EXISTS_IN_GAME).
-ACTION_FOR_EACH em_name IN BEDWIN BMINSC NEB TAZOK BEGIN
+// The BG1 dialogues the mod patches (the interjections of bg1/dlg/interjections.d).
+// Each resolves to NAME_ where EET renamed it (NEB_ and TAZOK_ today), else NAME.
+ACTION_FOR_EACH em_name IN TARNES BRAGE BASSIL NEB PRISM MULAHE TRANZI TAZOK DAVAEO KOVERA BELT SAREVO BEGIN
   OUTER_SPRINT $em_dlg(~%em_name%~) ~%em_name%~
   ACTION_IF (FILE_EXISTS_IN_GAME ~%em_name%_.DLG~) BEGIN
     OUTER_SPRINT $em_dlg(~%em_name%~) ~%em_name%_~
