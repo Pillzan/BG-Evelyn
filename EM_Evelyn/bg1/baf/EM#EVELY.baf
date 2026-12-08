@@ -6,6 +6,7 @@
 //
 //   EM#Talk       even = waiting, odd = talk ready (2n-1 = talk n), 16 = all done
 //   EM#TalkTimer  real-time delay between talks (%em_talk_delay% s)
+//   EM#Talk9, EM#Talk9Timer  talk 9 (Chapter 7), see its blocks below
 //
 // Talks 1-3 can happen any time, talks 4-6 need CHAPTER 3+, talks 7-8 CHAPTER 5+.
 //
@@ -156,9 +157,70 @@ THEN
     IncrementGlobal("EM#Talk","GLOBAL",1)
 END
 
+// Talk 9 (bg1/dlg/talk9.d): her answer to the Bhaal reveal, Chapter 7 only. It
+// has its own timer (EM#Talk9Timer, %em_talk9_delay% s), because the ordinary
+// delay is long and Chapter 7 is short. The timer starts on her first pass in
+// Chapter 7 once talk 8 is under way (EM#Talk >= 8), so talks 1-8 are not
+// skipped. While EM#Talk9 is 1 the ordinary start block below waits, and resumes
+// afterwards.
+//   EM#Talk9  0 not ready, 1 ready, 2 done
+IF
+  InParty(Myself)
+  GlobalLT("CHAPTER","GLOBAL",8)
+  Global("SOD_fromimport","GLOBAL",0)
+  Global("CHAPTER","GLOBAL",7)
+  GlobalGT("EM#Talk","GLOBAL",7)
+  Global("EM#Talk9","GLOBAL",0)
+  Global("EM#Talk9TimerStarted","GLOBAL",0)
+THEN
+  RESPONSE #100
+    SetGlobal("EM#Talk9TimerStarted","GLOBAL",1)
+    RealSetGlobalTimer("EM#Talk9Timer","GLOBAL",%em_talk9_delay%)
+END
+
+IF
+  InParty(Myself)
+  GlobalLT("CHAPTER","GLOBAL",8)
+  Global("SOD_fromimport","GLOBAL",0)
+  Global("CHAPTER","GLOBAL",7)
+  GlobalGT("EM#Talk","GLOBAL",7)
+  Global("EM#Talk9","GLOBAL",0)
+  Global("EM#Talk9TimerStarted","GLOBAL",1)
+  RealGlobalTimerExpired("EM#Talk9Timer","GLOBAL")
+  IsValidForPartyDialogue(Myself)
+  IsValidForPartyDialogue(Player1)
+  !StateCheck(Myself,STATE_SLEEPING)
+  CombatCounter(0)
+  !See([ENEMY])
+THEN
+  RESPONSE #100
+    SetGlobal("EM#Talk9","GLOBAL",1)
+END
+
+// Talk 9 is ready: start it once it is safe to talk. Review Focus 1: while
+// Elara's talk 9 (ED#ElaraTalk9) or Isolde's (IS#Talk9) is 1, hers goes first
+// and this one waits (two dialogues never start together). An unset global of
+// an absent mod reads 0 and does not block. The weight of its dialogue state
+// puts it before a pending ordinary talk.
+IF
+  InParty(Myself)
+  GlobalLT("CHAPTER","GLOBAL",8)
+  Global("SOD_fromimport","GLOBAL",0)
+  Global("EM#Talk9","GLOBAL",1)
+  !Global("ED#ElaraTalk9","GLOBAL",1)
+  !Global("IS#Talk9","GLOBAL",1)
+  IsValidForPartyDialogue(Myself)
+  IsValidForPartyDialogue(Player1)
+  !StateCheck(Myself,STATE_SLEEPING)
+  CombatCounter(0)
+  !See([ENEMY])
+THEN
+  RESPONSE #100
+    StartDialogueNoSet(Player1)
+END
+
 // A talk is ready: start it once it is safe to talk. Never while Elara's or
-// Isolde's talk 9 is ready (Review Focus 1), nor while her own (EM#Talk9, a
-// later task) is.
+// Isolde's talk 9 is ready (Review Focus 1), nor while her own (EM#Talk9) is.
 IF
   InParty(Myself)
   GlobalLT("CHAPTER","GLOBAL",8)

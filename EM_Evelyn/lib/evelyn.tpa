@@ -222,6 +222,7 @@ COMPILE EVALUATE_BUFFER ~EM_Evelyn/bg1/dlg/EM#PELL.d~
                         ~EM_Evelyn/bg1/dlg/EM#EVELY.d~
                         ~EM_Evelyn/bg1/dlg/EM#EVELP.d~
                         ~EM_Evelyn/bg1/dlg/talks.d~
+                        ~EM_Evelyn/bg1/dlg/talk9.d~
 
 // -----------------------------------------------------------------------------
 // Spawn (once per game, guarded by EM#Spawned): the block goes into the area's

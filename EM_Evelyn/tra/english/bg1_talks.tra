@@ -96,3 +96,27 @@
 @445 = ~(She nods slowly, and some of the stiffness leaves her shoulders.) Together. Yes. I'd like that.~
 @446 = ~(She is quiet for a long moment.) Then I have a great deal. (She lets out a breath.) Thank you. That's a better way to hold it.~
 @447 = ~(She looks at you at last.) Thank you for listening. Most people want it over quickly. You didn't.~
+
+// --- Talk 9: after the Bhaal reveal, Chapter 7 (450-479) ---
+@450 = ~(She opens her mouth, and you can see the joke arrive. Something about monsters and bad family dinners. She gets half a breath into it, looks at your face, and lets it go.) No. Never mind. That one wasn't funny, and you didn't ask for it.~
+@451 = ~I've been thinking since you told me. Bhaal's blood. A god of murder. (She says it slowly, like tasting a word.) I kept waiting to feel afraid of you. I waited all through the walk. It never came. What came instead was: it's still you. The one who shared the last of the bread and then pretended not to be hungry. So, you tell me. What do you want me to say?~
+@452 = ~I'm afraid of what I might become.~
+@453 = ~If it scares you, I'll understand. You can go.~
+@454 = ~Does it change how you see me?~
+@455 = ~(She takes your hand, holding it in both of hers.) Then I'll be here, and I'll say so when you start to go wrong, loudly, and with arrows if necessary. Nobody becomes someone alone. Not in my forest, anyway.~
+@456 = ~(She laughs, a short, surprised sound, and shakes her head.) Go? After all that walking? I'd have to find my own way home, and you know how I am with maps. No. If I were going to leave, it wouldn't be for this.~
+@457 = ~(She considers it honestly, because she does not lie about important things.) A little. I look at you and I see how much you have carried, and you carried it all without telling me. That's all it changed.~
+@458 = ~Blood is only where something comes from. My father says you judge a tree by its fruit, not by the soil. And I have eaten your fruit, so to speak. It was good. (She hears herself, and winces.) That came out better in my head.~
+@459 = ~(She grins, the old grin back at last.) So that's settled. You're a friend of mine, god's blood and all, and I'm too stubborn to be scared off. If you ever want to talk about it, or not talk about it and just walk, I'm there. Either way, I get the left side of the fire.~
+@460 = ~(She stops, and for a while she has nothing to say, which is rare.) I wasn't going to say this. I made up my mind I wouldn't, until I knew what you were, and now I do, and it's changed nothing. Not about this.~
+@461 = ~(She looks at you straight.) I like you. More than I know how to joke about. If that's welcome, I'd like to try. If it's not, say so, and we'll be friends, and I will be perfectly fine and only slightly dramatic about it.~
+@462 = ~It's welcome. (Kiss her.)~
+@463 = ~I'd rather stay friends, Evelyn.~
+@464 = ~(She goes very still, and then she smiles, and then she closes the small distance between you and kisses you. It's brief and a bit clumsy, and she is the one who pulls back first.)~
+@465 = ~(She presses the back of her hand to her mouth, laughing, a little breathless.) Well. That went better than the version in my head. In that one I tripped. (She is still smiling when she looks up.) Thank you. For being you.~
+@466 = ~(A tiny pause. Then she nods, and the smile comes back a little slower.) Friends. Right. I meant it. I would sooner have you as a friend than not at all. (She lets out a breath.) Don't be careful around me. No guilt. I'm very good at being fine.~
+@467 = ~(She bumps your shoulder, lightly.) Now, if you'll excuse me, I need to be somewhere alone and a bit red in the face. Just for a minute.~
+@468 = ~(She stops and gives a small, rueful laugh.) I was about to say something I'd been saving. And then I thought, wait. I think the race is already run.~
+@469 = ~Elara got there first, didn't she? (She nods, as if confirming a scorecard.)~
+@470 = ~Isolde got there first, didn't she? (She nods, as if confirming a scorecard.)~
+@471 = ~Fair and square, too. No one cheated, and I'd say so to anyone. (She smiles, and it's warm all the way through.) So I'll be the one who stays by you and cheers loudest. You're stuck with me either way, and I wouldn't change that for any prize. Next race I bring a horse.~

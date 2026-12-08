@@ -253,7 +253,7 @@ gate_blocks "$EBAF" 'StartDialog' "EM#EVELY.baf start blocks" '!Global("ED#Elara
 gate_blocks "$EBAF" 'StartDialog' "EM#EVELY.baf start blocks" '!Global("IS#Talk9","GLOBAL",1)'
 # The start block names every ready value (1, 3, ... 15).
 for v in 1 3 5 7 9 11 13 15; do
-  gate_blocks "$EBAF" 'StartDialog' "EM#EVELY.baf start block for EM#Talk $v" "Global(\"EM#Talk\",\"GLOBAL\",$v)"
+  gate_blocks "$EBAF" '!Global("EM#Talk9"' "EM#EVELY.baf start block for EM#Talk $v" "Global(\"EM#Talk\",\"GLOBAL\",$v)"
 done
 # The raise blocks of talks 4-6 need chapter 3+, 7-8 chapter 5+.
 for w in 6 8 10; do
@@ -297,6 +297,48 @@ python3 -I "$REPO_DIR/tools/tests/talks_check.py" "$T3" || FAILED=1
 if grep -E 'SAY[[:space:]]+~|REPLY[[:space:]]+~' "$REPO_DIR/EM_Evelyn/bg1/dlg/talks.d" 2>/dev/null; then
   fail "talks.d has text outside the .tra files"
 fi
+
+# --- Talk 9, Chapter 7 (Task 5) ------------------------------------------------
+# Timer: starts only in Chapter 7 once talk 8 is under way (EM#Talk >= 8); the
+# raise block carries the safety conditions; the start block waits for Elara's
+# and Isolde's talk 9 (unset globals of an absent mod read 0 and do not block).
+for need in 'InParty(Myself)' 'GlobalLT("CHAPTER","GLOBAL",8)' 'Global("SOD_fromimport","GLOBAL",0)' \
+            'Global("CHAPTER","GLOBAL",7)' 'GlobalGT("EM#Talk","GLOBAL",7)' 'Global("EM#Talk9","GLOBAL",0)'; do
+  gate_blocks "$EBAF" 'RealSetGlobalTimer("EM#Talk9Timer"' "EM#EVELY.baf talk 9 timer start" "$need"
+  gate_blocks "$EBAF" 'RealGlobalTimerExpired("EM#Talk9Timer"' "EM#EVELY.baf talk 9 raise" "$need"
+done
+gate_blocks "$EBAF" 'RealSetGlobalTimer("EM#Talk9Timer"' "EM#EVELY.baf talk 9 timer start" 'Global("EM#Talk9TimerStarted","GLOBAL",0)'
+gate_blocks "$EBAF" 'RealSetGlobalTimer("EM#Talk9Timer"' "EM#EVELY.baf talk 9 timer start" 'SetGlobal("EM#Talk9TimerStarted","GLOBAL",1)'
+gate_blocks "$EBAF" 'RealGlobalTimerExpired("EM#Talk9Timer"' "EM#EVELY.baf talk 9 raise" 'Global("EM#Talk9TimerStarted","GLOBAL",1)'
+gate_blocks "$EBAF" 'RealGlobalTimerExpired("EM#Talk9Timer"' "EM#EVELY.baf talk 9 raise" 'SetGlobal("EM#Talk9","GLOBAL",1)'
+for need in 'IsValidForPartyDialogue(Myself)' 'IsValidForPartyDialogue(Player1)' '!StateCheck(Myself,STATE_SLEEPING)' 'CombatCounter(0)' '!See([ENEMY])'; do
+  gate_blocks "$EBAF" 'RealGlobalTimerExpired("EM#Talk9Timer"' "EM#EVELY.baf talk 9 raise" "$need"
+done
+# Her own start block: a StartDialog block with a positive Global("EM#Talk9",1)
+# (the ordinary start block has !Global("EM#Talk9",1)) that also waits for the others.
+/usr/bin/awk '
+  /^IF/ { s = i = e = p = c = k = sl = ch = so = en = 0 }
+  index($0, "InParty(Myself)") { i = 1 }
+  /^[ \t]*Global\("EM#Talk9","GLOBAL",1\)/ { s = 1 }
+  index($0, "!Global(\"ED#ElaraTalk9\",\"GLOBAL\",1)") { e = 1 }
+  index($0, "!Global(\"IS#Talk9\",\"GLOBAL\",1)") { p = 1 }
+  index($0, "StartDialog") { k = 1 }
+  index($0, "IsValidForPartyDialogue(Myself)") { sl = 1 }
+  index($0, "CombatCounter(0)") { c = 1 }
+  index($0, "GlobalLT(\"CHAPTER\",\"GLOBAL\",8)") { ch = 1 }
+  index($0, "Global(\"SOD_fromimport\",\"GLOBAL\",0)") { so = 1 }
+  index($0, "!See([ENEMY])") { en = 1 }
+  /^END/ { if (i && s && e && p && k && sl && c && ch && so && en) found = 1 }
+  END { exit !found }' "$EBAF" || fail "EM#EVELY.BCS has no talk 9 start block (EM#Talk9 1, not while ED#ElaraTalk9 or IS#Talk9 is 1)"
+# The SoD-exit block is still the first joined block.
+/usr/bin/awk '/^IF/ { n++; blk = "" } { blk = blk $0 "\n" } /^END/ { if (n == 3) { exit !(index(blk, "LeaveParty()") && index(blk, "DestroySelf()")) } }' "$EBAF" \
+  || fail "EM#EVELY.BCS: the SoD-exit block is not the third block (after the two cleanup blocks)"
+# Dialogue: one start state, three endings (talks_check.py above). Text only in .tra.
+if grep -E 'SAY[[:space:]]+~|REPLY[[:space:]]+~' "$REPO_DIR/EM_Evelyn/bg1/dlg/talk9.d" 2>/dev/null; then
+  fail "talk9.d has text outside the .tra files"
+fi
+[ -f "$REPO_DIR/EM_Evelyn/bg1/dlg/talk9.d" ] || fail "EM_Evelyn/bg1/dlg/talk9.d is missing"
+# The three endings and EM#Talk9 -> 2 are checked structurally by talks_check.py above.
 
 # --- Later tasks append checks here ---------------------------------------------
 

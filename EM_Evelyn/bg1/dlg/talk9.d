@@ -1,0 +1,94 @@
+// Talk 9: Evelyn's answer to the Bhaal reveal, Chapter 7. Appended to EM#EVELJ
+// (compiled after talks.d; text: bg1_talks.tra @450-). Started by
+// bg1/baf/EM#EVELY.baf (EM#Talk9 1).
+//
+// She cares about the person, not the blood. The WEIGHT puts this state before
+// the ordinary talks: with talk 9 and talk 7 or 8 ready together, talk 9 plays
+// (her start block in the script also waits for Elara's and Isolde's talk 9).
+//
+// Three endings, all words (and one kiss):
+//   kiss        EM#Flirt 3 or more, EM#FlirtEnd 0, neither ED#ElaraFlirtEnd nor
+//               IS#FlirtEnd is 1, and the player accepts: EM#FlirtEnd 1
+//   queue       EM#Flirt 1 or more, EM#FlirtEnd 0, and ED#ElaraFlirtEnd or
+//               IS#FlirtEnd is 1: a warm joke that she lost the race fair and
+//               square. It names Elara (ED#ElaraFlirtEnd 1) or else Isolde, and
+//               nothing else about them. EM#FlirtEnd 2
+//   friendship  everything else, or the player declines the kiss: EM#FlirtEnd 2
+//               if it was 0
+// The first matching transition of talk9_choose wins, in that order. Globals of
+// an absent mod are unset and read 0, so they never block.
+
+APPEND ~EM#EVELJ~
+
+IF WEIGHT #-1 ~Global("EM#Talk9","GLOBAL",1) GlobalLT("CHAPTER","GLOBAL",8) Global("SOD_fromimport","GLOBAL",0)~ THEN BEGIN talk9
+  SAY @450 = @451
+  IF ~~ THEN REPLY @452 DO ~SetGlobal("EM#Talk9","GLOBAL",2)~ GOTO talk9_afraid
+  IF ~~ THEN REPLY @453 DO ~SetGlobal("EM#Talk9","GLOBAL",2)~ GOTO talk9_leave
+  IF ~~ THEN REPLY @454 DO ~SetGlobal("EM#Talk9","GLOBAL",2)~ GOTO talk9_matter
+END
+
+IF ~~ THEN BEGIN talk9_afraid
+  SAY @455
+  IF ~~ THEN GOTO talk9_choose
+END
+
+IF ~~ THEN BEGIN talk9_leave
+  SAY @456
+  IF ~~ THEN GOTO talk9_choose
+END
+
+IF ~~ THEN BEGIN talk9_matter
+  SAY @457
+  IF ~~ THEN GOTO talk9_choose
+END
+
+// Her answer, then the ending that fits. Order matters: kiss, queue, friendship.
+IF ~~ THEN BEGIN talk9_choose
+  SAY @458
+  IF ~GlobalGT("EM#Flirt","GLOBAL",2) Global("EM#FlirtEnd","GLOBAL",0) !Global("ED#ElaraFlirtEnd","GLOBAL",1) !Global("IS#FlirtEnd","GLOBAL",1)~ THEN GOTO talk9_peak
+  IF ~GlobalGT("EM#Flirt","GLOBAL",0) Global("EM#FlirtEnd","GLOBAL",0) OR(2) Global("ED#ElaraFlirtEnd","GLOBAL",1) Global("IS#FlirtEnd","GLOBAL",1)~ THEN DO ~SetGlobal("EM#FlirtEnd","GLOBAL",2)~ GOTO talk9_queue
+  IF ~Global("EM#FlirtEnd","GLOBAL",0)~ THEN DO ~SetGlobal("EM#FlirtEnd","GLOBAL",2)~ GOTO talk9_friend
+  IF ~~ THEN GOTO talk9_friend
+END
+
+// Friendship: warm, no pressure.
+IF ~~ THEN BEGIN talk9_friend
+  SAY @459
+  IF ~~ THEN EXIT
+END
+
+// Kiss: she asks, the player may decline without any guilt.
+IF ~~ THEN BEGIN talk9_peak
+  SAY @460 = @461
+  IF ~~ THEN REPLY @462 DO ~SetGlobal("EM#FlirtEnd","GLOBAL",1)~ GOTO talk9_kiss
+  IF ~~ THEN REPLY @463 DO ~SetGlobal("EM#FlirtEnd","GLOBAL",2)~ GOTO talk9_decline
+END
+
+IF ~~ THEN BEGIN talk9_kiss
+  SAY @464 = @465
+  IF ~~ THEN EXIT
+END
+
+IF ~~ THEN BEGIN talk9_decline
+  SAY @466 = @467
+  IF ~~ THEN EXIT
+END
+
+// Queue: lost fair and square, still a friend.
+IF ~~ THEN BEGIN talk9_queue
+  SAY @468
+  IF ~Global("ED#ElaraFlirtEnd","GLOBAL",1)~ THEN GOTO talk9_queue_elara
+  IF ~~ THEN GOTO talk9_queue_isolde
+END
+
+IF ~~ THEN BEGIN talk9_queue_elara
+  SAY @469 = @471
+  IF ~~ THEN EXIT
+END
+
+IF ~~ THEN BEGIN talk9_queue_isolde
+  SAY @470 = @471
+  IF ~~ THEN EXIT
+END
+
+END
