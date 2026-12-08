@@ -36,3 +36,11 @@ Only Evelyn can draw it.~
 A single sheet of cheap paper, folded small, in a quick and tidy hand.
 
 "Dell. The goods go to the cave off the South Beregost Road, as agreed. Take the farmer's cart there tonight and leave nothing at the farm. If the trapper's tracks lead hunters to the Tessans, finish what we started. I will be at the cave before the week is out. Burn this. J."~
+
+// --- Evelyn's quest talks (placeholders, replaced by the later tasks) ---
+@2014 = ~Hold on a moment. I want a word about those tracks.~
+@2015 = ~Hold on a moment. I want a word about what we just did.~
+@2016 = ~Hold on a moment. There is something I should say about all this.~
+@2017 = ~Go on.~
+@2018 = ~I am listening.~
+@2019 = ~Say it, then.~

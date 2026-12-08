@@ -244,9 +244,10 @@ done
 . "$REPO_DIR/tools/tests/chapter-gate.sh"
 # With component 1 installed its blocks sit on top of her script (mature_check.py checks them);
 # the checks below are about the component 0 talk blocks only, so those are left out of the copy
-# (the world comment blocks, EM#W..., are checked in their own section).
+# (the world comment blocks, EM#W..., are checked in their own section; the quest blocks, EM#Q...,
+# by story_check.py).
 EBAF="$T3/EM#EVELY.core.baf"
-/usr/bin/awk '/^IF/ { blk = "" } { blk = blk $0 "\n" } /^END/ { if (index(blk, "EM#Mature") == 0 && index(blk, "EM#Scene") == 0 && index(blk, "EM#W") == 0) printf "%s\n", blk }' "$T3/EM#EVELY.baf" > "$EBAF"
+/usr/bin/awk '/^IF/ { blk = "" } { blk = blk $0 "\n" } /^END/ { if (index(blk, "EM#Mature") == 0 && index(blk, "EM#Scene") == 0 && index(blk, "EM#W") == 0 && index(blk, "EM#Q") == 0) printf "%s\n", blk }' "$T3/EM#EVELY.baf" > "$EBAF"
 # (WeiDU decompiles StartDialogueNoSet as StartDialogNoSet, so the checks match StartDialog.)
 # Every raise block (timer expired) and every start block carries the chapter
 # gates and every condition that makes it safe to talk.
@@ -546,7 +547,9 @@ done
 
 # --- Story quest "Tracks the Wrong Way" (v0.3.0) ---------------------------------
 # Task 1: quest creatures, items and points (tools/tests/story_check.py).
-python3 -I "$REPO_DIR/tools/tests/story_check.py" "$OV" "$GAME_DIR/lang/en_US/dialog.tlk" "$REPO_DIR/EM_Evelyn" || FAILED=1
+python3 -I "$REPO_DIR/tools/tests/story_check.py" "$OV" "$GAME_DIR/lang/en_US/dialog.tlk" "$REPO_DIR/EM_Evelyn" "$T3" "$MODE" || FAILED=1
+# Task 2: the EM#QTalk driver in her script, the three quest start states in EM#EVELJ, and component 1 waiting for them
+# (story_check.py check_driver; $T3 and $MODE are set above).
 
 # --- Later tasks append checks here ---------------------------------------------
 

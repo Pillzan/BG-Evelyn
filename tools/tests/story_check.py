@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Checks of Evelyn's BG1 story quest, "Tracks the Wrong Way" (v0.3.0).
 
-Usage: story_check.py OVERRIDE_DIR DIALOG_TLK MOD_DIR
+Usage: story_check.py OVERRIDE_DIR DIALOG_TLK MOD_DIR [DECOMPILED_DIR MODE]
 
 OVERRIDE_DIR is the installed game's override folder, DIALOG_TLK its
 lang/en_US/dialog.tlk, MOD_DIR the repository's EM_Evelyn folder. Each task of
@@ -10,6 +10,12 @@ the quest adds a named check function and calls it from main().
 check_creatures (Task 1): the quest creatures and items exist with the right
 fields, names come from tra/english/bg1_story.tra, and lib/config.tpa holds a
 complete set of quest points.
+
+check_driver (Task 2, needs DECOMPILED_DIR with EM#EVELY.baf and EM#EVELJ.d and
+MODE present/absent, the state of component 1): the EM#QTalk start block sits
+above every ordinary talk block, EM#EVELJ has one start state per EM#QTalk value
+1, 2, 3 that comes before every other start state, and (component 1 present)
+every block of mature.baf waits for EM#QTalk 0.
 """
 import os
 import re
@@ -263,12 +269,91 @@ def check_points(mod):
             seen[p] = stem
 
 
+def blocks_of(text):
+    """Script blocks (IF ... END) of a decompiled BAF, whitespace squashed, in file order."""
+    return [re.sub(r"\s+", "", m.group(0)) for m in re.finditer(r"^IF\b.*?^END\b", text, re.S | re.M)]
+
+
+def check_driver(decomp, mode):
+    path = os.path.join(decomp, "EM#EVELY.baf")
+    if not os.path.isfile(path):
+        err("no decompiled EM#EVELY.baf in " + decomp)
+        return
+    blocks = blocks_of(open(path, encoding="latin-1").read())
+    # The driver: starts the dialogue on EM#QTalk above 0.
+    drivers = [i for i, b in enumerate(blocks) if 'GlobalGT("EM#QTalk","GLOBAL",0)' in b and "StartDialog" in b]
+    if len(drivers) != 1:
+        err("EM#EVELY.baf has %d EM#QTalk start blocks, want 1" % len(drivers))
+    else:
+        b = blocks[drivers[0]]
+        for need in ('InParty(Myself)', 'GlobalLT("CHAPTER","GLOBAL",8)', 'Global("SOD_fromimport","GLOBAL",0)',
+                     'IsValidForPartyDialogue(Myself)', 'IsValidForPartyDialogue(Player1)',
+                     '!StateCheck(Myself,STATE_SLEEPING)', 'CombatCounter(0)', '!See([ENEMY])',
+                     'OR(2)!Global("ED#ElaraTalk9","GLOBAL",1)!IsValidForPartyDialogue("ED#ELARA")',
+                     'OR(2)!Global("IS#Talk9","GLOBAL",1)!IsValidForPartyDialogue("IS#ISOL")'):
+            if need not in b:
+                err("EM#QTalk start block lacks " + need)
+        # An ordinary talk block raises or starts a talk on EM#Talk (not the quest's, not component 1's,
+        # not a world comment); the driver must come before the first one.
+        for i, o in enumerate(blocks):
+            if i == drivers[0]:
+                continue
+            ordinary = ('IncrementGlobal("EM#Talk"' in o or "Global(\"EM#Talk\",\"GLOBAL\"" in o) \
+                and not any(k in o for k in ("EM#QTalk", "EM#Mature", "EM#Scene", "EM#W"))
+            if ordinary and i < drivers[0]:
+                err("an ordinary talk block (number %d) is above the EM#QTalk start block (number %d)" % (i + 1, drivers[0] + 1))
+                break
+        else:
+            if not any(("EM#Talk" in o and "StartDialog" in o) for o in blocks):
+                err("found no ordinary talk start block to compare the EM#QTalk block with")
+    # The dialogue: one start state per value, each before every other start state.
+    dpath = os.path.join(decomp, "EM#EVELJ.d")
+    if not os.path.isfile(dpath):
+        err("no decompiled EM#EVELJ.d in " + decomp)
+        return
+    # Start states: the states with a non-empty trigger. The decompiler prints the real position in
+    # the dialogue's trigger table as WEIGHT (the engine tries the lowest first); where it prints none,
+    # the state's own number is its position.
+    text = re.sub(r"/\*.*?\*/", "", open(dpath, encoding="latin-1").read(), flags=re.S)
+    starts = []
+    for m in re.finditer(r"IF\s+(?:WEIGHT\s+#(?P<w>-?\d+)\s*)?~(?P<trig>[^~]*)~\s+THEN\s+BEGIN\s+(?P<label>\S+)", text):
+        trig = re.sub(r"\s+", "", m.group("trig"))
+        if not trig:
+            continue
+        w = int(m.group("w")) if m.group("w") is not None else int(m.group("label")) if m.group("label").isdigit() else 0
+        starts.append((w, trig, m.group("label")))
+    qw = {}
+    for v in (1, 2, 3):
+        pat = 'Global("EM#QTalk","GLOBAL",%d)' % v
+        hits = [x for x in starts if pat in x[1]]
+        if len(hits) != 1:
+            err("EM#EVELJ has %d start states for EM#QTalk %d, want 1" % (len(hits), v))
+            continue
+        qw[v] = hits[0][0]
+        for g in ('GlobalLT("CHAPTER","GLOBAL",8)', 'Global("SOD_fromimport","GLOBAL",0)'):
+            if g not in hits[0][1]:
+                err("EM#QTalk %d start state lacks %s" % (v, g))
+    others = [x for x in starts if "EM#QTalk" not in x[1]]
+    if qw and others and max(qw.values()) >= min(x[0] for x in others):
+        err("an EM#QTalk start state (weight %d) is not before every ordinary start state (lowest weight %d)"
+            % (max(qw.values()), min(x[0] for x in others)))
+    if mode == "present":
+        mat = [b for b in blocks if "EM#Mature" in b or "EM#Scene" in b]
+        if not mat:
+            err("component 1 is installed but EM#EVELY.baf has none of its blocks")
+        for b in mat:
+            if 'Global("EM#QTalk","GLOBAL",0)' not in b:
+                err("a component 1 block does not wait for EM#QTalk 0: " + b[:120])
+
+
 def main(argv):
-    if len(argv) != 4:
+    if len(argv) not in (4, 6):
         print(__doc__, file=sys.stderr)
         return 2
     ov, tlk, mod = argv[1:4]
     check_creatures(ov, tlk, mod)
+    if len(argv) == 6:
+        check_driver(argv[4], argv[5])
     return 1 if bad else 0
 
 

@@ -59,6 +59,8 @@ OR(2)
 !Global("IS#Talk9","GLOBAL",1)
 !IsValidForPartyDialogue("IS#ISOL")
 !Global("EM#Talk9","GLOBAL",1)
+// Story quest (v0.3.0): no joke or scene while one of her quest talks is ready.
+Global("EM#QTalk","GLOBAL",0)
 OR(9)
 Global("EM#Talk","GLOBAL",0)
 Global("EM#Talk","GLOBAL",2)

@@ -4,3 +4,30 @@
 // Global("SOD_fromimport","GLOBAL",0). No creature is created and no quest talk
 // starts from Chapter 8. Task 1 only places the creatures' resources; there are
 // no blocks yet.
+
+// Quest talk driver (Task 2): a quest talk is ready (EM#QTalk 1 farm clues, 2 after
+// the camp fight, 3 closing talk) and it is safe to talk. Same conditions as the ordinary
+// talk start block (EM#EVELY.baf), without the EM#Talk9 wait: the dialogue states for
+// EM#QTalk (bg1/dlg/story_evelyn.d) come before talk 9's. The block is put at the top
+// of the script (lib/story.tpa), above the ordinary talk blocks, and component 1's blocks
+// wait for EM#QTalk 0 (em_mat_safe), so no joke or scene starts while a quest talk is ready.
+IF
+  InParty(Myself)
+  GlobalLT("CHAPTER","GLOBAL",8)
+  Global("SOD_fromimport","GLOBAL",0)
+  GlobalGT("EM#QTalk","GLOBAL",0)
+  OR(2)
+    !Global("ED#ElaraTalk9","GLOBAL",1)
+    !IsValidForPartyDialogue("ED#ELARA")
+  OR(2)
+    !Global("IS#Talk9","GLOBAL",1)
+    !IsValidForPartyDialogue("IS#ISOL")
+  IsValidForPartyDialogue(Myself)
+  IsValidForPartyDialogue(Player1)
+  !StateCheck(Myself,STATE_SLEEPING)
+  CombatCounter(0)
+  !See([ENEMY])
+THEN
+  RESPONSE #100
+    StartDialogueNoSet(Player1)
+END

@@ -324,6 +324,13 @@ COPY_EXISTING ~DOGWA.CRE~ ~override/EM#GDOG.CRE~
   WRITE_ASCII 0x2cc ~~ #8               // dialogue: none
 
 // -----------------------------------------------------------------------------
-// Script blocks (EM#EVELY.BCS, bg1/baf/story.baf), dialogues and the journal
-// come with the later tasks.
+// Quest talk driver and Evelyn's quest talk states (Task 2). The block goes to the
+// top of her script: this file is included after component 0's talk blocks and before
+// component 1 (which also uses EXTEND_TOP, so its blocks land above this one and wait
+// for EM#QTalk 0, see em_mat_safe in lib/mature.tpa). The states are appended to
+// EM#EVELJ, which exists by now (lib/evelyn.tpa).
+// The later tasks add the creation and step blocks to bg1/baf/story.baf, and the
+// dialogues and journal.
 // -----------------------------------------------------------------------------
+EXTEND_TOP ~EM#EVELY.BCS~ ~EM_Evelyn/bg1/baf/story.baf~ EVALUATE_BUFFER
+COMPILE EVALUATE_BUFFER ~EM_Evelyn/bg1/dlg/story_evelyn.d~
