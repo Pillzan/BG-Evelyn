@@ -91,6 +91,7 @@ All `GLOBAL`.
 | `EM#BElara`, `EM#BIsolde` | Banters played with each: 0 to 6 |
 | `EM#BTrio` | Trio banters played: 0 to 2 |
 | `EM#BQueueE`, `EM#BQueueI` | 0/1, the queue banter with Elara or Isolde has played |
+| `EM#VImoen`, `EM#VJaheira`, ... | Banters played with each vanilla BG1 companion: 0 to 2 (0 to 1 for the nine with one banter) |
 | `EM#BTimer` | Real-time delay between banters (`em_banter_delay`, 1200 s), shared by all |
 | `EM#I<Name>` | Interjection played (table above) |
 | `EM#Mature` | Component 1: 1 joke 1 ready, 2 done, 3 joke 2 ready, 4 done |
@@ -108,6 +109,7 @@ All player-visible text is in `tra/english/*.tra`; none in `.tp2`, `.tpa`, `.d` 
 | `@100-@299` | `bg1_evelyn.tra` | creature name and bio, the bow, the meeting and Pell, the post dialogue (in use: 100 to 214) |
 | `@300-@699` | `bg1_talks.tra` | talks 1 to 14 and the Chapter 7 talk (in use: 300 to 589; the Chapter 7 talk from 450) |
 | `@700-@999` | `bg1_banters.tra` | Elara 700 to 799, Isolde 800 to 899, trio and queue 900 to 999 (in use: 700 to 955) |
+| `@1500-@1999` | `bg1_vbanters.tra` | Banters with vanilla BG1 companions, 16 numbers each (in use: 1500 to 1899) |
 | `@1000-@1199` | `bg1_interjections.tra` | the interjections (in use: 1000 to 1012) |
 | `@5000-@5299` | `bg1_mature.tra` | component 1, local only (in use: 5000 to 5219) |
 
@@ -184,3 +186,7 @@ Install with `EM_MATURE=1 tools/dev-install.sh ~/Games/EET/bg2ee-evelyn`, so tha
 8. **SoD transition.** Reach `BG0125` with Evelyn in the party and kill Sarevok. In `BD0120` she must leave without a dialogue and be gone. Load a save with her dismissed in a BG1 area, then enter SoD: no copy may stand in any BG1 area after Chapter 8.
 9. **Component 1.** The two jokes, then the three scenes with a male protagonist (set `EM#Mature`, `EM#Scene1` to `EM#Scene3` as needed); nothing plays with a female protagonist.
 10. **Uninstall.** Uninstall `EET_end`, then Evelyn, then reinstall `EET_end`; `BGDIALOG.2DA`, `BGBANTER.2DA`, `BG3300.BCS` and the patched dialogues must be as before.
+
+## Banters with vanilla BG1 companions
+
+`bg1/dlg/vanilla_banters.d`: 25 banters (two each with Imoen, Jaheira, Khalid, Minsc, Kivan, Coran, Viconia, Edwin; one each with Dynaheir, Branwen, Ajantis, Safana, Garrick, Xzar, Montaron, Kagain, Tiax). Evelyn's openings are appended to `EM#EVELB`, the companion's to its own BG1 banter file (BGBANTER.2DA; `BMINSC_` and `BEDWIN_` on EET). Counter `EM#V<Name>`; banter 2 needs `CHAPTER` above 2. `lib/platform.tpa` sets `em_vb_o_<FILE>` / `em_vb_c_<FILE>` to nothing when the file exists and to `/*` `*/` when not, so the companion's part is commented out of the .d and the pair is skipped without an error.

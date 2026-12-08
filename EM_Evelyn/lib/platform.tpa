@@ -14,6 +14,10 @@
 //   em_imoen          IMOEN2 (Imoen's BG1 script name on EET)
 //   em_bg1_pdialog    BGDIALOG (BG1's post/join/dream table)
 //   em_bg1_interdia   BGBANTER (BG1's banter table)
+//   em_vb_o_<NAME>, em_vb_c_<NAME>
+//                     "" and "" if the vanilla companion's banter file <NAME>
+//                     (or <NAME>_) is in the game, else "/*" and "*/": the
+//                     banter pair of bg1/dlg/vanilla_banters.d is commented out
 //   em_ch_<n>         n (BG1 chapters 1-7 keep their number; the chapter gate
 //                     in the dialogue is GlobalLT("CHAPTER","GLOBAL",8))
 //
@@ -37,6 +41,25 @@ ACTION_FOR_EACH em_name IN TARNES BRAGE BASSIL NEB PRISM MULAHE TRANZI TAZOK DAV
   OUTER_SPRINT $em_dlg(~%em_name%~) ~%em_name%~
   ACTION_IF (FILE_EXISTS_IN_GAME ~%em_name%_.DLG~) BEGIN
     OUTER_SPRINT $em_dlg(~%em_name%~) ~%em_name%_~
+  END
+END
+
+// The banter files of the vanilla BG1 companions (bg1/dlg/vanilla_banters.d;
+// BGBANTER.2DA names them, and EET renamed BMINSC and BEDWIN to BMINSC_ and
+// BEDWIN_). em_dlg_<NAME> is the file that exists. If neither NAME nor NAME_ is in
+// the game, em_vb_o_ / em_vb_c_ turn that companion's part of the .d file into a
+// comment, so a missing or renamed file never breaks the compile.
+ACTION_FOR_EACH em_name IN BIMOEN BJAHEI BKHALI BMINSC BKIVAN BCORAN BVICON BEDWIN BDYNAH BBRANW BAJANT BSAFAN BGARRI BXZAR BMONTA BKAGAI BTIAX BEGIN
+  OUTER_SPRINT $em_dlg(~%em_name%~) ~%em_name%~
+  OUTER_SPRINT $em_vb_o(~%em_name%~) ~/*~
+  OUTER_SPRINT $em_vb_c(~%em_name%~) ~*/~
+  ACTION_IF (FILE_EXISTS_IN_GAME ~%em_name%_.DLG~) BEGIN
+    OUTER_SPRINT $em_dlg(~%em_name%~) ~%em_name%_~
+    OUTER_SPRINT $em_vb_o(~%em_name%~) ~~
+    OUTER_SPRINT $em_vb_c(~%em_name%~) ~~
+  END ELSE ACTION_IF (FILE_EXISTS_IN_GAME ~%em_name%.DLG~) BEGIN
+    OUTER_SPRINT $em_vb_o(~%em_name%~) ~~
+    OUTER_SPRINT $em_vb_c(~%em_name%~) ~~
   END
 END
 

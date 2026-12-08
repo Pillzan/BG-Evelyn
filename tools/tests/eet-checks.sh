@@ -416,6 +416,10 @@ PARTNERS=""
 for f in EM#EVELB ED#ELARB IS#ISOLB; do
   [ -f "$OV/$f.DLG" ] && cp "$OV/$f.DLG" "$T6/$f.DLG"
 done
+# Vanilla BG1 companions' banter files (banters with them, bg1/dlg/vanilla_banters.d).
+for f in BIMOEN BJAHEI BKHALI BMINSC_ BKIVAN BCORAN BVICON BEDWIN_ BDYNAH BBRANW BAJANT BSAFAN BGARRI BXZAR BMONTA BKAGAI BTIAX; do
+  [ -f "$OV/$f.DLG" ] && cp "$OV/$f.DLG" "$T6/$f.DLG"
+done
 if [ -f "$T6/EM#EVELB.DLG" ]; then
   (cd "$TMP" && ls t6 | sed 's|^|t6/|' | tr '\n' '\0' |
     xargs -0 "$WEIDU" --game . --use-lang en_US --noautoupdate --nofrom --out t6 >"$TMP/decompile6.log" 2>&1)
@@ -442,7 +446,7 @@ if grep -rnE '(SetGlobal|IncrementGlobal|SetGlobalTimer|RealSetGlobalTimer)\("(E
   fail "EM_Evelyn writes a global of Elara's or Isolde's mod"
 fi
 # Banter text only in .tra files; the compile steps are guarded by the existence of the partner's file.
-for f in elara isolde trio; do
+for f in elara isolde trio vanilla_banters; do
   if grep -E 'SAY[[:space:]]+~|REPLY[[:space:]]+~' "$REPO_DIR/EM_Evelyn/bg1/dlg/$f.d" 2>/dev/null; then
     fail "$f.d has text outside the .tra files"
   fi
