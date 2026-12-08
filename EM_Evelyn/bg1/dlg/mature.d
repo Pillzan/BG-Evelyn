@@ -1,10 +1,10 @@
-// Component 1 (18+): two jokes and three scenes, appended to EM#EVELJ. Text:
+// Component 1 (18+): two jokes and four scenes, appended to EM#EVELJ. Text:
 // tra/english/bg1_mature.tra (local only, @5000-@5299). Compiled with
 // EVALUATE_BUFFER (em_talk_delay, em_talk9_delay, em_mature_inn from
 // lib/mature.tpa). Started by bg1/baf/mature.baf.
 //
 //   EM#Mature  1 joke 1 ready, 2 done, 3 joke 2 ready, 4 done
-//   EM#Scene1, EM#Scene2, EM#Scene3  0 none, 1 ready, 2 played
+//   EM#Scene1 to EM#Scene4  0 none, 1 ready, 2 played
 //
 // Every start state carries the gates of the script blocks, so a player who
 // clicks her directly gets the same conditions. The scenes are written for a
@@ -175,6 +175,61 @@ END
 
 IF ~~ THEN BEGIN mature_s3_d
   SAY @5215 = @5216 = @5217 = @5218 = @5219
+  IF ~~ THEN EXIT
+END
+
+// --- Scene 4: Within Earshot (outdoors, not in a city, dusk to dawn; any BG1 chapter
+// once joke 1 is done and the romance is active) ---
+IF ~Global("EM#Scene4","GLOBAL",1) GlobalLT("CHAPTER","GLOBAL",8) Global("SOD_fromimport","GLOBAL",0)
+Gender(Player1,MALE)
+GlobalGT("EM#Flirt","GLOBAL",2)
+!Global("EM#FlirtEnd","GLOBAL",2)
+GlobalGT("EM#Mature","GLOBAL",1)
+AreaType(OUTDOOR)
+!AreaType(CITY)
+!TimeOfDay(DAY)~ THEN BEGIN mature_s4
+  SAY @5250 = @5251
+  IF ~~ THEN REPLY @5252 DO ~SetGlobal("EM#Scene4","GLOBAL",2) RealSetGlobalTimer("EM#TalkTimer","GLOBAL",%em_talk_delay%)~ GOTO mature_s4_b
+END
+
+IF ~~ THEN BEGIN mature_s4_b
+  SAY @5253 = @5254 = @5255
+  IF ~~ THEN REPLY @5256 GOTO mature_s4_c
+END
+
+IF ~~ THEN BEGIN mature_s4_c
+  SAY @5257 = @5258 = @5259
+  IF ~~ THEN REPLY @5260 DO ~SetGlobal("EM#Scene4","GLOBAL",2) RealSetGlobalTimer("EM#TalkTimer","GLOBAL",%em_talk_delay%)~ GOTO mature_s4_d
+  IF ~~ THEN REPLY @5261 DO ~SetGlobal("EM#Scene4","GLOBAL",2) RealSetGlobalTimer("EM#TalkTimer","GLOBAL",%em_talk_delay%)~ GOTO mature_s4_end
+END
+
+IF ~~ THEN BEGIN mature_s4_end
+  SAY @5262
+  IF ~~ THEN EXIT
+END
+
+IF ~~ THEN BEGIN mature_s4_d
+  SAY @5263 = @5264
+  IF ~~ THEN REPLY @5265 GOTO mature_s4_e
+END
+
+IF ~~ THEN BEGIN mature_s4_e
+  SAY @5266 = @5267 = @5268 = @5269
+  IF ~~ THEN GOTO mature_s4_f
+END
+
+IF ~~ THEN BEGIN mature_s4_f
+  SAY @5270 = @5271 = @5272 = @5273
+  IF ~~ THEN GOTO mature_s4_g
+END
+
+IF ~~ THEN BEGIN mature_s4_g
+  SAY @5274 = @5275 = @5276
+  IF ~~ THEN GOTO mature_s4_h
+END
+
+IF ~~ THEN BEGIN mature_s4_h
+  SAY @5277 = @5278 = @5279
   IF ~~ THEN EXIT
 END
 

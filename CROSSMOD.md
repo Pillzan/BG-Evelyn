@@ -63,7 +63,7 @@ The quest globals (v0.3.0, *Tracks the Wrong Way*), also read only:
 
 `EM#Q` 8 means the quest is closed. `EM#QGrath` 1 and 3 are the good branch, 2 the dark one. `EM#QJoram` is 1 to 3 only once Joram's end is decided. Use `GlobalLT("CHAPTER","GLOBAL",8)` as for everything else: a quest left open when BG1 ends is dropped. The creatures and items of the quest (`EM#JORAM`, `EM#GRATH`, `EM#BOW2`, ...) are not part of the stable names.
 
-The other globals (`EM#TalkTimer*`, `EM#Talk9Timer*`, `EM#BTimer`, `EM#BQueueE`, `EM#BQueueI`, `EM#V<Name>` (banters with vanilla BG1 companions), `EM#W<Name>`, `EM#WD<Name>`, `EM#WTimer*` (world comments), the interjection globals `EM#I<Name>`, `EM#Mature`, `EM#Scene1` to `EM#Scene3`) are bookkeeping and may change meaning.
+The other globals (`EM#TalkTimer*`, `EM#Talk9Timer*`, `EM#BTimer`, `EM#BQueueE`, `EM#BQueueI`, `EM#V<Name>` (banters with vanilla BG1 companions), `EM#W<Name>`, `EM#WD<Name>`, `EM#WTimer*` (world comments), the interjection globals `EM#I<Name>`, `EM#Mature`, `EM#Scene1` to `EM#Scene4`) are bookkeeping and may change meaning.
 
 To ask whether she is in the party, use `InParty("EM#EVELY")`. To ask whether the romance with the player is confirmed, use `Global("EM#FlirtEnd","GLOBAL",1)`.
 
