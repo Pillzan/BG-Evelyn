@@ -1,0 +1,535 @@
+// World comments: floating one-liners over her head (DisplayStringHead, no dialogue
+// window) and the raise and start blocks of five small dialogues (bg1/dlg/world.d).
+// Added to the BOTTOM of EM#EVELY.BCS (EXTEND_BOTTOM) by lib/evelyn.tpa, compiled
+// with EVALUATE_BUFFER, so the SoD exit, her talk blocks and component 1's blocks
+// keep their places and run first. Text: tra/english/bg1_world.tra (@1200-).
+//
+// Rules (Review Focus 1 and 2):
+//  - One line per script pass: a block with true conditions ends the pass, and every
+//    block needs the shared timer EM#WTimer (em_w_gap seconds, real time), which each
+//    line restarts. One-liners are never played in combat, with an enemy in sight,
+//    while she or the player cannot take part in a dialogue, while a talk is ready
+//    (EM#Talk odd) or either talk 9 is ready (em_w_safe in lib/evelyn.tpa).
+//  - Each comment has its own once-global EM#W<Name>, set only when the line plays:
+//    a visit during combat, or before she joined, does not use it up. A place is
+//    "visited" when the party stands in the area with her, so the comment plays on
+//    her first visit with the party.
+//  - Globals: EM#W<Name> 0/1 per one-liner, EM#WD<Name> 0/1/2 per small dialogue,
+//    EM#WTimer (the real-time gap), EM#WTimerStarted (0/1, starts the gap once).
+//
+// Area codes (EET names the BG1 areas BG<nnnn>; names from EET's Worldmap/map_mods_areas.tbl
+// and a scan of the areas' actors and doors, so each is a real area):
+//   BG2300 Friendly Arm Inn       BG2700 Lion's Way         BG5100 Gnoll Stronghold
+//   BG3200 High Hedge             BG2900 Larswood           BG2400 Peldvale
+//   BG1000 Ulgoth's Beard         BG4200 Fisherman's Lake   BG3100 Shipwreck's Coast
+//   BG1400 Ankheg farms           BG4500 Firewine Bridge    BG4400 Lonely Peaks
+//   BG1900 Bandit Camp            BG2000 Werewolf Isle      BG5200 Dryad Falls
+//   BG3000 Spider Wood            BG5401 Nashkel Mines 1    BG5405 Mulahey's level
+//   BG1800 Cloakwood Mines        BG1008 Ice Island         BG1200 the docks (south
+//   BG0146 Undercity (below the Guild)  BG0153 Thieves' Guild  BG0705 Elfsong Tavern
+//   Small dialogues: Nashkel BG4800; Cloakwood BG2200/2100/1600/1700; Baldur's Gate
+//   BG0100 0200 0300 0600 0700 0800 1100 1200 1300; Candlekeep return BG2626 (the
+//   Chapter 6 Candlekeep); Durlag's Tower BG0500.
+// Dropped (no place or not safely identifiable): Beregost (she is recruited there), the
+// Iron Throne tower and the High Hall (no area could be pinned down), a separate
+// Fishing Village (Ulgoth's Beard is the fishing village).
+
+// The gap starts on her first pass in the party, so the first comment never depends
+// on how RealGlobalTimerExpired reads a timer that was never set.
+IF
+  InParty(Myself)
+  GlobalLT("CHAPTER","GLOBAL",8)
+  Global("SOD_fromimport","GLOBAL",0)
+  Global("EM#WTimerStarted","GLOBAL",0)
+THEN
+  RESPONSE #100
+    SetGlobal("EM#WTimerStarted","GLOBAL",1)
+    RealSetGlobalTimer("EM#WTimer","GLOBAL",%em_w_gap%)
+END
+
+// Friendly Arm Inn
+IF
+  %em_w_safe%
+  RealGlobalTimerExpired("EM#WTimer","GLOBAL")
+  AreaCheck("%em_ar%2300")
+  Global("EM#WFriendly","GLOBAL",0)
+THEN
+  RESPONSE #100
+    SetGlobal("EM#WFriendly","GLOBAL",1)
+    RealSetGlobalTimer("EM#WTimer","GLOBAL",%em_w_gap%)
+    DisplayStringHead(Myself,@1200)
+END
+
+// Lion's Way (Gorion's Rest)
+IF
+  %em_w_safe%
+  RealGlobalTimerExpired("EM#WTimer","GLOBAL")
+  AreaCheck("%em_ar%2700")
+  Global("EM#WLions","GLOBAL",0)
+THEN
+  RESPONSE #100
+    SetGlobal("EM#WLions","GLOBAL",1)
+    RealSetGlobalTimer("EM#WTimer","GLOBAL",%em_w_gap%)
+    DisplayStringHead(Myself,@1201)
+END
+
+// Gnoll Stronghold
+IF
+  %em_w_safe%
+  RealGlobalTimerExpired("EM#WTimer","GLOBAL")
+  AreaCheck("%em_ar%5100")
+  Global("EM#WGnoll","GLOBAL",0)
+THEN
+  RESPONSE #100
+    SetGlobal("EM#WGnoll","GLOBAL",1)
+    RealSetGlobalTimer("EM#WTimer","GLOBAL",%em_w_gap%)
+    DisplayStringHead(Myself,@1202)
+END
+
+// High Hedge
+IF
+  %em_w_safe%
+  RealGlobalTimerExpired("EM#WTimer","GLOBAL")
+  AreaCheck("%em_ar%3200")
+  Global("EM#WHedge","GLOBAL",0)
+THEN
+  RESPONSE #100
+    SetGlobal("EM#WHedge","GLOBAL",1)
+    RealSetGlobalTimer("EM#WTimer","GLOBAL",%em_w_gap%)
+    DisplayStringHead(Myself,@1203)
+END
+
+// Larswood
+IF
+  %em_w_safe%
+  RealGlobalTimerExpired("EM#WTimer","GLOBAL")
+  AreaCheck("%em_ar%2900")
+  Global("EM#WLarswood","GLOBAL",0)
+THEN
+  RESPONSE #100
+    SetGlobal("EM#WLarswood","GLOBAL",1)
+    RealSetGlobalTimer("EM#WTimer","GLOBAL",%em_w_gap%)
+    DisplayStringHead(Myself,@1204)
+END
+
+// Peldvale
+IF
+  %em_w_safe%
+  RealGlobalTimerExpired("EM#WTimer","GLOBAL")
+  AreaCheck("%em_ar%2400")
+  Global("EM#WPeldvale","GLOBAL",0)
+THEN
+  RESPONSE #100
+    SetGlobal("EM#WPeldvale","GLOBAL",1)
+    RealSetGlobalTimer("EM#WTimer","GLOBAL",%em_w_gap%)
+    DisplayStringHead(Myself,@1205)
+END
+
+// Ulgoth's Beard (the fishing village)
+IF
+  %em_w_safe%
+  RealGlobalTimerExpired("EM#WTimer","GLOBAL")
+  AreaCheck("%em_ar%1000")
+  Global("EM#WUlgoth","GLOBAL",0)
+THEN
+  RESPONSE #100
+    SetGlobal("EM#WUlgoth","GLOBAL",1)
+    RealSetGlobalTimer("EM#WTimer","GLOBAL",%em_w_gap%)
+    DisplayStringHead(Myself,@1206)
+END
+
+// Fisherman's Lake
+IF
+  %em_w_safe%
+  RealGlobalTimerExpired("EM#WTimer","GLOBAL")
+  AreaCheck("%em_ar%4200")
+  Global("EM#WLake","GLOBAL",0)
+THEN
+  RESPONSE #100
+    SetGlobal("EM#WLake","GLOBAL",1)
+    RealSetGlobalTimer("EM#WTimer","GLOBAL",%em_w_gap%)
+    DisplayStringHead(Myself,@1207)
+END
+
+// Shipwreck's Coast
+IF
+  %em_w_safe%
+  RealGlobalTimerExpired("EM#WTimer","GLOBAL")
+  AreaCheck("%em_ar%3100")
+  Global("EM#WCoast","GLOBAL",0)
+THEN
+  RESPONSE #100
+    SetGlobal("EM#WCoast","GLOBAL",1)
+    RealSetGlobalTimer("EM#WTimer","GLOBAL",%em_w_gap%)
+    DisplayStringHead(Myself,@1208)
+END
+
+// Lower Chionthar (Ankheg farms)
+IF
+  %em_w_safe%
+  RealGlobalTimerExpired("EM#WTimer","GLOBAL")
+  AreaCheck("%em_ar%1400")
+  Global("EM#WAnkheg","GLOBAL",0)
+THEN
+  RESPONSE #100
+    SetGlobal("EM#WAnkheg","GLOBAL",1)
+    RealSetGlobalTimer("EM#WTimer","GLOBAL",%em_w_gap%)
+    DisplayStringHead(Myself,@1209)
+END
+
+// Firewine Bridge
+IF
+  %em_w_safe%
+  RealGlobalTimerExpired("EM#WTimer","GLOBAL")
+  AreaCheck("%em_ar%4500")
+  Global("EM#WFirewine","GLOBAL",0)
+THEN
+  RESPONSE #100
+    SetGlobal("EM#WFirewine","GLOBAL",1)
+    RealSetGlobalTimer("EM#WTimer","GLOBAL",%em_w_gap%)
+    DisplayStringHead(Myself,@1210)
+END
+
+// Lonely Peaks
+IF
+  %em_w_safe%
+  RealGlobalTimerExpired("EM#WTimer","GLOBAL")
+  AreaCheck("%em_ar%4400")
+  Global("EM#WPeaks","GLOBAL",0)
+THEN
+  RESPONSE #100
+    SetGlobal("EM#WPeaks","GLOBAL",1)
+    RealSetGlobalTimer("EM#WTimer","GLOBAL",%em_w_gap%)
+    DisplayStringHead(Myself,@1211)
+END
+
+// Bandit Camp
+IF
+  %em_w_safe%
+  RealGlobalTimerExpired("EM#WTimer","GLOBAL")
+  AreaCheck("%em_ar%1900")
+  Global("EM#WBandit","GLOBAL",0)
+THEN
+  RESPONSE #100
+    SetGlobal("EM#WBandit","GLOBAL",1)
+    RealSetGlobalTimer("EM#WTimer","GLOBAL",%em_w_gap%)
+    DisplayStringHead(Myself,@1212)
+END
+
+// Balduran's Isle (Werewolf Isle)
+IF
+  %em_w_safe%
+  RealGlobalTimerExpired("EM#WTimer","GLOBAL")
+  AreaCheck("%em_ar%2000")
+  Global("EM#WWerewolf","GLOBAL",0)
+THEN
+  RESPONSE #100
+    SetGlobal("EM#WWerewolf","GLOBAL",1)
+    RealSetGlobalTimer("EM#WTimer","GLOBAL",%em_w_gap%)
+    DisplayStringHead(Myself,@1213)
+END
+
+// Dryad Falls
+IF
+  %em_w_safe%
+  RealGlobalTimerExpired("EM#WTimer","GLOBAL")
+  AreaCheck("%em_ar%5200")
+  Global("EM#WDryad","GLOBAL",0)
+THEN
+  RESPONSE #100
+    SetGlobal("EM#WDryad","GLOBAL",1)
+    RealSetGlobalTimer("EM#WTimer","GLOBAL",%em_w_gap%)
+    DisplayStringHead(Myself,@1214)
+END
+
+// Spider Wood
+IF
+  %em_w_safe%
+  RealGlobalTimerExpired("EM#WTimer","GLOBAL")
+  AreaCheck("%em_ar%3000")
+  Global("EM#WSpider","GLOBAL",0)
+THEN
+  RESPONSE #100
+    SetGlobal("EM#WSpider","GLOBAL",1)
+    RealSetGlobalTimer("EM#WTimer","GLOBAL",%em_w_gap%)
+    DisplayStringHead(Myself,@1215)
+END
+
+// Nashkel Mines, level 1
+IF
+  %em_w_safe%
+  RealGlobalTimerExpired("EM#WTimer","GLOBAL")
+  AreaCheck("%em_ar%5401")
+  Global("EM#WMine1","GLOBAL",0)
+THEN
+  RESPONSE #100
+    SetGlobal("EM#WMine1","GLOBAL",1)
+    RealSetGlobalTimer("EM#WTimer","GLOBAL",%em_w_gap%)
+    DisplayStringHead(Myself,@1216)
+END
+
+// Nashkel Mines, Mulahey's level
+IF
+  %em_w_safe%
+  RealGlobalTimerExpired("EM#WTimer","GLOBAL")
+  AreaCheck("%em_ar%5405")
+  Global("EM#WMulahey","GLOBAL",0)
+THEN
+  RESPONSE #100
+    SetGlobal("EM#WMulahey","GLOBAL",1)
+    RealSetGlobalTimer("EM#WTimer","GLOBAL",%em_w_gap%)
+    DisplayStringHead(Myself,@1217)
+END
+
+// Cloakwood Mines
+IF
+  %em_w_safe%
+  RealGlobalTimerExpired("EM#WTimer","GLOBAL")
+  AreaCheck("%em_ar%1800")
+  Global("EM#WCloakMine","GLOBAL",0)
+THEN
+  RESPONSE #100
+    SetGlobal("EM#WCloakMine","GLOBAL",1)
+    RealSetGlobalTimer("EM#WTimer","GLOBAL",%em_w_gap%)
+    DisplayStringHead(Myself,@1218)
+END
+
+// Ice Island
+IF
+  %em_w_safe%
+  RealGlobalTimerExpired("EM#WTimer","GLOBAL")
+  AreaCheck("%em_ar%1008")
+  Global("EM#WIce","GLOBAL",0)
+THEN
+  RESPONSE #100
+    SetGlobal("EM#WIce","GLOBAL",1)
+    RealSetGlobalTimer("EM#WTimer","GLOBAL",%em_w_gap%)
+    DisplayStringHead(Myself,@1219)
+END
+
+// Baldur's Gate South: the docks (Harbor Master's door)
+IF
+  %em_w_safe%
+  RealGlobalTimerExpired("EM#WTimer","GLOBAL")
+  AreaCheck("%em_ar%1200")
+  Global("EM#WDocks","GLOBAL",0)
+THEN
+  RESPONSE #100
+    SetGlobal("EM#WDocks","GLOBAL",1)
+    RealSetGlobalTimer("EM#WTimer","GLOBAL",%em_w_gap%)
+    DisplayStringHead(Myself,@1220)
+END
+
+// Baldur's Gate: the sewer-like Undercity below the Thieves' Guild
+IF
+  %em_w_safe%
+  RealGlobalTimerExpired("EM#WTimer","GLOBAL")
+  AreaCheck("%em_ar%0146")
+  Global("EM#WUnder","GLOBAL",0)
+THEN
+  RESPONSE #100
+    SetGlobal("EM#WUnder","GLOBAL",1)
+    RealSetGlobalTimer("EM#WTimer","GLOBAL",%em_w_gap%)
+    DisplayStringHead(Myself,@1221)
+END
+
+// Baldur's Gate: the Thieves' Guild hall
+IF
+  %em_w_safe%
+  RealGlobalTimerExpired("EM#WTimer","GLOBAL")
+  AreaCheck("%em_ar%0153")
+  Global("EM#WGuild","GLOBAL",0)
+THEN
+  RESPONSE #100
+    SetGlobal("EM#WGuild","GLOBAL",1)
+    RealSetGlobalTimer("EM#WTimer","GLOBAL",%em_w_gap%)
+    DisplayStringHead(Myself,@1222)
+END
+
+// Baldur's Gate: the Elfsong Tavern
+IF
+  %em_w_safe%
+  RealGlobalTimerExpired("EM#WTimer","GLOBAL")
+  AreaCheck("%em_ar%0705")
+  Global("EM#WElfsong","GLOBAL",0)
+THEN
+  RESPONSE #100
+    SetGlobal("EM#WElfsong","GLOBAL",1)
+    RealSetGlobalTimer("EM#WTimer","GLOBAL",%em_w_gap%)
+    DisplayStringHead(Myself,@1223)
+END
+
+// --- Events ---
+
+// First rest outdoors (PartyRested() is true for the pass after the party rests).
+IF
+  %em_w_safe%
+  RealGlobalTimerExpired("EM#WTimer","GLOBAL")
+  PartyRested()
+  AreaType(OUTDOOR)
+  Global("EM#WRestOut","GLOBAL",0)
+THEN
+  RESPONSE #100
+    SetGlobal("EM#WRestOut","GLOBAL",1)
+    RealSetGlobalTimer("EM#WTimer","GLOBAL",%em_w_gap%)
+    DisplayStringHead(Myself,@1224)
+END
+
+// First rest in an inn (the BG1 inn floors, as in lib/mature.tpa).
+IF
+  %em_w_safe%
+  RealGlobalTimerExpired("EM#WTimer","GLOBAL")
+  PartyRested()
+  %em_w_inn%
+  Global("EM#WRestInn","GLOBAL",0)
+THEN
+  RESPONSE #100
+    SetGlobal("EM#WRestInn","GLOBAL",1)
+    RealSetGlobalTimer("EM#WTimer","GLOBAL",%em_w_gap%)
+    DisplayStringHead(Myself,@1225)
+END
+
+// First time she is at low health (plays once the fight is over, as combat blocks it).
+IF
+  %em_w_safe%
+  RealGlobalTimerExpired("EM#WTimer","GLOBAL")
+  HPPercentLT(Myself,30)
+  Global("EM#WLowHP","GLOBAL",0)
+THEN
+  RESPONSE #100
+    SetGlobal("EM#WLowHP","GLOBAL",1)
+    RealSetGlobalTimer("EM#WTimer","GLOBAL",%em_w_gap%)
+    DisplayStringHead(Myself,@1226)
+END
+
+// Chapter 3 begins.
+IF
+  %em_w_safe%
+  RealGlobalTimerExpired("EM#WTimer","GLOBAL")
+  Global("CHAPTER","GLOBAL",3)
+  Global("EM#WCh3","GLOBAL",0)
+THEN
+  RESPONSE #100
+    SetGlobal("EM#WCh3","GLOBAL",1)
+    RealSetGlobalTimer("EM#WTimer","GLOBAL",%em_w_gap%)
+    DisplayStringHead(Myself,@1227)
+END
+
+// Chapter 5 begins.
+IF
+  %em_w_safe%
+  RealGlobalTimerExpired("EM#WTimer","GLOBAL")
+  Global("CHAPTER","GLOBAL",5)
+  Global("EM#WCh5","GLOBAL",0)
+THEN
+  RESPONSE #100
+    SetGlobal("EM#WCh5","GLOBAL",1)
+    RealSetGlobalTimer("EM#WTimer","GLOBAL",%em_w_gap%)
+    DisplayStringHead(Myself,@1228)
+END
+
+// Chapter 6 begins (quiet).
+IF
+  %em_w_safe%
+  RealGlobalTimerExpired("EM#WTimer","GLOBAL")
+  Global("CHAPTER","GLOBAL",6)
+  Global("EM#WCh6","GLOBAL",0)
+THEN
+  RESPONSE #100
+    SetGlobal("EM#WCh6","GLOBAL",1)
+    RealSetGlobalTimer("EM#WTimer","GLOBAL",%em_w_gap%)
+    DisplayStringHead(Myself,@1229)
+END
+
+// --- Small dialogues: raise (sets EM#WD<Name> 1 on the first visit) ---
+// The same safety as a one-liner and the shared timer. The raise also needs
+// EM#Talk even and no talk 9 ready (both in em_w_safe), so it never takes the
+// place of a talk that is ready.
+
+// Nashkel: worried miners.
+IF
+  %em_w_safe%
+  RealGlobalTimerExpired("EM#WTimer","GLOBAL")
+  AreaCheck("%em_ar%4800")
+  Global("EM#WDNashkel","GLOBAL",0)
+THEN
+  RESPONSE #100
+    SetGlobal("EM#WDNashkel","GLOBAL",1)
+    RealSetGlobalTimer("EM#WTimer","GLOBAL",%em_w_gap%)
+END
+
+// Cloakwood: her element (the four forest areas; the first one the party enters).
+IF
+  %em_w_safe%
+  RealGlobalTimerExpired("EM#WTimer","GLOBAL")
+  OR(4)
+    AreaCheck("%em_ar%2200")
+    AreaCheck("%em_ar%2100")
+    AreaCheck("%em_ar%1600")
+    AreaCheck("%em_ar%1700")
+  Global("EM#WDCloakwood","GLOBAL",0)
+THEN
+  RESPONSE #100
+    SetGlobal("EM#WDCloakwood","GLOBAL",1)
+    RealSetGlobalTimer("EM#WTimer","GLOBAL",%em_w_gap%)
+END
+
+// Baldur's Gate: the first city district the party enters.
+IF
+  %em_w_safe%
+  RealGlobalTimerExpired("EM#WTimer","GLOBAL")
+  OR(9)
+    AreaCheck("%em_ar%0100")
+    AreaCheck("%em_ar%0200")
+    AreaCheck("%em_ar%0300")
+    AreaCheck("%em_ar%0600")
+    AreaCheck("%em_ar%0700")
+    AreaCheck("%em_ar%0800")
+    AreaCheck("%em_ar%1100")
+    AreaCheck("%em_ar%1200")
+    AreaCheck("%em_ar%1300")
+  Global("EM#WDBaldur","GLOBAL",0)
+THEN
+  RESPONSE #100
+    SetGlobal("EM#WDBaldur","GLOBAL",1)
+    RealSetGlobalTimer("EM#WTimer","GLOBAL",%em_w_gap%)
+END
+
+// Candlekeep return (BG2626 is the Chapter 6 Candlekeep).
+IF
+  %em_w_safe%
+  RealGlobalTimerExpired("EM#WTimer","GLOBAL")
+  AreaCheck("%em_ar%2626")
+  Global("EM#WDCandle","GLOBAL",0)
+THEN
+  RESPONSE #100
+    SetGlobal("EM#WDCandle","GLOBAL",1)
+    RealSetGlobalTimer("EM#WTimer","GLOBAL",%em_w_gap%)
+END
+
+// Durlag's Tower.
+IF
+  %em_w_safe%
+  RealGlobalTimerExpired("EM#WTimer","GLOBAL")
+  AreaCheck("%em_ar%0500")
+  Global("EM#WDDurlag","GLOBAL",0)
+THEN
+  RESPONSE #100
+    SetGlobal("EM#WDDurlag","GLOBAL",1)
+    RealSetGlobalTimer("EM#WTimer","GLOBAL",%em_w_gap%)
+END
+
+// --- Small dialogues: start (one block for all five; the dialogue state in
+// bg1/dlg/world.d is picked by its own EM#WD<Name> 1) ---
+IF
+  %em_w_safe%
+  OR(5)
+    Global("EM#WDNashkel","GLOBAL",1)
+    Global("EM#WDCloakwood","GLOBAL",1)
+    Global("EM#WDBaldur","GLOBAL",1)
+    Global("EM#WDCandle","GLOBAL",1)
+    Global("EM#WDDurlag","GLOBAL",1)
+THEN
+  RESPONSE #100
+    StartDialogueNoSet(Player1)
+END

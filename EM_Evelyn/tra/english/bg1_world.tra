@@ -1,0 +1,76 @@
+// Evelyn's world comments (bg1/baf/world.baf, bg1/dlg/world.d). @1200-@1499.
+// One-liners over her head: @1200-@1229. Small dialogues: @1300-@1349.
+
+// --- One-liners: places ---
+@1200 = ~A real inn with a roof, a fire and someone else doing the cooking. I could weep, so let's not mention that I said so.~
+@1201 = ~This is where your story started, isn't it? I'll walk a little quieter, if that's all right.~
+@1202 = ~Fresh gnoll marks on every post, and the wind carries the smell. Bows up, and nobody wanders off.~
+@1203 = ~A garden that grows hedges taller than houses. Either a very patient gardener, or a very unhappy wizard.~
+@1204 = ~Larswood. Oak and beech, and a few so old they must remember when the wolves had names. I could stay a week and not miss a roof.~
+@1205 = ~Hear the stream? Funny how a little running water makes a whole valley feel like it's breathing.~
+@1206 = ~Nets drying on every wall, and the whole village smells of salt and fish. I think I'm going to have to learn to like fish.~
+@1207 = ~Still water, and reeds that bend one way. Someone has been here with a net this morning, so we're not alone out here.~
+@1208 = ~A whole ship, stuck on the beach like it gave up halfway. I'd love to know who was steering.~
+@1209 = ~See those holes in the field, wide as a cartwheel? Ankhegs. If the ground goes soft under you, shout first and run second.~
+@1210 = ~That's a lot of old stone for a bridge that nobody keeps up. Someone built it to last and then forgot to stay.~
+@1211 = ~Lonely Peaks. An honest name for a place, and the wind up here has nobody to tell its stories to but us.~
+@1212 = ~Smoke, tents, and not a single sentry I can see. Either they're careless or they want us to think so. Shall we find out which, together?~
+@1213 = ~The air has a wrong note in it, like a song with one string out of tune. Watch the treeline, and stay where I can see you.~
+@1214 = ~Oh. Water falling from three levels at once, and the whole glade humming. Give me a minute to just stand here being happy.~
+@1215 = ~Webs strung between the trunks, thick as rope. Don't touch anything pale, don't look up for long, and please don't walk ahead of me.~
+
+// --- One-liners: mines and dungeons ---
+@1216 = ~I don't like being under this much rock. Stay close, and if I go quiet, it's because I'm counting exits.~
+@1217 = ~Fresh smoke, old blood. Whoever runs this place isn't far, and I think they already know we've come.~
+@1218 = ~Timber props, iron rails, and far too many guards for a mining outfit. Honest miners don't hire this many swords.~
+@1219 = ~My breath is smoking and my bowstring is trying to snap. If I turn blue, you're allowed to share your cloak. For science.~
+
+// --- One-liners: Baldur's Gate ---
+@1220 = ~Gulls, tar, rope and a hundred accents. If I stand here long enough I'll hear every sea there is.~
+@1221 = ~Damp stone, old pipes and no sky anywhere. I keep waiting for the ceiling to drip on me, and it keeps obliging.~
+@1222 = ~Everyone here is very friendly, and that's what worries me. Keep a hand on your purse, and I'll watch the corners.~
+@1223 = ~A tavern with a song inside it. Buy me a drink and I might even sing along, but only once and only quietly.~
+
+// --- One-liners: events ---
+@1224 = ~Sleeping under the stars is the one thing I'm better at than any of you. First one asleep wins, and I've a head start.~
+@1225 = ~A bed. A proper one, with a lock on the door. Mind the third stair, it creaks; I counted, out of habit.~
+@1226 = ~Ow. Right. Everyone keep an eye on me for a minute, I'm a good deal less clever than I look when I'm bleeding.~
+@1227 = ~Something has changed. I can't say what, but even the birds sound like they're waiting for an answer.~
+@1228 = ~We're past the point where this was a trip. Whatever it is now, I'm glad I'm in it with you.~
+@1229 = ~I won't joke today. I'd just like to be near you, that's all.~
+
+// --- Small dialogue: Nashkel ---
+@1300 = ~Did you see their faces at the mine gate? Nobody says a word, and the men who go in look at their boots.~
+@1301 = ~I can track a wounded stag across a mountain, but I've no idea how to mend a mine. Still, I'd like to help, if we can.~
+@1302 = ~We'll look into the mines. Together.~
+@1303 = ~One thing at a time. We're not heroes.~
+@1304 = ~Together. I like how that sounds. Then I'll count my arrows and put my fear in order, in that order.~
+@1305 = ~No, but heroes are just people who didn't look away. You can pretend you're not one if you like; I'm going to keep noticing.~
+
+// --- Small dialogue: Cloakwood ---
+@1310 = ~Now this is a proper forest. Old growth, deep moss, the light coming in green. Let me go first, will you? Trees talk if you step the right way, and I'd rather they told me than the ambush.~
+@1311 = ~Keep to my footprints and mind the roots. And I've no idea where you're looking, but I hope it's at the trees.~
+@1312 = ~Lead on. I'd follow you anywhere.~
+@1313 = ~Good. You lead, I watch the flanks.~
+@1314 = ~Careful, I'll hold you to that. Close behind me, then; the Cloakwood has opinions about strangers.~
+@1315 = ~Perfect. Eyes on the flanks, and I'll mind the path. Whoever planned this wood didn't plan for the two of us.~
+
+// --- Small dialogue: first arrival in Baldur's Gate ---
+@1320 = ~So many people. So many windows. I've never seen so many chimneys at once, and nobody seems to remember there's a sky.~
+@1321 = ~Half of me wants to run back to the trees, and the other half wants to see every single street. Both halves are very loud.~
+@1322 = ~Stay close. We'll see it together.~
+@1323 = ~It's just a city.~
+@1324 = ~I will. Just tell me which way you're walking, so I can pretend I know where I am.~
+@1325 = ~Just a city. Said like someone who has seen a hundred of them. I'll try to keep my mouth shut and my eyes open; one of those might work.~
+
+// --- Small dialogue: return to Candlekeep ---
+@1330 = ~So this is where it began. The walls look smaller than I pictured; a place can hold a person for years, and then it's only stone.~
+@1331 = ~I won't ask about him. If you want to talk about Gorion, I'm here, and if you'd rather walk in silence, I can do that too. I'm better at silence than I look.~
+
+// --- Small dialogue: Durlag's Tower ---
+@1340 = ~Something is wrong with that tower. The crows won't land on it. Do you see that? Not a single one.~
+@1341 = ~I'd say we turn back, but I've an awful suspicion you want to go in. I'll go in. I'll go second, so you have the honour of the first trap.~
+@1342 = ~I'll go first. Stay behind me.~
+@1343 = ~We could skip it.~
+@1344 = ~Thank you. Truly. I'll cover your back, and every arrow I fire will be extremely sincere.~
+@1345 = ~No. If we skip it, I'll lie awake wondering what was inside. Let's be quick, and let's not touch anything shiny.~

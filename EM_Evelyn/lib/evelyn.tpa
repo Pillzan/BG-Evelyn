@@ -216,6 +216,60 @@ ACTION_IF em_ck_count = 0 BEGIN
 END
 OUTER_SPRINT em_candlekeep_check ~OR(%em_ck_count%)%em_ck_list%~
 
+// World comments (bg1/baf/world.baf, bg1/dlg/world.d). Shared settings and the
+// conditions every world block carries.
+//   em_w_gap   real-time seconds between two world comments
+//   em_w_gap2  the same after a small dialogue (a little longer)
+OUTER_SET em_w_gap  = 60
+OUTER_SET em_w_gap2 = 120
+
+// The BG1 inn floors (areas whose innkeeper sells rooms), for the first rest in an
+// inn. The list and how it was made are in lib/mature.tpa; it is repeated here so
+// that component 0 does not depend on component 1's file.
+OUTER_SET em_w_inn_count = 0
+OUTER_SPRINT em_w_inn_list ~~
+ACTION_FOR_EACH em_inn IN 0103 0105 0114 0116 0119 0133 0154 0165 0171 0705 0720 0807 0808 1001 1109 1110 1215 1306 2301 3304 3307 3351 3357 4801 BEGIN
+  ACTION_IF FILE_EXISTS_IN_GAME ~%em_ar%%em_inn%.ARE~ BEGIN
+    OUTER_SET em_w_inn_count += 1
+    OUTER_SPRINT em_w_inn_list ~%em_w_inn_list%
+AreaCheck("%em_ar%%em_inn%")~
+  END
+END
+ACTION_IF em_w_inn_count < 10 BEGIN
+  FAIL ~Only %em_w_inn_count% BG1 inn areas found in the game (lib/evelyn.tpa).~
+END
+OUTER_SPRINT em_w_inn ~OR(%em_w_inn_count%)%em_w_inn_list%~
+
+// Shared by every world block: she is in the party, the BG1 gates, safe to take
+// part in a dialogue, no combat and no enemy in sight, no talk 9 ready (hers,
+// Elara's, Isolde's) and no ordinary talk ready (EM#Talk even), so a world comment
+// never takes the place of a talk. Same safety as the talks and component 1.
+OUTER_SPRINT em_w_safe ~InParty(Myself)
+GlobalLT("CHAPTER","GLOBAL",8)
+Global("SOD_fromimport","GLOBAL",0)
+IsValidForPartyDialogue(Myself)
+IsValidForPartyDialogue(Player1)
+!StateCheck(Myself,STATE_SLEEPING)
+CombatCounter(0)
+!See([ENEMY])
+OR(2)
+!Global("ED#ElaraTalk9","GLOBAL",1)
+!IsValidForPartyDialogue("ED#ELARA")
+OR(2)
+!Global("IS#Talk9","GLOBAL",1)
+!IsValidForPartyDialogue("IS#ISOL")
+!Global("EM#Talk9","GLOBAL",1)
+OR(9)
+Global("EM#Talk","GLOBAL",0)
+Global("EM#Talk","GLOBAL",2)
+Global("EM#Talk","GLOBAL",4)
+Global("EM#Talk","GLOBAL",6)
+Global("EM#Talk","GLOBAL",8)
+Global("EM#Talk","GLOBAL",10)
+Global("EM#Talk","GLOBAL",12)
+Global("EM#Talk","GLOBAL",14)
+Global("EM#Talk","GLOBAL",16)~
+
 COMPILE EVALUATE_BUFFER ~EM_Evelyn/bg1/baf/EM#EVELY.baf~
                         ~EM_Evelyn/bg1/baf/EM#PELL.baf~
 COMPILE EVALUATE_BUFFER ~EM_Evelyn/bg1/dlg/EM#PELL.d~
@@ -224,6 +278,11 @@ COMPILE EVALUATE_BUFFER ~EM_Evelyn/bg1/dlg/EM#PELL.d~
                         ~EM_Evelyn/bg1/dlg/talks.d~
                         ~EM_Evelyn/bg1/dlg/talk9.d~
                         ~EM_Evelyn/bg1/dlg/interjections.d~
+                        ~EM_Evelyn/bg1/dlg/world.d~
+
+// World comments go to the bottom of her script (the SoD exit, the talk blocks and
+// component 1's blocks keep running first).
+EXTEND_BOTTOM ~EM#EVELY.BCS~ ~EM_Evelyn/bg1/baf/world.baf~ EVALUATE_BUFFER
 
 // -----------------------------------------------------------------------------
 // Spawn (once per game, guarded by EM#Spawned): the block goes into the area's

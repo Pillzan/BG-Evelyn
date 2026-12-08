@@ -243,9 +243,10 @@ done
 # --- Talks 1-8, the flirt counter, leaving at the end of BG1 (Task 4) -----------
 . "$REPO_DIR/tools/tests/chapter-gate.sh"
 # With component 1 installed its blocks sit on top of her script (mature_check.py checks them);
-# the checks below are about the component 0 blocks only, so those are left out of the copy.
+# the checks below are about the component 0 talk blocks only, so those are left out of the copy
+# (the world comment blocks, EM#W..., are checked in their own section).
 EBAF="$T3/EM#EVELY.core.baf"
-/usr/bin/awk '/^IF/ { blk = "" } { blk = blk $0 "\n" } /^END/ { if (index(blk, "EM#Mature") == 0 && index(blk, "EM#Scene") == 0) printf "%s\n", blk }' "$T3/EM#EVELY.baf" > "$EBAF"
+/usr/bin/awk '/^IF/ { blk = "" } { blk = blk $0 "\n" } /^END/ { if (index(blk, "EM#Mature") == 0 && index(blk, "EM#Scene") == 0 && index(blk, "EM#W") == 0) printf "%s\n", blk }' "$T3/EM#EVELY.baf" > "$EBAF"
 # (WeiDU decompiles StartDialogueNoSet as StartDialogNoSet, so the checks match StartDialog.)
 # Every raise block (timer expired) and every start block carries the chapter
 # gates and every condition that makes it safe to talk.
@@ -362,6 +363,46 @@ if grep -E 'SAY[[:space:]]+~|REPLY[[:space:]]+~' "$REPO_DIR/EM_Evelyn/bg1/dlg/ta
 fi
 [ -f "$REPO_DIR/EM_Evelyn/bg1/dlg/talk9.d" ] || fail "EM_Evelyn/bg1/dlg/talk9.d is missing"
 # The three endings and EM#Talk9 -> 2 are checked structurally by talks_check.py above.
+
+# --- World comments (v0.2.0 Task 1) ----------------------------------------------
+# Every world block (those naming an EM#W... global, except the one that starts the
+# gap) carries InParty(Myself), CombatCounter(0), both BG1 gates and, when it sets its
+# own once-global EM#W<Name> to 1, the test Global("EM#W<Name>","GLOBAL",0). There are
+# about 30 one-liners (DisplayStringHead) and 5 small dialogue raise blocks.
+r=$(/usr/bin/awk '
+  function done_block(   m, name) {
+    if (inblk && index(blk, "\"EM#W") > 0 && index(blk, "EM#WTimerStarted") == 0) {
+      n++
+      if (index(blk, "InParty(Myself)") == 0 || index(blk, "CombatCounter(0)") == 0 || index(blk, "GlobalLT(\"CHAPTER\",\"GLOBAL\",8)") == 0 || index(blk, "Global(\"SOD_fromimport\",\"GLOBAL\",0)") == 0) bad++
+      if (index(blk, "DisplayStringHead") > 0) lines++
+      if (match(blk, /SetGlobal\("EM#W[A-Za-z0-9]+","GLOBAL",1\)/)) {
+        name = substr(blk, RSTART + 11, RLENGTH - 11); sub(/".*/, "", name)
+        if (index(blk, "Global(\"" name "\",\"GLOBAL\",0)") == 0) once++
+      }
+    }
+    inblk = 0; blk = ""
+  }
+  /^IF/ { done_block(); inblk = 1 }
+  inblk { blk = blk $0 "\n" }
+  /^END/ { done_block() }
+  END { printf "%d %d %d %d\n", n, bad, lines, once }' "$T3/EM#EVELY.baf")
+set -- $r
+[ "$1" -ge 35 ] || fail "EM#EVELY.baf has only $1 world blocks (want 30 one-liners and 5 raise blocks)"
+[ "$2" = 0 ] || fail "$2 world blocks lack InParty(Myself), CombatCounter(0) or a BG1 gate"
+[ "$3" -ge 28 ] || fail "EM#EVELY.baf has only $3 world one-liners (DisplayStringHead), want about 30"
+[ "$4" = 0 ] || fail "$4 world blocks set their EM#W global without testing it for 0 first"
+# The five small dialogues start from one block, and every state of world.d is in EM#EVELJ.
+/usr/bin/awk '
+  /^IF/ { b = ""; w = 0 }
+  { b = b $0 "\n" }
+  /^END/ { if (index(b, "StartDialog") && index(b, "\n    Global(\"EM#WDNashkel\",\"GLOBAL\",1)") && index(b, "\n    Global(\"EM#WDDurlag\",\"GLOBAL\",1)") && index(b, "IsValidForPartyDialogue(Player1)")) found = 1 }
+  END { exit !found }' "$T3/EM#EVELY.baf" || fail "EM#EVELY.baf has no world dialogue start block (StartDialog, EM#WD... 1, safe to talk)"
+for g in WDNashkel WDCloakwood WDBaldur WDCandle WDDurlag; do
+  grep -q "SetGlobal(\"EM#$g\",\"GLOBAL\",2)" "$T3/EM#EVELJ.d" || fail "EM#EVELJ.d never sets EM#$g to 2"
+done
+if grep -E 'SAY[[:space:]]+~|REPLY[[:space:]]+~' "$REPO_DIR/EM_Evelyn/bg1/dlg/world.d" 2>/dev/null; then
+  fail "world.d has text outside the .tra files"
+fi
 
 # --- Banters with Elara and Isolde (Task 6) -------------------------------------
 # EM#EVELB is her banter file. The pieces that need Elara's or Isolde's banter

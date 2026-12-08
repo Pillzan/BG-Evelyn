@@ -31,6 +31,7 @@ LANGUAGE ~English~ ~english~
   ~EM_Evelyn/tra/english/bg1_talks.tra~
   ~EM_Evelyn/tra/english/bg1_banters.tra~
   ~EM_Evelyn/tra/english/bg1_interjections.tra~
+  ~EM_Evelyn/tra/english/bg1_world.tra~
 
 BEGIN @1
 DESIGNATED 0
