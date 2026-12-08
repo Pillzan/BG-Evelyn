@@ -44,3 +44,33 @@ A single sheet of cheap paper, folded small, in a quick and tidy hand.
 @2017 = ~Go on.~
 @2018 = ~I am listening.~
 @2019 = ~Say it, then.~
+
+// --- Step 1, Beregost (@2020-@2039): the journal, Joram's offer, declining, Pell's warning ---
+@2020 = ~Tracks the Wrong Way~
+@2021 = ~Tracks the Wrong Way
+
+In Beregost a caravan captain called Joram told us that raiders hit the Tessan farm on the Coast Way, west of town. They emptied the barn, wrecked the cart and drove the family off their land. He is gathering people to hunt the raiders, and he has a name to start with: Grath, a half-orc trapper who lives in Larswood. He also called Evelyn the best shot he has seen on this coast, and she has not stopped glowing. We agreed to go and look at the raided farm on the Coast Way. Joram will meet us there.~
+
+// Joram's offer (EM#Q 0). He speaks first and Evelyn answers in between.
+@2022 = ~A moment of your time, friends, if you can spare it. Joram. I run caravans on this coast, or I did until last night. Raiders hit the Tessan farm out on the Coast Way, west of town. They emptied the barn, smashed the cart and drove a family off their own land. I am gathering good people to hunt them down, and I have a name to start with: Grath, a half-orc who traps in Larswood. Big, ugly, and not seen in town for weeks.~
+@2023 = ~And you, miss. I have watched archers on this road for twenty years, and the way you carry that bow tells me more than any boast could. I will say it plainly: you are the best shot I've seen on this coast. I don't hand that out.~
+@2024 = ~(She goes pink to the ears.) The best on the whole coast? Oh, I wouldn't say best. Third, maybe. Fourth, if there's wind. (She straightens up, trying very hard not to beam.) Not that I'm counting.~
+@2025 = ~I meant every word. Now, the farm, the trapper, the raiders. Will you help me?~
+@2026 = ~Careful, Evelyn. One more compliment and you'll float off.~
+@2027 = ~We'll help. Where do we start?~
+@2028 = ~Not today. This isn't our fight.~
+@2029 = ~I am not floating. I am standing very firmly on the ground. (She is, very slightly, on her toes.) He said best. I am going to remember that on the next cold, wet night, and you cannot stop me.~
+@2030 = ~(Joram laughs, easily.) A fair warning, and I will say no more of it. Now, will you help me?~
+@2031 = ~Good. Good! You will not regret it. Go west along the Coast Way and look at the farm for yourselves. I will follow as soon as I have settled things here, and we will see what the raiders left behind. Take care, though. They may not have gone far.~
+@2032 = ~A real hunt, with a captain and a name. Mother would say I'm getting ahead of myself, so let's go and be ahead of myself before she hears about it.~
+@2033 = ~A pity, and I will not pretend otherwise. I shall be in Beregost a while yet, while there is still a trail to follow. If you change your mind, come and find me.~
+@2034 = ~(She glances at Joram, then at you, and lowers her voice.) We could at least hear him out, couldn't we? A whole family has lost its farm, and I keep thinking about the barn. Never mind. You decide, and I'll follow.~
+
+// Joram, EM#Q 1: declined once, the offer is made again when the player talks to him.
+@2035 = ~Back again, and with that bow at your side. I hoped you would be. The offer stands: the Tessan farm on the Coast Way, and a half-orc in Larswood who needs finding. Will you help me?~
+@2036 = ~Of course. An offer like this does not spoil. I shall be here.~
+
+// Pell's warning (EM#Q 2): his own script starts it when the party walks past his stall.
+@2037 = ~You there, the archer. A word, and it's free, which ought to tell you how serious I am. That captain, the one who talks as if he's selling you something? Don't buy anything from that one.~
+@2038 = ~Are you charging twelve gold for the warning as well?~
+@2039 = ~Free. Today only. Tomorrow it's twelve, plus a fee for having listened.~

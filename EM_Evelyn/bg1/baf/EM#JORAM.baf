@@ -1,0 +1,49 @@
+// Joram's override script (EM#JORAM.BCS), step 1 in Beregost. The later steps add their
+// blocks to this file. Every block that starts something carries the BG1 gates (CHAPTER below
+// 8, SOD_fromimport 0). Compiled with EVALUATE_BUFFER (lib/story.tpa).
+
+// From Chapter 7 the quest never starts: a Joram still waiting in Beregost, whose offer
+// was not accepted (EM#Q below 2), goes. No BG1 gate on purpose: it must also work from
+// Chapter 8 on, when the party can walk back into BG1 areas.
+IF
+  GlobalGT("CHAPTER","GLOBAL",6)
+  AreaCheck("%em_q_joram_area%")
+  GlobalLT("EM#Q","GLOBAL",2)
+THEN
+  RESPONSE #100
+    DestroySelf()
+END
+
+// He opens the talk himself, once (LOCALS latch EM#Opened, set in the same response), when
+// Evelyn is in the party, the party is near and it is quiet. If the talk is interrupted, he
+// does not repeat it; the player can still click him (his EM#Q 0 start state has no latch).
+IF
+  GlobalLT("CHAPTER","GLOBAL",8)
+  Global("SOD_fromimport","GLOBAL",0)
+  AreaCheck("%em_q_joram_area%")
+  Global("EM#Q","GLOBAL",0)
+  Global("EM#Opened","LOCALS",0)
+  InParty("EM#EVELY")
+  IsValidForPartyDialogue("EM#EVELY")
+  IsValidForPartyDialogue(Player1)
+  See(Player1)
+  Range(Player1,12)
+  CombatCounter(0)
+  !See([ENEMY])
+THEN
+  RESPONSE #100
+    SetGlobal("EM#Opened","LOCALS",1)
+    Dialogue(Player1)
+END
+
+// The offer is accepted (EM#Q 2): he leaves Beregost. He comes back at the farm in Task 4,
+// by a separate creation, so only one Joram exists at a time.
+IF
+  GlobalLT("CHAPTER","GLOBAL",8)
+  Global("SOD_fromimport","GLOBAL",0)
+  AreaCheck("%em_q_joram_area%")
+  Global("EM#Q","GLOBAL",2)
+THEN
+  RESPONSE #100
+    EscapeArea()
+END

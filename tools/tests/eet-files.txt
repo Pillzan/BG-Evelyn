@@ -50,3 +50,7 @@ EM#QFIST.CRE
 EM#QFOE.BCS
 EM#BOW2.ITM
 EM#ORDER.ITM
+
+# Story quest, step 1: Joram's script and dialogue
+EM#JORAM.BCS
+EM#JORAM.DLG

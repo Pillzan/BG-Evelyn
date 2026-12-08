@@ -16,6 +16,12 @@ MODE present/absent, the state of component 1): the EM#QTalk start block sits
 above every ordinary talk block, EM#EVELJ has one start state per EM#QTalk value
 1, 2, 3 that comes before every other start state, and (component 1 present)
 every block of mature.baf waits for EM#QTalk 0.
+
+check_step1 (Task 3, needs DECOMPILED_DIR with EM#EVELY.baf, EM#JORAM.baf/.d,
+EM#PELL.baf/.d and EM#EVELJ.d): Evelyn's creation block for Joram, Joram's script
+(opens the talk once, leaves after acceptance, goes in Chapter 7 if the quest never
+started), every start state of EM#JORAM and the Pell warning gated on BG1, the
+decline line said once (EM#QDecl), and Pell's warning with Evelyn's reply.
 """
 import os
 import re
@@ -346,6 +352,170 @@ def check_driver(decomp, mode):
                 err("a component 1 block does not wait for EM#QTalk 0: " + b[:120])
 
 
+BG1 = ('GlobalLT("CHAPTER","GLOBAL",8)', 'Global("SOD_fromimport","GLOBAL",0)')
+
+
+def read_blocks(decomp, name):
+    path = os.path.join(decomp, name)
+    if not os.path.isfile(path):
+        err("no decompiled %s in %s" % (name, decomp))
+        return None
+    return blocks_of(open(path, encoding="latin-1").read())
+
+
+def load_walk():
+    import importlib.util
+    spec = importlib.util.spec_from_file_location("dlg_walk", os.path.join(os.path.dirname(os.path.abspath(__file__)), "dlg_walk.py"))
+    mod = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(mod)
+    return mod
+
+
+def say_map(decomp, name, get):
+    """label -> text of the state's SAY lines, for a decompiled dialogue file."""
+    path = os.path.join(decomp, name)
+    if not os.path.isfile(path):
+        err("no decompiled %s in %s" % (name, decomp))
+        return {}
+    text = re.sub(r"/\*.*?\*/", "", open(path, encoding="latin-1").read(), flags=re.S)
+    text = re.sub(r"(?m)^\s*//.*$|\s//[^\n~]*$", "", text)
+    out = {}
+    for m in re.finditer(r"IF\s+(?:WEIGHT\s+#-?\d+\s*)?~[^~]*~\s+THEN\s+BEGIN\s+(\S+)\s+SAY\s+(#\d+|~[^~]*~)(?P<more>(?:\s*=\s*(?:#\d+|~[^~]*~))*)", text):
+        refs = re.findall(r"#(\d+)", m.group(2) + m.group("more"))
+        out[m.group(1)] = " ".join(get(int(r)) or "" for r in refs)
+    return out
+
+
+def check_step1(decomp, tlk):
+    get = tlk_loader(tlk)
+    # Evelyn's creation block: once, in Beregost, Chapters 2 to 6, with her in the party.
+    blocks = read_blocks(decomp, "EM#EVELY.baf")
+    if blocks is not None:
+        made = [b for b in blocks if 'CreateCreature("EM#JORAM"' in b]
+        if len(made) != 1:
+            err("EM#EVELY.baf has %d blocks that create EM#JORAM, want 1" % len(made))
+        for b in made:
+            for need in BG1 + ('AreaCheck("BG3300")', 'InParty(Myself)', 'GlobalGT("CHAPTER","GLOBAL",1)',
+                               'GlobalLT("CHAPTER","GLOBAL",7)', 'Global("EM#QSp1","GLOBAL",0)',
+                               'SetGlobal("EM#QSp1","GLOBAL",1)'):
+                if need not in b:
+                    err("the EM#JORAM creation block lacks " + need)
+    # Joram's script.
+    jb = read_blocks(decomp, "EM#JORAM.baf")
+    if jb is not None:
+        gone = [b for b in jb if "DestroySelf()" in b]
+        if len(gone) != 1:
+            err("EM#JORAM.baf has %d DestroySelf blocks, want 1" % len(gone))
+        for b in gone:
+            for need in ('AreaCheck("BG3300")', 'GlobalGT("CHAPTER","GLOBAL",6)', 'GlobalLT("EM#Q","GLOBAL",2)'):
+                if need not in b:
+                    err("Joram's Chapter 7 clean-up block lacks " + need)
+        opens = [b for b in jb if "Dialogue(Player1)" in b or "StartDialogueNoSet(Player1)" in b]
+        if len(opens) != 1:
+            err("EM#JORAM.baf has %d blocks that start his talk, want 1" % len(opens))
+        for b in opens:
+            for need in ('AreaCheck("BG3300")', 'Global("EM#Q","GLOBAL",0)', 'InParty("EM#EVELY")', 'CombatCounter(0)',
+                         '!See([ENEMY])', 'Global("EM#Opened","LOCALS",0)', 'SetGlobal("EM#Opened","LOCALS",1)'):
+                if need not in b:
+                    err("Joram's talk block lacks " + need)
+        leave = [b for b in jb if "EscapeArea()" in b]
+        if len(leave) != 1 or 'Global("EM#Q","GLOBAL",2)' not in leave[0] or 'AreaCheck("BG3300")' not in leave[0]:
+            err("EM#JORAM.baf has no block that makes him leave Beregost once the quest is accepted (EM#Q 2)")
+        for b in jb:
+            if b not in gone:
+                for need in BG1:
+                    if need not in b:
+                        err("a Joram script block lacks %s: %s" % (need, b[:100]))
+    # Pell's warning block in his script.
+    pb = read_blocks(decomp, "EM#PELL.baf")
+    if pb is not None:
+        warn = [b for b in pb if "StartDialogueNoSet(Player1)" in b or "Dialogue(Player1)" in b]
+        if len(warn) != 1:
+            err("EM#PELL.baf has %d blocks that start his warning, want 1" % len(warn))
+        for b in warn:
+            for need in BG1 + ('Global("EM#Q","GLOBAL",2)', 'Global("EM#QSp1","GLOBAL",1)', 'Global("EM#QPellW","GLOBAL",0)',
+                               'InParty("EM#EVELY")', 'CombatCounter(0)', '!See([ENEMY])'):
+                if need not in b:
+                    err("Pell's warning block lacks " + need)
+    # Dialogues.
+    walk = load_walk()
+    states = walk.load_dir(decomp)
+    starts = [(k, v) for k, v in states.items() if k[0] == "EM#JORAM" and v["trig"]]
+    if not starts:
+        err("EM#JORAM has no start state")
+    for (_f, label), v in starts:
+        for need in BG1:
+            if need not in v["trig"]:
+                err("EM#JORAM start state %s lacks %s" % (label, need))
+    for q in (0, 1):
+        pat = 'Global("EM#Q","GLOBAL",%d)' % q
+        hits = [x for x in starts if pat in x[1]["trig"]]
+        if len(hits) != 1:
+            err("EM#JORAM has %d start states for EM#Q %d, want 1" % (len(hits), q))
+        for (_f, label), v in hits:
+            if 'InParty("EM#EVELY")' not in v["trig"]:
+                err("EM#JORAM start state for EM#Q %d does not need Evelyn in the party" % q)
+    # The talks reach their ends: every walk (CHAIN parts included) from the EM#Q 0 start state reaches
+    # acceptance with the journal entry and the decline; the EM#Q 1 start state can accept again.
+    def reached_acts(start):
+        seen, todo, acts = set(), [start], []
+        while todo:
+            n = todo.pop()
+            if n in seen or n not in states:
+                continue
+            seen.add(n)
+            for e in states[n]["edges"]:
+                acts.append(e["act"])
+                if e["to"]:
+                    todo.append(e["to"])
+        return " ".join(acts)
+    for q, wants in ((0, ('SetGlobal("EM#Q","GLOBAL",2)', 'AddJournalEntry(', 'SetGlobal("EM#Q","GLOBAL",1)')),
+                     (1, ('SetGlobal("EM#Q","GLOBAL",2)', 'AddJournalEntry('))):
+        for (f, label), v in starts:
+            if 'Global("EM#Q","GLOBAL",%d)' % q in v["trig"]:
+                acts = reached_acts((f, label))
+                for w in wants:
+                    if w not in acts:
+                        err("EM#JORAM's EM#Q %d talk never reaches %s" % (q, w))
+    # Declining: Evelyn's line, once (EM#QDecl 0 -> 1).
+    decl = [e for k, v in states.items() if k[0] == "EM#JORAM" for e in v["edges"] if 'SetGlobal("EM#QDecl","GLOBAL",1)' in e["act"]]
+    if len(decl) != 1:
+        err("EM#JORAM has %d transitions that set EM#QDecl 1, want 1" % len(decl))
+    for e in decl:
+        if 'Global("EM#QDecl","GLOBAL",0)' not in e["cond"]:
+            err("the EM#QDecl transition does not wait for EM#QDecl 0")
+        if not e["to"] or e["to"][0] != "EM#EVELJ":
+            err("the EM#QDecl transition does not go to Evelyn's line (EM#EVELJ)")
+    # Pell's warning: a start state of EM#PELL, Evelyn's twelve-gold reply (EM#EVELJ), a latch.
+    pstarts = [(k, v) for k, v in states.items() if k[0] == "EM#PELL" and 'Global("EM#Q","GLOBAL",2)' in v["trig"]]
+    if len(pstarts) != 1:
+        err("EM#PELL has %d start states for EM#Q 2, want 1" % len(pstarts))
+    for (_f, label), v in pstarts:
+        for need in BG1 + ('Global("EM#QSp1","GLOBAL",1)', 'Global("EM#QPellW","GLOBAL",0)'):
+            if need not in v["trig"]:
+                err("Pell's warning start state lacks " + need)
+        reach, todo = set(), [("EM#PELL", label)]
+        while todo:
+            n = todo.pop()
+            if n in reach or n not in states:
+                continue
+            reach.add(n)
+            todo += [e["to"] for e in states[n]["edges"] if e["to"]]
+        sets = any('SetGlobal("EM#QPellW","GLOBAL",1)' in e["act"] for n in reach for e in states[n]["edges"])
+        if not sets:
+            err("Pell's warning never sets EM#QPellW 1")
+        says = say_map(decomp, "EM#EVELJ.d", get)
+        reply = [n for n in reach if n[0] == "EM#EVELJ" and "twelve gold for the warning" in says.get(n[1], "")]
+        if not reply:
+            err("Pell's warning does not reach Evelyn's 'twelve gold for the warning' line (EM#EVELJ)")
+    # Joram's first talk: the praise and Evelyn's answer to the teasing.
+    jsays = say_map(decomp, "EM#JORAM.d", get)
+    alltext = " ".join(list(jsays.values()) + list(say_map(decomp, "EM#EVELJ.d", get).values()))
+    for phrase in ("Grath", "Larswood", "best shot I've seen on this coast", "We could at least hear him out"):
+        if phrase not in alltext:
+            err("no dialogue line says '%s'" % phrase)
+
+
 def main(argv):
     if len(argv) not in (4, 6):
         print(__doc__, file=sys.stderr)
@@ -354,6 +524,7 @@ def main(argv):
     check_creatures(ov, tlk, mod)
     if len(argv) == 6:
         check_driver(argv[4], argv[5])
+        check_step1(argv[4], tlk)
     return 1 if bad else 0
 
 

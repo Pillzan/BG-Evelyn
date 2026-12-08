@@ -31,3 +31,21 @@ THEN
   RESPONSE #100
     StartDialogueNoSet(Player1)
 END
+
+// Step 1 (Task 3): Joram. When Evelyn is in the party in Beregost in Chapters 2 to 6, he is
+// created once, at the point of lib/config.tpa (em_q_joram_*). The latch EM#QSp1 is set in the
+// same response, so a dismissed and re-recruited Evelyn never creates a second Joram. His own
+// script (EM#JORAM.baf) opens the talk and sends him away again.
+IF
+  InParty(Myself)
+  GlobalLT("CHAPTER","GLOBAL",8)
+  Global("SOD_fromimport","GLOBAL",0)
+  GlobalGT("CHAPTER","GLOBAL",1)
+  GlobalLT("CHAPTER","GLOBAL",7)
+  AreaCheck("%em_q_joram_area%")
+  Global("EM#QSp1","GLOBAL",0)
+THEN
+  RESPONSE #100
+    SetGlobal("EM#QSp1","GLOBAL",1)
+    CreateCreature("EM#JORAM",[%em_q_joram_x%.%em_q_joram_y%],%em_q_joram_face%)
+END

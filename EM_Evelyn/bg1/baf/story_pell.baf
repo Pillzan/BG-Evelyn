@@ -1,0 +1,22 @@
+// Pell's warning (step 1), put at the top of EM#PELL.BCS by lib/story.tpa (EXTEND_TOP), so
+// EM#PELL.baf is untouched. Once the offer is accepted (EM#Q 2, Joram was created: EM#QSp1 1)
+// and the party comes near his stall with Evelyn in it, he starts the talk himself. The dialogue
+// sets the latch EM#QPellW when it ends; his start state waits for EM#QPellW 0, so a click on him
+// works too. If Pell is dead, this script does not run and nothing happens.
+IF
+  GlobalLT("CHAPTER","GLOBAL",8)
+  Global("SOD_fromimport","GLOBAL",0)
+  Global("EM#Q","GLOBAL",2)
+  Global("EM#QSp1","GLOBAL",1)
+  Global("EM#QPellW","GLOBAL",0)
+  InParty("EM#EVELY")
+  IsValidForPartyDialogue("EM#EVELY")
+  IsValidForPartyDialogue(Player1)
+  See(Player1)
+  Range(Player1,10)
+  CombatCounter(0)
+  !See([ENEMY])
+THEN
+  RESPONSE #100
+    StartDialogueNoSet(Player1)
+END

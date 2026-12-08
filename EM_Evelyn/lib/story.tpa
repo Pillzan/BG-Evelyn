@@ -334,3 +334,21 @@ COPY_EXISTING ~DOGWA.CRE~ ~override/EM#GDOG.CRE~
 // -----------------------------------------------------------------------------
 EXTEND_TOP ~EM#EVELY.BCS~ ~EM_Evelyn/bg1/baf/story.baf~ EVALUATE_BUFFER
 COMPILE EVALUATE_BUFFER ~EM_Evelyn/bg1/dlg/story_evelyn.d~
+
+// -----------------------------------------------------------------------------
+// Step 1 in Beregost (Task 3): Joram's script and dialogue, Pell's warning. Joram's script and
+// his dialogue: the creation block is in story.baf above. Pell's block goes to the top of his
+// script (EXTEND_TOP), so EM#PELL.baf stays as it was. EM#EVELJ and EM#PELL exist by now
+// (lib/evelyn.tpa); the dialogues chain into both.
+// -----------------------------------------------------------------------------
+COMPILE EVALUATE_BUFFER ~EM_Evelyn/bg1/baf/EM#JORAM.baf~
+EXTEND_TOP ~EM#PELL.BCS~ ~EM_Evelyn/bg1/baf/story_pell.baf~ EVALUATE_BUFFER
+COMPILE EVALUATE_BUFFER ~EM_Evelyn/bg1/dlg/story_pell.d~
+                        ~EM_Evelyn/bg1/dlg/story_joram.d~
+
+// -----------------------------------------------------------------------------
+// Journal: BG:EE groups the entries under the quest title (WeiDU writes them into BGEE.LUA).
+// Each entry's first line repeats the title. The later tasks add their entries to this list.
+// @2021 is the first entry, written when Joram's offer is accepted.
+// -----------------------------------------------------------------------------
+ADD_JOURNAL TITLE (@2020) @2021

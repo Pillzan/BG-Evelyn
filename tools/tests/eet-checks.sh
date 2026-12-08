@@ -545,11 +545,25 @@ for r in $(seq 1000 1012); do
   grep -q "^@$r = " "$REPO_DIR/EM_Evelyn/tra/english/bg1_interjections.tra" 2>/dev/null || fail "bg1_interjections.tra has no @$r"
 done
 
+# Task 3: step 1 in Beregost. Joram's script and dialogue are decompiled into $T3 next to
+# Evelyn's and Pell's (story_check.py check_step1 reads them), then the walks.
+for f in EM#JORAM.BCS EM#JORAM.DLG; do
+  if [ -f "$OV/$f" ]; then cp "$OV/$f" "$T3/$f"; else fail "override/$f is missing"; fi
+done
+(cd "$TMP" && printf 't3/EM#JORAM.BCS\0t3/EM#JORAM.DLG\0' |
+  xargs -0 "$WEIDU" --game . --use-lang en_US --noautoupdate --nofrom --out t3 >"$TMP/decompile3j.log" 2>&1)
+[ -s "$T3/EM#JORAM.baf" ] || fail "could not decompile EM#JORAM.BCS"
+[ -f "$T3/EM#JORAM.d" ] || fail "could not decompile EM#JORAM.DLG"
 # --- Story quest "Tracks the Wrong Way" (v0.3.0) ---------------------------------
 # Task 1: quest creatures, items and points (tools/tests/story_check.py).
 python3 -I "$REPO_DIR/tools/tests/story_check.py" "$OV" "$GAME_DIR/lang/en_US/dialog.tlk" "$REPO_DIR/EM_Evelyn" "$T3" "$MODE" || FAILED=1
 # Task 2: the EM#QTalk driver in her script, the three quest start states in EM#EVELJ, and component 1 waiting for them
 # (story_check.py check_driver; $T3 and $MODE are set above).
+
+python3 -I "$DW" "$T3" replies EM#JORAM 'Global\("EM#Q","GLOBAL",1\)' '' 2 || FAILED=1
+python3 -I "$DW" "$T3" some EM#JORAM 'Global\("EM#Q","GLOBAL",1\)' 'SetGlobal("EM#Q","GLOBAL",2)' || FAILED=1
+python3 -I "$DW" "$T3" via EM#JORAM 'SetGlobal("EM#Q","GLOBAL",2)' 'AddJournalEntry' 3 || FAILED=1
+python3 -I "$DW" "$T3" via EM#JORAM 'SetGlobal("EM#Q","GLOBAL",1)' 'SetGlobal("EM#QDecl","GLOBAL",1)' 2 || FAILED=1
 
 # --- Later tasks append checks here ---------------------------------------------
 
