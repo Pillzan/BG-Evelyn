@@ -1,5 +1,5 @@
 // The farmer's override script (EM#TESSA.BCS), the close in Beregost (Task 7). Only when Grath fell in the fight
-// (EM#QGrath 3) is there nobody else to give the thanks: then the farmer opens his own talk when the party comes
+// (EM#QGrath 3, EM#Q 7 or 8) is there nobody else to give the thanks: then the farmer opens his own talk when the party comes
 // near, once (LOCALS latch EM#COpened). When Grath is alive (EM#QGrath 1) the farmer thanks them inside Grath's
 // talk and does nothing alone. Every block carries the BG1 gates. Compiled with EVALUATE_BUFFER (lib/story.tpa).
 IF
@@ -7,7 +7,9 @@ IF
   Global("SOD_fromimport","GLOBAL",0)
   Name("EM#TESSA",Myself)
   AreaCheck("%em_q_close_area%")
-  Global("EM#Q","GLOBAL",7)
+  OR(2)
+    Global("EM#Q","GLOBAL",7)
+    Global("EM#Q","GLOBAL",8)
   Global("EM#QGrath","GLOBAL",3)
   Global("EM#QGClose","GLOBAL",0)
   Global("EM#COpened","LOCALS",0)
@@ -22,4 +24,15 @@ THEN
   RESPONSE #100
     SetGlobal("EM#COpened","LOCALS",1)
     Dialogue(Player1)
+END
+
+// Once the cave is done (EM#Q 7 or more) the camp copy of the farmer goes (the close in Beregost creates his own).
+IF
+  GlobalLT("CHAPTER","GLOBAL",8)
+  Global("SOD_fromimport","GLOBAL",0)
+  AreaCheck("%em_q_camp_area%")
+  GlobalGT("EM#Q","GLOBAL",6)
+THEN
+  RESPONSE #100
+    DestroySelf()
 END

@@ -1402,6 +1402,8 @@ def check_close(decomp, tlk, mod, ov):
             m = re.search(r'Global\("(EM#QSp5\w*)","GLOBAL",0\)', b)
             if not m or 'SetGlobal("%s","GLOBAL",1)' % m.group(1) not in b:
                 err("the close block that creates %s has no EM#QSp5 latch set in its own response" % res)
+            if res != "EM#QFIST" and 'Global("EM#QGClose","GLOBAL",0)' not in b:
+                err("the close block that creates %s does not wait for EM#QGClose 0 (no copy once the part is done)" % res)
             if res.startswith("EM#TESS") and '!Dead("%s")' % res not in b:
                 err("the close block that creates %s does not check !Dead" % res)
         # Re-recruit (Review Focus 1): every CreateCreature of the script sits in a response that sets an EM#QSp*
@@ -1429,8 +1431,8 @@ def check_close(decomp, tlk, mod, ov):
         if len(parts) != 1 or len(leave) != 1:
             err("the closing talk wants one block for the parts done in Beregost and one for leaving it")
         for b in parts:
-            for n in ('Global("EM#QPell","GLOBAL",1)', 'Global("EM#QGClose","GLOBAL",1)', 'Global("EM#QFClose","GLOBAL",1)',
-                      'Global("EM#QGrath","GLOBAL",2)'):
+            for n in ('Global("EM#QPell","GLOBAL",1)', 'OR(3)Global("EM#QGrath","GLOBAL",0)Global("EM#QGrath","GLOBAL",2)Global("EM#QGClose","GLOBAL",1)',
+                      'Global("EM#QFClose","GLOBAL",1)'):
                 if n not in b:
                     err("the closing talk's parts block lacks " + n)
         for b in leave:
@@ -1440,6 +1442,15 @@ def check_close(decomp, tlk, mod, ov):
         if len(arr) != 1 or close not in arr[0] or 'Global("EM#Q","GLOBAL",7)' not in arr[0]:
             err("EM#EVELY.baf wants one arrival block (BG3300, EM#Q 7) that sets EM#QArr")
         # Skipped parts: Grath, the farmer, the guard, Pell are dead or absent.
+        pskip = [b for b in blocks if 'Dead("EM#PELL")' in b and 'SetGlobal("EM#QPell","GLOBAL",1)' in b]
+        if not pskip or not all('!Global("EM#QPellW","GLOBAL",2)' in b for b in pskip):
+            err("Pell's part is not skipped when his warning never played (!EM#QPellW 2)")
+        gskip = [b for b in blocks if 'Dead("EM#GRATH")' in b and 'SetGlobal("EM#QGClose","GLOBAL",1)' in b]
+        if not gskip or not all('ActionOverride("EM#TESS3",EscapeAreaDestroy(30))' in b for b in gskip):
+            err("the Tessans do not leave when Grath dies in Beregost")
+        camp = [b for b in blocks if 'AreaCheck("BG2900")' in b and "DestroySelf()" in b and 'GlobalGT("EM#Q","GLOBAL",6)' in b]
+        if len(camp) != 1 or 'ActionOverride("EM#TESS2",DestroySelf())' not in camp[0] or 'ActionOverride("EM#TESS3",DestroySelf())' not in camp[0]:
+            err("Evelyn's script does not remove the camp copies of the son and the daughter at EM#Q 7")
         for latch, who in (("EM#QPell", "EM#PELL"), ("EM#QFClose", "EM#QFIST"), ("EM#QGClose", "EM#GRATH"), ("EM#QGClose", "EM#TESSA")):
             skip = [b for b in blocks if 'Dead("%s")' % who in b and 'SetGlobal("%s","GLOBAL",1)' % latch in b and "CreateCreature(" not in b]
             if not skip:
@@ -1452,7 +1463,9 @@ def check_close(decomp, tlk, mod, ov):
         if len(ends) != 1:
             err("EM#EVELY.baf has %d end-of-BG1 journal blocks, want 1" % len(ends))
         for b in ends:
-            for n in ("InParty(Myself)", 'GlobalGT("EM#Q","GLOBAL",0)', 'GlobalLT("EM#Q","GLOBAL",8)',
+            if "InParty" in b:
+                err("the end-of-BG1 block needs no InParty(Myself) (her script only runs where she is)")
+            for n in ('GlobalGT("EM#Q","GLOBAL",0)', 'GlobalLT("EM#Q","GLOBAL",8)',
                       'Global("EM#QEnd","GLOBAL",0)', 'SetGlobal("EM#QEnd","GLOBAL",1)'):
                 if n not in b:
                     err("the end-of-BG1 block lacks " + n)
@@ -1491,7 +1504,8 @@ def check_close(decomp, tlk, mod, ov):
         err("EM#GRATH has %d start states at EM#Q 7, want 1" % len(gs))
     else:
         t = states[gs[0]]["trig"]
-        for n in BG1 + ('Global("EM#QGrath","GLOBAL",1)', 'Global("EM#QGClose","GLOBAL",0)', 'InParty("EM#EVELY")'):
+        for n in BG1 + ('Global("EM#QGrath","GLOBAL",1)', 'Global("EM#QGClose","GLOBAL",0)', 'InParty("EM#EVELY")', 'AreaCheck("BG3300")',
+                        'OR(2)Global("EM#Q","GLOBAL",7)Global("EM#Q","GLOBAL",8)'):
             if n not in t:
                 err("Grath's close start state lacks " + n)
         for label, items, dead in (("with the bow", {"EM#BOW"}, ()), ("without the bow", (), ()),
@@ -1530,7 +1544,7 @@ def check_close(decomp, tlk, mod, ov):
         err("EM#TESSA has %d start states for EM#QGrath 3, want 1" % len(fs))
     else:
         t = states[fs[0]]["trig"]
-        for n in BG1 + ('Global("EM#Q","GLOBAL",7)', 'Global("EM#QGClose","GLOBAL",0)'):
+        for n in BG1 + ('OR(2)Global("EM#Q","GLOBAL",7)Global("EM#Q","GLOBAL",8)', 'Global("EM#QGClose","GLOBAL",0)', 'AreaCheck("BG3300")'):
             if n not in t:
                 err("the farmer's close start state lacks " + n)
         paths = walk_world(states, fs[0], world_of(EM__QGrath=3), "the farmer's close")
@@ -1543,7 +1557,7 @@ def check_close(decomp, tlk, mod, ov):
         err("EM#QFIST has %d start states, want 1" % len(starts))
     else:
         t = states[starts[0]]["trig"]
-        for n in BG1 + ('Global("EM#Q","GLOBAL",7)', 'Global("EM#QJoram","GLOBAL",2)', 'Global("EM#QFClose","GLOBAL",0)'):
+        for n in BG1 + ('OR(2)Global("EM#Q","GLOBAL",7)Global("EM#Q","GLOBAL",8)', 'Global("EM#QJoram","GLOBAL",2)', 'Global("EM#QFClose","GLOBAL",0)', 'AreaCheck("BG3300")'):
             if n not in t:
                 err("the Fist guard's start state lacks " + n)
         paths = walk_world(states, starts[0], world_of(EM__QJoram=2), "the Fist guard's talk")
@@ -1556,7 +1570,7 @@ def check_close(decomp, tlk, mod, ov):
         err("EM#PELL has %d close start states, want 2" % len(ps))
     for k in ps:
         t = states[k]["trig"]
-        for n in BG1 + ('OR(2)Global("EM#Q","GLOBAL",7)Global("EM#Q","GLOBAL",8)',):
+        for n in BG1 + ('OR(2)Global("EM#Q","GLOBAL",7)Global("EM#Q","GLOBAL",8)', 'Global("EM#QPellW","GLOBAL",2)', 'InParty("EM#EVELY")'):
             if n not in t:
                 err("a Pell close start state lacks " + n)
     for val, gold in ((2, True), (1, False)):
@@ -1573,8 +1587,10 @@ def check_close(decomp, tlk, mod, ov):
                 err("Pell's close for EM#Pell %d never sets EM#QPell 1" % val)
             if ("GiveGoldForce(9)" in a) != gold:
                 err("Pell's close for EM#Pell %d %s GiveGoldForce(9)" % (val, "lacks" if gold else "has"))
-            if "You were right. It won't cost you anything to hear it, for once." not in text:
+            if "You were right" not in text:
                 err("Pell's close for EM#Pell %d has no apology from her" % val)
+            if gold and "You were right. It won't cost you anything to hear it, for once." not in text:
+                err("Pell's close for EM#Pell 2 lacks her apology line")
             if gold and "difference between twelve and three" not in text:
                 err("Pell's close for EM#Pell 2 does not say the difference between twelve and three")
             if not gold and "told you so" not in text.lower():
@@ -1634,6 +1650,11 @@ def check_close(decomp, tlk, mod, ov):
                     for word in ("lol", "haha"):
                         if word in text.lower():
                             err(what + " has a joke word")
+    for num, bad in ((2131, "you both"), (2117, "two strangers"), (2135, "the pair of you"), (2121, "unslings")):
+        if bad in tra.get(num, ""):
+            err("@%d still says '%s' (party size or who carries the bow)" % (num, bad))
+    if tra.get(2133, "")[:60] == tra.get(2136, "")[:60] or "You were right. It won't cost" in tra.get(2136, ""):
+        err("@2133 and @2136 repeat the same apology")
     for n, t in entries.items():
         if not t.startswith("Tracks the Wrong Way"):
             err("@%d does not start with the quest title" % n)
@@ -1675,11 +1696,21 @@ def check_close(decomp, tlk, mod, ov):
     for fname, needs in (("EM#GFOE.baf", ('Global("EM#Q","GLOBAL",7)', 'Global("EM#QGrath","GLOBAL",1)', 'Global("EM#QGClose","GLOBAL",0)')),
                          ("EM#TESSA.baf", ('Global("EM#Q","GLOBAL",7)', 'Global("EM#QGrath","GLOBAL",3)', 'Global("EM#QGClose","GLOBAL",0)')),
                          ("EM#QFIST.baf", ('Global("EM#Q","GLOBAL",7)', 'Global("EM#QJoram","GLOBAL",2)', 'Global("EM#QFClose","GLOBAL",0)')),
-                         ("EM#PELL.baf", ('Global("EM#Q","GLOBAL",7)', 'Global("EM#QPell","GLOBAL",0)'))):
+                         ("EM#PELL.baf", ('Global("EM#Q","GLOBAL",7)', 'Global("EM#QPell","GLOBAL",0)', 'Global("EM#QPellW","GLOBAL",2)'))):
         bl = read_blocks(decomp, fname)
         if bl is None:
             continue
         op = [b for b in bl if all(n in b for n in needs) and re.search(r"Dialog|StartDialog", b)]
+        if fname != "EM#PELL.baf" and op and 'OR(2)Global("EM#Q","GLOBAL",7)Global("EM#Q","GLOBAL",8)' not in op[0]:
+            err("%s's close block does not accept EM#Q 7 or 8" % fname)
+        if fname in ("EM#GFOE.baf", "EM#TESSA.baf"):
+            rm = [b for b in bl if "DestroySelf()" in b and 'GlobalGT("EM#Q","GLOBAL",6)' in b and 'AreaCheck("BG2900")' in b]
+            if len(rm) != 1:
+                err("%s has %d blocks that remove the camp copies at EM#Q 7, want 1" % (fname, len(rm)))
+            for b in rm:
+                for n in BG1:
+                    if n not in b:
+                        err("%s's camp removal block lacks %s" % (fname, n))
         if len(op) != 1:
             err("%s has %d blocks that open the close talk, want 1" % (fname, len(op)))
             continue

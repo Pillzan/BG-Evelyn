@@ -19,13 +19,13 @@ END
 // EM#QPell 0 (his script starts them, bg1/baf/story_pell.baf; a click plays them too). Exclusive on EM#Pell:
 // 2 (she watched him cheat her: twelve gold for three-gold arrows) he hands her nine gold, grudgingly, the nearest he
 // comes to an apology, and she apologises in her own way; 1 (the player haggled for her) "told you so", no gold.
-// Both set EM#QPell 1. Pell stays Pell.
-CHAIN IF WEIGHT #-5 ~OR(2) Global("EM#Q","GLOBAL",7) Global("EM#Q","GLOBAL",8) Global("EM#QPell","GLOBAL",0) Global("EM#Pell","GLOBAL",2) GlobalLT("CHAPTER","GLOBAL",8) Global("SOD_fromimport","GLOBAL",0)~ THEN EM#PELL pell_close2
+// Both need EM#QPellW 2 (his warning played: if it never did he was never right, his part is skipped) and set EM#QPell 1. Pell stays Pell.
+CHAIN IF WEIGHT #-5 ~OR(2) Global("EM#Q","GLOBAL",7) Global("EM#Q","GLOBAL",8) Global("EM#QPell","GLOBAL",0) Global("EM#QPellW","GLOBAL",2) InParty("EM#EVELY") Global("EM#Pell","GLOBAL",2) GlobalLT("CHAPTER","GLOBAL",8) Global("SOD_fromimport","GLOBAL",0)~ THEN EM#PELL pell_close2
   @2132
   == EM#EVELJ IF ~InParty("EM#EVELY") IsValidForPartyDialogue("EM#EVELY")~ THEN @2133
 END EM#PELL pell_close2_end
 
-CHAIN IF WEIGHT #-5 ~OR(2) Global("EM#Q","GLOBAL",7) Global("EM#Q","GLOBAL",8) Global("EM#QPell","GLOBAL",0) Global("EM#Pell","GLOBAL",1) GlobalLT("CHAPTER","GLOBAL",8) Global("SOD_fromimport","GLOBAL",0)~ THEN EM#PELL pell_close1
+CHAIN IF WEIGHT #-5 ~OR(2) Global("EM#Q","GLOBAL",7) Global("EM#Q","GLOBAL",8) Global("EM#QPell","GLOBAL",0) Global("EM#QPellW","GLOBAL",2) InParty("EM#EVELY") Global("EM#Pell","GLOBAL",1) GlobalLT("CHAPTER","GLOBAL",8) Global("SOD_fromimport","GLOBAL",0)~ THEN EM#PELL pell_close1
   @2135
   == EM#EVELJ IF ~InParty("EM#EVELY") IsValidForPartyDialogue("EM#EVELY")~ THEN @2136
 END EM#PELL pell_close1_end

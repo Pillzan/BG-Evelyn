@@ -417,6 +417,7 @@ IF
   AreaCheck("%em_q_close_area%")
   Global("EM#Q","GLOBAL",7)
   Global("EM#QSp5","GLOBAL",0)
+  Global("EM#QGClose","GLOBAL",0)
   Global("EM#QGrath","GLOBAL",1)
   !Dead("EM#GRATH")
 THEN
@@ -432,6 +433,7 @@ IF
   AreaCheck("%em_q_close_area%")
   Global("EM#Q","GLOBAL",7)
   Global("EM#QSp5T","GLOBAL",0)
+  Global("EM#QGClose","GLOBAL",0)
   OR(2)
     Global("EM#QGrath","GLOBAL",1)
     Global("EM#QGrath","GLOBAL",3)
@@ -449,6 +451,7 @@ IF
   AreaCheck("%em_q_close_area%")
   Global("EM#Q","GLOBAL",7)
   Global("EM#QSp5S","GLOBAL",0)
+  Global("EM#QGClose","GLOBAL",0)
   OR(2)
     Global("EM#QGrath","GLOBAL",1)
     Global("EM#QGrath","GLOBAL",3)
@@ -466,6 +469,7 @@ IF
   AreaCheck("%em_q_close_area%")
   Global("EM#Q","GLOBAL",7)
   Global("EM#QSp5D","GLOBAL",0)
+  Global("EM#QGClose","GLOBAL",0)
   OR(2)
     Global("EM#QGrath","GLOBAL",1)
     Global("EM#QGrath","GLOBAL",3)
@@ -493,7 +497,7 @@ END
 
 // A part is skipped when the one who plays it is dead (killed by the party, or dead before): Grath (alive when the
 // party spared him, EM#QGrath 1), the farmer (when Grath fell, EM#QGrath 3: he has the thanks alone), the Fist guard,
-// Pell (or when he never met Evelyn: EM#Pell 0). Skipped means done: the latch is set, so the closing talk is not held back.
+// Pell (or when he never met Evelyn: EM#Pell 0, or his warning never played: EM#QPellW below 2, so he was never right and has no gold or "told you so" to give). If Grath dies in Beregost the Tessans leave. Skipped means done: the latch is set, so the closing talk is not held back.
 IF
   InParty(Myself)
   GlobalLT("CHAPTER","GLOBAL",8)
@@ -505,6 +509,9 @@ IF
 THEN
   RESPONSE #100
     SetGlobal("EM#QGClose","GLOBAL",1)
+    ActionOverride("EM#TESSA",EscapeAreaDestroy(30))
+    ActionOverride("EM#TESS2",EscapeAreaDestroy(30))
+    ActionOverride("EM#TESS3",EscapeAreaDestroy(30))
 END
 
 IF
@@ -539,9 +546,10 @@ IF
   Global("SOD_fromimport","GLOBAL",0)
   Global("EM#Q","GLOBAL",7)
   Global("EM#QPell","GLOBAL",0)
-  OR(2)
+  OR(3)
     Dead("EM#PELL")
     Global("EM#Pell","GLOBAL",0)
+    !Global("EM#QPellW","GLOBAL",2)
 THEN
   RESPONSE #100
     SetGlobal("EM#QPell","GLOBAL",1)
@@ -559,7 +567,8 @@ IF
   Global("EM#Q","GLOBAL",7)
   Global("EM#QSp6","GLOBAL",0)
   Global("EM#QTalk","GLOBAL",0)
-  OR(2)
+  OR(3)
+    Global("EM#QGrath","GLOBAL",0)
     Global("EM#QGrath","GLOBAL",2)
     Global("EM#QGClose","GLOBAL",1)
   OR(2)
@@ -590,12 +599,28 @@ THEN
     SetGlobal("EM#QTalk","GLOBAL",3)
 END
 
+// The camp copies of the Tessans (sons and daughters have no script of their own) go once the cave is done, as Grath and the
+// farmer do from their own scripts: a block that repeats until none of them is left in Larswood.
+IF
+  InParty(Myself)
+  GlobalLT("CHAPTER","GLOBAL",8)
+  Global("SOD_fromimport","GLOBAL",0)
+  AreaCheck("%em_q_camp_area%")
+  GlobalGT("EM#Q","GLOBAL",6)
+  OR(2)
+    Exists("EM#TESS2")
+    Exists("EM#TESS3")
+THEN
+  RESPONSE #100
+    ActionOverride("EM#TESS2",DestroySelf())
+    ActionOverride("EM#TESS3",DestroySelf())
+END
+
 // The end of BG1 (Review Focus 4): SoD, SoA and ToB reach BG1 areas again, and the quest's journal entries must not
 // stay open in the Chapter 8 journal. When the chapter passes 7 with the quest started and not closed (EM#Q 1 to
 // 7), every open entry is erased, once (latch EM#QEnd). The one block of the quest that does not need the BG1
-// gates; it creates nothing and starts no talk.
+// gates; it creates nothing and starts no talk. It has no InParty(Myself): her script only runs where she is, so if she was not in the party when the chapter passed 7 the entries stay open (limit).
 IF
-  InParty(Myself)
   GlobalGT("CHAPTER","GLOBAL",7)
   GlobalGT("EM#Q","GLOBAL",0)
   GlobalLT("EM#Q","GLOBAL",8)

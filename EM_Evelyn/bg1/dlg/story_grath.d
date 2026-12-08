@@ -111,7 +111,7 @@ END
 // Evelyn can use; if not, he says another line and gives her the same bow. The two transitions are exclusive. Then
 // the dog line she will remember, and he leaves (EscapeAreaDestroy, and the Tessans with him).
 // -----------------------------------------------------------------------------
-CHAIN IF ~Global("EM#Q","GLOBAL",7) Global("EM#QGrath","GLOBAL",1) Global("EM#QGClose","GLOBAL",0) InParty("EM#EVELY") GlobalLT("CHAPTER","GLOBAL",8) Global("SOD_fromimport","GLOBAL",0)~ THEN EM#GRATH g_close
+CHAIN IF ~AreaCheck("%em_q_close_area%") OR(2) Global("EM#Q","GLOBAL",7) Global("EM#Q","GLOBAL",8) Global("EM#QGrath","GLOBAL",1) Global("EM#QGClose","GLOBAL",0) InParty("EM#EVELY") GlobalLT("CHAPTER","GLOBAL",8) Global("SOD_fromimport","GLOBAL",0)~ THEN EM#GRATH g_close
   @2117
   == EM#EVELJ IF ~InParty("EM#EVELY") IsValidForPartyDialogue("EM#EVELY")~ THEN @2119
   == EM#TESSA IF ~Exists("EM#TESSA") !Dead("EM#TESSA")~ THEN @2118
@@ -158,7 +158,7 @@ END
 
 // The farmer alone, when Grath fell in the fight (EM#QGrath 3): he has the thanks to give, and Grath's name. His own
 // script opens the talk (EM#TESSA.baf). The Tessans leave afterwards.
-CHAIN IF ~Global("EM#Q","GLOBAL",7) Global("EM#QGrath","GLOBAL",3) Global("EM#QGClose","GLOBAL",0) InParty("EM#EVELY") GlobalLT("CHAPTER","GLOBAL",8) Global("SOD_fromimport","GLOBAL",0)~ THEN EM#TESSA f_close
+CHAIN IF ~AreaCheck("%em_q_close_area%") OR(2) Global("EM#Q","GLOBAL",7) Global("EM#Q","GLOBAL",8) Global("EM#QGrath","GLOBAL",3) Global("EM#QGClose","GLOBAL",0) InParty("EM#EVELY") GlobalLT("CHAPTER","GLOBAL",8) Global("SOD_fromimport","GLOBAL",0)~ THEN EM#TESSA f_close
   @2126
   == EM#EVELJ IF ~InParty("EM#EVELY") IsValidForPartyDialogue("EM#EVELY")~ THEN @2127
 END EM#TESSA f_close_end
@@ -172,7 +172,7 @@ END
 
 // The Flaming Fist guard (EM#QJoram 2, created by Evelyn's script): Joram is in the cells. One short exchange, then he
 // leaves.
-CHAIN IF ~Global("EM#Q","GLOBAL",7) Global("EM#QJoram","GLOBAL",2) Global("EM#QFClose","GLOBAL",0) InParty("EM#EVELY") GlobalLT("CHAPTER","GLOBAL",8) Global("SOD_fromimport","GLOBAL",0)~ THEN EM#QFIST f_open
+CHAIN IF ~AreaCheck("%em_q_close_area%") OR(2) Global("EM#Q","GLOBAL",7) Global("EM#Q","GLOBAL",8) Global("EM#QJoram","GLOBAL",2) Global("EM#QFClose","GLOBAL",0) InParty("EM#EVELY") GlobalLT("CHAPTER","GLOBAL",8) Global("SOD_fromimport","GLOBAL",0)~ THEN EM#QFIST f_open
   @2129
   == EM#EVELJ IF ~InParty("EM#EVELY") IsValidForPartyDialogue("EM#EVELY")~ THEN @2130
 END EM#QFIST f_done

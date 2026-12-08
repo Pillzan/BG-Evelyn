@@ -25,12 +25,13 @@ END
 
 // Pell's close (step 6), in the same file: once the cave is done (EM#Q 7) and the party comes near his stall with
 // Evelyn in it, he starts the talk himself, once (EM#QPellC 0 -> 1 in the same response). His start states wait for
-// EM#QPell 0 and EM#Q 7 or 8, so a click on him plays it too, until it has been played (EM#QPell 1). If Pell is
+// EM#QPell 0 and EM#Q 7 or 8, so a click on him plays it too, until it has been played (EM#QPell 1). He only plays it if his warning was played (EM#QPellW 2): if it never was he was never right, and his part is skipped. If Pell is
 // dead, or never met Evelyn, Evelyn's script sets EM#QPell 1 (bg1/baf/story.baf).
 IF
   GlobalLT("CHAPTER","GLOBAL",8)
   Global("SOD_fromimport","GLOBAL",0)
   Global("EM#Q","GLOBAL",7)
+  Global("EM#QPellW","GLOBAL",2)
   Global("EM#QPell","GLOBAL",0)
   Global("EM#QPellC","GLOBAL",0)
   GlobalGT("EM#Pell","GLOBAL",0)

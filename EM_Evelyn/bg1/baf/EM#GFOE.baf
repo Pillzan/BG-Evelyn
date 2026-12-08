@@ -107,7 +107,9 @@ IF
   Global("SOD_fromimport","GLOBAL",0)
   Name("EM#GRATH",Myself)
   AreaCheck("%em_q_close_area%")
-  Global("EM#Q","GLOBAL",7)
+  OR(2)
+    Global("EM#Q","GLOBAL",7)
+    Global("EM#Q","GLOBAL",8)
   Global("EM#QGrath","GLOBAL",1)
   Global("EM#QGClose","GLOBAL",0)
   Global("EM#COpened","LOCALS",0)
@@ -122,4 +124,16 @@ THEN
   RESPONSE #100
     SetGlobal("EM#COpened","LOCALS",1)
     Dialogue(Player1)
+END
+
+// Once the cave is done (EM#Q 7 or more) the camp in Larswood is empty: the camp copies of Grath and his dogs go (the
+// close in Beregost creates its own Grath), so no second Grath stands in Larswood and plays the close there.
+IF
+  GlobalLT("CHAPTER","GLOBAL",8)
+  Global("SOD_fromimport","GLOBAL",0)
+  AreaCheck("%em_q_camp_area%")
+  GlobalGT("EM#Q","GLOBAL",6)
+THEN
+  RESPONSE #100
+    DestroySelf()
 END
