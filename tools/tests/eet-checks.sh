@@ -230,6 +230,11 @@ python3 -I "$DW" "$T3" some EM#EVELP '^Global\("EM#KickedOut","GLOBAL",0\)$' '=S
 python3 -I "$DW" "$T3" some EM#EVELP '^Global\("EM#KickedOut","GLOBAL",1\)$' 'JoinParty()' || FAILED=1
 python3 -I "$DW" "$T3" condavoid EM#EVELP 'NumInPartyGT(5)' 'JoinParty()' 1 || FAILED=1
 
+# --- No literal asterisks in player-visible text (BG:EE shows them as typed) -------
+for t in "$REPO_DIR"/EM_Evelyn/tra/english/*.tra; do
+  grep -v '^[[:space:]]*//' "$t" | grep -q '\*' && fail "$(basename "$t") has a literal * in a string"
+done
+
 # --- Later tasks append checks here ---------------------------------------------
 
 if [ "$FAILED" = 0 ]; then echo "eet-checks: all checks passed"; exit 0; fi

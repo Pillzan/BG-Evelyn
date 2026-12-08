@@ -24,18 +24,18 @@ Only Evelyn can draw it.~
 @180 = ~Pell~
 
 // --- First meeting in Beregost (EM#EVELY.d, section 1 of docs/dialogues.md) ---
-@120 = ~(She looks up from a bundle of arrows, turning it over in her hands.) Oh! Hello. Sorry, am I in your way? I'm buying arrows. Well, I'm *being sold* arrows. I'm told there's a difference.~
+@120 = ~(She looks up from a bundle of arrows, turning it over in her hands.) Oh! Hello. Sorry, am I in your way? I'm buying arrows. Well, I'm being sold arrows. I'm told there's a difference.~
 @121 = ~Twelve gold for the bundle, miss. Best fletching on the Sword Coast. Goose feathers, every one.~
 @122 = ~They are good. Straight shafts, tight binding, and the heads aren't rusted. (She smiles.) Twelve it is, then. You've been very honest with me, so I'll be honest with you. I'm terrible at haggling.~
 @123 = ~Twelve gold? Those are three-gold arrows at most.~
 @124 = ~Let her pay what she likes. Not my business.~
 @125 = ~(Say nothing and watch.)~
 @126 = ~Now, now, friend, the lady and I had an understanding...~
-@127 = ~We did, didn't we? (She looks from the arrows to Pell, and the smile fades a little.) You said twelve because you thought I wouldn't know. I know arrows. I just didn't think you'd *lie* about them. (To you.) Thank you. That's a little humiliating, but thank you.~
+@127 = ~We did, didn't we? (She looks from the arrows to Pell, and the smile fades a little.) You said twelve because you thought I wouldn't know. I know arrows. I just didn't think you'd lie about them. (To you.) Thank you. That's a little humiliating, but thank you.~
 @128 = ~...Three gold. And I'll throw in a quiver strap.~
 @129 = ~And the strap. Lovely. (She pays.) I'll have to write that one home. Actually, no. My brothers would never let me forget it.~
-@130 = ~(She pays. Pell counts the coins, too quickly, and she notices the grin he gives the next customer.) ...He was laughing at me, wasn't he? (She sighs.) Twelve gold. My father would have shot him. Not *shot* shot. A warning arrow, into the stall. He's very good at those.~
-@131 = ~Evelyn Marlowe. Archer, traveller, and, according to my mother, entirely too pleased with myself. I came north looking for proper adventurers. You have that look. Sword, dust, a little bit haunted around the eyes. Would you happen to *be* one?~
+@130 = ~(She pays. Pell counts the coins, too quickly, and she notices the grin he gives the next customer.) ...He was laughing at me, wasn't he? (She sighs.) Twelve gold. My father would have shot him. Not shot shot. A warning arrow, into the stall. He's very good at those.~
+@131 = ~Evelyn Marlowe. Archer, traveller, and, according to my mother, entirely too pleased with myself. I came north looking for proper adventurers. You have that look. Sword, dust, a little bit haunted around the eyes. Would you happen to be one?~
 @132 = ~I might be. Can you shoot as well as you shop?~
 @133 = ~We're not adventurers. We're in trouble.~
 @134 = ~Sorry, we're not looking for anyone.~
@@ -45,7 +45,7 @@ Only Evelyn can draw it.~
 @138 = ~So. Do I get to come along, or do I go back to being robbed by the Sword Coast?~
 @139 = ~Welcome aboard, Evelyn.~
 @140 = ~Not just yet.~
-@141 = ~(She grins, then tries to look serious and doesn't manage it.) Marvellous. I'll try to be less *dramatic*. Probably. Lead on, I'll keep up.~
+@141 = ~(She grins, then tries to look serious and doesn't manage it.) Marvellous. I'll try to be less dramatic. Probably. Lead on, I'll keep up.~
 @142 = ~Oh. Your party is full already, and you look like you've got a tight squeeze as it is. (She smiles.) That's all right. I'm staying right here. Make some room and come back for me. I'm not going anywhere, and I won't spend more than twelve gold on arrows while you're gone. Probably.~
 @143 = ~Take your time. I'll be around Beregost, being sold arrows and learning how to say no. Come and find me when you're ready.~
 @144 = ~(She looks up and brightens.) You came back! Have you changed your mind about me?~
