@@ -73,6 +73,12 @@ def check_script(d):
             err(f"talk {x}: {len(raises)} raise blocks, want {want}")
         if len(starts) != 1:
             err(f"talk {x}: {len(starts)} start blocks, want 1")
+        if x == "G" and raises:
+            ords = [i for i, (c, a) in enumerate(blocks) if 'IncrementGlobal("EM#Talk","GLOBAL",1)' in a
+                    and 'Global("EM#Talk","GLOBAL",24)' in c]
+            gi = blocks.index(raises[0])
+            if not ords or gi > min(ords):
+                err("talk G raise block must come before the ordinary Chapter 5 raise block")
         seen = set()
         for c, a in raises:
             for need in BASE + SAFE + SUBJECT[x] + [f'Global({g},0)', 'RealGlobalTimerExpired("EM#TalkTimer","GLOBAL")']:
@@ -83,7 +89,10 @@ def check_script(d):
                     err(f"talk {x} raise block does not wait for a ready talk {o}")
             if WRITE.search(a):
                 err(f"talk {x} raise block writes EM#Talk, EM#Flirt or EM#FlirtEnd")
-            if 'RealSetGlobalTimer' in a:
+            if x == "G":
+                if 'RealSetGlobalTimer("EM#TalkTimer","GLOBAL",' not in a:
+                    err("talk G raise block must restart EM#TalkTimer (the ordinary raise would otherwise take the slot)")
+            elif 'RealSetGlobalTimer' in a:
                 err(f"talk {x} raise block restarts a timer (the opening reply does that)")
             if x == "G":
                 if not has(c, 'OR(3)Global("EM#Talk","GLOBAL",24)Global("EM#Talk","GLOBAL",26)Global("EM#Talk","GLOBAL",28)'):
