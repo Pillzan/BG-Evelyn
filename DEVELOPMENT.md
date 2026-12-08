@@ -166,6 +166,8 @@ Every opening needs `CHAPTER` below 8, `SOD_fromimport` 0, the partner in the pa
 
 Extra banters (`elara_group.d`, `isolde_group.d`, `trio_group.d`): five with each partner, needing the old counter at 6 and `EM#BElara2` / `EM#BIsolde2` at n-1 (1-2 `CHAPTER` above 2, 3-5 above 4; Evelyn opens 1, 3, 5). Eight trio banters on `EM#BTrio2`: 1-2 any chapter (stiff, polite), 3-4 `CHAPTER` above 2 with `EM#BTrio` above 0, 5-8 above 4 with `EM#BTrio` 2. They mention no quest. Checked by `banter_states.py` (`pair2`, `trio2`, `trio_both`).
 
+Flirt teasing (`tease_elara.d`, `tease_isolde.d`, `tease_trio.d`, text `bg1_group.tra` @3500-@3547): three banters on the once-globals `EM#Tease1` (Evelyn teases Elara, opens in `EM#EVELB`, only with `ED#ELARB.DLG`), `EM#Tease2` (Evelyn teases Isolde, only with `IS#ISOLB.DLG`) and `EM#Tease3` (Isolde and Elara tease Evelyn, opens in `IS#ISOLB`, only with both). 0 not played, 1 played. All need `CHAPTER` above 2, the usual BG1 gates, the shared `EM#BTimer` (the opening restarts it), and earlier familiarity: `EM#BElara` above 1 (1), `EM#BIsolde` above 1 (2), `EM#BTrio` above 0 (3). Flirt gates, read only: the teased one's flirt above 0 and an `OR(2)` of the other two (`ED#ElaraFlirt`, `IS#Flirt`, `EM#Flirt`), and the teased one's flirt end not 2. No jealousy, nobody is asked to choose. Checked by `group_check.py --tease` (`tease_gates`, from `eet-checks.sh`).
+
 ## Siege of Dragonspear (Task 4 finding)
 
 BG1 ends when Sarevok dies: `BG0125` starts the cutscene `BDSODTRN`, which sets `EndOfBG1` 1 and `SOD_fromimport` 1, resurrects and rejuvenates `Player2` to `Player6`, then runs `MoveToCampaign("SoD")`. Decompiled from a game folder with EET and these mods:

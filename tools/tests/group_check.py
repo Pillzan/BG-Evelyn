@@ -2,6 +2,9 @@
 """Check Evelyn's three BG1 talks about the group (E: Elara, I: Isolde, G: both).
 
 Usage: group_check.py DIR      (DIR holds the decompiled EM#EVELY.baf and EM#EVELJ.d)
+       group_check.py --tease DIR [elara] [isolde]
+                               (DIR holds the decompiled banter files EM#EVELB, ED#ELARB,
+                               IS#ISOLB; name the partners installed)
 
 Once-globals EM#TalkE, EM#TalkI, EM#TalkG: 0 not ready, 1 ready, 2 done.
 Script: per talk three raise blocks, one per cap of the ordinary talks
@@ -147,7 +150,77 @@ def check_dialogue(d):
                     todo.append(e["to"])
 
 
+# tease_gates: Evelyn's flirt teasing (EM#Tease1-3, 0/1, banters). T1 Evelyn teases
+# Elara (opens in EM#EVELB, needs ED#ELARB), T2 Evelyn teases Isolde (EM#EVELB, needs
+# IS#ISOLB), T3 Elara and Isolde tease Evelyn (opens in IS#ISOLB, needs both).
+FLIRT = {"E": ("ED#ElaraFlirt", "ED#ElaraFlirtEnd"), "I": ("IS#Flirt", "IS#FlirtEnd"),
+         "V": ("EM#Flirt", "EM#FlirtEnd")}
+# n: (partners needed, opening file, speaker script names checked, teased, other flirters, bond globals)
+TEASE = {
+    1: ("E", "EM#EVELB", ["ED#ELARA"], "E", "IV", ['GlobalGT("EM#BElara","GLOBAL",1)']),
+    2: ("I", "EM#EVELB", ["IS#ISOL"], "I", "EV", ['GlobalGT("EM#BIsolde","GLOBAL",1)']),
+    3: ("EI", "IS#ISOLB", ["ED#ELARA", "EM#EVELY"], "V", "EI", ['GlobalGT("EM#BTrio","GLOBAL",0)']),
+}
+PFILE = {"E": "ED#ELARB", "I": "IS#ISOLB"}
+
+
+def check_tease(d, partners):
+    states = dw.load_dir(d)
+    have = {"E": "elara" in partners, "I": "isolde" in partners}
+    for n, (need, ofile, who, teased, others, bond) in TEASE.items():
+        g = f'"EM#Tease{n}","GLOBAL"'
+        pat = re.compile(r'(?<![A-Za-z!])Global\(%s,0\)' % re.escape(g))
+        got = [(k, v) for k, v in states.items() if pat.search(v["trig"])]
+        if not all(have[c] for c in need):
+            for k, v in states.items():
+                blob = v["trig"] + "".join(e["act"] for e in v["edges"])
+                if f"EM#Tease{n}" in blob:
+                    err(f"tease {n}: a partner is missing but {k[0]} state {k[1]} mentions EM#Tease{n}")
+            continue
+        if len(got) != 1:
+            err(f"tease {n}: {len(got)} opening states keyed on Global(EM#Tease{n},0), want 1")
+            continue
+        (f, label), st = got[0]
+        if f != ofile:
+            err(f"tease {n}: opens in {f}, want {ofile}")
+        trig = st["trig"]
+        wants = list(BASE) + list(bond) + ['GlobalGT("CHAPTER","GLOBAL",2)',
+                                           'RealGlobalTimerExpired("EM#BTimer","GLOBAL")']
+        for w in who:
+            wants += [f'InParty("{w}")', f'IsValidForPartyDialogue("{w}")', f'See("{w}")']
+        wants.append(f'!Global("{FLIRT[teased][1]}","GLOBAL",2)')
+        if n == 3:
+            wants.append(f'GlobalGT("{FLIRT["V"][0]}","GLOBAL",0)')
+        elif n == 1:
+            wants.append(f'GlobalGT("{FLIRT["E"][0]}","GLOBAL",0)')
+        else:
+            wants.append(f'GlobalGT("{FLIRT["I"][0]}","GLOBAL",0)')
+        for w in wants:
+            if w not in trig:
+                err(f"tease {n} opening lacks {w}")
+        a, b = (f'GlobalGT("{FLIRT[c][0]}","GLOBAL",0)' for c in others)
+        if f"OR(2){a}{b}" not in trig and f"OR(2){b}{a}" not in trig:
+            err(f"tease {n} opening lacks OR(2) of {a} and {b}")
+        act = "".join(e["act"] for e in st["edges"])
+        if f'SetGlobal({g},1)' not in act:
+            err(f"tease {n} opening does not set EM#Tease{n} 1")
+        if not ('RealSetGlobalTimer("EM#BTimer","GLOBAL",1200)' in act
+                or 'RealSetGlobalTimer("EM#BTimer","GLOBAL",FOUR_HOURS)' in act):
+            err(f"tease {n} opening does not restart EM#BTimer")
+        if re.search(r'(?:SetGlobal|IncrementGlobal)\("(?:ED|IS)#', act):
+            err(f"tease {n} writes a global of Elara's or Isolde's mod")
+    for c in "EI":
+        if not have[c]:
+            for k, v in states.items():
+                blob = v["trig"] + "".join(e["act"] + str(e["to"]) for e in v["edges"])
+                if PFILE[c] in blob:
+                    err(f"{PFILE[c]} is not installed but {k[0]} state {k[1]} mentions it")
+
+
 if __name__ == "__main__":
-    check_script(sys.argv[1])
-    check_dialogue(sys.argv[1])
+    if sys.argv[1] == "--tease":
+        check_tease(sys.argv[2], sys.argv[3:])
+    else:
+        check_script(sys.argv[1])
+        check_dialogue(sys.argv[1])
     sys.exit(bad)

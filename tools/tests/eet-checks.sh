@@ -613,6 +613,16 @@ if grep -E 'SAY[[:space:]]+~|REPLY[[:space:]]+~' "$REPO_DIR/EM_Evelyn/bg1/dlg/ta
   fail "talks_group.d has text outside the .tra files"
 fi
 
+# --- Flirt teasing (BG1 group dialogue, Task 11) -----------------------------------
+# EM#Tease1-3 openings in the banter files decompiled into $T6 above ($PARTNERS names the installed partners).
+# shellcheck disable=SC2086
+python3 -I "$REPO_DIR/tools/tests/group_check.py" --tease "$T6" $PARTNERS || FAILED=1
+for f in tease_elara tease_isolde tease_trio; do
+  if grep -E 'SAY[[:space:]]+~|REPLY[[:space:]]+~' "$REPO_DIR/EM_Evelyn/bg1/dlg/$f.d" 2>/dev/null; then
+    fail "$f.d has text outside the .tra files"
+  fi
+done
+
 # --- Later tasks append checks here ---------------------------------------------
 
 if [ "$FAILED" = 0 ]; then echo "eet-checks: all checks passed"; exit 0; fi

@@ -7,6 +7,8 @@
 //   trio.d         two banters with both, only when both files exist
 //   elara_group.d, isolde_group.d  five more banters each (EM#BElara2, EM#BIsolde2),
 //                  after the six; trio_group.d eight more with both (EM#BTrio2)
+//   tease_elara.d, tease_isolde.d, tease_trio.d  flirt teasing (EM#Tease1-3), each only
+//                  with the partner file(s) it needs, after the group banters
 //   vanilla_banters.d  25 banters with the BG1 companions (Imoen, Jaheira, Khalid,
 //                  Minsc, Kivan, Coran, Viconia, Edwin twice; Dynaheir, Branwen,
 //                  Ajantis, Safana, Garrick, Xzar, Montaron, Kagain, Tiax once).
@@ -31,14 +33,17 @@ COMPILE EVALUATE_BUFFER ~EM_Evelyn/bg1/dlg/EM#EVELB.d~
 ACTION_IF FILE_EXISTS_IN_GAME ~ED#ELARB.DLG~ BEGIN
   COMPILE EVALUATE_BUFFER ~EM_Evelyn/bg1/dlg/elara.d~
   COMPILE EVALUATE_BUFFER ~EM_Evelyn/bg1/dlg/elara_group.d~
+  COMPILE EVALUATE_BUFFER ~EM_Evelyn/bg1/dlg/tease_elara.d~
 END
 ACTION_IF FILE_EXISTS_IN_GAME ~IS#ISOLB.DLG~ BEGIN
   COMPILE EVALUATE_BUFFER ~EM_Evelyn/bg1/dlg/isolde.d~
   COMPILE EVALUATE_BUFFER ~EM_Evelyn/bg1/dlg/isolde_group.d~
+  COMPILE EVALUATE_BUFFER ~EM_Evelyn/bg1/dlg/tease_isolde.d~
 END
 ACTION_IF (FILE_EXISTS_IN_GAME ~ED#ELARB.DLG~ AND FILE_EXISTS_IN_GAME ~IS#ISOLB.DLG~) BEGIN
   COMPILE EVALUATE_BUFFER ~EM_Evelyn/bg1/dlg/trio.d~
   COMPILE EVALUATE_BUFFER ~EM_Evelyn/bg1/dlg/trio_group.d~
+  COMPILE EVALUATE_BUFFER ~EM_Evelyn/bg1/dlg/tease_trio.d~
 END
 
 COMPILE EVALUATE_BUFFER ~EM_Evelyn/bg1/dlg/vanilla_banters.d~

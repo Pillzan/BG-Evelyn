@@ -255,3 +255,42 @@
 @3419 = ~What does it say?~
 @3420 = ~"Present. All three."~
 @3421 = ~...That's a good last line. Drink up.~
+
+// --- Flirt teasing (3500-3599): bg1/dlg/tease_elara.d, tease_isolde.d, tease_trio.d ---
+// (The plan gave 2500-2599, but bg1_story.tra holds 2000-2163 and talks use 3000-3099.)
+
+// --- Tease 1: Evelyn teases Elara (3500-3515) ---
+@3500 = ~Elara. I have an observation, and I'm making it at the fire, where you can't leave with your dignity.~
+@3501 = ~That is a very deliberate choice of venue.~
+@3502 = ~It is. Item one: you check your hair before you check your sword. Item two: when <CHARNAME> hands you the water skin, you take it in both hands, like a relic. Item three: I have counted, and you say "I thank you" to <CHARNAME> more often than you say your prayers.~
+@3503 = ~I am courteous. Courtesy is a virtue. It is in several books.~
+@3504 = ~You thanked a cooking pot this morning. Admittedly it was <CHARNAME>'s pot.~
+@3505 = ~(She regards the sky for some time.) It was a well-made pot. I will say no more on the matter, and I would ask that you do the same.~
+@3506 = ~Oh, I'll say plenty. Kindly, though. The hair looks lovely, the armour looks lovely, and you've the glow of a woman who has been polishing something other than plate.~
+@3507 = ~(A breath that is nearly a laugh, and nearly a groan.) Thank you, Evelyn. I think. I shall remember this.~
+@3508 = ~Good. Keep it somewhere safe. I'll be along to collect, with interest.~
+
+// --- Tease 2: Evelyn teases Isolde (3516-3531) ---
+@3516 = ~Isolde, you've been humming. I want that on the record. Under your breath, in a minor key, but humming.~
+@3517 = ~I do not hum.~
+@3518 = ~You hum whenever <CHARNAME> is within ten paces. I've measured. I used my bow, which is five paces, twice.~
+@3519 = ~That is an absurd unit of measurement.~
+@3520 = ~It's an elven one. And last night you turned a page for a quarter of an hour without reading it. A priest of Jergal, a keeper of endings, sitting there looking so very much alive.~
+@3521 = ~I was thinking. The page was merely where I did it.~
+@3522 = ~Of course. Thinking. With your ears, I assume, since they're quite pink.~
+@3523 = ~The fire is warm, and that is all the fire is. (A pause.) You will not let this go.~
+@3524 = ~Not while there's breath in me, and I breathe a great deal. But I'll be gentle. I'll only mention it in front of everyone. (She looks around the fire.) ...Ah. Well. I did say I'd be gentle.~
+@3525 = ~If you do, I shall write your epitaph. It will be accurate, and it will be long.~
+
+// --- Tease 3: Isolde and Elara tease Evelyn (3532-3547) ---
+@3532 = ~Evelyn, I have been keeping a record, as is my habit. For four days you have spoken of <CHARNAME> without once finishing a sentence about anyone else.~
+@3533 = ~Four days? I had counted five. There was the bridge, the pine tree and the wolf, and you brought all three round to <CHARNAME>'s shoulders.~
+@3534 = ~I'm an observant person. The shoulders are relevant to the wolf. They were between us.~
+@3535 = ~A thorough defence. You lack only a witness.~
+@3536 = ~I would stand witness, but it would be improper to discuss such things aloud. (She coughs.) Do not look at me so. That is a matter of principle.~
+@3537 = ~Isolde, she's blushing. Isolde, look! And I'm the one in the dock!~
+@3538 = ~I noticed it earlier. I have also noticed that you are changing the subject.~
+@3539 = ~I'm not changing it, I'm widening it. ...Fine. Yes. I talk about <CHARNAME>. Often. It isn't my fault the road is long and the scenery is good.~
+@3540 = ~No one asks you to account for it. You are among friends.~
+@3541 = ~We tease because we are fond of you. Please do not mistake the one for the other.~
+@3542 = ~(Quietly, grinning.) That's the nicest thing anyone's said to me in a week. Now pass the wine. Someone has to be the problem.~
