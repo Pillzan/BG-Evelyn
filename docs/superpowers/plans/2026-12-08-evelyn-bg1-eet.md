@@ -29,10 +29,10 @@
 
 | Name | What |
 |---|---|
-| `EM#EVELYN` | CRE, script name, first-meeting DLG, override BCS |
+| `EM#EVELY` | CRE, script name, first-meeting DLG, override BCS |
 | `EM#EVELP` / `EM#EVELJ` / `EM#EVELB` / `EM#EVELD` | post, joined, banter DLG; dream BCS (empty) |
 | `EM#PELL` | Pell the trader: CRE, DLG |
-| `EM#BOW` | Marlowe's Hunting Bow (copy of the BG1 Long Bow, own name/description, opcode 319 power 1 param2 11 resource `EM#EVELYN`) |
+| `EM#BOW` | Marlowe's Hunting Bow (copy of the BG1 Long Bow, own name/description, opcode 319 power 1 param2 11 resource `EM#EVELY`) |
 | `EM#EVELL/M/S.BMP` | portraits 210×330, 169×266, 54×84 |
 
 Globals (all `GLOBAL`): `EM#Spawned` 0/1 · `EM#Met` 0/1 · `EM#Pell` 0 none, 1 player helped, 2 player watched/stayed out · `EM#KickedOut` 0/1 · `EM#Talk` even waiting, odd ready, 16 done · `EM#TalkTimer`, `EM#TalkTimerStarted` · `EM#Flirt` 0–4 · `EM#FlirtEnd` 0 none, 1 confirmed, 2 friendship · `EM#Talk9` 0/1 ready/2 done · `EM#Talk9Timer`, `EM#Talk9TimerStarted` · `EM#BElara` 0–6, `EM#BIsolde` 0–6, `EM#BTrio` 0–2, `EM#BQueueE`, `EM#BQueueI` 0/1, `EM#BTimer` · `EM#I<Name>` per interjection · `EM#Mature` 0–4 (18+ jokes: 1 joke 1 ready, 2 done, 3 joke 2 ready, 4 done).
@@ -80,9 +80,9 @@ Each line's test is in the task that owns the code (Tasks 3, 4, 5, 6).
 - Modify: `EM_Evelyn.tp2` (component 0 includes `lib/evelyn.tpa`), `tra/english/bg1_evelyn.tra` (names, biography, bow), `eet-files.txt`, `eet-checks.sh`
 
 **Interfaces:**
-- Produces: `EM#EVELYN.CRE` (script name `EM#EVELYN`, dialogue `EM#EVELYN`, override script `EM#EVELYN`, default script slot empty), `EM#BOW.ITM`, rows `BGDIALOG.2DA` = `EM#EVELYN EM#EVELP EM#EVELJ EM#EVELD`, `BGBANTER.2DA` = `EM#EVELYN EM#EVELB`. No rows in `BDDIALOG`, `PDIALOG`, `25DIALOG`, `BDBANTER`, `INTERDIA`, `25BANTER`.
+- Produces: `EM#EVELY.CRE` (script name `EM#EVELY`, dialogue `EM#EVELY`, override script `EM#EVELY`, default script slot empty), `EM#BOW.ITM`, rows `BGDIALOG.2DA` = `EM#EVELY EM#EVELP EM#EVELJ EM#EVELD`, `BGBANTER.2DA` = `EM#EVELY EM#EVELB`. No rows in `BDDIALOG`, `PDIALOG`, `25DIALOG`, `BDBANTER`, `INTERDIA`, `25BANTER`.
 
-- [ ] **Step 1: Failing checks in `eet-checks.sh`** (via `cre.py`): CRE level 1; class Ranger; kit Archer (value from `KIT.IDS`); alignment Neutral Good; female human; STR 15 DEX 18 CON 16 INT 12 WIS 14 CHA 13; script name `EM#EVELYN`; small/large portraits `EM#EVELS`/`EM#EVELL`; soundset strrefs equal the `em_voice` column of `CHARSND.2DA`; `EM#BOW` in a weapon slot and has an opcode 319 effect with resource `EM#EVELYN`; the BGDIALOG and BGBANTER rows above exist; no `EM#EVELYN` row in the six other tables.
+- [ ] **Step 1: Failing checks in `eet-checks.sh`** (via `cre.py`): CRE level 1; class Ranger; kit Archer (value from `KIT.IDS`); alignment Neutral Good; female human; STR 15 DEX 18 CON 16 INT 12 WIS 14 CHA 13; script name `EM#EVELY`; small/large portraits `EM#EVELS`/`EM#EVELL`; soundset strrefs equal the `em_voice` column of `CHARSND.2DA`; `EM#BOW` in a weapon slot and has an opcode 319 effect with resource `EM#EVELY`; the BGDIALOG and BGBANTER rows above exist; no `EM#EVELY` row in the six other tables.
 - [ ] **Step 2:** Run check-install. Expected: FAIL on the CRE checks.
 - [ ] **Step 3:** Write `lib/evelyn.tpa`: `CREATE CRE` with the values above; proficiencies (opcode 233: longbow ★★, short sword ★), class innates from the Ranger `CLAB*.2DA`, saves from `SAVE*.2DA` (Elara's `lib/bg1.tpa` is the pattern); items `EM#BOW`, BG1 arrows, a short sword, leather armour, 2 healing potions (use EET BG1 item names, checking for `A`/`_` suffixes); `EM#BOW` copied from the BG1 Long Bow with name/description from `bg1_evelyn.tra`; dream script compiled empty; table `APPEND`s with `UNLESS`.
 - [ ] **Step 4:** Run check-install. Expected: PASS.
@@ -91,17 +91,17 @@ Each line's test is in the task that owns the code (Tasks 3, 4, 5, 6).
 ### Task 3: Meeting in Beregost, Pell, recruitment and dismissal
 
 **Files:**
-- Create: `EM_Evelyn/bg1/baf/spawn.baf`, `EM_Evelyn/bg1/baf/EM#EVELYN.baf` (first part), `EM_Evelyn/bg1/baf/EM#PELL.baf`, `EM_Evelyn/bg1/dlg/EM#EVELYN.d`, `EM_Evelyn/bg1/dlg/EM#EVELP.d`, `EM_Evelyn/bg1/dlg/EM#PELL.d`
+- Create: `EM_Evelyn/bg1/baf/spawn.baf`, `EM_Evelyn/bg1/baf/EM#EVELY.baf` (first part), `EM_Evelyn/bg1/baf/EM#PELL.baf`, `EM_Evelyn/bg1/dlg/EM#EVELY.d`, `EM_Evelyn/bg1/dlg/EM#EVELP.d`, `EM_Evelyn/bg1/dlg/EM#PELL.d`
 - Modify: `lib/evelyn.tpa`, `lib/config.tpa` (spawn and wait points), `tra/english/bg1_evelyn.tra`, `eet-files.txt`, `eet-checks.sh`
 
 **Interfaces:**
-- Consumes: `EM#EVELYN.CRE`, config `em_spawn_*`, `em_wait_*`.
-- Produces: `EM#Spawned`, `EM#Met`, `EM#Pell`, `EM#KickedOut`; `EM#EVELYN.BCS` exists (Task 4 adds blocks to the same `.baf`).
+- Consumes: `EM#EVELY.CRE`, config `em_spawn_*`, `em_wait_*`.
+- Produces: `EM#Spawned`, `EM#Met`, `EM#Pell`, `EM#KickedOut`; `EM#EVELY.BCS` exists (Task 4 adds blocks to the same `.baf`).
 
 - [ ] **Step 1: Pick the spawn point.** Read the script name from the `BG3300.ARE` header. Choose a spot outside an inn in Beregost, near a natural stall position, and check it against `BG3300SR.BMP`, actors, doors and entrances the way `Elara/ED_Elara/lib/config.tpa` documents its point. Pell stands 1–2 tiles beside her. Write the evidence in the config comment.
-- [ ] **Step 2: Failing checks:** the BG3300 area script (or the created one) has the spawn block with `Global("EM#Spawned","GLOBAL",0)`, `GlobalLT("CHAPTER","GLOBAL",8)`, `CreateCreature("EM#EVELYN",...)` and `CreateCreature("EM#PELL",...)`; decompiled `EM#EVELYN.d` has three player replies at the trader moment that set `EM#Pell` 1 or 2; every branch reaches the join offer; the join reply has a party-full branch (`NumInPartyGT(5)` → line, no join); `EM#EVELP.d` offers "wait here" only with `!AreaCheck("BG26xx")`-style triggers for all Candlekeep areas, and always offers "go back to Beregost" and "rejoin"; `EM#PELL.CRE` is NEUTRAL with dialogue `EM#PELL`; `uninstall` restores the area script SHA (`# patched:` line in `eet-files.txt`).
+- [ ] **Step 2: Failing checks:** the BG3300 area script (or the created one) has the spawn block with `Global("EM#Spawned","GLOBAL",0)`, `GlobalLT("CHAPTER","GLOBAL",8)`, `CreateCreature("EM#EVELY",...)` and `CreateCreature("EM#PELL",...)`; decompiled `EM#EVELY.d` has three player replies at the trader moment that set `EM#Pell` 1 or 2; every branch reaches the join offer; the join reply has a party-full branch (`NumInPartyGT(5)` → line, no join); `EM#EVELP.d` offers "wait here" only with `!AreaCheck("BG26xx")`-style triggers for all Candlekeep areas, and always offers "go back to Beregost" and "rejoin"; `EM#PELL.CRE` is NEUTRAL with dialogue `EM#PELL`; `uninstall` restores the area script SHA (`# patched:` line in `eet-files.txt`).
 - [ ] **Step 3:** Run check-install. Expected: FAIL.
-- [ ] **Step 4:** Implement. Text follows section 1 of `docs/dialogues.md` (Pell lines via `CHAIN` `== EM#PELL`; both trader outcomes; the three answers to "would you happen to be one"; decline keeps her in place). Spawn via `EXTEND_TOP` or create the script if the ARE names a missing one (Elara's `lib/bg1.tpa` lines 160–180). Pell: copy a vanilla BG1 commoner CRE, reset name/script/dialogue/items, NEUTRAL; after the scene one short line. `EM#EVELYN.baf` first blocks: never-joined Evelyn and Pell `DestroySelf()` when `GlobalGT("CHAPTER","GLOBAL",7)` (Elara's block with `EM#TalkTimerStarted` 0 as "never joined").
+- [ ] **Step 4:** Implement. Text follows section 1 of `docs/dialogues.md` (Pell lines via `CHAIN` `== EM#PELL`; both trader outcomes; the three answers to "would you happen to be one"; decline keeps her in place). Spawn via `EXTEND_TOP` or create the script if the ARE names a missing one (Elara's `lib/bg1.tpa` lines 160–180). Pell: copy a vanilla BG1 commoner CRE, reset name/script/dialogue/items, NEUTRAL; after the scene one short line. `EM#EVELY.baf` first blocks: never-joined Evelyn and Pell `DestroySelf()` when `GlobalGT("CHAPTER","GLOBAL",7)` (Elara's block with `EM#TalkTimerStarted` 0 as "never joined").
 - [ ] **Step 5:** Run check-install. Expected: PASS.
 - [ ] **Step 6:** Commit `feat: meet and recruit Evelyn in Beregost`.
 
@@ -109,10 +109,10 @@ Each line's test is in the task that owns the code (Tasks 3, 4, 5, 6).
 
 **Files:**
 - Create: `EM_Evelyn/bg1/dlg/talks.d`, `tools/tests/chapter-gate.sh` (adapted from Elara's)
-- Modify: `EM_Evelyn/bg1/baf/EM#EVELYN.baf`, `tra/english/bg1_talks.tra`, `eet-checks.sh`
+- Modify: `EM_Evelyn/bg1/baf/EM#EVELY.baf`, `tra/english/bg1_talks.tra`, `eet-checks.sh`
 
 **Interfaces:**
-- Consumes: `EM#EVELYN.BCS`, config `em_talk_delay`.
+- Consumes: `EM#EVELY.BCS`, config `em_talk_delay`.
 - Produces: `EM#Talk`, `EM#TalkTimer(Started)`, `EM#Flirt`, the joined file `EM#EVELJ` (states appended by Tasks 5, 6, 7).
 
 Talk topics (each one `CHAIN`/state block in `talks.d`; F = has flirt replies that add 1 to `EM#Flirt`, plus a "keep it a friendship" reply that sets `EM#FlirtEnd` 2):
@@ -130,8 +130,8 @@ Talk topics (each one `CHAIN`/state block in `talks.d`; F = has flirt replies th
 
 Flirt replies are offered only while `EM#FlirtEnd` is 0; open to every protagonist.
 
-- [ ] **Step 1: Failing checks:** for each `EM#Talk` odd value 1,3,…,15 exactly one start state in `EM#EVELJ` with the chapter gate of the table; every raise block in `EM#EVELYN.baf` has `RealGlobalTimerExpired("EM#TalkTimer","GLOBAL")`, `InParty(Myself)`, `IsValidForPartyDialogue`, `!StateCheck(Myself,STATE_SLEEPING)`, `CombatCounter(0)`, `!See([ENEMY])` and both BG1 gates (`chapter-gate.sh`); no start block fires while `ED#ElaraTalk9` or `IS#Talk9` is 1 (Review Focus 1); four talks (2, 3, 5, 6) contain `IncrementGlobal("EM#Flirt","GLOBAL",1)`; the SoD-exit block exists (below).
-- [ ] **Step 2: Research the SoD transition.** Decompile `BDSODTRN.BCS` and EET's `K#TELBGT.BCS` and confirm what keeps party members across. Then write the failing check for a block in `EM#EVELYN.baf`: `InParty(Myself)` and (`Global("SOD_fromimport","GLOBAL",1)` or `GlobalGT("CHAPTER","GLOBAL",7)`) → `LeaveParty()`, `DestroySelf()`, no dialogue (Review Focus 2). Record the finding in `DEVELOPMENT.md` notes (Task 8).
+- [ ] **Step 1: Failing checks:** for each `EM#Talk` odd value 1,3,…,15 exactly one start state in `EM#EVELJ` with the chapter gate of the table; every raise block in `EM#EVELY.baf` has `RealGlobalTimerExpired("EM#TalkTimer","GLOBAL")`, `InParty(Myself)`, `IsValidForPartyDialogue`, `!StateCheck(Myself,STATE_SLEEPING)`, `CombatCounter(0)`, `!See([ENEMY])` and both BG1 gates (`chapter-gate.sh`); no start block fires while `ED#ElaraTalk9` or `IS#Talk9` is 1 (Review Focus 1); four talks (2, 3, 5, 6) contain `IncrementGlobal("EM#Flirt","GLOBAL",1)`; the SoD-exit block exists (below).
+- [ ] **Step 2: Research the SoD transition.** Decompile `BDSODTRN.BCS` and EET's `K#TELBGT.BCS` and confirm what keeps party members across. Then write the failing check for a block in `EM#EVELY.baf`: `InParty(Myself)` and (`Global("SOD_fromimport","GLOBAL",1)` or `GlobalGT("CHAPTER","GLOBAL",7)`) → `LeaveParty()`, `DestroySelf()`, no dialogue (Review Focus 2). Record the finding in `DEVELOPMENT.md` notes (Task 8).
 - [ ] **Step 3:** Run check-install. Expected: FAIL.
 - [ ] **Step 4:** Implement the talk scheduler (Elara's `bg1/baf/ED#ELARA.baf` pattern), the SoD-exit block, and the eight talks in Evelyn's voice.
 - [ ] **Step 5:** Run check-install. Expected: PASS.
@@ -141,7 +141,7 @@ Flirt replies are offered only while `EM#FlirtEnd` is 0; open to every protagoni
 
 **Files:**
 - Create: `EM_Evelyn/bg1/dlg/talk9.d`
-- Modify: `EM_Evelyn/bg1/baf/EM#EVELYN.baf`, `tra/english/bg1_talks.tra`, `eet-checks.sh`
+- Modify: `EM_Evelyn/bg1/baf/EM#EVELY.baf`, `tra/english/bg1_talks.tra`, `eet-checks.sh`
 
 **Interfaces:**
 - Consumes: `EM#Flirt`, `EM#FlirtEnd`, `ED#ElaraFlirtEnd`, `IS#FlirtEnd`, `ED#ElaraTalk9`, `IS#Talk9`, config `em_talk9_delay`.
@@ -181,7 +181,7 @@ Banters (E = Evelyn opens in `EM#EVELB`; El/Is = opens in `ED#ELARB`/`IS#ISOLB` 
 
 Trio (Evelyn, Elara, Isolde all in party; needs both mods): 1 a bet on who can make Elara laugh; 2 around the fire, what each would do after the adventure. Queue banters: `EM#BQueueE` when `ED#ElaraFlirt` ≥ 2 and `EM#Flirt` ≥ 1, `EM#BQueueI` likewise with `IS#Flirt`: Evelyn to that woman, "I'll take a number and wait in line", no jealousy.
 
-18+ component (`EM_Evelyn_Mature`, needs component 0, `REQUIRE_PREDICATE FILE_EXISTS ~EM_Evelyn/tra/english/bg1_mature.tra~`): `mature.baf` `EXTEND_BOTTOM` on `EM#EVELYN.BCS` makes `EM#Mature` 1 when `EM#Flirt` ≥ 2, `EM#FlirtEnd` ≠ 2, `EM#Talk` ≥ 6, no other talk ready, timer expired, usual party/combat triggers and BG1 gates; `mature.d` appends joke 1 from `docs/dialogues_mature.md` to `EM#EVELJ`, ends at `EM#Mature` 2. A second block raises `EM#Mature` to 3 in `CHAPTER` 4+ after joke 1, on a fresh `EM#TalkTimer` expiry with the same conditions; joke 2 ("the river") ends at 4.
+18+ component (`EM_Evelyn_Mature`, needs component 0, `REQUIRE_PREDICATE FILE_EXISTS ~EM_Evelyn/tra/english/bg1_mature.tra~`): `mature.baf` `EXTEND_BOTTOM` on `EM#EVELY.BCS` makes `EM#Mature` 1 when `EM#Flirt` ≥ 2, `EM#FlirtEnd` ≠ 2, `EM#Talk` ≥ 6, no other talk ready, timer expired, usual party/combat triggers and BG1 gates; `mature.d` appends joke 1 from `docs/dialogues_mature.md` to `EM#EVELJ`, ends at `EM#Mature` 2. A second block raises `EM#Mature` to 3 in `CHAPTER` 4+ after joke 1, on a fresh `EM#TalkTimer` expiry with the same conditions; joke 2 ("the river") ends at 4.
 
 - [ ] **Step 1: Failing checks:** `banter_states.py` finds exactly one opening for each `EM#BElara` 0–5 and `EM#BIsolde` 0–5 with the partner's script name in `IsValidForPartyDialogue`/`See`, the timer and both BG1 gates, openers split as in the table; trio and queue openings exist with their triggers; on `~/Games/EET/bg2ee-evelyn-bare` the install passes and no `EM#` state exists in any `ED#`/`IS#` file and `EM#EVELB` has no reference to `ED#ELARB`/`IS#ISOLB` (Review Focus 3); with `EM_MATURE=1` both jokes' start states exist (`EM#Mature` 1 and 3) and joke 2 needs `CHAPTER` 4+; without the tra file component 1 refuses (WeiDU log shows the `@` refusal); `package.sh` output lists no `bg1_mature.tra`.
 - [ ] **Step 2:** Run check-install on both clones (and once with `EM_MATURE=1`). Expected: FAIL.
@@ -216,7 +216,7 @@ Targets (state numbers are the ones Elara or Isolde already use; decompile each 
 | `BELT` | 11 | Duke Belt at the palace | awed by the city's power |
 | `SAREVO` | 7 | Sarevok | the protagonist is not their blood |
 
-- [ ] **Step 1: Failing checks:** each target has exactly one `EM#EVELJ` interjection with `InParty("EM#EVELYN")`, `IsValidForPartyDialogue("EM#EVELYN")`, `Global("EM#I<Name>","GLOBAL",0)` and `GlobalLT("CHAPTER","GLOBAL",8)` (`chapter-gate.sh`); every patched dialogue's SHA is restored by uninstall; when Elara's or Isolde's interjection is on the same state, all lines remain reachable (decompile shows both `I_C_T` chains).
+- [ ] **Step 1: Failing checks:** each target has exactly one `EM#EVELJ` interjection with `InParty("EM#EVELY")`, `IsValidForPartyDialogue("EM#EVELY")`, `Global("EM#I<Name>","GLOBAL",0)` and `GlobalLT("CHAPTER","GLOBAL",8)` (`chapter-gate.sh`); every patched dialogue's SHA is restored by uninstall; when Elara's or Isolde's interjection is on the same state, all lines remain reachable (decompile shows both `I_C_T` chains).
 - [ ] **Step 2:** Run check-install. Expected: FAIL.
 - [ ] **Step 3:** Implement the twelve interjections in her voice.
 - [ ] **Step 4:** Run check-install on both clones. Expected: PASS.
@@ -228,7 +228,7 @@ Targets (state numbers are the ones Elara or Isolde already use; decompile each 
 - Create: `Evelyn/README.md`, `Evelyn/DEVELOPMENT.md`, `Evelyn/CROSSMOD.md`, `Evelyn/ROADMAP.md`
 - Modify: `tools/package.sh`
 
-- [ ] **Step 1:** Write `README.md` (what she is, EET only, install order Elara → Isolde → Evelyn → `EET_end`, the optional 18+ component needs a local file), `DEVELOPMENT.md` (resources, globals, string ranges, the SoD finding from Task 4, the test commands), `CROSSMOD.md` (script name `EM#EVELYN`, files, the globals in "Fixed names" as stable for a later BG2 part), `ROADMAP.md` (done v0.1.0; later: BG2, vanilla banters, personal quest).
+- [ ] **Step 1:** Write `README.md` (what she is, EET only, install order Elara → Isolde → Evelyn → `EET_end`, the optional 18+ component needs a local file), `DEVELOPMENT.md` (resources, globals, string ranges, the SoD finding from Task 4, the test commands), `CROSSMOD.md` (script name `EM#EVELY`, files, the globals in "Fixed names" as stable for a later BG2 part), `ROADMAP.md` (done v0.1.0; later: BG2, vanilla banters, personal quest).
 - [ ] **Step 2:** Run `tools/package.sh`; expected: one zip in `dist/` with `setup-EM_Evelyn.exe` and the macOS launcher, no `bg1_mature.tra`, no `dialogues_mature.md` (`unzip -l` proves it).
 - [ ] **Step 3:** Full run: check-install on `bg2ee-evelyn`, `bg2ee-evelyn-bare`, and with `EM_MATURE=1`. Expected: three PASS.
 - [ ] **Step 4:** Install on `~/Games/EET/bg2ee-evelyn` with `EM_MATURE=1` and leave it installed for the author's in-game test. Write the checklist in `DEVELOPMENT.md`: new game, Beregost meeting (both trader branches, full party), recruit, dismiss in Candlekeep, talks via `CLUAConsole:SetGlobal`, banters with Elara and Isolde, two interjections, talk 9 three endings, SoD transition.

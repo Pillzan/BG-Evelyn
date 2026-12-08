@@ -70,7 +70,7 @@ From the author:
 
 Proposed by the builder (Claude), open to correction:
 
-- Prefix `EM#`, script name `EM#EVELYN`, files `EM#EVELYN.CRE/DLG`, `EM#EVELP` (post), `EM#EVELJ` (joined), `EM#EVELB` (banter), `EM#EVELYN.BCS` (override), `EM#EVELD.BCS` (dream, empty). File names are at most 8 characters.
+- Prefix `EM#`, script name `EM#EVELY`, files `EM#EVELY.CRE/DLG`, `EM#EVELP` (post), `EM#EVELJ` (joined), `EM#EVELB` (banter), `EM#EVELY.BCS` (override), `EM#EVELD.BCS` (dream, empty). File names are at most 8 characters.
 - Stats: Ranger, Archer kit, level 1 like Elara, Neutral Good, human female. Ability scores from the character design but WIS 14 and INT 12 (the design's own fallback, because the Archer kit needs WIS 14): STR 15 DEX 18 CON 16 INT 12 WIS 14 CHA 13.
 - Equipment: her father's hunting bow, a copy of the plain BG1 longbow with its own name and description, no magic, usable only by her (opcode 319); a short sword; leather armour; arrows.
 - Voice: a built-in female soundset (a `BGFEMLn` column), picked in `lib/config.tpa`.
