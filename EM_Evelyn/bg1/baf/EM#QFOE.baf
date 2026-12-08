@@ -32,7 +32,9 @@ END
 IF
   GlobalLT("CHAPTER","GLOBAL",8)
   Global("SOD_fromimport","GLOBAL",0)
-  Name("EM#QF1",Myself)
+  OR(2)
+    Name("EM#QF1",Myself)
+    Name("EM#QF3",Myself)
   See([PC])
   Global("EM#Hostile","LOCALS",0)
 THEN

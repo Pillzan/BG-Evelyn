@@ -142,3 +142,54 @@ In Larswood we found Grath's camp and forced the fight before he could explain h
 @2083 = ~(Aldo takes a long breath.) Is it over? Then thank you. I will say it properly when my hands stop shaking.~
 // Grath, clicked after the fight (EM#QGrath 1, EM#Q 5).
 @2084 = ~(He wipes the axe on his sleeve and looks at the dead.) Done, for now. Keep your eyes open, girl. A man like that does not stop at one try.~
+
+// --- Step 4, after the fight (@2085-@2099): Evelyn's talk (EM#QTalk 2), no jokes. ---
+// Good branch (EM#QGrath 1 or 3): she blames her skill and her trust together. If Grath fell (3), one more line.
+@2085 = ~(She has lowered the bow, but she has not put the arrow away. For a while she only looks at the road you came by.) I need to say this out loud, and I need you to hear it. I read every sign right. Every one. And I believed every answer he gave me, because he was kind and he smiled and I wanted it to be true. My eyes and my trust, together, brought armed men to a camp full of frightened people. Both halves of me did that. Neither half gets to say it was the other.~
+@2086 = ~(She looks at where Grath lies, and her voice does not shake.) He took an axe to a fight he never asked for, for people he had known five days, and it killed him. I led them to his door. I will not call that bad luck, and I will not let anyone talk me into it.~
+@2087 = ~I am angry, and I am glad of it. Anger is good, as long as it waits for the shaking to stop before it starts thinking. (She crouches and scratches a line in the dirt with the arrow.) So. I read him backwards. His men came in from the south, and I never asked why a raid on a farm in the west starts so far from the farm. The cart ruts run back that way, deep, a cart too heavy to be empty. Their boots are caked with red clay, and you do not find red clay in Larswood. You find it along the South Beregost Road, where the hills cut in, and there is a cave off that road a hunter could use for a store. That is where the goods are, and that is where Joram will be. I mean to go there, and I mean to go ready.~
+// Dark branch (EM#QGrath 2): the party drew on an honest man.
+@2088 = ~(She stands over the dead and does not look up. Her voice is low and quite steady, and that is worse than if it shook.) We drew on an honest man. He pulled a family out of a ditch and kept them alive, and I put an arrow where a question should have gone. The Tessans ran into the dark because of us, and I do not know if they are alive. (She breathes in.) I am not going to be sick about it, and I am not going to talk it away. It happened. What I can still do is make sure that the man who sent us does not walk off clean.~
+// The order (PartyHasItem EM#ORDER) or, without it, the dead men's trail.
+@2089 = ~(She turns the captain over, finds a folded sheet inside his coat and reads it twice.) It is an order. "The goods go to the cave off the South Beregost Road, as agreed." It says to take the farmer's cart there, and that if the trapper's tracks lead hunters to the Tessans, he is to finish what they started. It is signed with a single J. (She folds it very small.) Grath never raided anything. He was the one who kept them alive.~
+@2090 = ~(She crouches by the nearest dead man, lifts his boot, then the next one's, and sets her jaw.) The same red clay on every sole, and you do not find red clay in Larswood. They came up from the south, and there is a cart rut under the trees that was never Grath's. He has no cart. It runs back the way they came. Red clay, a heavy cart and men who were very sure of their way: that is the South Beregost Road, where the hills cut in and there is a cave off the road that a hunter might use for a store. Grath did not raid the farm. Whoever did is waiting there.~
+@2091 = ~Joram. (She says it like a stone put down.) He walked beside us, shook our hands, and had his men waiting in the trees. Well. He is the only one left who can say why, and I mean to make him. The cave is off the South Beregost Road. I am going, whether or not anyone comes with me. (She looks up at last.) I would rather you did.~
+// The three replies, and her answers (shared by both branches).
+@2092 = ~Agreed. We go to the cave, and we go in ready.~
+@2093 = ~Then slow down on the way. Look at everything he does twice.~
+@2094 = ~It was not your fault. He lied to everyone.~
+@2095 = ~Ready is all I want to be. (She straightens and slides the arrow back into her quiver, carefully, as if it were something she had borrowed.) Then let us go.~
+@2096 = ~Twice. (A short, tight nod.) I know how to look. What I have to learn is what to do when I like what I see. So I will watch what he does, and not how he says it.~
+@2097 = ~(Something almost like a smile, and it does not reach her eyes.) That is kind. It is not quite true. He lied, yes. But I stopped checking the moment the answers pleased me. That part is mine, and I am going to keep it, because it is the part I can mend. Come on.~
+@2098 = ~Tracks the Wrong Way
+
+The fight in Larswood is over, and Evelyn does not hide behind it. She blames her own eyes and her own trust together, and she is angry, not bitter. She read Joram's trail backwards: the cart ruts, the red clay on the boots, the road his men came in by. It all leads to a cave off the South Beregost Road, where he keeps what he took from the Tessans. We go there next, and we go in ready.~
+@2099 = ~Tracks the Wrong Way
+
+Grath was an honest man, and we turned on him. Evelyn does not look away from that. The trail of Joram's men, and the clay on their boots, lead to a cave off the South Beregost Road, and it was Joram who sent them. He is the one who has to answer for it, and we go there next.~
+
+// --- Step 5, the cave off the South Beregost Road (@2100-@2119) ---
+// Joram's last charm (EM#Q 6, in the cave), Evelyn's answer, and the end of it.
+@2100 = ~(Joram stands among the stacked sacks with his hands open, as easy as ever, and he looks at only one of you.) Evelyn. You know me. Think of the road, and of the hours we spent talking. Whatever they have told you, think of that man. Put the bow down, and let us speak, you and I, as two people who understand each other.~
+@2101 = ~(She does not lower the bow. She does not raise it either, not yet.) I thought I did. You have a lovely voice, Joram, and I believed every word it said. I do not trust a voice any more. I trust what a man does. (Very quietly.) A barn, a boy with a pitchfork, a family in a ditch. That is who you are.~
+@2102 = ~(The warmth goes out of his face, like a lamp turned down.) A pity. I did mean what I said about your shooting. (His sword comes out of its sheath.)~
+// His surrender, below a quarter of his strength.
+@2103 = ~(He staggers back against the cave wall, the sword wavering in one hand, the other held up and open.) Enough. Enough! I yield. (His breath rasps.) Do not finish me on my knees. Take me to the Flaming Fist in Beregost, let them put me before a judge. I will say nothing more.~
+@2104 = ~You get no mercy for what you did at the farm. Finish it.~
+@2105 = ~Bind him. The Flaming Fist can have him in Beregost.~
+@2106 = ~(He reads the answer in your face and spits blood.) Then I will not go on my knees. Come and do it, all of you.~
+@2107 = ~(He lets the sword fall and holds out his wrists, and he does not look at Evelyn.) A cell, then. It is more than I would have given you.~
+@2108 = ~(She watches the cord go round his wrists, and her face gives away nothing.) You will have a hearing. It is more than the Tessans got, and it is all you will get from me.~
+// Journal: the cave done (Joram killed, handed over, or dead before), and the early-kill fallback.
+@2109 = ~Tracks the Wrong Way
+
+In the cave off the South Beregost Road we broke Joram's men. Joram tried once more to charm Evelyn, and she answered that she trusts what people do, not how they sound. He fought on and died in the cave. What he took from the Tessans is there, and Beregost is the place to go next.~
+@2110 = ~Tracks the Wrong Way
+
+In the cave off the South Beregost Road we broke Joram's men. Joram tried once more to charm Evelyn, and she answered that she trusts what people do, not how they sound. When he was beaten he yielded, and we bound him. He goes to the Flaming Fist in Beregost, and so does what he took from the Tessans.~
+@2111 = ~Tracks the Wrong Way
+
+Joram was dead before we reached the cave off the South Beregost Road, but his men were not, and we broke them there. What he took from the Tessans is in the cave. Beregost is the place to go next.~
+@2112 = ~Tracks the Wrong Way
+
+Joram is dead, and an honest man does not die with an order like this in his coat. It speaks of goods that go to a cave off the South Beregost Road, of a farmer's cart, and of finishing what was started. Evelyn wants to see that cave.~

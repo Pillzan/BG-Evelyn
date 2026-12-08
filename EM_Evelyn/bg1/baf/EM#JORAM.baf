@@ -108,3 +108,71 @@ THEN
   RESPONSE #100
     EscapeAreaDestroy(90)
 END
+
+// Step 5 (Task 6), in the cave off the South Beregost Road. Evelyn's script creates him there at the back of the
+// cave while EM#Q is 6 (and EM#QJoram is 0). Every block carries the BG1 gates.
+
+// He opens his last charm himself, once (LOCALS latch EM#Opened, set in the same response), when Evelyn is in the
+// party and he sees the party. There is no CombatCounter(0) here: his men may already be fighting, and the talk is
+// the start of his own fight. Clicking him later does the same (his EM#Q 6 start state), until he is an enemy.
+IF
+  GlobalLT("CHAPTER","GLOBAL",8)
+  Global("SOD_fromimport","GLOBAL",0)
+  AreaCheck("%em_q_cave_area%")
+  Global("EM#Q","GLOBAL",6)
+  Global("EM#QJoram","GLOBAL",0)
+  Global("EM#Opened","LOCALS",0)
+  InParty("EM#EVELY")
+  IsValidForPartyDialogue("EM#EVELY")
+  IsValidForPartyDialogue(Player1)
+  See(Player1)
+THEN
+  RESPONSE #100
+    SetGlobal("EM#Opened","LOCALS",1)
+    Dialogue(Player1)
+END
+
+// Attacked before he has spoken: no charm, he fights (Enemy()), and the talk is not offered afterwards.
+IF
+  GlobalLT("CHAPTER","GLOBAL",8)
+  Global("SOD_fromimport","GLOBAL",0)
+  AreaCheck("%em_q_cave_area%")
+  Global("EM#Q","GLOBAL",6)
+  Global("EM#Opened","LOCALS",0)
+  AttackedBy([GOODCUTOFF],DEFAULT)
+THEN
+  RESPONSE #100
+    SetGlobal("EM#Opened","LOCALS",1)
+    Enemy()
+END
+
+// His surrender: once (LOCALS latch EM#Surr, set in the same response), when he is below a quarter of his hit
+// points and has been talked to or attacked (EM#Opened 1). He stops fighting, becomes neutral and starts the
+// surrender talk (EM#JORAM.DLG, EM#Surr 1): kill him (EM#QJoram 1, he fights on) or hand him over (EM#QJoram 2).
+IF
+  GlobalLT("CHAPTER","GLOBAL",8)
+  Global("SOD_fromimport","GLOBAL",0)
+  AreaCheck("%em_q_cave_area%")
+  Global("EM#Q","GLOBAL",6)
+  Global("EM#QJoram","GLOBAL",0)
+  Global("EM#Opened","LOCALS",1)
+  Global("EM#Surr","LOCALS",0)
+  HPPercentLT(Myself,25)
+THEN
+  RESPONSE #100
+    SetGlobal("EM#Surr","LOCALS",1)
+    ChangeEnemyAlly(Myself,NEUTRAL)
+    StartDialogueNoSet(Player1)
+END
+
+// Handed over (EM#QJoram 2): he leaves the cave. EscapeAreaDestroy removes him after 15 seconds if he cannot
+// path out. The Flaming Fist guard in Beregost takes him (Task 7).
+IF
+  GlobalLT("CHAPTER","GLOBAL",8)
+  Global("SOD_fromimport","GLOBAL",0)
+  AreaCheck("%em_q_cave_area%")
+  Global("EM#QJoram","GLOBAL",2)
+THEN
+  RESPONSE #100
+    EscapeAreaDestroy(15)
+END

@@ -181,6 +181,11 @@ LAF EM_QUEST_MAN
   STR_VAR cre = ~EM#JORAM~ script = ~EM#JORAM~ ovr = ~EM#JORAM~ defscript = ~WTASIGHT~ dialog = ~EM#JORAM~
           weapon = ~SW1H04~ armor = ~CHAN01~ helm = ~HELM01~ extra = ~POTN08~
 END
+// His order is on his body (droppable), so that whoever kills him before the cave finds it: it names the cave
+// (the early-kill fallback in bg1/baf/story.baf, @2112). In his second inventory slot.
+COPY_EXISTING ~EM#JORAM.CRE~ ~override~
+  ADD_CRE_ITEM ~EM#ORDER~ #0 #0 #0 ~IDENTIFIED~ ~INV2~
+  BUT_ONLY
 
 // -----------------------------------------------------------------------------
 // Grath (EM#GRATH): the half-orc trapper of Larswood. Level 5 fighter, battle
@@ -393,6 +398,7 @@ END
 // -----------------------------------------------------------------------------
 // Journal: BG:EE groups the entries under the quest title (WeiDU writes them into BGEE.LUA).
 // Each entry's first line repeats the title. The later tasks add their entries to this list.
-// @2021 is the first entry, written when Joram's offer is accepted; @2052 closes step 2, @2079 and @2080 are the two ways of step 3.
+// @2021 is the first entry, written when Joram's offer is accepted; @2052 closes step 2, @2079 and @2080 are the two ways of step 3,
+// @2098 and @2099 the after-fight talk (good and dark branch), @2109-@2111 the three ends of the cave, @2112 the early-kill fallback.
 // -----------------------------------------------------------------------------
-ADD_JOURNAL TITLE (@2020) @2021 @2052 @2079 @2080
+ADD_JOURNAL TITLE (@2020) @2021 @2052 @2079 @2080 @2098 @2099 @2109 @2110 @2111 @2112

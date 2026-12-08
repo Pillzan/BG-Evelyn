@@ -243,3 +243,146 @@ THEN
     SetGlobal("EM#QRep","GLOBAL",1)
     ReputationInc(-2)
 END
+
+// Step 5 (Task 6), the cave off the South Beregost Road (BG3802). When Evelyn is in the party in the cave with the
+// cave known (EM#Q 6), six raiders (EM#QF3: three archers at the back, three swordsmen in front) are created once at
+// the points of lib/config.tpa (em_q_cave_r1..r6), and Joram at the back of the cave only while he is still alive
+// and has not been dealt with (EM#QJoram 0, not dead). Two exclusive blocks, both latched by EM#QSp4 in the same
+// response, so a dismissed and re-recruited Evelyn never creates them twice. Nothing is created in BG3802 below
+// EM#Q 6. The raiders turn hostile when they see the party (EM#QFOE.baf), Joram opens his last charm himself
+// (EM#JORAM.baf).
+IF
+  InParty(Myself)
+  GlobalLT("CHAPTER","GLOBAL",8)
+  Global("SOD_fromimport","GLOBAL",0)
+  AreaCheck("%em_q_cave_area%")
+  Global("EM#Q","GLOBAL",6)
+  Global("EM#QSp4","GLOBAL",0)
+  Global("EM#QJoram","GLOBAL",0)
+  !Dead("EM#JORAM")
+THEN
+  RESPONSE #100
+    SetGlobal("EM#QSp4","GLOBAL",1)
+    CreateCreature("EM#QA3",[%em_q_cave_r1_x%.%em_q_cave_r1_y%],%em_q_cave_r1_face%)
+    CreateCreature("EM#QA3",[%em_q_cave_r2_x%.%em_q_cave_r2_y%],%em_q_cave_r2_face%)
+    CreateCreature("EM#QA3",[%em_q_cave_r3_x%.%em_q_cave_r3_y%],%em_q_cave_r3_face%)
+    CreateCreature("EM#QS3",[%em_q_cave_r4_x%.%em_q_cave_r4_y%],%em_q_cave_r4_face%)
+    CreateCreature("EM#QS3",[%em_q_cave_r5_x%.%em_q_cave_r5_y%],%em_q_cave_r5_face%)
+    CreateCreature("EM#QS3",[%em_q_cave_r6_x%.%em_q_cave_r6_y%],%em_q_cave_r6_face%)
+    CreateCreature("EM#JORAM",[%em_q_cave_joram_x%.%em_q_cave_joram_y%],%em_q_cave_joram_face%)
+END
+
+// The same without Joram: he died on the way (EM#QJoram 3, or dead before his death was written down) or was
+// already dealt with.
+IF
+  InParty(Myself)
+  GlobalLT("CHAPTER","GLOBAL",8)
+  Global("SOD_fromimport","GLOBAL",0)
+  AreaCheck("%em_q_cave_area%")
+  Global("EM#Q","GLOBAL",6)
+  Global("EM#QSp4","GLOBAL",0)
+  OR(2)
+    !Global("EM#QJoram","GLOBAL",0)
+    Dead("EM#JORAM")
+THEN
+  RESPONSE #100
+    SetGlobal("EM#QSp4","GLOBAL",1)
+    CreateCreature("EM#QA3",[%em_q_cave_r1_x%.%em_q_cave_r1_y%],%em_q_cave_r1_face%)
+    CreateCreature("EM#QA3",[%em_q_cave_r2_x%.%em_q_cave_r2_y%],%em_q_cave_r2_face%)
+    CreateCreature("EM#QA3",[%em_q_cave_r3_x%.%em_q_cave_r3_y%],%em_q_cave_r3_face%)
+    CreateCreature("EM#QS3",[%em_q_cave_r4_x%.%em_q_cave_r4_y%],%em_q_cave_r4_face%)
+    CreateCreature("EM#QS3",[%em_q_cave_r5_x%.%em_q_cave_r5_y%],%em_q_cave_r5_face%)
+    CreateCreature("EM#QS3",[%em_q_cave_r6_x%.%em_q_cave_r6_y%],%em_q_cave_r6_face%)
+END
+
+// Joram's death. His script stops when he dies, so Evelyn's script writes it down, once (EM#QJoram is 0 until
+// then): in the cave (EM#Q 6) EM#QJoram 1; anywhere before it EM#QJoram 3 (the early kill, below).
+IF
+  InParty(Myself)
+  GlobalLT("CHAPTER","GLOBAL",8)
+  Global("SOD_fromimport","GLOBAL",0)
+  Dead("EM#JORAM")
+  Global("EM#QJoram","GLOBAL",0)
+  Global("EM#Q","GLOBAL",6)
+THEN
+  RESPONSE #100
+    SetGlobal("EM#QJoram","GLOBAL",1)
+END
+
+IF
+  InParty(Myself)
+  GlobalLT("CHAPTER","GLOBAL",8)
+  Global("SOD_fromimport","GLOBAL",0)
+  Dead("EM#JORAM")
+  Global("EM#QJoram","GLOBAL",0)
+  !Global("EM#Q","GLOBAL",6)
+THEN
+  RESPONSE #100
+    SetGlobal("EM#QJoram","GLOBAL",3)
+END
+
+// The early-kill fallback (Review Focus 3): Joram was killed before the cave and before the reveal (EM#Q below
+// 4: in Beregost, on the Coast Way or on the way to Larswood). The quest goes straight to the cave, which his order
+// (on his body) names: EM#Q 6, and EM#QTalk back to 0 so that no clue talk waits for a Joram who is gone. Killing
+// an innocent before the reveal costs reputation, once (the block is latched by EM#Q below 4 -> 6). If he dies in
+// Larswood (EM#Q 4 or 5) the quest goes on as normal and the cave is created without him.
+IF
+  InParty(Myself)
+  GlobalLT("CHAPTER","GLOBAL",8)
+  Global("SOD_fromimport","GLOBAL",0)
+  Global("EM#QJoram","GLOBAL",3)
+  GlobalLT("EM#Q","GLOBAL",4)
+THEN
+  RESPONSE #100
+    SetGlobal("EM#Q","GLOBAL",6)
+    SetGlobal("EM#QTalk","GLOBAL",0)
+    ReputationInc(-2)
+    AddJournalEntry(@2112,QUEST)
+END
+
+// The end of the cave: when all six cave raiders are dead (NumDeadGT on their shared script name EM#QF3) and
+// Joram is dealt with, the quest goes to EM#Q 7. One block for each end, each latched by EM#Q 6 -> 7: Joram
+// killed (EM#QJoram 1, and he is dead, since the reply "kill him" sets it while he still fights), handed over
+// (2), or dead before (3).
+IF
+  InParty(Myself)
+  GlobalLT("CHAPTER","GLOBAL",8)
+  Global("SOD_fromimport","GLOBAL",0)
+  Global("EM#Q","GLOBAL",6)
+  Global("EM#QSp4","GLOBAL",1)
+  NumDeadGT("EM#QF3",5)
+  Global("EM#QJoram","GLOBAL",1)
+  Dead("EM#JORAM")
+THEN
+  RESPONSE #100
+    SetGlobal("EM#Q","GLOBAL",7)
+    AddJournalEntry(@2109,QUEST)
+END
+
+IF
+  InParty(Myself)
+  GlobalLT("CHAPTER","GLOBAL",8)
+  Global("SOD_fromimport","GLOBAL",0)
+  Global("EM#Q","GLOBAL",6)
+  Global("EM#QSp4","GLOBAL",1)
+  NumDeadGT("EM#QF3",5)
+  Global("EM#QJoram","GLOBAL",2)
+THEN
+  RESPONSE #100
+    SetGlobal("EM#Q","GLOBAL",7)
+    AddJournalEntry(@2110,QUEST)
+END
+
+IF
+  InParty(Myself)
+  GlobalLT("CHAPTER","GLOBAL",8)
+  Global("SOD_fromimport","GLOBAL",0)
+  Global("EM#Q","GLOBAL",6)
+  Global("EM#QSp4","GLOBAL",1)
+  NumDeadGT("EM#QF3",5)
+  Global("EM#QJoram","GLOBAL",3)
+THEN
+  RESPONSE #100
+    SetGlobal("EM#Q","GLOBAL",7)
+    AddJournalEntry(@2111,QUEST)
+END

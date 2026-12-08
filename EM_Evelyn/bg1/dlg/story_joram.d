@@ -3,7 +3,7 @@
 // the few EM#EVELJ states appended at the end of this file.
 //
 // EM#Q 0 not offered or not answered, 1 declined (he waits and offers again when clicked),
-// 2 accepted. EM#QDecl 1 once Evelyn's "hear him out" line has played. Every start state carries
+// 2 accepted. EM#Q 6, in the cave (step 5, Task 6): his last charm and the surrender, below. EM#QDecl 1 once Evelyn's "hear him out" line has played. Every start state carries
 // the BG1 gates and needs Evelyn in the party (the quest pauses without her).
 BEGIN ~EM#JORAM~
 
@@ -18,7 +18,42 @@ END
   ++ @2027 DO ~SetGlobal("EM#Q","GLOBAL",2) AddJournalEntry(@2021,QUEST)~ GOTO j_accept
   ++ @2028 DO ~SetGlobal("EM#Q","GLOBAL",1)~ GOTO j_decline
 
+// Step 5, the cave (EM#Q 6, BG3802, text @2100-@2108). His last charm: "Evelyn. You know me." She answers
+// (CHAIN into EM#EVELJ: she trusts what people do, not how they sound); then he draws and is an enemy
+// (Enemy() on his own transition, so no hostile action is on a copied state). His own script opens it when he
+// sees the party (EM#JORAM.baf, LOCALS EM#Opened). EM#Surr (LOCALS) is 0 until his surrender.
+CHAIN IF ~Global("EM#Q","GLOBAL",6) AreaCheck("BG3802") Global("EM#QJoram","GLOBAL",0) Global("EM#Surr","LOCALS",0) InParty("EM#EVELY") GlobalLT("CHAPTER","GLOBAL",8) Global("SOD_fromimport","GLOBAL",0)~ THEN EM#JORAM j_cave
+  @2100
+  == EM#EVELJ IF ~InParty("EM#EVELY") IsValidForPartyDialogue("EM#EVELY")~ THEN @2101
+END EM#JORAM j_cave_draw
+
 APPEND EM#JORAM
+
+// His surrender (below 25 percent of his hit points, once; his script sets EM#Surr and starts this talk, and the
+// talk can be started again by clicking him until he is answered). Kill him: he fights to the death (EM#QJoram 1,
+// Enemy() again). Hand him over: EM#QJoram 2 and his script takes him out of the cave (the Flaming Fist guard
+// takes him from Beregost, Task 7).
+IF ~Global("EM#Q","GLOBAL",6) AreaCheck("BG3802") Global("EM#QJoram","GLOBAL",0) Global("EM#Surr","LOCALS",1) InParty("EM#EVELY") GlobalLT("CHAPTER","GLOBAL",8) Global("SOD_fromimport","GLOBAL",0)~ THEN BEGIN j_surrender
+  SAY @2103
+  IF ~~ THEN REPLY @2104 DO ~SetGlobal("EM#QJoram","GLOBAL",1)~ GOTO j_cave_fight
+  IF ~~ THEN REPLY @2105 DO ~SetGlobal("EM#QJoram","GLOBAL",2)~ GOTO j_cave_bound
+END
+
+IF ~~ THEN BEGIN j_cave_draw
+  SAY @2102
+  IF ~~ THEN DO ~Enemy()~ EXIT
+END
+
+IF ~~ THEN BEGIN j_cave_fight
+  SAY @2106
+  IF ~~ THEN DO ~Enemy()~ EXIT
+END
+
+IF ~~ THEN BEGIN j_cave_bound
+  SAY @2107
+  IF ~IsValidForPartyDialogue("EM#EVELY")~ THEN EXTERN EM#EVELJ j_cave_bound_ev
+  IF ~!IsValidForPartyDialogue("EM#EVELY")~ THEN EXIT
+END
 
 // After the teasing: the same choice again, without the teasing.
 IF ~~ THEN BEGIN j_menu
@@ -66,6 +101,12 @@ APPEND EM#EVELJ
 IF ~~ THEN BEGIN j_tease
   SAY @2029
   IF ~~ THEN EXTERN EM#JORAM j_menu
+END
+
+// After he is handed over (EM#QJoram 2): her one line. The talk ends; his script takes him away.
+IF ~~ THEN BEGIN j_cave_bound_ev
+  SAY @2108
+  IF ~~ THEN EXIT
 END
 
 IF ~~ THEN BEGIN j_go
