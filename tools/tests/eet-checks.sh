@@ -139,6 +139,97 @@ python3 -I "$REPO_DIR/tools/tests/cre_fx.py" profs "$OV/EM#EVELY.CRE" "$TMP/out/
 # Level 1 Archer: CLABRN02.2DA has no level 1 entry, so no innate abilities.
 python3 -I "$REPO_DIR/tools/tests/cre_fx.py" spells "$OV/EM#EVELY.CRE" | grep -q . && fail "EM#EVELY.CRE has spells or innates (the Archer has none at level 1)"
 
+# --- Meeting, Pell, recruitment and dismissal (Task 3) ---------------------------
+# Decompile the scripts and dialogues into $TMP/t3 (the game folder is only read).
+T3="$TMP/t3"
+mkdir -p "$T3"
+SPAWN_SCRIPT=$(python3 -I -c '
+import sys; d = open(sys.argv[1], "rb").read()
+print(d[0x94:0x9c].split(b"\0", 1)[0].decode("latin-1").upper())' "$OV/BG3300.ARE" 2>/dev/null)
+[ "$SPAWN_SCRIPT" = BG3300 ] || fail "override/BG3300.ARE names script '$SPAWN_SCRIPT', want BG3300"
+for f in "$SPAWN_SCRIPT.BCS" EM#EVELY.BCS EM#PELL.BCS EM#EVELY.DLG EM#EVELP.DLG EM#EVELJ.DLG EM#PELL.DLG; do
+  if [ -f "$OV/$f" ]; then cp "$OV/$f" "$T3/$f"; else fail "override/$f is missing"; fi
+done
+(cd "$TMP" && ls t3 | sed 's|^|t3/|' | tr '\n' '\0' |
+  xargs -0 "$WEIDU" --game . --use-lang en_US --noautoupdate --nofrom --out t3 >"$TMP/decompile3.log" 2>&1)
+for b in EM#EVELY EM#PELL; do [ -s "$T3/$b.baf" ] || fail "could not decompile $b.BCS"; done
+for b in EM#EVELY EM#EVELP EM#EVELJ EM#PELL; do [ -f "$T3/$b.d" ] || fail "could not decompile $b.DLG"; done
+[ -f "$T3/$SPAWN_SCRIPT.baf" ] || fail "could not decompile $SPAWN_SCRIPT.BCS"
+DW="$REPO_DIR/tools/tests/dlg_walk.py"
+
+# Spawn block in BG3300's script: guard, chapter gate, both creatures, in one block.
+/usr/bin/awk '
+  /^IF/ { g = c = e = p = 0 }
+  index($0, "Global(\"EM#Spawned\",\"GLOBAL\",0)") { g = 1 }
+  index($0, "GlobalLT(\"CHAPTER\",\"GLOBAL\",8)") { c = 1 }
+  index($0, "CreateCreature(\"EM#EVELY\"") { e = 1 }
+  index($0, "CreateCreature(\"EM#PELL\"") { p = 1 }
+  /^END/ { if (g && c && e && p) found = 1 }
+  END { exit !found }' "$T3/$SPAWN_SCRIPT.baf" || fail "BG3300's script has no EM#Spawned block that creates EM#EVELY and EM#PELL (chapter below 8)"
+grep -q 'SetGlobal("EM#Spawned","GLOBAL",1)' "$T3/$SPAWN_SCRIPT.baf" || fail "BG3300's spawn block does not set EM#Spawned"
+
+# Never-joined Evelyn and Pell leave when BG1 is over (CHAPTER 8 on).
+for b in EM#EVELY EM#PELL; do
+  /usr/bin/awk '
+    /^IF/ { c = d = 0 }
+    index($0, "GlobalGT(\"CHAPTER\",\"GLOBAL\",7)") { c = 1 }
+    index($0, "DestroySelf()") { d = 1 }
+    /^END/ { if (c && d) found = 1 }
+    END { exit !found }' "$T3/$b.baf" || fail "$b.BCS has no DestroySelf() block for CHAPTER above 7"
+done
+/usr/bin/awk '
+  /^IF/ { n = t = d = 0 }
+  index($0, "Global(\"EM#TalkTimerStarted\",\"GLOBAL\",0)") { t = 1 }
+  index($0, "DestroySelf()") { d = 1 }
+  /^END/ { if (t && d) found = 1 }
+  END { exit !found }' "$T3/EM#EVELY.baf" || fail "EM#EVELY.BCS destroys Evelyn without 'never joined' (EM#TalkTimerStarted 0)"
+
+# Pell: neutral commoner with his own name, script name and dialogue.
+python3 -I "$REPO_DIR/tools/tests/cre.py" "$OV/EM#PELL.CRE" ea=128 script_name='EM#PELL' dialog='EM#PELL' \
+  override_script='EM#PELL' default_script= || FAILED=1
+
+# The meeting: three answers at the trader moment (helped = 1, watched or stayed out = 2),
+# each of them reaches the join offer (JoinParty()); the party-full reply never joins.
+python3 -I "$DW" "$T3" via EM#EVELY 'SetGlobal("EM#Pell","GLOBAL",' 'JoinParty()' 3 || FAILED=1
+python3 -I "$DW" "$T3" via EM#EVELY 'SetGlobal("EM#Pell","GLOBAL",1)' 'JoinParty()' 1 || FAILED=1
+python3 -I "$DW" "$T3" via EM#EVELY 'SetGlobal("EM#Pell","GLOBAL",2)' 'JoinParty()' 2 || FAILED=1
+python3 -I "$DW" "$T3" condavoid EM#EVELY 'NumInPartyGT(5)' 'JoinParty()' 2 || FAILED=1
+grep -q 'NumInPartyLT(6)' "$T3/EM#EVELY.d" || fail "EM#EVELY.d has no NumInPartyLT(6) condition on the join reply"
+grep -q 'SetGlobal("EM#Met","GLOBAL",1)' "$T3/EM#EVELY.d" || fail "EM#EVELY.d never sets EM#Met"
+grep -q 'GlobalLT("CHAPTER","GLOBAL",8)' "$T3/EM#EVELY.d" || fail "EM#EVELY.d has no chapter gate on the later offer"
+python3 -I "$DW" "$T3" some EM#EVELY 'Global\("EM#Met","GLOBAL",1\)' 'JoinParty()' || FAILED=1
+# The third answer to "would you happen to be one" declines and she stays.
+grep -q 'EM#Met' "$T3/EM#EVELY.d" || fail "EM#EVELY.d has no EM#Met"
+[ "$(grep -c 'JoinParty()' "$T3/EM#EVELY.d")" = 1 ] || fail "EM#EVELY.d should join her in exactly one place"
+grep -q 'SetGlobal("EM#KickedOut","GLOBAL",0)' "$T3/EM#EVELY.d" || fail "EM#EVELY.d does not clear EM#KickedOut on joining"
+# EM#EVELJ exists (Task 4 fills it).
+[ -f "$T3/EM#EVELJ.d" ] || fail "EM#EVELJ.DLG is missing"
+
+# Post dialogue: in every Candlekeep area (BG26xx) there is no "wait here"
+# (a bare SetGlobal EM#KickedOut 1); "go back to Beregost" (MoveGlobal) is always offered.
+CK_AREAS=$(cd "$OV" && ls BG26[0-9][0-9].ARE 2>/dev/null | sed 's/\.ARE$//' | tr '\n' ' ')
+[ -n "$CK_AREAS" ] || fail "no BG26xx area in override/ to compare the Candlekeeping check with"
+CK_TRIG=$(python3 -I - "$T3/EM#EVELP.d" <<'PY'
+import re, sys
+t = re.sub(r"\s+", "", open(sys.argv[1], encoding="latin-1").read())
+m = re.search(r'IF~(Global\("EM#KickedOut","GLOBAL",0\)OR\(\d+\)[^~]*)~THENBEGIN', t)
+print(m.group(1) if m else "")
+PY
+)
+[ -n "$CK_TRIG" ] || fail "EM#EVELP.d has no dismissed-in-Candlekeeping state (Global ... OR(n) AreaCheck...)"
+for a in $CK_AREAS; do
+  case "$CK_TRIG" in *"AreaCheck(\"$a\")"*) ;; *) fail "EM#EVELP.d: the Candlekeep check lacks $a" ;; esac
+done
+python3 -I "$DW" "$T3" replies EM#EVELP 'Global\("EM#KickedOut","GLOBAL",0\)OR\(\d+\)AreaCheck' '' 2 || FAILED=1
+python3 -I "$DW" "$T3" avoid EM#EVELP 'Global\("EM#KickedOut","GLOBAL",0\)OR\(\d+\)AreaCheck' '=SetGlobal("EM#KickedOut","GLOBAL",1)' || FAILED=1
+python3 -I "$DW" "$T3" replies EM#EVELP '^Global\("EM#KickedOut","GLOBAL",0\)$' '' 3 || FAILED=1
+python3 -I "$DW" "$T3" some EM#EVELP 'Global\("EM#KickedOut","GLOBAL",0\)OR\(\d+\)AreaCheck' 'MoveGlobal("BG3300",Myself,[' || FAILED=1
+python3 -I "$DW" "$T3" some EM#EVELP '^Global\("EM#KickedOut","GLOBAL",0\)$' 'MoveGlobal("BG3300",Myself,[' || FAILED=1
+python3 -I "$DW" "$T3" some EM#EVELP '^Global\("EM#KickedOut","GLOBAL",0\)$' '=SetGlobal("EM#KickedOut","GLOBAL",1)' || FAILED=1
+# Rejoin offer while waiting; with a full party she stays.
+python3 -I "$DW" "$T3" some EM#EVELP '^Global\("EM#KickedOut","GLOBAL",1\)$' 'JoinParty()' || FAILED=1
+python3 -I "$DW" "$T3" condavoid EM#EVELP 'NumInPartyGT(5)' 'JoinParty()' 1 || FAILED=1
+
 # --- Later tasks append checks here ---------------------------------------------
 
 if [ "$FAILED" = 0 ]; then echo "eet-checks: all checks passed"; exit 0; fi

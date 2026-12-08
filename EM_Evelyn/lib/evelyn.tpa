@@ -5,6 +5,10 @@
 //                  the dialogue and script files are written by later tasks)
 //   EM#BOW.ITM     Marlowe's Hunting Bow
 //   EM#EVELD.BCS   dream script (empty)
+//   EM#EVELY.BCS   her override script (never-joined cleanup; talks come later)
+//   EM#PELL.CRE/.BCS/.DLG  Pell the trader, copied from the vanilla commoner MTOWBE
+//   EM#EVELY.DLG, EM#EVELP.DLG, EM#EVELJ.DLG  meeting, post and (empty) joined dialogue
+//   BG3300.BCS     spawn block (Beregost's area script), once per game
 //   BGDIALOG.2DA / BGBANTER.2DA  her rows (BG1 only; SoD, SoA and ToB get none)
 
 // -----------------------------------------------------------------------------
@@ -171,3 +175,68 @@ APPEND ~%em_bg1_pdialog%.2DA~ ~EM#EVELY          EM#EVELP          EM#EVELJ     
   UNLESS ~^EM#EVELY[ %TAB%]~
 APPEND ~%em_bg1_interdia%.2DA~ ~EM#EVELY  EM#EVELB~
   UNLESS ~^EM#EVELY[ %TAB%]~
+
+// -----------------------------------------------------------------------------
+// Pell the trader: a vanilla commoner (MTOWBE, a Beregost townsman) with his
+// name, script name, dialogue and script reset. Nothing else is inherited:
+// MTOWBE has no items or effects; its default script (WDRUNSGT) and class
+// script (MTOWBEZ, town wandering) are cleared so he stays at his stall, and
+// SHOUT and RUNENEMY are kept so he behaves like any townsman when attacked.
+// -----------------------------------------------------------------------------
+COPY_EXISTING ~MTOWBE.CRE~ ~override/EM#PELL.CRE~
+  SAY NAME1 @180
+  SAY NAME2 @180
+  WRITE_LONG  0x14 0                // XP value when killed
+  WRITE_ASCII 0x248 ~EM#PELL~ #8    // override script
+  WRITE_ASCII 0x250 ~SHOUT~ #8      // class script: calls for help
+  WRITE_ASCII 0x258 ~RUNENEMY~ #8   // race script: runs from enemies
+  WRITE_ASCII 0x260 ~~ #8           // general script: none
+  WRITE_ASCII 0x268 ~~ #8           // default script: none (he stays at the stall)
+  WRITE_BYTE  0x270 128             // EA: NEUTRAL
+  WRITE_ASCII 0x280 ~EM#PELL~ #32   // script name / death variable
+  WRITE_ASCII 0x2cc ~EM#PELL~ #8    // dialogue
+
+// -----------------------------------------------------------------------------
+// Scripts and dialogue. Order matters: EM#PELL.d first (the meeting chains into
+// Pell's lines), then EM#EVELY.d (which also creates the empty EM#EVELJ), then the
+// post dialogue.
+// -----------------------------------------------------------------------------
+// Candlekeep (BG26xx on EET): every area of the game, so that "wait here" is
+// never offered there (the area closes behind the party after the prologue).
+OUTER_SET em_ck_count = 0
+OUTER_SPRINT em_ck_list ~~
+OUTER_FOR (em_n = 2600; em_n <= 2699; ++em_n) BEGIN
+  ACTION_IF FILE_EXISTS_IN_GAME ~%em_ar%%em_n%.ARE~ BEGIN
+    OUTER_SET em_ck_count += 1
+    OUTER_SPRINT em_ck_list ~%em_ck_list% AreaCheck("%em_ar%%em_n%")~
+  END
+END
+ACTION_IF em_ck_count = 0 BEGIN
+  FAIL ~No Candlekeep area (%em_ar%26xx) found in the game.~
+END
+OUTER_SPRINT em_candlekeep_check ~OR(%em_ck_count%)%em_ck_list%~
+
+COMPILE EVALUATE_BUFFER ~EM_Evelyn/bg1/baf/EM#EVELY.baf~
+                        ~EM_Evelyn/bg1/baf/EM#PELL.baf~
+COMPILE EVALUATE_BUFFER ~EM_Evelyn/bg1/dlg/EM#PELL.d~
+                        ~EM_Evelyn/bg1/dlg/EM#EVELY.d~
+                        ~EM_Evelyn/bg1/dlg/EM#EVELP.d~
+
+// -----------------------------------------------------------------------------
+// Spawn (once per game, guarded by EM#Spawned): the block goes into the area's
+// own script, as named in the ARE header. If the area names no existing script,
+// the installer creates one from the spawn block alone.
+// -----------------------------------------------------------------------------
+COPY_EXISTING ~%em_spawn_area%.ARE~ ~override~
+  READ_ASCII 0x94 em_area_script (8) NULL
+  BUT_ONLY
+ACTION_IF (~%em_area_script%~ STRING_EQUAL ~~) BEGIN
+  FAIL ~%em_spawn_area%.ARE has no area script name; choose another spawn area in lib/config.tpa.~
+END
+ACTION_IF (FILE_EXISTS_IN_GAME ~%em_area_script%.BCS~) BEGIN
+  EXTEND_TOP ~%em_area_script%.BCS~ ~EM_Evelyn/bg1/baf/spawn.baf~ EVALUATE_BUFFER
+END ELSE BEGIN
+  COPY ~EM_Evelyn/bg1/baf/spawn.baf~ ~override/%em_area_script%.BCS~
+    EVALUATE_BUFFER
+    COMPILE_BAF_TO_BCS
+END

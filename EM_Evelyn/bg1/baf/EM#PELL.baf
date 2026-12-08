@@ -1,0 +1,9 @@
+// Pell's override script. He stands at his stall (no default script walks him
+// off) and leaves with BG1: once the chapter passes 7 (SoD, SoA, ToB on EET) the
+// party can walk back into BG1 areas, and the trader would stand there for ever.
+IF
+  GlobalGT("CHAPTER","GLOBAL",7)
+THEN
+  RESPONSE #100
+    DestroySelf()
+END

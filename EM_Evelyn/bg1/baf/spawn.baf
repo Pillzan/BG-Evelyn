@@ -1,0 +1,15 @@
+// Meets Evelyn and Pell in Beregost once per game. Added to the top of the
+// spawn area's script (BG3300.BCS) with EXTEND_TOP, with EVALUATE_BUFFER.
+// The guard prevents duplicates after save/load, area re-entry, recruitment or
+// death. There is no chapter minimum (she can be met from the start), but only
+// in BG1 (chapter below 8): a later visit on EET does not create her.
+IF
+  Global("EM#Spawned","GLOBAL",0)
+  GlobalLT("CHAPTER","GLOBAL",8)
+THEN
+  RESPONSE #100
+    SetGlobal("EM#Spawned","GLOBAL",1)
+    CreateCreature("EM#EVELY",[%em_spawn_x%.%em_spawn_y%],%em_spawn_face%)
+    CreateCreature("EM#PELL",[%em_pell_x%.%em_pell_y%],%em_pell_face%)
+    Continue()
+END

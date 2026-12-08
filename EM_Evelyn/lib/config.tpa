@@ -5,19 +5,39 @@
 // are written as BG1 areas (BGxxxx): EET's names.
 
 // -----------------------------------------------------------------------------
-// Where the player meets her: Beregost, outside an inn (BG3300 on EET).
-// PROVISIONAL: the point below is a placeholder. Task 3 checks it against
-// BG3300SR.BMP, the actors, doors and entrances and writes the evidence here.
+// Where the player meets her: Beregost (BG3300 on EET), on the street outside
+// Feldepost's Inn, east of the inn building, where she haggles with Pell at a
+// trader's stall. The inn is BG3351 (tooltip region Inf3351a, strref "Feldepost's
+// Inn"): its door is the travel region Door3351 [1380.2610-1417.2680] and the
+// party arrives from inside at the entrance Exit3351 [1470.2731].
+// The point was checked against BG3300SR.BMP (one pixel per 16 x 12 area
+// pixels), the actors, doors, travel regions and entrances of BG3300.ARE:
+//   - Evelyn [1608.2670]: search-map cell index 15 (open ground) and every
+//     cell of the 5x5 neighbourhood is 15; the cell is in the same walkable
+//     component as Exit3351 (index 7 / 15 / 1 flood fill). Nearest actor is
+//     the courtesan at [1615.2777], 107 px away; the entrance Exit3351 is 151
+//     px away, the nearest travel region and door (Door3351) 191 and 199 px,
+//     the nearest container 922 px, and the nearest world-map exit pixel
+//     (index 14) 1146 px. BG3300 has no random spawn points.
+//   - Pell [1656.2670]: the same checks (cell 15, 5x5 neighbourhood 15, same
+//     component); nearest actor is a townsman at [1738.2659], 83 px away;
+//     entrance 196 px, travel region 239 px.
+// Pell stands 48 px (3 cells) east of her and faces her (W); she faces him (E).
 // -----------------------------------------------------------------------------
 OUTER_SPRINT em_spawn_area   ~BG3300~
-OUTER_SET    em_spawn_x      = 1500
-OUTER_SET    em_spawn_y      = 1300
-OUTER_SET    em_spawn_face   = 4
+OUTER_SET    em_spawn_x      = 1608
+OUTER_SET    em_spawn_y      = 2670
+OUTER_SET    em_spawn_face   = 12     // 12 = E (DIR.IDS), towards Pell
+OUTER_SET    em_pell_x       = 1656
+OUTER_SET    em_pell_y       = 2670
+OUTER_SET    em_pell_face    = 4      // 4 = W, towards Evelyn
 
-// Where she waits when the player sends her back (also provisional).
+// Where she waits when the player sends her back to Beregost after dismissing
+// her (always offered; the only choice inside Candlekeep, which closes behind
+// the party). The same spot as where the player first meets her (checked above).
 OUTER_SPRINT em_wait_area    ~BG3300~
-OUTER_SET    em_wait_x       = 1500
-OUTER_SET    em_wait_y       = 1300
+OUTER_SET    em_wait_x       = 1608
+OUTER_SET    em_wait_y       = 2670
 
 // -----------------------------------------------------------------------------
 // Voice: a BG1 player voice column of EET's merged CHARSND.2DA (BGFEML1 to

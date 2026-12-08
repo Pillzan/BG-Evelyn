@@ -1,0 +1,20 @@
+// Evelyn's override script. Compiled with EVALUATE_BUFFER.
+//
+// Out of the party she stays where she is until the player talks to her.
+// This is the first part (Task 3); the joined behaviour (talk timers, banters)
+// is added below by later tasks.
+//
+// A BG1 Evelyn who never joined the party leaves once BG1 is over (CHAPTER 8
+// on: SoD, and on EET also SoA and ToB). On EET the party can walk back into
+// BG1 areas, and the one left waiting in Beregost would otherwise stand there
+// for ever. An Evelyn who was ever in the party is never touched here.
+// "Never joined" is EM#TalkTimerStarted 0: only her joined script sets it, on
+// her first pass in the party (a later task).
+IF
+  !InPartyAllowDead(Myself)
+  Global("EM#TalkTimerStarted","GLOBAL",0)
+  GlobalGT("CHAPTER","GLOBAL",7)
+THEN
+  RESPONSE #100
+    DestroySelf()
+END
