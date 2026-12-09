@@ -1,0 +1,209 @@
+// Component 1 (18+), Siege of Dragonspear (v0.8.0): raise and start blocks of the
+// author's scenes 5-7 (bg1/dlg/sod_mature.d). Put on TOP of EM#EVELY.BCS by
+// lib/mature.tpa (EXTEND_TOP, EVALUATE_BUFFER), above component 0's SoD talk
+// blocks, so a ready scene goes first.
+//
+//   EM#SoDScene  even = waiting, odd = ready (scene n is 2n-1), 6 = all played
+//
+// They share component 0's SoD talk timer EM#SoDTalkTimer: a raise needs it to
+// have run out and restarts it, so no SoD talk is raised in between (component 0
+// never names EM#SoDScene). Nothing is raised while an SoD talk or the march
+// talk is ready; scene 5 also waits for the march talk to be done (EM#SoDFlirt 2).
+// Where (SoD has one innkeeper who rents rooms, Thaird, BDTHAIRD.STO, standing in
+// the camps BD1000 Coast Way Crossing, BD3000 the coalition camp and BD7100 Troll
+// Claw Woods; read from the game's ARE and STO files):
+//   scene 5, The Quiet Room: chapter 8+, one of Thaird's camps, at night;
+//   scene 6, The Afternoon Ferry: chapter 9+, outdoors, not in a city, by day;
+//   scene 7, The Letter That Got Away: chapter 10+, one of Thaird's camps, at night.
+
+// --- Raise: SoD scene 1 (scene 5) ---
+IF
+  InParty(Myself)
+  Global("SOD_fromimport","GLOBAL",1)
+  GlobalLT("CHAPTER","GLOBAL",13)
+  Gender(Player1,MALE)
+  Global("EM#FlirtEnd","GLOBAL",1)
+  IsValidForPartyDialogue(Myself)
+  IsValidForPartyDialogue(Player1)
+  !StateCheck(Myself,STATE_SLEEPING)
+  CombatCounter(0)
+  !See([ENEMY])
+  !Global("EM#SoDFlirt","GLOBAL",1)
+  !Global("EM#SoDTalk","GLOBAL",1)
+  !Global("EM#SoDTalk","GLOBAL",3)
+  !Global("EM#SoDTalk","GLOBAL",5)
+  !Global("EM#SoDTalk","GLOBAL",7)
+  !Global("EM#SoDTalk","GLOBAL",9)
+  !Global("EM#SoDTalk","GLOBAL",11)
+  GlobalGT("CHAPTER","GLOBAL",7)
+  OR(3)
+  AreaCheck("BD1000")
+  AreaCheck("BD3000")
+  AreaCheck("BD7100")
+  !TimeOfDay(DAY)
+  Global("EM#SoDFlirt","GLOBAL",2)
+  Global("EM#SoDScene","GLOBAL",0)
+  Global("EM#SoDTalkSet","GLOBAL",1)
+  !RealGlobalTimerNotExpired("EM#SoDTalkTimer","GLOBAL")
+THEN
+  RESPONSE #100
+    SetGlobal("EM#SoDScene","GLOBAL",1)
+    RealSetGlobalTimer("EM#SoDTalkTimer","GLOBAL",%em_sod_talk_delay%)
+END
+
+// --- Start: SoD scene 1 (scene 5) is ready ---
+IF
+  InParty(Myself)
+  Global("SOD_fromimport","GLOBAL",1)
+  GlobalLT("CHAPTER","GLOBAL",13)
+  Gender(Player1,MALE)
+  Global("EM#FlirtEnd","GLOBAL",1)
+  IsValidForPartyDialogue(Myself)
+  IsValidForPartyDialogue(Player1)
+  !StateCheck(Myself,STATE_SLEEPING)
+  CombatCounter(0)
+  !See([ENEMY])
+  !Global("EM#SoDFlirt","GLOBAL",1)
+  !Global("EM#SoDTalk","GLOBAL",1)
+  !Global("EM#SoDTalk","GLOBAL",3)
+  !Global("EM#SoDTalk","GLOBAL",5)
+  !Global("EM#SoDTalk","GLOBAL",7)
+  !Global("EM#SoDTalk","GLOBAL",9)
+  !Global("EM#SoDTalk","GLOBAL",11)
+  GlobalGT("CHAPTER","GLOBAL",7)
+  OR(3)
+  AreaCheck("BD1000")
+  AreaCheck("BD3000")
+  AreaCheck("BD7100")
+  !TimeOfDay(DAY)
+  Global("EM#SoDScene","GLOBAL",1)
+THEN
+  RESPONSE #100
+    StartDialogueNoSet(Player1)
+END
+
+// --- Raise: SoD scene 2 (scene 6) ---
+IF
+  InParty(Myself)
+  Global("SOD_fromimport","GLOBAL",1)
+  GlobalLT("CHAPTER","GLOBAL",13)
+  Gender(Player1,MALE)
+  Global("EM#FlirtEnd","GLOBAL",1)
+  IsValidForPartyDialogue(Myself)
+  IsValidForPartyDialogue(Player1)
+  !StateCheck(Myself,STATE_SLEEPING)
+  CombatCounter(0)
+  !See([ENEMY])
+  !Global("EM#SoDFlirt","GLOBAL",1)
+  !Global("EM#SoDTalk","GLOBAL",1)
+  !Global("EM#SoDTalk","GLOBAL",3)
+  !Global("EM#SoDTalk","GLOBAL",5)
+  !Global("EM#SoDTalk","GLOBAL",7)
+  !Global("EM#SoDTalk","GLOBAL",9)
+  !Global("EM#SoDTalk","GLOBAL",11)
+  GlobalGT("CHAPTER","GLOBAL",8)
+  AreaType(OUTDOOR)
+  !AreaType(CITY)
+  TimeOfDay(DAY)
+  Global("EM#SoDScene","GLOBAL",2)
+  Global("EM#SoDTalkSet","GLOBAL",1)
+  !RealGlobalTimerNotExpired("EM#SoDTalkTimer","GLOBAL")
+THEN
+  RESPONSE #100
+    SetGlobal("EM#SoDScene","GLOBAL",3)
+    RealSetGlobalTimer("EM#SoDTalkTimer","GLOBAL",%em_sod_talk_delay%)
+END
+
+// --- Start: SoD scene 2 (scene 6) is ready ---
+IF
+  InParty(Myself)
+  Global("SOD_fromimport","GLOBAL",1)
+  GlobalLT("CHAPTER","GLOBAL",13)
+  Gender(Player1,MALE)
+  Global("EM#FlirtEnd","GLOBAL",1)
+  IsValidForPartyDialogue(Myself)
+  IsValidForPartyDialogue(Player1)
+  !StateCheck(Myself,STATE_SLEEPING)
+  CombatCounter(0)
+  !See([ENEMY])
+  !Global("EM#SoDFlirt","GLOBAL",1)
+  !Global("EM#SoDTalk","GLOBAL",1)
+  !Global("EM#SoDTalk","GLOBAL",3)
+  !Global("EM#SoDTalk","GLOBAL",5)
+  !Global("EM#SoDTalk","GLOBAL",7)
+  !Global("EM#SoDTalk","GLOBAL",9)
+  !Global("EM#SoDTalk","GLOBAL",11)
+  GlobalGT("CHAPTER","GLOBAL",8)
+  AreaType(OUTDOOR)
+  !AreaType(CITY)
+  TimeOfDay(DAY)
+  Global("EM#SoDScene","GLOBAL",3)
+THEN
+  RESPONSE #100
+    StartDialogueNoSet(Player1)
+END
+
+// --- Raise: SoD scene 3 (scene 7) ---
+IF
+  InParty(Myself)
+  Global("SOD_fromimport","GLOBAL",1)
+  GlobalLT("CHAPTER","GLOBAL",13)
+  Gender(Player1,MALE)
+  Global("EM#FlirtEnd","GLOBAL",1)
+  IsValidForPartyDialogue(Myself)
+  IsValidForPartyDialogue(Player1)
+  !StateCheck(Myself,STATE_SLEEPING)
+  CombatCounter(0)
+  !See([ENEMY])
+  !Global("EM#SoDFlirt","GLOBAL",1)
+  !Global("EM#SoDTalk","GLOBAL",1)
+  !Global("EM#SoDTalk","GLOBAL",3)
+  !Global("EM#SoDTalk","GLOBAL",5)
+  !Global("EM#SoDTalk","GLOBAL",7)
+  !Global("EM#SoDTalk","GLOBAL",9)
+  !Global("EM#SoDTalk","GLOBAL",11)
+  GlobalGT("CHAPTER","GLOBAL",9)
+  OR(3)
+  AreaCheck("BD1000")
+  AreaCheck("BD3000")
+  AreaCheck("BD7100")
+  !TimeOfDay(DAY)
+  Global("EM#SoDScene","GLOBAL",4)
+  Global("EM#SoDTalkSet","GLOBAL",1)
+  !RealGlobalTimerNotExpired("EM#SoDTalkTimer","GLOBAL")
+THEN
+  RESPONSE #100
+    SetGlobal("EM#SoDScene","GLOBAL",5)
+    RealSetGlobalTimer("EM#SoDTalkTimer","GLOBAL",%em_sod_talk_delay%)
+END
+
+// --- Start: SoD scene 3 (scene 7) is ready ---
+IF
+  InParty(Myself)
+  Global("SOD_fromimport","GLOBAL",1)
+  GlobalLT("CHAPTER","GLOBAL",13)
+  Gender(Player1,MALE)
+  Global("EM#FlirtEnd","GLOBAL",1)
+  IsValidForPartyDialogue(Myself)
+  IsValidForPartyDialogue(Player1)
+  !StateCheck(Myself,STATE_SLEEPING)
+  CombatCounter(0)
+  !See([ENEMY])
+  !Global("EM#SoDFlirt","GLOBAL",1)
+  !Global("EM#SoDTalk","GLOBAL",1)
+  !Global("EM#SoDTalk","GLOBAL",3)
+  !Global("EM#SoDTalk","GLOBAL",5)
+  !Global("EM#SoDTalk","GLOBAL",7)
+  !Global("EM#SoDTalk","GLOBAL",9)
+  !Global("EM#SoDTalk","GLOBAL",11)
+  GlobalGT("CHAPTER","GLOBAL",9)
+  OR(3)
+  AreaCheck("BD1000")
+  AreaCheck("BD3000")
+  AreaCheck("BD7100")
+  !TimeOfDay(DAY)
+  Global("EM#SoDScene","GLOBAL",5)
+THEN
+  RESPONSE #100
+    StartDialogueNoSet(Player1)
+END

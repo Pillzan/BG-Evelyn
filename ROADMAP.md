@@ -62,7 +62,7 @@ Not yet: Shadows of Amn and Throne of Bhaal.
   - [x] Wave 2 (v0.8.0): reunion tones and romance follow-up, twelve interjections, ten banters with SoD companions (Rasaad and Baeloth left out).
   - [x] Wave 3 (v0.8.0): six talks with the player, six banters each with Elara and Isolde, three with the trio (one about jealousy), four answers from them in her interjections.
   - [x] Wave 4 (v0.8.0): scout senses in SoD (11 places, 8 creature warnings, 6 camp remarks).
-  - [ ] Component 1 in SoD: waits for the author's decision.
+  - [x] Component 1 in SoD (v0.8.0): the author's scenes 5-7, local text.
 
 Nothing else is planned for Baldur's Gate. Possible later in BG1: banters with the Enhanced Edition companions (Neera, Rasaad, Dorn, Baeloth).
 
