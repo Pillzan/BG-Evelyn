@@ -23,14 +23,14 @@ EM_Evelyn/
     banters.tpa          EM#EVELB, the banters with Elara and Isolde (guarded by their files) and with the vanilla companions
     mature.tpa           component 1: the inn list, em_mat_safe, mature.d, mature.baf
   bg1/dlg/               EM#EVELY.d (meeting, recruitment, EM#EVELJ), EM#EVELP.d, EM#EVELB.d, EM#PELL.d,
-                         talks.d, talk9.d, world.d, scout_world.d, scout_banters.d, elara.d, isolde.d, trio.d, vanilla_banters.d,
+                         talks.d, talks_group.d, talks_c.d, talk9.d, world.d, scout_world.d, scout_banters.d, elara.d, isolde.d, trio.d, vanilla_banters.d,
                          interjections.d, mature.d, and the quest: story_evelyn.d, story_joram.d,
                          story_grath.d, story_pell.d, story_elara.d, story_isolde.d
   bg1/baf/               EM#EVELY.baf, EM#EVELD.baf, EM#PELL.baf, spawn.baf, world.baf, scout.baf, mature.baf, and the
                          quest: story.baf, story_pell.baf, EM#JORAM.baf, EM#GFOE.baf, EM#QFOE.baf,
                          EM#TESSA.baf, EM#QFIST.baf
   scout/                 EM#SCLAB.2DA (the kit's CLAB, 40 levels), LUEMS.2DA (its HLA table)
-  tra/english/           setup, bg1_evelyn, bg1_scout, bg1_talks, bg1_banters, bg1_vbanters, bg1_interjections,
+  tra/english/           setup, bg1_evelyn, bg1_scout, bg1_talks, bg1_talks_c, bg1_banters, bg1_vbanters, bg1_interjections,
                          bg1_world, bg1_scout_talk, bg1_story (+ local bg1_mature)
   portraits/             EM#EVELL/M/S.bmp, and the quest's EM#JORAL/S, EM#GRATL/S, EM#ALDOL/S, EM#PELLL/S
 portraits/               the four source PNGs of the quest NPCs (Joram, Grath, Aldo, Pell); not packaged
@@ -112,6 +112,7 @@ All `GLOBAL`.
 | `EM#Flirt` | Flirt replies in talks 2, 5, 7, 8, 9, 14: 0 to 6 (the kiss in talk 9 still needs 3 or more) |
 | `EM#FlirtEnd` | 0 not reached, 1 confirmed (kiss), 2 friendship (also the queue ending) |
 | `EM#Talk9` | 0 not ready, 1 ready, 2 done |
+| `EM#TalkC` | Talks C (nine more talks, `talks_c.d`): even = waiting, odd = talk ready (talk n is 2n-1), 18 = all nine done. Restarts and shares `EM#TalkTimer` |
 | `EM#Talk9Timer`, `EM#Talk9TimerStarted` | Talk 9's own delay (`em_talk9_delay`, 600 s), started in Chapter 7 once talk 6 is done (`EM#Talk` 12 or more) |
 | `EM#BElara`, `EM#BIsolde` | Banters played with each: 0 to 6 |
 | `EM#BTrio` | Trio banters played: 0 to 2 |
@@ -150,6 +151,7 @@ All player-visible text is in `tra/english/*.tra`; none in `.tp2`, `.tpa`, `.d` 
 | `@1000-@1199` | `bg1_interjections.tra` | the interjections (in use: 1000 to 1029) |
 | `@1200-@1499` | `bg1_world.tra` | world one-liners and the five world dialogues (in use: 1200 to 1345; dialogues from 1300) |
 | `@1500-@1999` | `bg1_vbanters.tra` | Banters with vanilla BG1 companions, 16 numbers each (in use: 1500 to 1889; Imoen 1 is 1500 to 1508 since v0.6.0) |
+| `@7000-@7179` | `bg1_talks_c.tra` | talks C, nine talks, 20 numbers each, talk n at 7000 + 20 * (n - 1): +0 opening, +1 to +3 the replies, +4 to +6 the answers, +7 a closing line, +8 and +9 two replies inside one answer, +10 and +11 what she says to them (in use: 7000 to 7011 of each block) |
 | `@6000-@6999` | `bg1_scout_talk.tra` | Scout dialogue (v0.6.0): place lines 6000 to 6013, creature warnings 6050 to 6061, camp remarks 6100 to 6107, small dialogues 6150 to 6185 (ten numbers each), banters 6250 to 6449 (16 numbers each) |
 | `@2000-@2999` | `bg1_story.tra` | the story quest (in use: 2000 to 2161; free from 2162) |
 | `@3000-@3099` | `bg1_group.tra` | the three talks about the group (in use: 3000 to 3026). The group plan named 2000-2099, which the story quest already holds. |
@@ -172,6 +174,24 @@ Talk 9 (`talk9.d`): Chapter 7, its own timer. Its start block waits while Elara'
 Three more talks, `bg1/dlg/talks_group.d`, each with its own once-global: `EM#TalkE` (about Elara), `EM#TalkI` (Isolde), `EM#TalkG` (the group, Chapter 5+, both in the party). 0 not ready, 1 ready, 2 done. A talk needs its subject in the party (`ED#ELARA`, `IS#ISOL`) and `EM#BElara` / `EM#BIsolde` above 1, in both the script blocks and the dialogue state. Only script names and globals appear, so bare EET compiles. The raise blocks are at the bottom of `EM#EVELY.baf` and fire only with `EM#Talk` even and at the cap of the ordinary talks (10 below Chapter 3, 20 below Chapter 5, or 28), once `EM#TalkTimer` expired and no other group talk ready. The opening reply sets the once-global to 2 and restarts `EM#TalkTimer`. None writes `EM#Talk`, `EM#Flirt` or `EM#FlirtEnd`. A ready talk whose subject left stays 1 until she is back. The start waits while any talk 9 is ready. Check: `tools/tests/group_check.py` (from `eet-checks.sh`).
 
 **Pacing against the other companions (final review).** A partner's talk 9 stays 1 when the partner leaves the party with it ready, so every new gate on `ED#ElaraTalk9` / `IS#Talk9` is `OR(2) !Global(<talk 9>,1) !InParty(<partner>)` (`em_st_safe`, the eight scenes' triggers; the three group-talk start blocks use `!IsValidForPartyDialogue`, which is false for an absent partner). The group-talk start blocks also wait for every ready story scene (`IS#Story1-8`, `EM#Story1-8`). `EM#TalkTimerStarted` is a stable name in `CROSSMOD.md` (1 = has joined, never reset). Checked by `story_talk9` and `story_once` in `party_story_check.py`, and `group_check.py`.
+
+### Talks C (nine more talks)
+
+`bg1/dlg/talks_c.d`, appended to `EM#EVELJ`, text `bg1_talks_c.tra` @7000-@7179 (talk n at 7000 + 20 * (n - 1)). Counter `EM#TalkC`: even = waiting, odd = talk ready (talk n is 2n-1), 18 = all nine done. Every opening reply adds 1 (making it even) and restarts `EM#TalkTimer`. Three replies per opening, each leading to 1 to 3 follow-up states, then EXIT. No flirt reply; the talks never touch `EM#Talk`, `EM#Flirt`, `EM#FlirtEnd`, `EM#TalkE/I/G` or `EM#Mature`. Every start state carries `CHAPTER` below 8 and `SOD_fromimport` 0, and the chapter gate of its talk.
+
+| Talk | `EM#TalkC` | Gate | Topic |
+|---|---|---|---|
+| C1 | 1 | any | rabbit stew: she cooks the one dish she can, you skin (humour) |
+| C2 | 3 | any | the harvest-fair archery contest she lost at home, to Maud the basket weaver |
+| C3 | 5 | `CHAPTER` 3+ | lost in a town and lost in the woods |
+| C4 | 7 | `CHAPTER` 3+ | what she would buy with one purse of her own |
+| C5 | 9 | `CHAPTER` 5+ | the Cloakwood and the Iron Throne's logging |
+| C6 | 11 | `CHAPTER` 5+ | her brothers: what she wants to show them |
+| C7 | 13 | `CHAPTER` 6+ | a scout's map of the road so far (Nashkel, the bandit camp, the Cloakwood, the Iron Throne, Candlekeep); one more line only when her quest is closed (`EM#Q` 8, text @7132) |
+| C8 | 15 | `CHAPTER` 6+ | who she has become since she left home: what she gained and lost |
+| C9 | 17 | `CHAPTER` 7, `EM#Talk9` 2 | the Bhaal blood lived with: Sarevok next to her own brothers, Mielikki, what she has seen you choose. No flirt, reads the same on every flirt track |
+
+The raise and start blocks are at the bottom of `EM#EVELY.baf`, below the group talks. A raise needs the timer expired and the safety lines, `EM#Talk` even and at the cap of the ordinary talks (10 below Chapter 3, 20 below Chapter 5, or 28), so C fills the gaps once the ordinary talks of the chapter have played; the talk to raise is the next one whose chapter gate holds (`EM#TalkC` 0 and 2 at any cap, 4 and 6 from the 20 cap, 8 and 10 only at 28, and 12 and 14 at 28 from `CHAPTER` 6; 16 at 28 only in `CHAPTER` 7 once `EM#Talk9` is 2: two more raise blocks). It also needs no `EM#TalkE/I/G` ready, no talk 9, no story scene (`em_story_wait`), and nothing in `em_talkc_wait` (`lib/evelyn.tpa`): no quest talk, no small world dialogue ready (component 1's jokes and scenes are not named, since component 0 must not mention them: they share `EM#TalkTimer` and restart it when raised, which keeps C out for one delay). The raise restarts `EM#TalkTimer`, so no other raise takes the slot before the start. The start block (`EM#TalkC` odd, the same wait for talk 9 and story scenes as the group talks) uses `StartDialogueNoSet(Player1)`. Not guarded the other way: the group raise blocks, the jokes and `em_w_safe` do not read `EM#TalkC`, so one of them can in rare cases become ready beside a ready C talk; the dialogue then plays them one after the other. Check: `talks_check.py` (`talks_c`, `talks_c_script`, from `eet-checks.sh`) walks the nine dialogue paths and simulates the five raise blocks over every chapter, `EM#Talk`, `EM#TalkC`, `EM#Talk9` and group-talk value.
 
 ### Story scenes with the party (BG1 group dialogue)
 

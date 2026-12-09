@@ -7,6 +7,7 @@
 //   EM#Talk       even = waiting, odd = talk ready (2n-1 = talk n), 28 = all 14 done
 //   EM#TalkTimer  real-time delay between talks (%em_talk_delay% s)
 //   EM#Talk9, EM#Talk9Timer  the Chapter 7 talk, see its blocks below
+//   EM#TalkC      nine more talks (bg1/dlg/talks_c.d), even = waiting, odd = ready, 18 = all done; see the bottom
 //
 // Talks 1-5 can happen any time, talks 6-10 need CHAPTER 3+, talks 11-14 CHAPTER 5+.
 //
@@ -509,6 +510,227 @@ IF
   GlobalGT("EM#BElara","GLOBAL",1)
   GlobalGT("EM#BIsolde","GLOBAL",1)
   GlobalGT("CHAPTER","GLOBAL",4)
+  OR(2)
+    !Global("ED#ElaraTalk9","GLOBAL",1)
+    !IsValidForPartyDialogue("ED#ELARA")
+  OR(2)
+    !Global("IS#Talk9","GLOBAL",1)
+    !IsValidForPartyDialogue("IS#ISOL")
+  !Global("EM#Talk9","GLOBAL",1)
+  %em_story_wait%
+  IsValidForPartyDialogue(Myself)
+  IsValidForPartyDialogue(Player1)
+  !StateCheck(Myself,STATE_SLEEPING)
+  CombatCounter(0)
+  !See([ENEMY])
+THEN
+  RESPONSE #100
+    StartDialogueNoSet(Player1)
+END
+
+// -----------------------------------------------------------------------------
+// Nine more talks (talks C, bg1/dlg/talks_c.d), counter EM#TalkC: even = waiting, odd = talk
+// ready (talk n is 2n-1), 18 = all nine done. The opening reply makes it even again and
+// restarts EM#TalkTimer. Talks 1 and 2 any chapter, 3 and 4 CHAPTER 3+, 5 and 6 CHAPTER 5+, 7 and 8 CHAPTER 6+, 9 CHAPTER 7 after her talk 9.
+// C only fills the gaps: the raise blocks need EM#Talk even and at the cap of the ordinary
+// talks (10 with CHAPTER below 3, 20 with CHAPTER below 5, or 28), the same slot the
+// talks about the group use, and sit below theirs, so a ready E, I or G (or one still to
+// raise) goes first. They also need the timer expired, no talk 9 ready, and no story scene,
+// quest talk or small world dialogue ready (em_story_wait, em_talkc_wait in lib/evelyn.tpa).
+// Component 1's jokes and scenes are not named (its names stay out of component 0): they share
+// EM#TalkTimer and restart it when raised, which keeps C out for one delay. The raise restarts
+// EM#TalkTimer, so no other raise can take the slot between the raise and the start. None
+// writes EM#Talk, EM#Flirt or EM#FlirtEnd. The start block waits for the same talk 9 and story
+// scenes as the group-talk start blocks.
+// -----------------------------------------------------------------------------
+
+IF
+  InParty(Myself)
+  GlobalLT("CHAPTER","GLOBAL",8)
+  Global("SOD_fromimport","GLOBAL",0)
+  RealGlobalTimerExpired("EM#TalkTimer","GLOBAL")
+  IsValidForPartyDialogue(Myself)
+  IsValidForPartyDialogue(Player1)
+  !StateCheck(Myself,STATE_SLEEPING)
+  CombatCounter(0)
+  !See([ENEMY])
+  Global("EM#Talk","GLOBAL",10)
+  GlobalLT("CHAPTER","GLOBAL",3)
+  OR(2)
+    Global("EM#TalkC","GLOBAL",0)
+    Global("EM#TalkC","GLOBAL",2)
+  !Global("EM#TalkE","GLOBAL",1)
+  !Global("EM#TalkI","GLOBAL",1)
+  !Global("EM#TalkG","GLOBAL",1)
+  OR(2)
+    !Global("ED#ElaraTalk9","GLOBAL",1)
+    !IsValidForPartyDialogue("ED#ELARA")
+  OR(2)
+    !Global("IS#Talk9","GLOBAL",1)
+    !IsValidForPartyDialogue("IS#ISOL")
+  !Global("EM#Talk9","GLOBAL",1)
+  %em_story_wait%
+  %em_talkc_wait%
+THEN
+  RESPONSE #100
+    IncrementGlobal("EM#TalkC","GLOBAL",1)
+    RealSetGlobalTimer("EM#TalkTimer","GLOBAL",%em_talk_delay%)
+END
+
+IF
+  InParty(Myself)
+  GlobalLT("CHAPTER","GLOBAL",8)
+  Global("SOD_fromimport","GLOBAL",0)
+  RealGlobalTimerExpired("EM#TalkTimer","GLOBAL")
+  IsValidForPartyDialogue(Myself)
+  IsValidForPartyDialogue(Player1)
+  !StateCheck(Myself,STATE_SLEEPING)
+  CombatCounter(0)
+  !See([ENEMY])
+  Global("EM#Talk","GLOBAL",20)
+  GlobalGT("CHAPTER","GLOBAL",2)
+  GlobalLT("CHAPTER","GLOBAL",5)
+  OR(4)
+    Global("EM#TalkC","GLOBAL",0)
+    Global("EM#TalkC","GLOBAL",2)
+    Global("EM#TalkC","GLOBAL",4)
+    Global("EM#TalkC","GLOBAL",6)
+  !Global("EM#TalkE","GLOBAL",1)
+  !Global("EM#TalkI","GLOBAL",1)
+  !Global("EM#TalkG","GLOBAL",1)
+  OR(2)
+    !Global("ED#ElaraTalk9","GLOBAL",1)
+    !IsValidForPartyDialogue("ED#ELARA")
+  OR(2)
+    !Global("IS#Talk9","GLOBAL",1)
+    !IsValidForPartyDialogue("IS#ISOL")
+  !Global("EM#Talk9","GLOBAL",1)
+  %em_story_wait%
+  %em_talkc_wait%
+THEN
+  RESPONSE #100
+    IncrementGlobal("EM#TalkC","GLOBAL",1)
+    RealSetGlobalTimer("EM#TalkTimer","GLOBAL",%em_talk_delay%)
+END
+
+IF
+  InParty(Myself)
+  GlobalLT("CHAPTER","GLOBAL",8)
+  Global("SOD_fromimport","GLOBAL",0)
+  RealGlobalTimerExpired("EM#TalkTimer","GLOBAL")
+  IsValidForPartyDialogue(Myself)
+  IsValidForPartyDialogue(Player1)
+  !StateCheck(Myself,STATE_SLEEPING)
+  CombatCounter(0)
+  !See([ENEMY])
+  Global("EM#Talk","GLOBAL",28)
+  GlobalGT("CHAPTER","GLOBAL",4)
+  OR(6)
+    Global("EM#TalkC","GLOBAL",0)
+    Global("EM#TalkC","GLOBAL",2)
+    Global("EM#TalkC","GLOBAL",4)
+    Global("EM#TalkC","GLOBAL",6)
+    Global("EM#TalkC","GLOBAL",8)
+    Global("EM#TalkC","GLOBAL",10)
+  !Global("EM#TalkE","GLOBAL",1)
+  !Global("EM#TalkI","GLOBAL",1)
+  !Global("EM#TalkG","GLOBAL",1)
+  OR(2)
+    !Global("ED#ElaraTalk9","GLOBAL",1)
+    !IsValidForPartyDialogue("ED#ELARA")
+  OR(2)
+    !Global("IS#Talk9","GLOBAL",1)
+    !IsValidForPartyDialogue("IS#ISOL")
+  !Global("EM#Talk9","GLOBAL",1)
+  %em_story_wait%
+  %em_talkc_wait%
+THEN
+  RESPONSE #100
+    IncrementGlobal("EM#TalkC","GLOBAL",1)
+    RealSetGlobalTimer("EM#TalkTimer","GLOBAL",%em_talk_delay%)
+END
+
+// Talks C7 and C8 (Chapter 6+) and C9 (Chapter 7, only after her own talk 9 has played,
+// EM#Talk9 2): the same cap rule, EM#Talk 28 (every ordinary talk heard).
+IF
+  InParty(Myself)
+  GlobalLT("CHAPTER","GLOBAL",8)
+  Global("SOD_fromimport","GLOBAL",0)
+  RealGlobalTimerExpired("EM#TalkTimer","GLOBAL")
+  IsValidForPartyDialogue(Myself)
+  IsValidForPartyDialogue(Player1)
+  !StateCheck(Myself,STATE_SLEEPING)
+  CombatCounter(0)
+  !See([ENEMY])
+  Global("EM#Talk","GLOBAL",28)
+  GlobalGT("CHAPTER","GLOBAL",5)
+  OR(2)
+    Global("EM#TalkC","GLOBAL",12)
+    Global("EM#TalkC","GLOBAL",14)
+  !Global("EM#TalkE","GLOBAL",1)
+  !Global("EM#TalkI","GLOBAL",1)
+  !Global("EM#TalkG","GLOBAL",1)
+  OR(2)
+    !Global("ED#ElaraTalk9","GLOBAL",1)
+    !IsValidForPartyDialogue("ED#ELARA")
+  OR(2)
+    !Global("IS#Talk9","GLOBAL",1)
+    !IsValidForPartyDialogue("IS#ISOL")
+  !Global("EM#Talk9","GLOBAL",1)
+  %em_story_wait%
+  %em_talkc_wait%
+THEN
+  RESPONSE #100
+    IncrementGlobal("EM#TalkC","GLOBAL",1)
+    RealSetGlobalTimer("EM#TalkTimer","GLOBAL",%em_talk_delay%)
+END
+
+IF
+  InParty(Myself)
+  GlobalLT("CHAPTER","GLOBAL",8)
+  Global("SOD_fromimport","GLOBAL",0)
+  RealGlobalTimerExpired("EM#TalkTimer","GLOBAL")
+  IsValidForPartyDialogue(Myself)
+  IsValidForPartyDialogue(Player1)
+  !StateCheck(Myself,STATE_SLEEPING)
+  CombatCounter(0)
+  !See([ENEMY])
+  Global("EM#Talk","GLOBAL",28)
+  Global("CHAPTER","GLOBAL",7)
+  Global("EM#Talk9","GLOBAL",2)
+  Global("EM#TalkC","GLOBAL",16)
+  !Global("EM#TalkE","GLOBAL",1)
+  !Global("EM#TalkI","GLOBAL",1)
+  !Global("EM#TalkG","GLOBAL",1)
+  OR(2)
+    !Global("ED#ElaraTalk9","GLOBAL",1)
+    !IsValidForPartyDialogue("ED#ELARA")
+  OR(2)
+    !Global("IS#Talk9","GLOBAL",1)
+    !IsValidForPartyDialogue("IS#ISOL")
+  !Global("EM#Talk9","GLOBAL",1)
+  %em_story_wait%
+  %em_talkc_wait%
+THEN
+  RESPONSE #100
+    IncrementGlobal("EM#TalkC","GLOBAL",1)
+    RealSetGlobalTimer("EM#TalkTimer","GLOBAL",%em_talk_delay%)
+END
+
+IF
+  InParty(Myself)
+  GlobalLT("CHAPTER","GLOBAL",8)
+  Global("SOD_fromimport","GLOBAL",0)
+  OR(9)
+    Global("EM#TalkC","GLOBAL",1)
+    Global("EM#TalkC","GLOBAL",3)
+    Global("EM#TalkC","GLOBAL",5)
+    Global("EM#TalkC","GLOBAL",7)
+    Global("EM#TalkC","GLOBAL",9)
+    Global("EM#TalkC","GLOBAL",11)
+    Global("EM#TalkC","GLOBAL",13)
+    Global("EM#TalkC","GLOBAL",15)
+    Global("EM#TalkC","GLOBAL",17)
   OR(2)
     !Global("ED#ElaraTalk9","GLOBAL",1)
     !IsValidForPartyDialogue("ED#ELARA")

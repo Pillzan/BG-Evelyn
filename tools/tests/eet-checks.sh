@@ -253,9 +253,9 @@ done
 # With component 1 installed its blocks sit on top of her script (mature_check.py checks them);
 # the checks below are about the component 0 talk blocks only, so those are left out of the copy
 # (the world comment blocks, EM#W..., are checked in their own section; the quest blocks, EM#Q...,
-# by story_check.py).
+# by story_check.py, the six talks C, EM#TalkC, by talks_check.py).
 EBAF="$T3/EM#EVELY.core.baf"
-/usr/bin/awk '/^IF/ { blk = "" } { blk = blk $0 "\n" } /^END/ { if (index(blk, "EM#Mature") == 0 && index(blk, "EM#Scene") == 0 && index(blk, "EM#W") == 0 && index(blk, "EM#Q") == 0 && index(blk, "EM#TalkE") == 0 && index(blk, "EM#TalkI") == 0 && index(blk, "EM#TalkG") == 0 && index(blk, "SetGlobal(\"EM#Story") == 0) printf "%s\n", blk }' "$T3/EM#EVELY.baf" > "$EBAF"
+/usr/bin/awk '/^IF/ { blk = "" } { blk = blk $0 "\n" } /^END/ { if (index(blk, "EM#Mature") == 0 && index(blk, "EM#Scene") == 0 && index(blk, "EM#W") == 0 && index(blk, "EM#Q") == 0 && index(blk, "EM#TalkE") == 0 && index(blk, "EM#TalkI") == 0 && index(blk, "EM#TalkG") == 0 && index(blk, "EM#TalkC") == 0 && index(blk, "SetGlobal(\"EM#Story") == 0) printf "%s\n", blk }' "$T3/EM#EVELY.baf" > "$EBAF"
 # (WeiDU decompiles StartDialogueNoSet as StartDialogNoSet, so the checks match StartDialog.)
 # Every raise block (timer expired) and every start block carries the chapter
 # gates and every condition that makes it safe to talk.
@@ -717,6 +717,10 @@ done
 python3 -I "$REPO_DIR/tools/tests/group_check.py" "$T3" || FAILED=1
 if grep -E 'SAY[[:space:]]+~|REPLY[[:space:]]+~' "$REPO_DIR/EM_Evelyn/bg1/dlg/talks_group.d" 2>/dev/null; then
   fail "talks_group.d has text outside the .tra files"
+fi
+# Talks C (bg1/dlg/talks_c.d): the dialogue and the script blocks are checked by talks_check.py above.
+if grep -E 'SAY[[:space:]]+~|REPLY[[:space:]]+~' "$REPO_DIR/EM_Evelyn/bg1/dlg/talks_c.d" 2>/dev/null; then
+  fail "talks_c.d has text outside the .tra files"
 fi
 
 # --- Flirt teasing (BG1 group dialogue, Task 11) -----------------------------------

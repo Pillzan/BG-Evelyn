@@ -119,7 +119,7 @@ def has_group(b, items):
 blocks = parse_blocks(baf)
 # The group-talk start blocks also name the story globals (they wait for a ready scene), but they are
 # talk blocks, not story blocks (group_check.py checks them).
-story = [b for b in blocks if "EM#Story" in b["text"] and not re.search(r"EM#Talk[EIG]\b", b["text"])]
+story = [b for b in blocks if "EM#Story" in b["text"] and not re.search(r"EM#Talk[EIGC]\b", b["text"])]
 
 
 def sets(b, n, v):
@@ -341,7 +341,11 @@ for n, ks in ((7, (6,)), (8, (6, 7))):
 # --- story_top -------------------------------------------------------------------
 def kind(b):
     t = b["text"]
-    if "EM#Story" in t and not re.search(r"EM#Talk[EIG]\b", t):
+    # The group talks and talks C (raise and start blocks at the bottom) also read the story,
+    # joke and quest globals as things to wait for; they are ordinary blocks.
+    if re.search(r"EM#Talk[EIGC]\b", t):
+        return "other"
+    if "EM#Story" in t:
         return "story"
     if "EM#Mature" in t or "EM#Scene" in t:
         return "mature"

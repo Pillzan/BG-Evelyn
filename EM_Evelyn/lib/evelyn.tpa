@@ -330,6 +330,20 @@ ACTION_IF (FILE_EXISTS_IN_GAME ~ED#ELARJ.DLG~ OR FILE_EXISTS_IN_GAME ~IS#ISOLJ.D
     END
   END
 END
+// Talks C (bg1/baf/EM#EVELY.baf) are raised only when nothing else of component 0 is ready: a
+// quest talk or a small world dialogue. Component 1's jokes and scenes are not named here (its
+// names must not appear without it): they share EM#TalkTimer and restart it when raised, so C,
+// which needs a fresh expiry, cannot be raised in the delay after one.
+OUTER_SPRINT em_talkc_wait ~Global("EM#QTalk","GLOBAL",0)
+!Global("EM#WDNashkel","GLOBAL",1)
+!Global("EM#WDCloakwood","GLOBAL",1)
+!Global("EM#WDBaldur","GLOBAL",1)
+!Global("EM#WDCandle","GLOBAL",1)
+!Global("EM#WDDurlag","GLOBAL",1)
+!Global("EM#WDCamp","GLOBAL",1)
+!Global("EM#WDCarnival","GLOBAL",1)
+!Global("EM#WDRoute","GLOBAL",1)
+!Global("EM#WDAmbush","GLOBAL",1)~
 COMPILE EVALUATE_BUFFER ~EM_Evelyn/bg1/baf/EM#EVELY.baf~
                         ~EM_Evelyn/bg1/baf/EM#PELL.baf~
 COMPILE EVALUATE_BUFFER ~EM_Evelyn/bg1/dlg/EM#PELL.d~
@@ -341,6 +355,7 @@ COMPILE EVALUATE_BUFFER ~EM_Evelyn/bg1/dlg/EM#PELL.d~
                         ~EM_Evelyn/bg1/dlg/world.d~
                         ~EM_Evelyn/bg1/dlg/scout_world.d~
                         ~EM_Evelyn/bg1/dlg/talks_group.d~
+                        ~EM_Evelyn/bg1/dlg/talks_c.d~
 
 // World comments go to the bottom of her script (the SoD exit, the talk blocks and
 // component 1's blocks keep running first).

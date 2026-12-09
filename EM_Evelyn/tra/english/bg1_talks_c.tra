@@ -1,0 +1,131 @@
+// Evelyn's talks C, nine more joined talks (7000-7179): bg1/dlg/talks_c.d, appended to EM#EVELJ.
+// Talk n is at 7000 + 20 * (n - 1). Plain words only: no asterisks, no markdown. No flirt replies.
+// Layout of each block of twenty: +0 opening, +1 to +3 the three opening replies, +4 to +6 the
+// answers, +7 a closing line shared by some answers, +8 and +9 two replies inside one answer,
+// +10 and +11 what she says to them. The rest of the block is free.
+
+// --- Talk C1: rabbit stew (7000-7019), any chapter ---
+@7000 = ~(She holds two rabbits up by their ears, grinning as if she had caught a dragon.) Two rabbits, one arrow each. Dinner is a solved problem. I only cook one thing, you understand: my mother's rabbit stew, with wild garlic and thyme. But the rule at home was that the cook never skins. My brothers did the skinning, because they lost the draw every single time, and I never looked into why. (She holds the rabbits out to you with great politeness.) Which makes you the skinner.~
+@7001 = ~Why do I always get the knife work?~
+@7002 = ~Fine. But I get the first bowl.~
+@7003 = ~I've never skinned anything. Show me how.~
+@7004 = ~(She considers it very seriously.) You have the hands for it. Steady, careful, not a mark on the pelt. (A beat.) And you didn't say no fast enough. That is the whole secret of a long friendship, and I'm giving it to you free. Mind the gall bladder.~
+@7005 = ~(She hands the rabbits over.) The first bowl is the cook's, for tasting. That is a sacred rule. The second is the skinner's, as a reward, and the third goes to whoever is still hungry. (She counts on her fingers.) Which, now I think about it, is also me.~
+@7006 = ~(She lights up, delighted to be asked.) A student! Cut round the back legs, here, and pull, as if you were taking off a very tight stocking. Don't stop halfway, and don't look it in the eye. That's the mistake everyone makes. Go on.~
+@7007 = ~(She takes the skinned rabbits and drops them in the pot.) It will be ready by dark, and it will taste of home, which is thyme and a little smoke. Don't tell my brothers someone else did the skinning. They would call it the law and make me sing about it.~
+@7008 = ~It's coming off in one piece!~
+@7009 = ~I'm going to be sick.~
+@7010 = ~(She whoops.) One piece! My brothers never managed that in their first year. You'd better not tell them, or they'll want a rematch.~
+@7011 = ~(She pats your back, not unkindly.) Look at the sky. The sky helps. Everyone's first rabbit is the hardest. The second is only difficult, and by the third you'll be asking what's for supper.~
+
+// --- Talk C2: the contest she lost (7020-7039), any chapter ---
+@7020 = ~(She is tapping an arrow against her palm, looking for once a little rueful.) You've seen me shoot, so you'll want to know if I have ever lost. I have. Once. The harvest fair, I was sixteen, and I had beaten my brothers so many times that half the village had money on me. That turns out to be very loud. I lost to Maud, who weaves baskets. Seventy years old, one good eye, a bow of her own making that looked like a bent spoon. She won by a thumb's width. (A pause.) The worst part is that I was fine about it. I still don't know what that says about me.~
+@7021 = ~How do you lose to a basket weaver?~
+@7022 = ~Did your brothers ever let you forget it?~
+@7023 = ~Would you shoot her again, if you could?~
+@7024 = ~(She laughs and winces at once.) I aimed at the cheering. That's the honest answer. Forty people were shouting my name, and I tried to shoot like the loudest of them. Maud is half deaf. She never heard a word, so she shot at the target.~
+@7025 = ~(She groans.) Every harvest since, a basket turns up on the table in front of me. It's Maud's, full of apples, and she sends it herself now. We are friends, Maud and I. She is unbearable about it.~
+@7026 = ~(Her eyes brighten.) In a heartbeat. She still brings her bent spoon to every fair, and I'm told she practises all winter. Next time I'll shoot at the target and not at the people. And I'll make her a very strong cup of tea beforehand, so her hand isn't quite steady.~
+@7027 = ~(She slings the bow over her shoulder.) Anyway. If we ever stand in front of a crowd, you cheer, and I'll pretend I'm Maud.~
+@7028 = ~So what did you change?~
+@7029 = ~I'd have aimed at the cheering too.~
+@7030 = ~(She taps the bow.) I shot a hundred arrows that evening, alone, in the back field, with my father on the fence saying nothing at all. Next harvest I came second again, by a feather, and I was prouder of it than of any win. I hadn't heard a single cheer. That's the trick, and it took me a year to learn it.~
+@7031 = ~Everyone does. That's why it was a good lesson and a poor afternoon.~
+
+// --- Talk C3: lost in a city and lost in the woods (7040-7059), Chapter 3+ ---
+@7040 = ~(She turns slowly in the middle of the road, points left, firmly, and then right, less firmly.) I'll be honest. I took us down the wrong lane in the last town three times, and I've been pretending I did it on purpose. In the woods I have never been properly lost. I mean it: not "I know exactly where I am and I'd rather be somewhere else." I knew the moss and the slope of the ground and where the water runs. But a town! The houses all look at you with the same face, and the streets don't point anywhere. (She sighs.) Which kind of lost would you rather be?~
+@7041 = ~Lost in the woods. Trees don't charge you for directions.~
+@7042 = ~In a city. There's always someone to ask.~
+@7043 = ~Neither. I'd sit still and wait to be found.~
+@7044 = ~(She nods hard.) Trees never lie. Well, they lie about north, but they apologise with a bit of moss. (She smiles.) And you have the whole forest to be embarrassed in. In a town, somebody is always watching.~
+@7045 = ~(She thinks about it.) There is always someone to ask, yes. And they point you down the wrong street, and call you "love" while they do it. (She laughs.) Fine. At least it's a person being wrong, and not a hillside.~
+@7046 = ~(She tilts her head.) Sit still. That's what my father always says. "Lost is a place, not a punishment. Sit down, have some water, and wait for it to end." He's been lost twice in his life, he says. Both times he sat on a log for an hour, and the log was the path home.~
+@7047 = ~(She sets off down the road with great confidence, to the left. Then stops.) ...No. The other left.~
+@7048 = ~Teach me how not to get lost in the woods.~
+@7049 = ~And in a city? What's the trick there?~
+@7050 = ~(She brightens.) Three rules. Water runs downhill, and sooner or later it meets a road. Moss is not a compass; it grows wherever it's damp, whatever people tell you. And if it all goes wrong, turn round and look the way you came. Everything looks different backwards. (She grins.) Mostly it's "don't panic," and I'm very good at that, because I never learnt how.~
+@7051 = ~(She tilts her head.) Follow the smell of bread. Every town has an oven, and every oven sits near a crowd. Then ask the baker. Bakers are up before everyone else, so they know every street twice.~
+
+// --- Talk C4: one purse of her own (7060-7079), Chapter 3+ ---
+@7060 = ~(She is sitting on a log, counting coppers into a row, losing count, and starting again.) New game. Don't call it a wish; wishes are for children. Say we find a purse. Fat and heavy, enough to make an innkeeper bow. And you say: "Evelyn, that one's yours. Keep it. Nobody will ask what you spent it on." What do I buy? (She grins.) I've worked it out. I've been working it out since the last town. I'll tell you mine if you tell me yours.~
+@7061 = ~Go on, then. What would you buy?~
+@7062 = ~A good meal and a soft bed. I'm tired of floors.~
+@7063 = ~Nothing. I'd give it to people who need it.~
+@7064 = ~(She counts on her fingers.) A copper pot with a lid that fits, for my mother. Hers is dented in three places, and every dent is a story I've heard forty times. A better whetstone for my father; he'll say he doesn't need one and then sharpen everything on the farm. For my brothers, a very large cheese. They'd fight over who cuts it. (She holds up an arrow.) And only then, arrows. Three dozen proper ones.~
+@7065 = ~(She sighs, and laughs.) You sound exactly like my feet. A real bed, with a mattress that isn't straw full of other things. (She nods.) Fine. Yours is better than mine. I'd put it on top of the list. (Then, a bit sheepish.) ...Right under the copper pot.~
+@7066 = ~(She looks at you a moment, and doesn't joke.) That's a better answer than mine. I'd probably do the same, eventually. After the pot, and the cheese. (A small smile.) A purse of gold is a short list if you're honest. The long list is the things it can't buy.~
+@7067 = ~(She flicks a copper into the air and catches it.) Meanwhile the real purse belongs to the whole party, and the whole party is a little short. So I'll go on dreaming for free. Don't tell the others I counted it.~
+@7068 = ~Nothing for yourself?~
+@7069 = ~A cheese for your brothers? Really?~
+@7070 = ~(She goes pink.) The arrows are for me. And I'd keep one coin, just one, in my boot. Not to spend. To know it's there. My father says a coin you never spend is the best kind, because a bad idea can't take it from you.~
+@7071 = ~A very large cheese. It's the most powerful thing one person can give another, and I'll hear no argument. They once ended a feud over a ham.~
+
+// --- Talk C5: the Cloakwood and the Iron Throne (7080-7099), Chapter 5+ ---
+@7080 = ~(She is turning a pale chip of wood over in her fingers, one she must have carried for days.) I keep thinking about the Cloakwood. The clearings near the mine, where there was nothing left but stumps. I counted the rings on one of them while you were all looking at the tracks. One for every year. (A moment.) Two hundred and ten. And it came down in an afternoon. No seedlings, nothing left standing, the big ones and the small ones taken and dragged off on sledges. The Iron Throne says it needs timber for its mines. I don't doubt it. But there is a way to take wood, and that wasn't it.~
+@7081 = ~Wood has to come from somewhere. People need houses.~
+@7082 = ~Faldorn would burn the lot of them for this.~
+@7083 = ~What's the right way to take wood?~
+@7084 = ~(She nods slowly.) They do. My father fells trees too. One here, one there, the dead ones and the crooked ones, never the great old ones that seed the rest. And he plants an acorn for every one he takes. I'm not against axes. I'm against thinking of a forest as a very big pile of firewood that nobody owns.~
+@7085 = ~(Her mouth tightens.) She might, and when I think of those stumps I understand why. (Quieter.) But I've seen what fire does when it's angry. It doesn't ask which man is the cutter and which is a boy carrying water. I'd rather make them leave the trees alone than make the trees leave them alone. The Cloakwood has been here longer than the Iron Throne. It can outwait it. We can only help it wait.~
+@7086 = ~(She brightens, because this is a question she can answer.) Thin it. Take the old and the sick, leave the great ones to seed, and let the light in a little each year so the young trees can grow before the ground is bare. Never cut the same place two seasons running. Anyone who has to be told that has never walked in a forest. They've only looked at one.~
+@7087 = ~(She tucks the wood chip back into her pouch.) I'm keeping this. Someone should say, somewhere, that somebody noticed.~
+@7088 = ~Could your father teach the woodcutters?~
+@7089 = ~Then the Iron Throne cuts honestly, or it stops.~
+@7090 = ~(She laughs, a short, surprised sound.) He would start with the axes and end with somebody's soup recipe, and they'd listen to every word. But yes. An honest cutter wants a forest next year as much as I do.~
+@7091 = ~(She nods.) Honestly, or not at all. And if I have to pick one, I'll pick "not at all" without any trouble.~
+
+// --- Talk C6: her brothers, when they meet again (7100-7119), Chapter 5+ ---
+@7100 = ~(She is sitting with her chin on her fist, looking at the road behind you instead of the road ahead.) I've been thinking about my brothers. They'll want stories when we meet again. The trouble is, mine are true now. Or the true bits are better than anything I could have made up. (She glances at you.) So I've started a list. Things I want to show them. Do you want to hear it, or would that spoil it?~
+@7101 = ~Tell me. What's first on the list?~
+@7102 = ~I'll come with you, if you like. I'd enjoy meeting them.~
+@7103 = ~Do you think they'll believe you?~
+@7104 = ~(She counts on her fingers, very pleased with herself.) One: my picks. I want them to lock me in the root cellar again, just so they can watch me stroll out before the key is down. Two: a map, with every place I've been marked in charcoal in my own hand. Three: you. (She goes slightly pink.) All of you, the ones I travel with. Mother will want to feed everyone. My brothers will ask which of you is the best shot, and I'll say it's me.~
+@7105 = ~(Her whole face goes soft, and then she hides it behind a joke.) They'd love you. That's the problem. My brothers love anybody who laughs at me. (She smiles.) Mother would feed you until you couldn't walk. Father would say two words and you'd feel you had passed an examination. (A pause.) I'd like that. More than I thought I would.~
+@7106 = ~(She laughs.) Not a word of it. They'll say "I bet you didn't," and I'll say "I bet I did," and we'll bet again. That's how we've always said hello. (She softens.) It doesn't matter if they believe it. They'll see that I'm all right, and that's enough.~
+@7107 = ~(She looks up at the sky for a moment, then back at you.) First we have to finish whatever this is. Then I can show them. I'm not letting my brothers have the satisfaction of a half-finished story.~
+@7108 = ~And the last thing on the list?~
+@7109 = ~Please don't tell them every embarrassing thing about me.~
+@7110 = ~(She is quiet for a breath.) Last: to sit at their table, and have them tease me about my hair, and not mind. I'm the youngest. That never changes, and I don't want it to. Some things shouldn't be improved.~
+@7111 = ~(She grins.) Every one? I have so many. (Then, more gently.) I'll skip the worst. A friend's secrets aren't mine to trade, not even for a good story. I'll tell them the second worst, and they'll have theirs ready, in writing, for my mother to frame.~
+
+// --- Talks C7 to C9 (7120-7179): looking back on the road, late game. Same layout as above. ---
+
+// --- Talk C7: a scout's map of the road (7120-7139), Chapter 6+ ---
+// +12 is a line only said when her own quest is closed (EM#Q 8); it is added after the closing line.
+@7120 = ~(She has a scrap of parchment on her knee and a stub of charcoal behind her ear, and she turns the page so you can see.) I've been drawing the road. Not a proper map, no roads, only what happened, in the order we walked it. Here is Nashkel and the mine, where the men looked at their boots. Here is the bandit camp, which I made a very small, very smug tent. The Cloakwood is a green smudge, because I couldn't make myself draw the stumps. The Iron Throne is a black thumb-print. (Her finger stops at the very edge of the page.) And here is Candlekeep, where your road began. I've left that one blank. You've never told me what to put.~
+@7121 = ~It's a good map. You've got the order right.~
+@7122 = ~Leave Candlekeep blank. Some places don't go on maps.~
+@7123 = ~What would you put at the very start?~
+@7124 = ~(She laughs, pleased.) The order is the only thing a tracker can trust. Tracks lie about distance and about age, but never about who came first: the oldest print is always at the bottom. Read it that way and it's a decent story. It starts with a bad idea in Nashkel and ends with us still on our feet. You can't ask more of a trail.~
+@7125 = ~(She nods slowly.) A blank is honest. My father says the best part of any map is the place where he wrote "I don't know." I'll leave it. When you're ready we can fill it in together, or burn it. Your choice, and I won't ask which.~
+@7126 = ~(She grins.) A door in Beregost, and a girl haggling with a trader over the price of something that didn't matter. A very small mark. (She taps the page.) Before it, everything was trees. After it, everything is this.~
+@7127 = ~(She rolls the map up and tucks it into her coat.) A map is only worth the road it was drawn from. I'll add the rest as we walk it.~
+@7132 = ~(She stops, unrolls it again, and adds one more mark off to the side, with a flourish.) And that one, the raiders on the Coast Way, the camp in Larswood, the cave. That job was ours, and I'm not leaving it off because it never made a ballad.~
+
+// --- Talk C8: who she has become (7140-7159), Chapter 6+ ---
+@7140 = ~(She is sitting by the fire with her boots off, flexing her toes and looking at an old arrow in her hand: crooked fletching, a point too heavy for the shaft.) I found this at the bottom of my pack. It's the first kind I ever made at home. And I thought: whose is it? (A breath.) She could climb any tree in the valley, and she had never been further than the next village's well. I've lost things since. I don't hum on the path any more, I've noticed. I check the ridge before I look at the view. And I've gained things I didn't know came in sizes. (She looks at you.) Do you ever think about who you were before the road?~
+@7141 = ~You're braver than that girl. And just as funny.~
+@7142 = ~Don't lose the part that hums.~
+@7143 = ~I think I was nobody, before. I'm only starting to be somebody.~
+@7144 = ~(She snorts.) Braver, maybe. Braver is mostly tired, with a bow. And the funny part is harder work now. I have to go looking for jokes where I used to trip over them. (She tugs a boot on.) But I'll keep it. It's a promise to the girl with the crooked arrow.~
+@7145 = ~(She is quiet for a moment.) You noticed. Nobody notices a thing like that unless they've been listening a long while. (A small smile.) I'll hum tomorrow. Badly, and on purpose, somewhere very exposed, so that all of you are embarrassed.~
+@7146 = ~(She looks at you for a long time.) That isn't true, and you know it. Nobody doesn't stand in front of people who need it. I've watched you choose, over and over, since Beregost. That's how anyone becomes somebody: one choice, and then the next. I should know. It's my whole trick.~
+@7147 = ~(She stands and brushes off her knees, the arrow tucked into her belt.) Anyway. If the girl with the crooked arrow could see us, she'd tell me to stop brooding and shoot something. She was always right about that.~
+@7148 = ~What did you gain?~
+@7149 = ~And what did you lose?~
+@7150 = ~(She thinks it over.) Company. At home I had family, which is different: you get family whether you like them or not. These I chose, and somehow they chose back. That's new. And the knack of being frightened and walking on anyway. It isn't a skill, it's more of a habit, but it keeps me alive.~
+@7151 = ~(She turns the arrow over.) Quiet, the kind where nobody is counting on you. And the belief that a bad man looks like one. And the trees: I used to know every one in the valley. Now I know a dozen towns and I can't say which is worse. (A shrug.) I'd still make the trade. I only wanted to say it out loud, once.~
+
+// --- Talk C9: the blood, lived with (7160-7179), Chapter 7 after her talk 9 ---
+@7160 = ~(She is sitting a little apart from the fire, whittling something, and she doesn't stop when you sit down.) I've had some days with it. Your blood, I mean. I wasn't going to raise it again unless you did, and you haven't, which I understand. (The knife stops.) But I keep walking behind you and thinking about the other one. Sarevok. Same blood, and look what he made of it. And then I think about my brothers, who once shut me in a cellar and ate my share of the pie, and who I would still carry out of a fire. (She looks up.) May I think out loud?~
+@7161 = ~Go on. I'd rather hear it than guess.~
+@7162 = ~I'm afraid I'll become him one day.~
+@7163 = ~He isn't my brother. Not in any way that matters.~
+@7164 = ~All right. Here is what I have. Blood is weather, not a road. It tells you where the rain comes from, not where you walk. And I've watched you walk, since Beregost. Every time you stopped for someone who couldn't pay you back, I counted it. Nobody handed you that. You chose it, again and again, and that's what I'm going to keep counting.~
+@7165 = ~(She sets the knife down.) Then I'll tell you what I'd say to my own brother. You're asking whether you'll turn into him, so you aren't him yet. He never asked once. (A beat.) And if the day comes that you stop asking, I'll be the one standing in your way with a bow. That isn't a threat. It's what staying means.~
+@7166 = ~(She considers it honestly.) No. A brother is the one who'd rather you were all right. Whatever he was, he never wanted that for you. (Quieter.) Mielikki would say to read what is in front of you, not what the old stories tell you to expect. What is in front of me is you.~
+@7167 = ~(She picks the carving up again. It is a small, rough bird.) It's for luck, or for nothing. You can have it when it's done. Get some sleep when you can. I'll keep the watch.~
+@7168 = ~And what would Mielikki say?~
+@7169 = ~And what would your brothers say?~
+@7170 = ~(She shrugs.) I asked her, the way I always do, and the answer was the way it always is: nothing. But the forest keeps no grudges about parents. A deer born in a bad winter is still a deer. She notices what you do, and I'm told that is the whole of her religion.~
+@7171 = ~(She laughs, and some of the weight goes out of her shoulders.) "I bet you can't fix him," they'd say. And I'd say "I bet I can," and we'd shake on it, and they would be insufferable until the spring. They'd like you, you know. They'd tell you terrible stories about me to keep you off balance, and they'd both want to wrestle you before supper.~
