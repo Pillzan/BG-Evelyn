@@ -20,7 +20,7 @@
 
 BACKUP ~weidu_external/backup/EM_Evelyn~
 SUPPORT ~See README.md~
-VERSION ~v0.3.0~
+VERSION ~v0.4.0~
 
 AUTO_TRA ~EM_Evelyn/tra/%s~
 

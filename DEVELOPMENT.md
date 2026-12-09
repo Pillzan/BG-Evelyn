@@ -2,7 +2,7 @@
 
 Technical notes for working on the mod. For players, see `README.md`; for other mods, `CROSSMOD.md`; for what is planned, `ROADMAP.md`. The story is in `Evelyn-Marlowe-Companion-Design.md`, the approved tone in `docs/dialogues.md`, the design of version 1 in `docs/superpowers/specs/`. The layout follows Elara's and Roderick's notes.
 
-The mod (`EM_Evelyn/EM_Evelyn.tp2`, version v0.3.0) has two components in one installer:
+The mod (`EM_Evelyn/EM_Evelyn.tp2`, version v0.4.0) has two components in one installer:
 
 - Component 0, `EM_Evelyn_EET` (`GAME_IS eet`, refused once `EET_end` is installed): everything below, except the 18+ part.
 - Component 1, `EM_Evelyn_Mature` (optional, needs component 0): two jokes, four scenes and four teasing banters. Its text, `EM_Evelyn/tra/english/bg1_mature.tra`, and its source document, `docs/dialogues_mature.md`, are local only: both are in `.gitignore` and are never committed or packaged. The component refuses to install when the tra file is missing (the file test comes first, so the refusal shows whether or not component 0 is installed). The repository and the zips stay SFW: no committed file names explicit words. `tools/tests/mature_leak.py` enforces it.
@@ -219,7 +219,7 @@ EM_MATURE=1 tools/tests/check-install.sh ~/Games/EET/bg2ee-evelyn tools/tests/ee
 
 Each takes minutes. `check-install.sh` leaves the folder as it found it. `eet-checks.sh` calls the Python checkers (`cre.py`, `cre_fx.py`, `talks_check.py`, `banter_states.py`, `interjections_check.py`, `mature_check.py`, `dlg_walk.py`, `mature_leak.py`) on dialogue and scripts decompiled from the installed game, and `chapter-gate.sh` for the chapter gates. Test hooks of `dev-install.sh`: `EM_MATURE=1` installs component 1, `EM_TEST_BAD_COMPONENT=N` checks failure reporting, `EM_TEST_SKIP_EET_END=1` leaves `EET_end` off (to read the state before it).
 
-Packaging: commit, then `tools/package.sh`. It builds `dist/EM_Evelyn-v0.3.0.zip` from `HEAD` only, so nothing untracked ships. `unzip -l` must show `bg1_story.tra` and the eight quest portrait BMPs (`EM#JORAL/S`, `EM#GRATL/S`, `EM#ALDOL/S`, `EM#PELLL/S`), and no top-level `portraits/*.png` sources, no `bg1_mature.tra`, no `dialogues_mature.md` and no `.pages` file.
+Packaging: commit, then `tools/package.sh`. It builds `dist/EM_Evelyn-v0.4.0.zip` from `HEAD` only, so nothing untracked ships. `unzip -l` must show `bg1_story.tra` and the eight quest portrait BMPs (`EM#JORAL/S`, `EM#GRATL/S`, `EM#ALDOL/S`, `EM#PELLL/S`), and no top-level `portraits/*.png` sources, no `bg1_mature.tra`, no `dialogues_mature.md` and no `.pages` file.
 
 ## In-game checklist
 
@@ -234,7 +234,12 @@ Install with `EM_MATURE=1 tools/dev-install.sh ~/Games/EET/bg2ee-evelyn`, so tha
 7. **Talk 9, all three endings** (Chapter 7, `EM#Talk` 12 or more, then `EM#Talk9` 1): kiss (`EM#Flirt` 3, `EM#FlirtEnd` 0, no confirmed romance of Elara or Isolde, accept); queue (`EM#Flirt` 1, `ED#ElaraFlirtEnd` 1); friendship (`EM#Flirt` 0). Also: decline the kiss; and talk 9 with Elara's or Isolde's talk 9 ready: hers must wait.
 8. **SoD transition.** Reach `BG0125` with Evelyn in the party and kill Sarevok. In `BD0120` she must leave without a dialogue and be gone. Load a save with her dismissed in a BG1 area, then enter SoD: no copy may stand in any BG1 area after Chapter 8.
 9. **Component 1.** The two jokes, then the four scenes with a male protagonist (set `EM#Mature`, `EM#Scene1` to `EM#Scene4` as needed; scene 4 needs a wilderness map at night); nothing plays with a female protagonist.
-10. **Uninstall.** Uninstall `EET_end`, then Evelyn, then reinstall `EET_end`; `BGDIALOG.2DA`, `BGBANTER.2DA`, `BG3300.BCS` and the patched dialogues must be as before.
+10. **Group talks.** Party with Evelyn and Elara (then Isolde, then both) and `EM#BElara` / `EM#BIsolde` 2 or more. `EM#TalkE`, `EM#TalkI`, `EM#TalkG` (G needs Chapter 5+ and both partners) set to 1 each start a talk once safe; the opening reply sets 2. With a partner out of the party the talk stays 1 and does not start.
+11. **Extra banters.** `EM#BElara` and `EM#BIsolde` at 6, `EM#BElara2` / `EM#BIsolde2` 0 to 4 (Chapter 3+, banters 3-5 Chapter 5+), then `EM#BTrio2` 0 to 7 (Chapter 3+ with `EM#BTrio` above 0, Chapter 5+ with `EM#BTrio` 2). Each plays in order, once, and Evelyn opens 1, 3, 5.
+12. **Teases.** Chapter 3+, `EM#BElara` above 1, `ED#ElaraFlirt` above 0 and `EM#Flirt` above 0 (or the Isolde equivalents; trio: `EM#BTrio` above 0): `EM#Tease1` to `EM#Tease3` 0. Each plays once and nobody quarrels. With only one partner installed, only her tease plays.
+13. **Story scenes.** `EM#Story1` to `EM#Story8` set to 1 one at a time (with the matching chapter and area; scene 4 in a city, scene 5 in Candlekeep, 6 to 8 need Chapter 7). Play them with Evelyn and Elara, Evelyn and Isolde, and all three: each present partner speaks, each reply is answered, and the scene ends on Evelyn. Set `IS#Story<n>` to 2 first: the scene must drop to 3 instead.
+14. **Teasing, component 1.** `EM#Scene<n>` 2, `EM#STease<n>` 0, male protagonist, a partner in the party and in sight: tease n plays once, with a touch of envy only when that partner's flirt counter is above 0 and not ended.
+15. **Uninstall.** Uninstall `EET_end`, then Evelyn, then reinstall `EET_end`; `BGDIALOG.2DA`, `BGBANTER.2DA`, `BG3300.BCS` and the patched dialogues must be as before.
 
 ## World comments
 

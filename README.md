@@ -21,6 +21,9 @@ Evelyn is for the Baldur's Gate part of the trilogy. She joins in Beregost and l
 - **Banters with the Sword Coast's companions.** Twenty-five banters with seventeen companions of the original game, from Imoen and Jaheira to Tiax (see *Evelyn and the original companions*).
 - **Banters with Elara and Isolde.** If you also play the Elara Dawnshield and Isolde Ashveil mods, Evelyn has six banters with each, two with both, and a short one for each woman about the line the three of them are standing in (see *Evelyn, Elara and Isolde*).
 - **A story of her own.** "Tracks the Wrong Way": a caravan captain asks Evelyn, the tracker, for help in Beregost, and a raided farm on the Coast Way is where it starts. It starts in Chapters 2 to 6 (see *The quest*).
+- **Talks about the group.** If Elara or Isolde travels with her, Evelyn has a talk about each of them, and one about all three of you, in later chapters (see *Evelyn, Elara and Isolde*).
+- **More banters and a few teases.** Five more banters with each of Elara and Isolde, eight more with both, and a few light teases about flirting.
+- **Eight story scenes with the party.** Evelyn, Elara and Isolde react together to eight moments of the Baldur's Gate story, from the road to Sarevok's fall.
 - **Comments on the story.** She speaks up in twenty-nine places in twenty-seven conversations of the Baldur's Gate main story and side quests, fifteen of them new in this version.
 - **Easy to recruit and re-recruit.** Dismiss her where you stand or send her back to Beregost, and bring her back whenever you like.
 - **An optional 18+ component.** It is not part of the public download (see *The 18+ component*).
@@ -88,6 +91,12 @@ Evelyn is cheerful where Elara is solemn and optimistic where Isolde is not. The
 - **All three.** Two banters, when Evelyn, Elara and Isolde travel together: a bet on who can make Elara laugh, and what each would do after the adventure.
 - **The queue.** If both Elara and Evelyn have started flirting with you and Evelyn's own story is not yet decided, she takes a number and waits her turn. There is one such banter for each woman.
 
+**More of the same.** Later in the story each pair has five more banters (about calluses and bowstrings, a letter never sent, trading lessons, a vow, a grave under an oak, a silence wager, laughing). The three of you have eight more, from the rules of the fire to ghost stories and a toast. Evelyn also has three talks with you about the group: one about Elara, one about Isolde, and one about all three of you in Chapter 5 or later. They need the one they are about to be in your party.
+
+**Teasing.** Once the flirting has started with one of them, Evelyn teases Elara or Isolde about it, and Isolde and Elara tease Evelyn, in three short banters. Nobody is asked to choose and nobody quarrels.
+
+**Story scenes.** Eight scenes play once each, when Evelyn is in the party with Elara, Isolde or both: on the road in Chapter 3 and 4, in Chapter 5 (one of them in the city of Baldur's Gate), in Candlekeep in Chapter 6, and in Chapter 7 about the Bhaal reveal, Sarevok and the Elder City. Each partner who is in the party has her say, and a scene that Elara's and Isolde's mods have already played without Evelyn is not played again.
+
 A banter plays when the two are in the party together, with no fight under way and no enemy in sight, in a fixed order, at least twenty minutes of real time apart.
 
 Install Elara and Isolde **first**, then Evelyn. If Evelyn is installed first, the banters with the mod you add later are left out. To add them, install the other mod and then reinstall Evelyn.
@@ -112,7 +121,7 @@ She does not follow you. When the party leaves Baldur's Gate for Siege of Dragon
 
 ## The 18+ component
 
-The installer has a second component, "mature jokes and scenes (18+)". Its text is not in the public download, and without it the component refuses to install. The main component is complete without it. Nothing in the public files depends on it.
+The installer has a second component, "mature jokes and scenes (18+)". Its text is not in the public download, and without it the component refuses to install. In version 0.4.0 it also has a short teasing banter after each of its four scenes, in which Elara or Isolde tease Evelyn about it, with a touch of envy if you are courting that partner. The main component is complete without it. Nothing in the public files depends on it.
 
 ## Installation
 
@@ -120,7 +129,7 @@ You need the Enhanced Edition Trilogy (EET), installed and working. Evelyn canno
 
 The order is: **EET, then Elara Dawnshield, then Isolde Ashveil, then Evelyn Marlowe, then EET_end.** If you do not play Elara or Isolde, leave them out; Evelyn installs and works without either.
 
-1. From the latest release, download `EM_Evelyn-v0.3.0.zip`.
+1. From the latest release, download `EM_Evelyn-v0.4.0.zip`.
 2. Unzip it into your game folder, the one that contains `chitin.key`.
 3. Run the installer:
    - On Windows, double-click `setup-EM_Evelyn.exe`. It is the official WeiDU v251 and is included in the zip.
@@ -145,7 +154,7 @@ A Shadows of Amn and Throne of Bhaal part comes later. See [ROADMAP.md](ROADMAP.
 
 ## About this version
 
-Version 0.3.0 adds Evelyn's quest, *Tracks the Wrong Way*, with new characters, their portraits, journal entries and her father's bow restrung and 2,500 experience points as the reward. Her skin is now light, to match her portrait. It is a quest of its own: your talks, banters and comments are as they were. Version 0.2.0 added thirty comments on the road and five small conversations, six more talks (fourteen in all, plus the one in Chapter 7), twenty-five banters with the original companions and fifteen more story comments (twenty-nine in all). Version 0.1.0 was the first release: Evelyn in Baldur's Gate on EET, with her meeting, nine talks, banters with Elara and Isolde, fourteen story comments and the optional 18+ component.
+Version 0.4.0 adds Evelyn's part of the group dialogue: three talks about Elara, Isolde and the three of you, five more banters with each of Elara and Isolde, eight more with both, three light flirt teases, eight story scenes with Elara and Isolde, and in the 18+ component a teasing banter after each of its four scenes. Install Elara and Isolde (their latest versions) before Evelyn. Version 0.3.0 added Evelyn's quest, *Tracks the Wrong Way*, with new characters, their portraits, journal entries and her father's bow restrung and 2,500 experience points as the reward. Her skin is now light, to match her portrait. It is a quest of its own: your talks, banters and comments are as they were. Version 0.2.0 added thirty comments on the road and five small conversations, six more talks (fourteen in all, plus the one in Chapter 7), twenty-five banters with the original companions and fifteen more story comments (twenty-nine in all). Version 0.1.0 was the first release: Evelyn in Baldur's Gate on EET, with her meeting, nine talks, banters with Elara and Isolde, fourteen story comments and the optional 18+ component.
 
 ## Credits and licence
 

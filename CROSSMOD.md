@@ -52,6 +52,8 @@ All in `GLOBAL`. Read them, never write them.
 | `EM#Talk9` | Talk 9 (Chapter 7): 0 not ready, 1 ready, 2 done |
 | `EM#BElara`, `EM#BIsolde` | Banters with Elara and Isolde played: 0 to 6 |
 | `EM#BTrio` | Banters with both played: 0 to 2 |
+| `EM#BElara2`, `EM#BIsolde2` | The five extra banters with each, after the six (v0.4.0): 0 to 5 |
+| `EM#BTrio2` | The eight extra banters with both (v0.4.0): 0 to 8 |
 | `EM#Story1`-`EM#Story8` | Story scenes with the party (Evelyn build): 0 not yet, 1 ready, 2 played, 3 dropped. Read by Isolde's build (`IS#Story1-8` is read here the same way) |
 
 The quest globals (v0.3.0, *Tracks the Wrong Way*), also read only:
@@ -64,7 +66,7 @@ The quest globals (v0.3.0, *Tracks the Wrong Way*), also read only:
 
 `EM#Q` 8 means the quest is closed. `EM#QGrath` 1 and 3 are the good branch, 2 the dark one. `EM#QJoram` is 1 to 3 only once Joram's end is decided. Use `GlobalLT("CHAPTER","GLOBAL",8)` as for everything else: a quest left open when BG1 ends is dropped. The creatures and items of the quest (`EM#JORAM`, `EM#GRATH`, `EM#BOW2`, ...) are not part of the stable names.
 
-The other globals (`EM#TalkTimer*`, `EM#Talk9Timer*`, `EM#BTimer`, `EM#BQueueE`, `EM#BQueueI`, `EM#V<Name>` (banters with vanilla BG1 companions), `EM#W<Name>`, `EM#WD<Name>`, `EM#WTimer*` (world comments), the interjection globals `EM#I<Name>`, `EM#Mature`, `EM#Scene1` to `EM#Scene4`) are bookkeeping and may change meaning.
+The other globals (`EM#TalkTimer*`, `EM#Talk9Timer*`, `EM#BTimer`, `EM#TalkE`, `EM#TalkI`, `EM#TalkG` (the three group talks), `EM#Tease1` to `EM#Tease3` (flirt teasing), `EM#STease1` to `EM#STease4` (component 1), `EM#BQueueE`, `EM#BQueueI`, `EM#V<Name>` (banters with vanilla BG1 companions), `EM#W<Name>`, `EM#WD<Name>`, `EM#WTimer*` (world comments), the interjection globals `EM#I<Name>`, `EM#Mature`, `EM#Scene1` to `EM#Scene4`) are bookkeeping and may change meaning.
 
 To ask whether she is in the party, use `InParty("EM#EVELY")`. To ask whether the romance with the player is confirmed, use `Global("EM#FlirtEnd","GLOBAL",1)`.
 

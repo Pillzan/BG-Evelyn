@@ -34,6 +34,14 @@ What is done, what comes next and what comes later. Every task that changes the 
 - [x] Evelyn's skin is now light, matching her portrait.
 - [x] Two lines each from Elara and Isolde in the quest, the twist and the close, if their mods are installed. The twist line plays on the talking way only; the close line plays on every ending.
 
+### v0.4.0
+
+- [x] **Group dialogue.** Three talks about the group: Elara, Isolde and all three (Chapter 5 and later).
+- [x] Five more banters with each of Elara and Isolde, and eight more with both.
+- [x] Three light flirt teases (Evelyn teases Elara, Evelyn teases Isolde, Isolde and Elara tease Evelyn).
+- [x] Eight story scenes with Elara and/or Isolde, from Chapter 3 to the Elder City, played once even if the pair's own build in the partner mods has played them.
+- [x] Component 1: a teasing banter after each of its four scenes, with a little envy if the partner is being courted.
+
 Not yet: any content after Baldur's Gate.
 
 ## Next
