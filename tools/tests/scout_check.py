@@ -465,17 +465,20 @@ RANGER_ALLOWED = set()
 
 def check_text(repo):
     """No string says "ranger" unless its number is in RANGER_ALLOWED."""
-    word = re.compile(r"\branger\b", re.I)
+    word = re.compile(r"\brangers?\b", re.I)
     files = sorted(glob.glob(os.path.join(repo, "EM_Evelyn", "tra", "english", "*.tra")))
     if not files:
         err("no .tra files under %s" % repo)
     for f in files:
         if os.path.basename(f) == "bg1_mature.tra":
             continue
+        num = None  # number of the string the current line belongs to
         for line in open(f, encoding="utf-8").read().splitlines():
             m = re.match(r"@(\d+)\s*=", line)
-            if m and word.search(line) and int(m.group(1)) not in RANGER_ALLOWED:
-                err("@%s in %s says ranger" % (m.group(1), os.path.basename(f)))
+            if m:
+                num = int(m.group(1))
+            if num is not None and word.search(line) and num not in RANGER_ALLOWED:
+                err("@%s in %s says ranger" % (num, os.path.basename(f)))
 
 
 def main(argv):
