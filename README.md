@@ -23,7 +23,7 @@ Evelyn is for the Baldur's Gate part of the trilogy. She joins in Beregost and l
 - **A meeting in Beregost.** Outside Feldepost's Inn you find her haggling with a trader called Pell. You can step in, stand back or walk away, and she offers to travel with you whichever you choose (see *Meeting Evelyn*).
 - **Talks with you.** Fourteen talks while she travels with you, one at a time, about why she left home, her father's bow, Candlekeep and Gorion, teaching you to track, a quarrel after she trusted the wrong man, the poor quarter of Baldur's Gate, your dreams and a near miss in a fight. Some of your answers are remembered (see *Talks*).
 - **A romance, or a friendship.** She flirts with a male or female protagonist alike. Whether it becomes a romance, or stays a friendship, is decided in one more talk in Chapter 7 (see *Romance*).
-- **She notices the world.** Thirty short remarks that float over her head as the party travels, and five small conversations in places like Nashkel, the Cloakwood, Baldur's Gate, Candlekeep and Durlag's Tower (see *Comments on the road*).
+- **She notices the world.** Thirty short remarks that float over her head as the party travels, and nine small conversations in places like Nashkel, the Cloakwood, Baldur's Gate, Candlekeep, Durlag's Tower, the catacombs, Ulgoth's Beard and Balduran's Isle (see *Comments on the road*).
 - **A scout's eyes.** She reads the tracks in fourteen more places, warns you about wolves, basilisks, wyverns and nine other dangers before the fight starts, has something to say about your camps, and has four small conversations of a scout: where to camp, a deer trail, a carnival full of pickpockets and an old ambush site (see *A scout's eyes*).
 - **Banters with the Sword Coast's companions.** Thirty-eight banters with twenty-one companions of the original game, from Imoen and Jaheira to Tiax: hunting talk with Minsc, Jaheira, Kivan and Faldorn, and some plain words about stealing and killing for pay with Safana, Coran, Montaron, Edwin, Shar-Teel, Alora and Eldoth (see *Evelyn and the original companions*).
 - **Banters with Elara and Isolde.** If you also play the Elara Dawnshield and Isolde Ashveil mods, Evelyn has six banters with each, two with both, and a short one for each woman about the line the three of them are standing in (see *Evelyn, Elara and Isolde*).
@@ -84,7 +84,7 @@ Evelyn's romance is open to every protagonist. Flirt with her in her talks, and 
 
 Now and then Evelyn says something out loud as the party travels, a line over her head with no dialogue window: a friendly inn, a gnoll stronghold, a lonely peak, a mine, the docks, the Thieves' Guild, or a night in the open or at an inn. Each comes once, the first time the party visits the place with her, and never during a fight or when an enemy is in sight. There are thirty of them, at least a minute of real time apart.
 
-Five places also have a short conversation: Nashkel, the Cloakwood, Baldur's Gate, Candlekeep when you return in Chapter 6, and Durlag's Tower. They play once each.
+Nine places also have a short conversation: Nashkel, the Cloakwood, Baldur's Gate, Candlekeep when you return in Chapter 6, Durlag's Tower, and four later ones: the catacombs under Candlekeep (from Chapter 6), the maze beneath Baldur's Gate on the way to Sarevok (Chapter 7), Ulgoth's Beard, and Balduran's Isle. They play once each.
 
 ## A scout's eyes
 

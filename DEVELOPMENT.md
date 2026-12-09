@@ -127,7 +127,7 @@ All `GLOBAL`.
 | `EM#BTimer` | Real-time delay between banters (`em_banter_delay`, 1200 s), shared by all |
 | `EM#I<Name>` | Interjection played (table above) |
 | `EM#W<Name>` | World one-liner played, 0/1 each (30, one per place or event, set only when the line plays) |
-| `EM#WD<Name>` | World dialogue (`Nashkel`, `Cloakwood`, `Baldur`, `Candle`, `Durlag`): 0 not yet, 1 ready, 2 done |
+| `EM#WD<Name>` | World dialogue (`Nashkel`, `Cloakwood`, `Baldur`, `Candle`, `Durlag`, and the late places `Catacomb` BG2619, `Maze` BG0123, `Ulgoth` BG1000, `Isle` BG2000): 0 not yet, 1 ready, 2 done |
 | `EM#WTimer`, `EM#WTimerStarted` | Real-time gap between world comments (`em_w_gap`, 60 s; `em_w_gap2`, 120 s after a dialogue); `EM#WTimerStarted` 1 once the gap has been started on her first pass in the party |
 | `EM#WX<Name>` | Scout place line played, 0/1 each (14; v0.6.0) |
 | `EM#WZ<Type>` | Scout creature warning played, 0/1 each (12 types; v0.6.0) |
@@ -152,7 +152,7 @@ All player-visible text is in `tra/english/*.tra`; none in `.tp2`, `.tpa`, `.d` 
 | `@300-@699` | `bg1_talks.tra` | talks 1 to 14 and the Chapter 7 talk (in use: 300 to 589; the Chapter 7 talk from 450) |
 | `@700-@999` | `bg1_banters.tra` | Elara 700 to 799, Isolde 800 to 899, trio and queue 900 to 999 (in use: 700 to 955) |
 | `@1000-@1199` | `bg1_interjections.tra` | the interjections (in use: 1000 to 1032) |
-| `@1200-@1499` | `bg1_world.tra` | world one-liners and the five world dialogues (in use: 1200 to 1345; dialogues from 1300) |
+| `@1200-@1499` | `bg1_world.tra` | world one-liners and the five world dialogues (in use: 1200 to 1387; dialogues from 1300, the four late-place dialogues at 1350, 1360, 1370, 1380) |
 | `@1500-@1999` | `bg1_vbanters.tra` | Banters with vanilla BG1 companions, 16 numbers each (in use: 1500 to 1889; Imoen 1 is 1500 to 1508 since v0.6.0) |
 | `@7000-@7179` | `bg1_talks_c.tra` | talks C, nine talks, 20 numbers each, talk n at 7000 + 20 * (n - 1): +0 opening, +1 to +3 the replies, +4 to +6 the answers, +7 a closing line, +8 and +9 two replies inside one answer, +10 and +11 what she says to them (in use: 7000 to 7011 of each block) |
 | `@6000-@6999` | `bg1_scout_talk.tra` | Scout dialogue (v0.6.0): place lines 6000 to 6013, creature warnings 6050 to 6061, camp remarks 6100 to 6107, small dialogues 6150 to 6185 (ten numbers each), banters 6250 to 6449 (16 numbers each) |
@@ -339,7 +339,7 @@ Install with `EM_MATURE=1 tools/dev-install.sh ~/Games/EET/bg2ee-evelyn`, so tha
 
 ## World comments
 
-`bg1/baf/world.baf` is added to the bottom of `EM#EVELY.BCS` (`EXTEND_BOTTOM`, compiled with `EVALUATE_BUFFER` by `lib/evelyn.tpa`), so the SoD exit, the talk blocks and component 1's blocks keep their places and run first. 30 one-liners (`DisplayStringHead`, no dialogue window, tied to a BG1 area, an event or resting) and 5 small dialogues (`world.d`, appended to `EM#EVELJ`: Nashkel, the Cloakwood, Baldur's Gate, Candlekeep in Chapter 6, Durlag's Tower; a raise block on the first visit, a start block once it is safe). Every block needs `EM#WTimer` expired (a line restarts it), `em_w_safe` (in party, no combat, no enemy in sight, valid for dialogue, no talk or talk 9 ready, `CHAPTER` below 8, `SOD_fromimport` 0) and its own once-global, set only when the line plays. The areas used are listed in the header of `world.baf`. The world dialogues never touch `EM#Talk`, `EM#Flirt` or `EM#FlirtEnd`.
+`bg1/baf/world.baf` is added to the bottom of `EM#EVELY.BCS` (`EXTEND_BOTTOM`, compiled with `EVALUATE_BUFFER` by `lib/evelyn.tpa`), so the SoD exit, the talk blocks and component 1's blocks keep their places and run first. 30 one-liners (`DisplayStringHead`, no dialogue window, tied to a BG1 area, an event or resting) and 9 small dialogues (`world.d`, appended to `EM#EVELJ`: Nashkel, the Cloakwood, Baldur's Gate, Candlekeep in Chapter 6, Durlag's Tower; a raise block on the first visit, a start block once it is safe. Late places, each with its own raise and start block that both name the area, and the dialogue state names it too: the Candlekeep catacombs `BG2619` (Chapter 6+; the cell `BG2613` where the party is jailed and the tunnel `BG2615` are not used), the maze under the Guild `BG0123` (Chapter 7; it leads to the Undercity `BG0125`, where Sarevok is created), Ulgoth's Beard `BG1000`, Balduran's Isle `BG2000`). Every block needs `EM#WTimer` expired (a line restarts it), `em_w_safe` (in party, no combat, no enemy in sight, valid for dialogue, no talk or talk 9 ready, `CHAPTER` below 8, `SOD_fromimport` 0) and its own once-global, set only when the line plays. The areas used are listed in the header of `world.baf`. The world dialogues never touch `EM#Talk`, `EM#Flirt` or `EM#FlirtEnd`.
 
 ## Banters with vanilla BG1 companions
 

@@ -27,6 +27,9 @@
 //   BG3000 Spider Wood            BG5401 Nashkel Mines 1    BG5405 Mulahey's level
 //   BG1800 Cloakwood Mines        BG1008 Ice Island         BG1200 the docks (south
 //   BG0146 Undercity (below the Guild)  BG0153 Thieves' Guild  BG0705 Elfsong Tavern
+//   Late places (small dialogues): Candlekeep catacombs BG2619 (BG2613 is the cell, BG2615 the tunnel in
+//   between, both left out), the maze below the Guild BG0123 (BG0125 is the Undercity where Sarevok is
+//   created; the one-liner above is BG0146), Ulgoth's Beard BG1000, Balduran's Isle BG2000.
 //   Small dialogues: Nashkel BG4800; Cloakwood BG2200/2100/1600/1700; Baldur's Gate
 //   BG0100 0200 0300 0600 0700 0800 1100 1300 (1200 is the docks
 //   one-liner); Candlekeep return BG2626 (the Chapter 6 Candlekeep); Durlag's Tower BG0500.
@@ -532,6 +535,106 @@ IF
     Global("EM#WDBaldur","GLOBAL",1)
     Global("EM#WDCandle","GLOBAL",1)
     Global("EM#WDDurlag","GLOBAL",1)
+THEN
+  RESPONSE #100
+    RealSetGlobalTimer("EM#WTimer","GLOBAL",%em_w_gap2%)
+    StartDialogueNoSet(Player1)
+END
+
+// --- Late-place dialogues (v0.7.x): raise blocks, each with its own start block below. The place is in both, so the window opens only there. ---
+
+// Candlekeep catacombs (BG2619, the doppelganger level; the cell BG2613 and the tunnel BG2615 are left out so a jailed party never gets a window)
+IF
+  %em_w_safe%
+  RealGlobalTimerExpired("EM#WTimer","GLOBAL")
+  AreaCheck("%em_ar%2619")
+  GlobalGT("CHAPTER","GLOBAL",5)
+  Global("EM#WDCatacomb","GLOBAL",0)
+THEN
+  RESPONSE #100
+    SetGlobal("EM#WDCatacomb","GLOBAL",1)
+    RealSetGlobalTimer("EM#WTimer","GLOBAL",3)
+END
+
+// The maze under Baldur's Gate (BG0123), the way to the Undercity (BG0125) and Sarevok
+IF
+  %em_w_safe%
+  RealGlobalTimerExpired("EM#WTimer","GLOBAL")
+  AreaCheck("%em_ar%0123")
+  GlobalGT("CHAPTER","GLOBAL",6)
+  Global("EM#WDMaze","GLOBAL",0)
+THEN
+  RESPONSE #100
+    SetGlobal("EM#WDMaze","GLOBAL",1)
+    RealSetGlobalTimer("EM#WTimer","GLOBAL",3)
+END
+
+// Ulgoth's Beard
+IF
+  %em_w_safe%
+  RealGlobalTimerExpired("EM#WTimer","GLOBAL")
+  AreaCheck("%em_ar%1000")
+  Global("EM#WDUlgoth","GLOBAL",0)
+THEN
+  RESPONSE #100
+    SetGlobal("EM#WDUlgoth","GLOBAL",1)
+    RealSetGlobalTimer("EM#WTimer","GLOBAL",3)
+END
+
+// Balduran's Isle (the werewolf island)
+IF
+  %em_w_safe%
+  RealGlobalTimerExpired("EM#WTimer","GLOBAL")
+  AreaCheck("%em_ar%2000")
+  Global("EM#WDIsle","GLOBAL",0)
+THEN
+  RESPONSE #100
+    SetGlobal("EM#WDIsle","GLOBAL",1)
+    RealSetGlobalTimer("EM#WTimer","GLOBAL",3)
+END
+
+// --- Late-place dialogues: start ---
+
+IF
+  %em_w_safe%
+  RealGlobalTimerExpired("EM#WTimer","GLOBAL")
+  AreaCheck("%em_ar%2619")
+  GlobalGT("CHAPTER","GLOBAL",5)
+  Global("EM#WDCatacomb","GLOBAL",1)
+THEN
+  RESPONSE #100
+    RealSetGlobalTimer("EM#WTimer","GLOBAL",%em_w_gap2%)
+    StartDialogueNoSet(Player1)
+END
+
+IF
+  %em_w_safe%
+  RealGlobalTimerExpired("EM#WTimer","GLOBAL")
+  AreaCheck("%em_ar%0123")
+  GlobalGT("CHAPTER","GLOBAL",6)
+  Global("EM#WDMaze","GLOBAL",1)
+THEN
+  RESPONSE #100
+    RealSetGlobalTimer("EM#WTimer","GLOBAL",%em_w_gap2%)
+    StartDialogueNoSet(Player1)
+END
+
+IF
+  %em_w_safe%
+  RealGlobalTimerExpired("EM#WTimer","GLOBAL")
+  AreaCheck("%em_ar%1000")
+  Global("EM#WDUlgoth","GLOBAL",1)
+THEN
+  RESPONSE #100
+    RealSetGlobalTimer("EM#WTimer","GLOBAL",%em_w_gap2%)
+    StartDialogueNoSet(Player1)
+END
+
+IF
+  %em_w_safe%
+  RealGlobalTimerExpired("EM#WTimer","GLOBAL")
+  AreaCheck("%em_ar%2000")
+  Global("EM#WDIsle","GLOBAL",1)
 THEN
   RESPONSE #100
     RealSetGlobalTimer("EM#WTimer","GLOBAL",%em_w_gap2%)

@@ -1,5 +1,5 @@
 // Evelyn's world comments (bg1/baf/world.baf, bg1/dlg/world.d). @1200-@1499.
-// One-liners over her head: @1200-@1229. Small dialogues: @1300-@1349.
+// One-liners over her head: @1200-@1229. Small dialogues: @1300-@1349 and, for the late places, @1350-@1389.
 
 // --- One-liners: places ---
 @1200 = ~A real inn with a roof, a fire and someone else doing the cooking. I could weep, so let's not mention that I said so.~
@@ -74,3 +74,46 @@
 @1343 = ~We could skip it.~
 @1344 = ~Thank you. Truly. I'll cover your back, and every arrow I fire will be extremely sincere.~
 @1345 = ~No. If we skip it, I'll lie awake wondering what was inside. Let's be quick, and let's not touch anything shiny.~
+
+// --- Small dialogues, late places (v0.7.x, @1350-@1389): Candlekeep catacombs 1350, the maze to the Undercity 1360,
+// Ulgoth's Beard 1370, Balduran's Isle 1380 (opening = two paragraphs, three replies, three answers) ---
+
+// --- Small dialogue: the catacombs under Candlekeep (BG2619, the doppelganger level) ---
+@1350 = ~(Very quietly.) Hear that? Nothing. No wind, no water, not a single bird. I've crossed a lot of country with no roof over my head, and I've never walked this far under one made of stone.~
+@1351 = ~I know what lives in tunnels like these, from the old trappers' stories. It doesn't bite, it borrows. A doppelganger wears a face the way I'd wear a cloak, and never gives it back. If someone we know speaks to us in the dark, I'm going to look at their feet, and at their shadow, and ask them something only the real one could answer. Forgive me in advance if I'm rude to your friends.~
+@1352 = ~Stay close, and trust nothing that smiles.~
+@1353 = ~Ask them anything you like. Be rude.~
+@1354 = ~Are you frightened?~
+@1355 = ~Then I'll stay at your elbow, where I can see your face the whole way. Yours I'd know in the dark among a hundred copies. That isn't flattery, it's tracking.~
+@1356 = ~Good, I'm excellent at rude when it matters. First question: what did we eat the first night on the road? A copy can fake a face, but never a bad stew.~
+@1357 = ~Honestly? Very. A bear I can read from a hundred paces; this I can only feel in my teeth. Keep talking, so I know it's you.~
+
+// --- Small dialogue: the maze beneath Baldur's Gate, the last road to Sarevok (BG0123) ---
+@1360 = ~(Quietly, almost to herself.) A maze under a city, built by someone who didn't want to be followed. And at the far end of it, the one who started all this. I keep counting the corners and I keep running out of fingers.~
+@1361 = ~I want to say something plain, because it's the sort of place where it should be said. I didn't expect any of this when I left home. I didn't expect to be here. I'm glad it was you I walked here with.~
+@1362 = ~Whatever is down there, we finish it together.~
+@1363 = ~You didn't have to come this far.~
+@1364 = ~Save it for afterwards.~
+@1365 = ~Together. Good. Then I'll stop counting corners and start counting arrows; that's the better sum. After you.~
+@1366 = ~I know. That's why it counts. Nobody dragged me and nobody paid me; I looked at the road and I picked it. Let me keep what I chose.~
+@1367 = ~Afterwards. Yes, all right. I'll say it again then, with better light and fewer skeletons. Let's go.~
+
+// --- Small dialogue: Ulgoth's Beard, the sea (BG1000) ---
+@1370 = ~(Standing at the edge of the village, hands loose at her sides.) It never ends. Once I climbed a ridge and thought I could see the end of the world, and it was only a very large valley. This is the end of the world, and it moves.~
+@1371 = ~I can't judge how far away it is. Everything I know how to read, distance, wind, weather, goes strange over water. Give me a forest and I know what it's thinking. Give me this and I'm a child on her first morning.~
+@1372 = ~Want to touch it?~
+@1373 = ~It's only a lot of water.~
+@1374 = ~Let's ask a fisherman about the weather.~
+@1375 = ~(Already pulling off a boot.) I'd like that more than I should admit. If anyone laughs, I'm blaming you.~
+@1376 = ~"Only a lot of water." Said like it isn't swallowing the horizon. Fine. I'll look at it like a sensible scout: from a distance, with one eye on the exits.~
+@1377 = ~Good idea. They'll know which way it's turning, and that's more than I'll ever manage with a sea. I'll stand next to you and nod wisely.~
+
+// --- Small dialogue: Balduran's Isle, the werewolf island (BG2000) ---
+@1380 = ~(Low, one hand on the bowstring.) Wolves are easy. A wolf wants to eat, and when it's fed, it's done. These I'm not so sure about. I hear some of the people here walk on two legs by day and four by night, and I can't find where the line is between the hunter and the hunted.~
+@1381 = ~Every scout learns to read a wolf's run, not to ask whether it has a name. I don't like that this place makes me ask. If we meet one, tell me before I loose, not after.~
+@1382 = ~I'll tell you. Don't shoot a person.~
+@1383 = ~If it comes for us, loose.~
+@1384 = ~They didn't choose this.~
+@1385 = ~Thank you. I'd rather lose the shot than keep it and wish I hadn't. Your word, then, and I'll hold my arrow on it.~
+@1386 = ~If it comes for us, I will. I only wanted to hear you say it out loud, so that whatever I dream tonight has the right voice in it.~
+@1387 = ~No, I don't suppose they did. Then I'll keep the arrows for the ones who did, and keep my tongue gentle for the rest.~

@@ -397,7 +397,7 @@ r=$(/usr/bin/awk '
   /^END/ { done_block() }
   END { printf "%d %d %d %d\n", n, bad, lines, once }' "$T3/EM#EVELY.baf")
 set -- $r
-[ "$1" -ge 35 ] || fail "EM#EVELY.baf has only $1 world blocks (want 30 one-liners and 5 raise blocks)"
+[ "$1" -ge 39 ] || fail "EM#EVELY.baf has only $1 world blocks (want 30 one-liners and 9 raise blocks)"
 [ "$2" = 0 ] || fail "$2 world blocks lack InParty(Myself), CombatCounter(0) or a BG1 gate"
 [ "$3" -ge 28 ] || fail "EM#EVELY.baf has only $3 world one-liners (DisplayStringHead), want about 30"
 [ "$4" = 0 ] || fail "$4 world blocks set their EM#W global without testing it for 0 first"
@@ -407,8 +407,21 @@ set -- $r
   { b = b $0 "\n" }
   /^END/ { if (index(b, "StartDialog") && index(b, "\n    Global(\"EM#WDNashkel\",\"GLOBAL\",1)") && index(b, "\n    Global(\"EM#WDDurlag\",\"GLOBAL\",1)") && index(b, "IsValidForPartyDialogue(Player1)")) found = 1 }
   END { exit !found }' "$T3/EM#EVELY.baf" || fail "EM#EVELY.baf has no world dialogue start block (StartDialog, EM#WD... 1, safe to talk)"
-for g in WDNashkel WDCloakwood WDBaldur WDCandle WDDurlag; do
+for g in WDNashkel WDCloakwood WDBaldur WDCandle WDDurlag WDCatacomb WDMaze WDUlgoth WDIsle; do
   grep -q "SetGlobal(\"EM#$g\",\"GLOBAL\",2)" "$T3/EM#EVELJ.d" || fail "EM#EVELJ.d never sets EM#$g to 2"
+done
+# The four late-place dialogues (catacombs BG2619, the maze BG0123, Ulgoth's Beard BG1000,
+# Balduran's Isle BG2000) each have their own raise and start block, both naming the area; the
+# dialogue state names it too, so the window opens nowhere else.
+for pair in WDCatacomb:2619 WDMaze:0123 WDUlgoth:1000 WDIsle:2000; do
+  g=${pair%%:*}; a=${pair##*:}
+  /usr/bin/awk -v g="$g" -v a="$a" '
+    /^IF/ { b = "" }
+    { b = b $0 "\n" }
+    /^END/ { if (index(b, "AreaCheck(\"BG" a "\")") && index(b, "Global(\"EM#" g "\",\"GLOBAL\",1)") && index(b, "StartDialog")) s = 1
+             if (index(b, "AreaCheck(\"BG" a "\")") && index(b, "SetGlobal(\"EM#" g "\",\"GLOBAL\",1)")) r = 1 }
+    END { exit !(s && r) }' "$T3/EM#EVELY.baf" || fail "EM#EVELY.baf lacks the raise or start block of $g in BG$a"
+  grep -q "AreaCheck(\"BG$a\")" "$T3/EM#EVELJ.d" || fail "EM#EVELJ.d: the $g dialogue does not repeat AreaCheck BG$a"
 done
 if grep -E 'SAY[[:space:]]+~|REPLY[[:space:]]+~' "$REPO_DIR/EM_Evelyn/bg1/dlg/world.d" 2>/dev/null; then
   fail "world.d has text outside the .tra files"
