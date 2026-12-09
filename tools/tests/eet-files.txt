@@ -169,3 +169,23 @@ EM#SC09.SPL
 # patched: BD3000.BCS
 # patched: BDCUT61.BCS
 # patched: K#TELBGT.BCS
+
+# Siege of Dragonspear wave 2 (v0.8.0): interjected SoD dialogues and the companions' join files the banters add to
+# patched: BDLIIA.DLG
+# patched: BDCAELAR.DLG
+# patched: BDBENCE.DLG
+# patched: BDHEPHER.DLG
+# patched: BDFSCOUT.DLG
+# patched: BDDUGRAF.DLG
+# patched: BDDELANC.DLG
+# patched: BDDEEP.DLG
+# patched: BDNEDERL.DLG
+# patched: BDDARNAS.DLG
+# patched: JAHEIRAJ.DLG
+# patched: MINSCJ.DLG
+# patched: DORNJ.DLG
+# patched: NEERAJ.DLG
+# patched: BDCORWIJ.DLG
+# patched: BDGLINTJ.DLG
+# patched: BDVOGHIJ.DLG
+# patched: BDMKHIIJ.DLG

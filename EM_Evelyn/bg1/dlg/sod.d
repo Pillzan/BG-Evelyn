@@ -14,6 +14,8 @@
 //   EM#SoDMet     1 after the SoD reunion greeting (or if she was in the party
 //                 when SoD reached Baldur's Gate, bg1/baf/sod_move.baf)
 //   EM#SoDMoved   where she has been placed for SoD (bg1/baf/sod_move.baf)
+//   EM#SoDFlirt   0 not yet, 1 march talk ready (bg1/baf/sod.baf), 2 the romance
+//                 follow-up was seen (here or bg1/dlg/sod_flirt.d)
 //   bd_joined     SoD's own LOCALS flag of a dismissed companion; set back to 0
 //                 when she stays out of the party, as the vanilla SoD
 //                 companions' dialogues do, so SoD's BDPARTY script lets her be.
@@ -29,6 +31,41 @@ IF WEIGHT #-12 ~GlobalGT("CHAPTER","GLOBAL",12)~ THEN BEGIN em_sod_closed
   IF ~~ THEN DO ~SetGlobal("EM#KickedOut","GLOBAL",1)
 SetGlobal("EM#SoDMet","GLOBAL",1)
 SetGlobal("bd_joined","LOCALS",0)~ EXIT
+END
+
+// The romance follow-up (v0.8.0, wave 2): after the kiss of talk 9
+// (EM#FlirtEnd 1), or after she lost the race fair and square (the queue ending:
+// EM#FlirtEnd 2, EM#Flirt above 0, and Elara's or Isolde's romance confirmed),
+// her reunion opens with one more line and then goes on as the plain reunion.
+// Both set EM#SoDFlirt 2, so a rejoined Evelyn does not also play the march
+// talk (bg1/dlg/sod_flirt.d). The friendship tone is the plain reunion itself.
+// WEIGHTs -11 and -10: after em_sod_closed (-12), before the plain reunion (-5).
+IF WEIGHT #-11 ~Global("EM#KickedOut","GLOBAL",1)
+Global("EM#SoDMet","GLOBAL",0)
+Global("EM#FlirtEnd","GLOBAL",1)
+Global("EM#SoDFlirt","GLOBAL",0)
+GlobalLT("CHAPTER","GLOBAL",13)
+OR(2)
+  GlobalGT("CHAPTER","GLOBAL",7)
+  Global("SOD_fromimport","GLOBAL",1)~ THEN BEGIN em_sod_reunion_kiss
+  SAY @8100
+  IF ~~ THEN DO ~SetGlobal("EM#SoDFlirt","GLOBAL",2)~ GOTO em_sod_reunion
+END
+
+IF WEIGHT #-10 ~Global("EM#KickedOut","GLOBAL",1)
+Global("EM#SoDMet","GLOBAL",0)
+Global("EM#FlirtEnd","GLOBAL",2)
+GlobalGT("EM#Flirt","GLOBAL",0)
+OR(2)
+  Global("ED#ElaraFlirtEnd","GLOBAL",1)
+  Global("IS#FlirtEnd","GLOBAL",1)
+Global("EM#SoDFlirt","GLOBAL",0)
+GlobalLT("CHAPTER","GLOBAL",13)
+OR(2)
+  GlobalGT("CHAPTER","GLOBAL",7)
+  Global("SOD_fromimport","GLOBAL",1)~ THEN BEGIN em_sod_reunion_queue
+  SAY @8101
+  IF ~~ THEN DO ~SetGlobal("EM#SoDFlirt","GLOBAL",2)~ GOTO em_sod_reunion
 END
 
 // Dismissed in chapter 12 in an area that closes behind the party: Avernus and

@@ -22,3 +22,125 @@
 
 // --- After the arrest (chapter 13): she cannot follow ---
 @8020 = ~(Her eyes are red, but her voice is steady.) They're taking you away, and they won't let me come. So I'll do what a scout does. I'll keep my head down, keep my ears open, and find you again. Don't you dare give up before I do.~
+
+// 8100-8199  romance follow-up after talk 9 (bg1/dlg/sod.d reunion lines, bg1/dlg/sod_flirt.d march talk)
+// Reunion, after the kiss (EM#FlirtEnd 1): one warmer line, then the plain reunion.
+@8100 = ~(She sees you, drops the bow on the crate, and for a moment forgets to be cool about it.) You. (She catches herself and picks the bow up again.) I had a whole speech ready. It was very dignified. I've forgotten all of it. I've thought about that kiss every day since Baldur's Gate, so I hope you came for me and not for the scenery.~
+// Reunion, after she lost the race fair and square (the queue ending of talk 9).
+@8101 = ~(She raises a hand before you can speak.) Don't worry, I'm not here to make a scene. Still a good loser. Still the best scout you ever had, too, which is the part that matters.~
+// March talk, after the kiss.
+@8110 = ~(She falls into step beside you, close enough that your sleeves touch.) Can I say something soppy? It's a long march and I've been saving it. Every night in camp, everyone talks about what they'll do when the war's over. Farms, taverns, a rich widow for Voghiln. I keep thinking: I don't need to plan. I'll just be wherever you are, and we'll argue about the map.~
+@8111 = ~I'd like that. Even the arguing.~
+@8112 = ~Let's get through the war first, Evelyn.~
+@8113 = ~(She grins, delighted, and bumps your hip with hers.) Good. I'll practise being right about directions. You practise pretending I'm not.~
+@8114 = ~(She nods, and the grin turns softer.) First the war. Fine. But I'm keeping my place on your left side of the fire, war or no war. That's not soppy. That's tactics.~
+// March talk, after she lost the race.
+@8115 = ~(She walks beside you for a while, then says, very casually.) For the record, I'm not still sulking. I sulked for exactly one evening in Baldur's Gate, with a pie. It was a very good pie. Now I'm just the friend who makes sure you both eat properly.~
+@8116 = ~You're the best friend I could ask for.~
+@8117 = ~You're allowed to sulk a little longer.~
+@8118 = ~(She goes pink and waves it away.) Stop it. I'll cry on the bowstring and it'll go slack. Come on, the scouts say there's a ford ahead.~
+@8119 = ~(She laughs.) Generous. I'll take one more evening, and one more pie. You're paying.~
+// March talk, friendship (or talk 9 never played).
+@8120 = ~(She drops back to walk beside you, sucking a cut thumb.) Do you ever look at all this, the banners, the wagons, the soldiers singing badly, and think, how did I get here? Last year I was chasing my brothers' goat out of the turnips. Now I'm scouting for a war. Mother will never believe a word of it.~
+@8121 = ~I'll write her a letter and swear it's true.~
+@8122 = ~We got here one step at a time. Same way we'll get back.~
+@8123 = ~(She laughs out loud.) Would you? Sign it "the Hero of Baldur's Gate". She'll frame it. Then she'll ask why my handwriting got so neat.~
+@8124 = ~(She thinks about that, and nods.) One step at a time. That's a scout's answer. You've been listening to me, haven't you? I knew it.~
+
+// 8200-8299  interjections (bg1/dlg/sod_interjections.d)
+// 1. BDLIIA 2: Liia believes she can save Imoen from the poison.
+@8200 = ~(Evelyn's knuckles are white on her bow.) Then save her, please. The world's too quiet without her laughing at the wrong moment.~
+// 2. BDCAELAR 26: the Dragonspear dead who cannot die.
+@8201 = ~That's... that's horrible. Even a hunted deer gets an end. Who would keep a soul running for a hundred years?~
+// 3. BDBENCE 55: the crusade attacks the camp.
+@8202 = ~Fire on the north edge! I'll get up high and call where they're coming from. Don't stand in the light!~
+// 4. BDCAELAR 50: Caelar calls every sacrifice worthwhile.
+@8203 = ~(Quietly.) Easy to say when someone else did the paying. I met some of them on the road. They didn't look like it was worth it.~
+// 5. BDHEPHER 19: Aun Argent gave himself in Caelar's place.
+@8204 = ~(Evelyn swallows.) Her uncle. He did that for her. My brothers would do something that stupid for me. I'd never forgive them, and I'd never stop loving them for it.~
+// 6. BDBENCE 68: the arrest for Skie's murder.
+@8205 = ~No! You've got this wrong! I can read a trail. Somebody set this up, and they wanted you to find exactly this. Look properly!~
+
+// 8300-8499  banters with the SoD companions (bg1/dlg/sod_banters.d), 16 numbers each
+// Jaheira 1: Mielikki and Silvanus (Evelyn opens)
+@8300 = ~Jaheira, can I ask you something about druid things? I pray to Mielikki, and you're Silvanus. Does that make us rivals? Should I be glaring at you over the fire?~
+@8301 = ~Silvanus and the Lady of the Forest want much the same, child. The forest whole, and its creatures in balance. Glare if you must. You will only tire your eyes.~
+@8302 = ~Good. I'm terrible at glaring. My brothers say I look like a puppy who's lost a sock.~
+@8303 = ~(The corner of Jaheira's mouth moves.) An apt description. Though a puppy does not read deer sign as well as you do. Who taught you?~
+@8304 = ~My father. He said, the forest tells you everything if you stop talking. (She pauses.) Which is why I'm better in the forest than in camp.~
+@8305 = ~Then perhaps you should spend more time in the forest. For all our sakes.~
+// Jaheira 2: trusting people (Evelyn opens; chapter 10 on)
+@8316 = ~Jaheira, you're a Harper. You must have a rule for this. How do you know who to trust, in a camp full of people who all smile at you?~
+@8317 = ~I do not trust the smile. I watch what they do when they believe no one is watching. And I keep my hand near my blade until they have earned the right to see it relax.~
+@8318 = ~That sounds exhausting. I trusted the wrong man once, in Beregost. He smiled lovely. I nearly helped him rob a family.~
+@8319 = ~And yet you still trust. I have seen you share your food with refugees you met that morning.~
+@8320 = ~I still trust. I just check their boots first now. Muddy boots on a man who says he's been in town all day? (She taps her nose.) Scout's rule.~
+@8321 = ~(Jaheira nods, slowly.) A good rule. You learn faster than most, Evelyn. Do not let the war teach you the rest too quickly.~
+// Minsc 1: Boo the scout (Evelyn opens)
+@8332 = ~Minsc, I've been watching Boo. He sniffs the wind before every fight. Is he... scouting?~
+@8333 = ~Ha! Finally, someone sees it! Boo is the finest scout in all of Rashemen! He smells evil three valleys away, and cheese four valleys away!~
+@8334 = ~Four for cheese? That's a better nose than mine. Could he teach me?~
+@8335 = ~Boo says you must first learn to sit very still in a pocket for many hours. Also to bite the nose of anyone who does not respect you.~
+@8336 = ~(Evelyn considers this seriously.) I can do the second one. The pocket might be a problem.~
+@8337 = ~Boo says the pocket is a matter of spirit, not size! He believes in you, little archer!~
+// Minsc 2: the small ones (Evelyn opens; chapter 10 on)
+@8348 = ~Minsc, why do you always walk between me and the trees when we pass through the woods?~
+@8349 = ~Because you are small and brave and you laugh much, and such people are the ones evil likes best to hurt. Minsc does not allow it. Boo neither.~
+@8350 = ~I'm not that small! I'm taller than Glint!~
+@8351 = ~That is true. But Glint is a gnome, and gnomes are a different sort of small. You are the sort of small with a mother waiting at home. Minsc remembers such things.~
+@8352 = ~(Evelyn goes quiet, then smiles.) All right. You can walk on the tree side. But I'm walking on the side with the good view. Someone has to see the trouble coming.~
+@8353 = ~A fine plan! Minsc hits it, you shoot it, Boo bites it. Evil will have no sides left!~
+// Corwin: two archers (Evelyn opens)
+@8364 = ~Captain Corwin, I've been watching you shoot. You hold your breath halfway out. My father does that.~
+@8365 = ~Your father knew what he was doing. Most of my recruits hold it in until they turn blue and miss anyway. You draw to the cheek, not the ear. Longbow habit?~
+@8366 = ~My father's bow. Too long for me when I was ten, so I learned to cheat it. He said the bow didn't care how I held it, as long as the deer went down.~
+@8367 = ~The Fist would make you unlearn that in a week. (A beat.) The Fist would be wrong. Want a match at the next camp? Twenty paces, wands, loser cleans the other's kit.~
+@8368 = ~You're on. I should warn you, I've been cleaning my own kit for years. I'm very bad at it. You'll be sorry when you win.~
+@8369 = ~Ha. Rohma says the same thing about her chores. Twenty paces, Marlowe.~
+// Glint: a fellow thief (Evelyn opens)
+@8380 = ~Glint, is it true Baravar Cloakshadow's priests have to play a prank a day? Because my socks have been tied in knots three mornings running.~
+@8381 = ~A prank a day? Pfft. That's just a guideline. More of a suggestion, really. And who says it was me? Could have been the goblin. Could have been the wind.~
+@8382 = ~The wind doesn't tie a sheepshank. You do. I watched you practise on the tent ropes.~
+@8383 = ~(Glint looks wounded, then delighted.) You watched me? Without me seeing? Oh, I like you. You've got real promise. Baravar would want you to pick a lock or two. For balance.~
+@8384 = ~I pick locks now. Officially. I'm a thief. Well, a scout. A thief who mostly opens doors for other people. It's very respectable.~
+@8385 = ~That's the most gnomish thing I've ever heard a human say. Here, let me show you a trick with a wire. And I'll untie your socks. Probably.~
+// Voghiln: a marriage proposal (Evelyn opens)
+@8396 = ~Voghiln, you've proposed to every unmarried woman in this camp. Except me. I'm starting to take it personally.~
+@8397 = ~Ah! Little archer! Voghiln has not forgotten you! He was saving the best for last, as with mead and roast boar!~
+@8398 = ~Very smooth. All right, sell yourself. What do I get as Mrs Voghiln?~
+@8399 = ~A husband with a great voice, a great beard, a great belly, and a great talent in the furs, which skalds still sing of in three villages!~
+@8400 = ~Three villages? That's a lot of singing about furs. (She pretends to think.) I'll tell you what. If you can track me through the woods at night, I'll consider it.~
+@8401 = ~Ha! A challenge! Voghiln accepts! (He pauses.) Voghiln will need a torch. And a map. And perhaps a hound. Voghiln withdraws for now, but his heart remains yours!~
+// M'Khiin: the goblin (Evelyn opens)
+@8412 = ~M'Khiin, can I sit here? Everyone else gives you a lot of room. I thought you might like some company. Or at least someone to share the fire.~
+@8413 = ~You are a hunter. I have seen you skin rabbits. Your kind hunted my kind for sport in the hills. Why sit with the goblin?~
+@8414 = ~Goblins raided our sheep every autumn. I've shot at goblins. (She shrugs.) But you're not them. You fixed Glint's arm when no one asked. That's what I judge you by.~
+@8415 = ~(M'Khiin is silent for a long moment.) The spirits say you are a fool. A kind fool. They do not often say kind.~
+@8416 = ~I've been called worse. Mostly by my brothers. Do you want half this rabbit?~
+@8417 = ~(She takes it.) Half. Next time M'Khiin catches the rabbit, and you take half. That is fair.~
+// Dorn: the cheerful one (Evelyn opens)
+@8428 = ~Dorn, do you ever smile? I'm only asking because I made a bet with Glint, and I could use the coin.~
+@8429 = ~I smile when my enemies' blood darkens the ground and their screams fade to nothing. Ask me again after the next battle.~
+@8430 = ~Ah. So that's what that face is. I thought you had a stone in your boot.~
+@8431 = ~(Dorn looks down at her.) You are very brave for someone so easy to kill.~
+@8432 = ~I'm very hard to catch, though. You'd be surprised. And if you ever do catch me, I'll tell everyone you smiled first. Your reputation will never recover.~
+@8433 = ~(For a moment, something like a laugh rumbles in his chest. He stops it.) Go away, little scout. Before your bet pays.~
+// Neera: wild magic (Evelyn opens)
+@8444 = ~Neera, yesterday your spell turned my arrows into fish. Real fish. I had to explain to a sergeant why I was shooting trout at the crusade.~
+@8445 = ~Oh no. Only the arrows? Not your hair? Because last week a goat, um, never mind. It was a nice goat. Fish is good! Fish is practically a success!~
+@8446 = ~The crusader I hit with one fell over, so I suppose it worked. But next time, could it be something I can eat after? Like bread. Arrows of bread.~
+@8447 = ~I'll try! I mean, I won't try, because trying is how it goes wrong, but I'll... think breadly thoughts. Wild magic likes enthusiasm.~
+@8448 = ~Then I'm enthusiastic. Very. Think rye. With butter.~
+@8449 = ~(Neera giggles.) You're the only one in this army who isn't scared of me, you know. Everyone else ducks when I cast. You just hold out your quiver.~
+// 7. BDFSCOUT 2: the Flaming Fist scout, Boareskyr Bridge is a tenday away.
+@8206 = ~A tenday? Not if you cut north of the river bends. (She catches herself.) Sorry. Scout's habit. I'll mark it on the map anyway, in case anyone in charge ever asks a scout.~
+// 8. BDDUGRAF 2: the crusade holds Boareskyr Bridge; take a look for yourself.
+@8207 = ~Let me look first. Low and quiet, from the reeds. If they've got archers on that bridge, I'd rather they shoot at a bush than at you.~
+// 9. BDDELANC 11: caverns beneath Dragonspear, a way in from below.
+@8208 = ~Supply tunnels. Of course. Nobody watches the back door of their own larder. (She grins.) That's how my brothers stole pies for ten years.~
+// 10. BDDEEP 13: Brother Deepvein thanks the party after the wights.
+@8209 = ~(She lowers her bow, still breathing hard.) You're welcome. But next time, could you be lost somewhere with fewer dead things in it? And more daylight?~
+// 11. BDNEDERL 56: someone must stop the troops from the crusader camp.
+@8210 = ~Staunch the flow. Fine words for "go and stand in a gate while they all run at you". I know the camp's paths, though. Give me an hour and I'll know where they bunch up.~
+// 12. BDDARNAS 5: Caelar went toward the gray stone tower.
+@8211 = ~(She kneels and touches the ash on the ground.) She's right. Boots, two sets, one running, one chasing. Even in this place, a trail is a trail. That way.~

@@ -1,0 +1,59 @@
+// Siege of Dragonspear (v0.8.0, wave 2): starts the march talk of
+// bg1/dlg/sod_flirt.d, the follow-up to talk 9. Added to the bottom of
+// EM#EVELY.BCS by lib/sod.tpa (EXTEND_BOTTOM, EVALUATE_BUFFER).
+//
+//   EM#SoDFlirt       0 not yet, 1 ready, 2 seen (here, or the reunion line in
+//                     bg1/dlg/sod.d)
+//   EM#SoDFlirtTimer  real-time delay (%em_sod_flirt_delay% s) from her first
+//                     pass in the party in SoD's march (chapter 8 on), so she
+//                     does not talk the moment the march begins, when Elara's
+//                     and Isolde's own SoD talks start
+//   EM#SoDFlirtSet    1 once that timer has been started
+//
+// Only in chapters 8 to 12 (the march; the arrest is 13). The raise block needs
+// every condition that makes it safe to talk, so EM#SoDFlirt only becomes 1
+// when she can start at once.
+
+IF
+  InParty(Myself)
+  GlobalGT("CHAPTER","GLOBAL",7)
+  GlobalLT("CHAPTER","GLOBAL",13)
+  Global("EM#SoDFlirt","GLOBAL",0)
+  Global("EM#SoDFlirtSet","GLOBAL",0)
+THEN
+  RESPONSE #100
+    SetGlobal("EM#SoDFlirtSet","GLOBAL",1)
+    RealSetGlobalTimer("EM#SoDFlirtTimer","GLOBAL",%em_sod_flirt_delay%)
+END
+
+IF
+  InParty(Myself)
+  GlobalGT("CHAPTER","GLOBAL",7)
+  GlobalLT("CHAPTER","GLOBAL",13)
+  Global("EM#SoDFlirt","GLOBAL",0)
+  Global("EM#SoDFlirtSet","GLOBAL",1)
+  !RealGlobalTimerNotExpired("EM#SoDFlirtTimer","GLOBAL")
+  IsValidForPartyDialogue(Myself)
+  IsValidForPartyDialogue(Player1)
+  !StateCheck(Myself,STATE_SLEEPING)
+  CombatCounter(0)
+  !See([ENEMY])
+THEN
+  RESPONSE #100
+    SetGlobal("EM#SoDFlirt","GLOBAL",1)
+END
+
+IF
+  InParty(Myself)
+  GlobalGT("CHAPTER","GLOBAL",7)
+  GlobalLT("CHAPTER","GLOBAL",13)
+  Global("EM#SoDFlirt","GLOBAL",1)
+  IsValidForPartyDialogue(Myself)
+  IsValidForPartyDialogue(Player1)
+  !StateCheck(Myself,STATE_SLEEPING)
+  CombatCounter(0)
+  !See([ENEMY])
+THEN
+  RESPONSE #100
+    StartDialogueNoSet(Player1)
+END

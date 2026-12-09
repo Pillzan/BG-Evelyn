@@ -801,9 +801,50 @@ for v in 'Global("EM#SoDMet","GLOBAL",0)' 'MoveGlobal("BD0101",Myself' 'MoveGlob
   grep -qF "$v" "$T3/EM#EVELP.d" || fail "EM#EVELP.DLG has no SoD state with $v"
 done
 # No literal text in the SoD source.
-if grep -E 'SAY[[:space:]]+~|REPLY[[:space:]]+~' "$REPO_DIR/EM_Evelyn/bg1/dlg/sod.d" 2>/dev/null; then
-  fail "sod.d has text outside the .tra files"
-fi
+for f in sod sod_flirt sod_banters sod_interjections; do
+  if grep -E 'SAY[[:space:]]+~|REPLY[[:space:]]+~' "$REPO_DIR/EM_Evelyn/bg1/dlg/$f.d" 2>/dev/null; then
+    fail "$f.d has text outside the .tra files"
+  fi
+done
+
+# --- Siege of Dragonspear, wave 2 (v0.8.0): romance follow-up, banters, interjections ---------------------
+# Reunion lines after the kiss and after the race, and the march talk: five start states in EM#EVELJ
+# (EM#SoDFlirt 1, chapters 8-12), started by the bottom blocks of her script.
+for v in 'Global("EM#FlirtEnd","GLOBAL",1)' 'SetGlobal("EM#SoDFlirt","GLOBAL",2)'; do
+  grep -qF "$v" "$T3/EM#EVELP.d" || fail "EM#EVELP.DLG has no SoD reunion line with $v"
+done
+n=$(python3 -I - "$T3/EM#EVELJ.d" <<'PY'
+import re, sys
+t = open(sys.argv[1], encoding="latin-1").read()
+print(sum(1 for m in re.finditer(r"IF\s+(?:WEIGHT\s+#-?\d+\s*)?(?:/\*.*?\*/\s*)?~([^~]*)~\s+THEN\s+BEGIN", t, re.S)
+          if 'Global("EM#SoDFlirt","GLOBAL",1)' in m.group(1) and 'GlobalLT("CHAPTER","GLOBAL",13)' in m.group(1)))
+PY
+)
+[ "$n" = 5 ] || fail "EM#EVELJ.DLG has $n march-talk start states (EM#SoDFlirt 1, chapter below 13), want 5"
+gate_blocks "$EBAF" 'SetGlobal("EM#SoDFlirt","GLOBAL",1)' "EM#EVELY.baf raise of the SoD march talk" 'GlobalLT("CHAPTER","GLOBAL",13)'
+gate_blocks "$EBAF" 'Global("EM#SoDFlirt","GLOBAL",1)' "EM#EVELY.baf start of the SoD march talk" 'GlobalGT("CHAPTER","GLOBAL",7)'
+# Ten banters with the SoD companions, each once, in SoD's march only.
+cp "$OV/EM#EVELB.DLG" "$TS/" 2>/dev/null || fail "override/EM#EVELB.DLG is missing"
+for f in BDLIIA BDCAELAR BDBENCE BDHEPHER BDFSCOUT BDDUGRAF BDDELANC BDDEEP BDNEDERL BDDARNAS; do cp "$OV/$f.DLG" "$TS/" 2>/dev/null || fail "override/$f.DLG is missing"; done
+(cd "$TMP" && ls tsod/*.DLG | tr '\n' '\0' |
+  xargs -0 "$WEIDU" --game . --use-lang en_US --noautoupdate --nofrom --out tsod >"$TMP/decompile-sod2.log" 2>&1)
+for g in Jaheira Jaheira2 Minsc Minsc2 Corwin Glint Voghiln MKhiin Dorn Neera; do
+  grep -q "SetGlobal(\"EM#SoDB$g\",\"GLOBAL\",1)" "$TS/EM#EVELB.d" || fail "EM#EVELB.DLG has no SoD banter EM#SoDB$g"
+done
+python3 -I - "$TS/EM#EVELB.d" <<'PY' || FAILED=1
+import re, sys
+t = open(sys.argv[1], encoding="latin-1").read()
+bad = 0
+for m in re.finditer(r"IF\s+(?:WEIGHT\s+#-?\d+\s*)?(?:/\*.*?\*/\s*)?~([^~]*)~\s+THEN\s+BEGIN", t, re.S):
+    trig = m.group(1)
+    if "EM#SoDB" in trig and not ('GlobalGT("CHAPTER","GLOBAL",' in trig and 'GlobalLT("CHAPTER","GLOBAL",13)' in trig):
+        print("check: an SoD banter in EM#EVELB.DLG lacks the chapter 8-12 gate"); bad = 1
+sys.exit(bad)
+PY
+# Twelve interjections, each once.
+for i in 1 2 3 4 5 6 7 8 9 10 11 12; do
+  grep -qs "EM#SoDI$i\"" "$TS"/*.d || fail "no SoD interjection EM#SoDI$i in the decompiled SoD dialogues"
+done
 
 # --- Later tasks append checks here ---------------------------------------------
 

@@ -1,4 +1,4 @@
-// Evelyn Marlowe - Siege of Dragonspear (v0.8.0, wave 1): she stays with the
+// Evelyn Marlowe - Siege of Dragonspear (v0.8.0, waves 1 and 2): she stays with the
 // party into SoD. Included by component 0 after lib/evelyn.tpa (which creates
 // EM#EVELP, EM#EVELJ and EM#EVELB). Needs lib/platform.tpa (which includes
 // lib/config.tpa) first. The plan: docs/superpowers/plans/2026-12-09-evelyn-sod.md.
@@ -22,6 +22,15 @@
 //   BD0101.BCS, BD7100.BCS, BD3000.BCS  the areas' own scripts (named in the
 //                        ARE header), extended with bg1/baf/sod_move.baf
 //   EM#EVELP.DLG         reunion and SoD dismissal states (bg1/dlg/sod.d)
+//   EM#EVELJ.DLG         the march talk (bg1/dlg/sod_flirt.d) and her
+//                        interjection lines (bg1/dlg/sod_interjections.d)
+//   EM#EVELB.DLG         her banters with the SoD companions (bg1/dlg/sod_banters.d)
+//   EM#EVELY.BCS         the march talk's start blocks (bg1/baf/sod.baf)
+//   JAHEIRAJ, MINSCJ, DORNJ, NEERAJ, BDCORWIJ, BDGLINTJ, BDVOGHIJ, BDMKHIIJ.DLG
+//                        the companions' lines in her banters (as BDDIALOG.2DA
+//                        names them on the install)
+//   BDLIIA, BDCAELAR, BDBENCE, BDHEPHER.DLG and the scout scenes: the
+//                        interjections
 //   BDCUT61.BCS          the arrest: EM#EETParting 3 (bg1/baf/eet_arrest.baf)
 //   K#TELBGT.BCS         EET's move to SoA: she leaves the party before EET
 //                        destroys it, and EM#EETParting 1 or 2 is recorded
@@ -88,6 +97,45 @@ END
 // Reunion and dismissal in SoD
 // -----------------------------------------------------------------------------
 COMPILE EVALUATE_BUFFER ~EM_Evelyn/bg1/dlg/sod.d~
+
+// -----------------------------------------------------------------------------
+// Wave 2: the march talk after talk 9, the banters with the SoD companions and
+// the interjections in SoD scenes.
+// -----------------------------------------------------------------------------
+// The march talk (bg1/dlg/sod_flirt.d) and the script blocks that start it
+// (bg1/baf/sod.baf, at the bottom of her script).
+COMPILE EVALUATE_BUFFER ~EM_Evelyn/bg1/dlg/sod_flirt.d~
+EXTEND_BOTTOM ~EM#EVELY.BCS~ ~EM_Evelyn/bg1/baf/sod.baf~ EVALUATE_BUFFER
+
+// The companions' SoD join files, read from EET's BDDIALOG.2DA (column 2) by
+// their script names: em_sod_j_<NAME>. The banters need all eight.
+ACTION_FOR_EACH em_sj IN JAHEIRA MINSC CORWIN GLINT VOGHILN MKHIIN DORN NEERA BEGIN
+  OUTER_SPRINT $em_sod_j(~%em_sj%~) ~~
+END
+COPY_EXISTING ~BDDIALOG.2DA~ ~override~
+  COUNT_2DA_ROWS 4 em_sj_rows
+  FOR (r = 0; r < em_sj_rows; ++r) BEGIN
+    READ_2DA_ENTRY r 0 4 em_sj_dv
+    READ_2DA_ENTRY r 2 4 em_sj_join
+    TO_UPPER em_sj_dv
+    TO_UPPER em_sj_join
+    PATCH_FOR_EACH em_sj IN JAHEIRA MINSC CORWIN GLINT VOGHILN MKHIIN DORN NEERA BEGIN
+      PATCH_IF (~%em_sj_dv%~ STRING_EQUAL ~%em_sj%~) BEGIN
+        SPRINT $em_sod_j(~%em_sj%~) ~%em_sj_join%~
+      END
+    END
+  END
+  BUT_ONLY
+ACTION_FOR_EACH em_sj IN JAHEIRA MINSC CORWIN GLINT VOGHILN MKHIIN DORN NEERA BEGIN
+  OUTER_SPRINT em_sj_file $em_sod_j(~%em_sj%~)
+  ACTION_IF (~%em_sj_file%~ STRING_EQUAL ~~) OR NOT (FILE_EXISTS_IN_GAME ~%em_sj_file%.DLG~) BEGIN
+    FAIL ~BDDIALOG.2DA names no existing SoD join file for %em_sj% (lib/sod.tpa).~
+  END
+END
+COMPILE EVALUATE_BUFFER ~EM_Evelyn/bg1/dlg/sod_banters.d~
+
+// Twelve interjections; her lines go into EM#EVELJ, her SoD join file.
+COMPILE EVALUATE_BUFFER ~EM_Evelyn/bg1/dlg/sod_interjections.d~
 
 // -----------------------------------------------------------------------------
 // The end of SoD: how she and the player parted, and she leaves the party before

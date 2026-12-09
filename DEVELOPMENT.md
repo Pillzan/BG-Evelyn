@@ -136,6 +136,9 @@ All `GLOBAL`.
 | `EM#WZTimer`, `EM#WCampTimer`, `EM#WTimerStarted2` | Real-time gaps between creature warnings (`em_ws_gap`, 60 s) and camp remarks (`em_wc_gap`, 7200 s); `EM#WTimerStarted2` 1 once both have been started |
 | `EM#SoDMoved` | SoD (`sod_move.baf`, `sod.d`): 0 not placed, 1 Ducal Palace `BD0101` (or in the party when SoD reached it), 2-4 the camp of `bd_npc_camp_chapter` 2-4 |
 | `EM#SoDMet` | SoD: 1 after the reunion greeting, or if she was in the party when SoD reached `BD0101` |
+| `EM#SoDFlirt`, `EM#SoDFlirtTimer`, `EM#SoDFlirtSet` | SoD romance follow-up: 0 not yet, 1 march talk ready, 2 seen (march talk or reunion line); the march talk's delay and its started flag |
+| `EM#SoDB<Name>` | SoD banters played, 0/1 each: `Jaheira`, `Jaheira2`, `Minsc`, `Minsc2`, `Corwin`, `Glint`, `Voghiln`, `MKhiin`, `Dorn`, `Neera` |
+| `EM#SoDI1`-`EM#SoDI12` | SoD interjections played |
 | `EM#EETParting` | 1 parted after BG1, 2 left behind in SoD, 3 with the party at the arrest (`eet_arrest.baf`, `eet_parting.baf`) |
 | `EM#Mature` | Component 1: 1 joke 1 ready, 2 done, 3 joke 2 ready, 4 done |
 | `EM#Scene1` to `EM#Scene4` | Component 1: 0 none, 1 ready, 2 played |
@@ -162,7 +165,7 @@ All player-visible text is in `tra/english/*.tra`; none in `.tp2`, `.tpa`, `.d` 
 | `@2000-@2999` | `bg1_story.tra` | the story quest (in use: 2000 to 2161; free from 2162) |
 | `@3000-@3099` | `bg1_group.tra` | the three talks about the group (in use: 3000 to 3026). The group plan named 2000-2099, which the story quest already holds. |
 | `@3100-@3499` | `bg1_group.tra` | pair banters (Elara 3100-3179, Isolde 3200-3279) and trio banters (3300-3419), 16 numbers each; trio banters C 3428-3475 (C1 3428, C2 3444, C3 3460) |
-| `@8000-@8999` | `sod.tra` | Siege of Dragonspear (v0.8.0): reunion, dismissal and the arrest 8000 to 8099 (in use: 8000 to 8020) |
+| `@8000-@8999` | `sod.tra` | Siege of Dragonspear (v0.8.0): reunion, dismissal and the arrest 8000 to 8099 (in use 8000 to 8020); romance follow-up 8100 to 8199 (8100 to 8124); interjections 8200 to 8299 (8200 to 8211); banters with the SoD companions 8300 to 8499, 16 numbers each (8300 to 8449) |
 | `@5000-@5299` | `bg1_mature.tra` | component 1, local only (in use: 5000 to 5279) |
 | `5300-5499` (numbers without `@`, see below) | `bg1_mature.tra` | component 1 teasing, local only (in use: 5300 to 5339; trio banter 5500 to 5512, same file, same rule, only `mature_trio.d` names them). Public files name these strings only in `mature_tease.d`, so this row and the doc leave out the `@`; `mature_leak.py` enforces it |
 
@@ -220,7 +223,7 @@ Flirt teasing (`tease_elara.d`, `tease_isolde.d`, `tease_trio.d`, text `bg1_grou
 
 ## Siege of Dragonspear (v0.8.0)
 
-Plan: `docs/superpowers/plans/2026-12-09-evelyn-sod.md`. Wave 1 (this version) keeps her in the party into SoD; the dialogue comes in later waves. Code: `lib/sod.tpa`, `bg1/baf/sod_move.baf`, `bg1/dlg/sod.d`, `bg1/baf/eet_arrest.baf`, `bg1/baf/eet_parting.baf`; text `tra/english/sod.tra` (@8000-@8999, in use 8000 to 8020).
+Plan: `docs/superpowers/plans/2026-12-09-evelyn-sod.md`. Wave 1 keeps her in the party into SoD; wave 2 adds the romance follow-up, twelve interjections and ten banters with the SoD companions. Code: `lib/sod.tpa`, `bg1/baf/sod_move.baf`, `bg1/baf/sod.baf`, `bg1/dlg/sod.d`, `bg1/dlg/sod_flirt.d`, `bg1/dlg/sod_banters.d`, `bg1/dlg/sod_interjections.d`, `bg1/baf/eet_arrest.baf`, `bg1/baf/eet_parting.baf`; text `tra/english/sod.tra` (@8000-@8999).
 
 - **The SoD exit is gone.** Her script keeps only the never-joined cleanup (`EM#TalkTimerStarted` 0, `CHAPTER` above 7). All BG1 content stays gated to `CHAPTER` below 8 and `SOD_fromimport` 0; every BG1 `CHAIN` opening in `bg1/dlg/` already carries the chapter gate (checked 2026-12-09).
 - **Tables.** `BDDIALOG.2DA`: `EM#EVELY EM#EVELP EM#EVELJ EM#EVELD`. `BDBANTER.2DA`: `EM#EVELY EM#EVELB`. EET ships both.
@@ -228,6 +231,9 @@ Plan: `docs/superpowers/plans/2026-12-09-evelyn-sod.md`. Wave 1 (this version) k
 - **Rejoin** (`sod_move.baf` in `BD0101`, `BD7100`, `BD3000`, as Elara's and Isolde's): in the party, `EM#SoDMoved` 1 and `EM#SoDMet` 1; out of it (`BeenInParty`, alive, `CHAPTER` below 13), `MoveGlobal` to her point and `EM#KickedOut` 1, once per stage (`EM#SoDMoved` 0 / < 3 / < 4).
 - **Points** (`lib/config.tpa`, `em_sod_*`), found and checked with `tools/sod_points.py` on `~/Games/EET/bg2ee-evelyn` (ARE from `override/`, search maps with `--biff-get`): `BD0101` [656.912], `BD1000` [896.3280], `BD7100` [592.3328], `BD3000` [1104.1552]. The tool reproduces Elara's measured distances (93 px actor and 166 px entrance at her `BD0101` point). `BD0101`'s free floor north of the Flaming Fist block is taken by Elara, Isolde and the vanilla companions; hers is 83 px north of that block, which marches out at once.
 - **Dismissal** (`sod.d`, WEIGHTs -12 to -5 before the BG1 states): after the arrest she cannot follow (`em_sod_closed`); chapter 12 in `BD4100`, `BD4300`, `BD4400`-`BD4700` she refuses and rejoins; chapters 8-12 stay, wait here, or go to the current camp; SoD's chapter 7 stay, wait at the palace, or go to it. Every state that leaves her out sets `bd_joined` (LOCALS) 0. The reunion checks the party size (`em_sod_reunion_full`, the text of the BG1 `rejoin_full`).
+- **Romance follow-up (wave 2).** Three tones from talk 9: kiss (`EM#FlirtEnd` 1), queue (`EM#FlirtEnd` 2, `EM#Flirt` above 0, and `ED#ElaraFlirtEnd` or `IS#FlirtEnd` 1), friendship (everything else, also talk 9 never played). A dismissed Evelyn's reunion opens with one more line for the kiss (WEIGHT -11) or the queue (-10) and sets `EM#SoDFlirt` 2; the friendship tone is the plain reunion. An Evelyn in the party gets a march talk in `EM#EVELJ` (`sod_flirt.d`): `bg1/baf/sod.baf` starts `EM#SoDFlirtTimer` (`em_sod_flirt_delay`, 900 s) on her first pass in chapters 8-12, raises `EM#SoDFlirt` 1 when it has run out and it is safe to talk, and starts the talk; the talk sets 2. Five start states, which exclude each other: kiss, queue, and three for friendship (a trigger cannot negate an OR). The queue test reads the partners' globals in SoD, so a partner romance confirmed after talk 9 also counts as the queue.
+- **Banters with the SoD companions (wave 2).** Ten, all opened by Evelyn in `EM#EVELB` (`sod_banters.d`): Jaheira 2, Minsc 2, Corwin, Glint, Voghiln, M'Khiin, Dorn, Neera. Rasaad and Baeloth are left out (open decision in the plan). The companions speak from their SoD join files, which `lib/sod.tpa` reads from `BDDIALOG.2DA` (`em_sod_j_<NAME>`; the install fails if one is missing). Each plays once (`EM#SoDB<Name>`), chapters 8-12, both speakers valid and in sight; the second with Jaheira and Minsc waits for the first and chapter 10.
+- **Interjections (wave 2).** Twelve in `EM#EVELJ` (`sod_interjections.d`, `EM#SoDI1`-`EM#SoDI12`): six in the scenes Elara and Isolde use, six in scenes for a scout (listed in the file, with how each state was checked).
 - **The end of SoD.** `BDCUT61` (the arrest) records `EM#EETParting` 3 while she is in the party. `K#TELBGT` (EET's move to SoA) makes her leave the party before its destroy blocks and records 1 or 2 if nothing was set; she stays alive and global, so a later SoA component can move her with her items and experience.
 
 ### SoD in-game checklist (wave 1, not played yet)
@@ -240,6 +246,11 @@ Plan: `docs/superpowers/plans/2026-12-09-evelyn-sod.md`. Wave 1 (this version) k
 - [ ] Dismissed in Avernus or in Dragonspear's keep after Avernus: she refuses and stays in the party.
 - [ ] After the arrest, talking to her gives the goodbye line and no rejoin.
 - [ ] The move to SoA finishes normally with her out of the party.
+- [ ] Wave 2: after the kiss, dismissed in Beregost: the reunion opens with the kiss line; no march talk later.
+- [ ] Wave 2: after the kiss, in the party: about 15 minutes into the march (chapter 8) the march talk plays, once.
+- [ ] Wave 2: friendship and the lost race each give their own march talk.
+- [ ] Wave 2: the banters with Jaheira and Minsc (two each, the second from chapter 10), and the others with the companions you take.
+- [ ] Wave 2: the twelve interjections play once each, and every scene goes on as before after her line.
 
 Research kept from v0.1.0 (Task 4): BG1 ends when Sarevok dies: `BG0125` starts the cutscene `BDSODTRN`, which sets `EndOfBG1` 1 and `SOD_fromimport` 1, resurrects and rejuvenates `Player2` to `Player6`, then runs `MoveToCampaign("SoD")`. Decompiled from a game folder with EET and these mods:
 

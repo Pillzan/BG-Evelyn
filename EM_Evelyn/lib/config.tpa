@@ -54,6 +54,7 @@ OUTER_SET    em_talk9_delay  = 600     // delay from her first Chapter 7 pass to
 OUTER_SET    em_banter_delay = 1200    // between her banters with Elara and Isolde
 OUTER_SET    em_ws_gap       = 60      // real-time seconds between two creature warnings (Scout dialogue)
 OUTER_SET    em_wc_gap       = 7200    // real-time seconds between two camp remarks (about two hours of play)
+OUTER_SET    em_sod_flirt_delay = 900  // SoD (v0.8.0): from her first pass in the party on the march to her march talk
 
 // =============================================================================
 // Story quest "Tracks the Wrong Way" (v0.3.0): where the quest creatures stand

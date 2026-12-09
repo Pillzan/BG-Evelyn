@@ -124,7 +124,11 @@ She follows you. If she is in the party when Sarevok falls, she stays in it.
 - **The end.** After the arrest she cannot follow you. She is not in Shadows of Amn yet.
 - **Never recruited.** An Evelyn you never took along is gone when Baldur's Gate is over; you cannot meet her for the first time in Siege of Dragonspear.
 
-Talks, banters and interjections for Siege of Dragonspear come in later versions.
+- **Romance.** If you kissed her in Chapter 7, she has not forgotten: a line when you meet again, or a talk on the march. If she lost the race, or you stayed friends, she has her own talk on the march too.
+- **Banters.** Ten with Siege of Dragonspear's companions: two each with Jaheira and Minsc, and one each with Corwin, Glint, Voghiln, M'Khiin, Dorn and Neera.
+- **Interjections.** Twelve, in the big scenes of the campaign and in places where a scout has something to say.
+
+Talks with you and banters with Elara and Isolde in Siege of Dragonspear come in a later version.
 
 ## In the party
 
