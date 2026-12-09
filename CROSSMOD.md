@@ -85,7 +85,7 @@ Only these, and only to wait her turn or to name who she lost to. She never writ
 | `ED#ElaraFlirt`, `ED#ElaraFlirtEnd`, `ED#ElaraTalk9` | Elara Dawnshield (`ED#ELARA`, banter file `ED#ELARB`) | The queue banter, talk 9's ending, and her talk 9 waiting for Elara's |
 | `IS#Flirt`, `IS#FlirtEnd`, `IS#Talk9` | Isolde Ashveil (`IS#ISOL`, banter file `IS#ISOLB`) | The same |
 
-Her banters with the vanilla BG1 companions are appended the same way to their own banter files, when those exist. Her banters with Elara and Isolde are appended with `CHAIN` to `ED#ELARB` and `IS#ISOLB` and compile only if that file exists when Evelyn is installed. If you install Evelyn first, they are left out.
+Her banters with the vanilla BG1 companions are appended the same way to their own banter files, when those exist. Her banters with Elara and Isolde are appended with `CHAIN` to `ED#ELARB` and `IS#ISOLB` and compile only if that file exists when Evelyn is installed. If you install Evelyn first, they are left out. The same holds for her Siege of Dragonspear banters with them (v0.8.0), which also add states to their SoD join files (`ED#E2J`, `IS#I2J` on EET, read from `BDDIALOG.2DA`) for four answers in her interjections. In SoD she banters with Jaheira, Minsc, Corwin, Glint, Voghiln, M'Khiin, Dorn and Neera; their lines go into their SoD join files.
 
 ## Writing a banter with Evelyn
 

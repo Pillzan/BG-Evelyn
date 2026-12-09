@@ -134,8 +134,59 @@ ACTION_FOR_EACH em_sj IN JAHEIRA MINSC CORWIN GLINT VOGHILN MKHIIN DORN NEERA BE
 END
 COMPILE EVALUATE_BUFFER ~EM_Evelyn/bg1/dlg/sod_banters.d~
 
-// Twelve interjections; her lines go into EM#EVELJ, her SoD join file.
+// Twelve interjections; her lines go into EM#EVELJ, her SoD join file. Four have
+// an answer from Elara or Isolde (wave 3): em_sod_br_<n> holds the partner's line
+// (from her SoD join file in BDDIALOG.2DA, em_sod_pj_ELARA / em_sod_pj_ISOLDE)
+// and Evelyn's reply, or nothing when that mod is not installed. Text @8960 +
+// 2 * k for the partner, + 1 for Evelyn.
+OUTER_SPRINT em_sod_pj_ELARA  ~~
+OUTER_SPRINT em_sod_pj_ISOLDE ~~
+COPY_EXISTING ~BDDIALOG.2DA~ ~override~
+  COUNT_2DA_ROWS 4 em_pj_rows
+  FOR (r = 0; r < em_pj_rows; ++r) BEGIN
+    READ_2DA_ENTRY r 0 4 em_pj_dv
+    READ_2DA_ENTRY r 2 4 em_pj_join
+    TO_UPPER em_pj_dv
+    TO_UPPER em_pj_join
+    PATCH_IF (~%em_pj_dv%~ STRING_EQUAL ~%em_elara_dv%~)  BEGIN SPRINT em_sod_pj_ELARA  ~%em_pj_join%~ END
+    PATCH_IF (~%em_pj_dv%~ STRING_EQUAL ~%em_isolde_dv%~) BEGIN SPRINT em_sod_pj_ISOLDE ~%em_pj_join%~ END
+  END
+  BUT_ONLY
+// A macro, not a function: it sets em_sod_br_<n> in the outer scope. Set
+// em_br_n, em_br_t, em_br_join, em_br_dv and em_br_bfile first.
+DEFINE_ACTION_MACRO EM_SOD_BRANCH BEGIN
+  OUTER_SET em_br_t_1 = em_br_t + 1
+  OUTER_SPRINT $em_sod_br(~%em_br_n%~) ~~
+  ACTION_IF (FILE_EXISTS_IN_GAME ~%em_br_bfile%.DLG~ AND NOT ~%em_br_join%~ STRING_EQUAL ~~) BEGIN
+    OUTER_SPRINT $em_sod_br(~%em_br_n%~) ~~~~~  == ~%em_br_join%~ IF ~InParty("%em_br_dv%") IsValidForPartyDialogue("%em_br_dv%") InParty("EM#EVELY") IsValidForPartyDialogue("EM#EVELY")~ THEN @%em_br_t%
+  == ~EM#EVELJ~ IF ~InParty("%em_br_dv%") IsValidForPartyDialogue("%em_br_dv%") InParty("EM#EVELY") IsValidForPartyDialogue("EM#EVELY")~ THEN @%em_br_t_1%
+~~~~~
+  END
+END
+OUTER_SET em_br_n = 3  OUTER_SET em_br_t = 8960 OUTER_SPRINT em_br_join ~%em_sod_pj_ISOLDE%~ OUTER_SPRINT em_br_dv ~%em_isolde_dv%~ OUTER_SPRINT em_br_bfile ~IS#ISOLB~
+LAM EM_SOD_BRANCH
+OUTER_SET em_br_n = 6  OUTER_SET em_br_t = 8962 OUTER_SPRINT em_br_join ~%em_sod_pj_ELARA%~  OUTER_SPRINT em_br_dv ~%em_elara_dv%~  OUTER_SPRINT em_br_bfile ~ED#ELARB~
+LAM EM_SOD_BRANCH
+OUTER_SET em_br_n = 8  OUTER_SET em_br_t = 8964 OUTER_SPRINT em_br_join ~%em_sod_pj_ELARA%~  OUTER_SPRINT em_br_dv ~%em_elara_dv%~  OUTER_SPRINT em_br_bfile ~ED#ELARB~
+LAM EM_SOD_BRANCH
+OUTER_SET em_br_n = 10 OUTER_SET em_br_t = 8966 OUTER_SPRINT em_br_join ~%em_sod_pj_ISOLDE%~ OUTER_SPRINT em_br_dv ~%em_isolde_dv%~ OUTER_SPRINT em_br_bfile ~IS#ISOLB~
+LAM EM_SOD_BRANCH
 COMPILE EVALUATE_BUFFER ~EM_Evelyn/bg1/dlg/sod_interjections.d~
+
+// Wave 3: six talks with the player (bg1/dlg/sod_talks.d, started by bg1/baf/sod.baf).
+COMPILE EVALUATE_BUFFER ~EM_Evelyn/bg1/dlg/sod_talks.d~
+
+// Wave 3: banters with Elara and Isolde in SoD, each only with that mod installed
+// (its banter file), and with both together. As lib/banters.tpa does for BG1.
+ACTION_IF FILE_EXISTS_IN_GAME ~ED#ELARB.DLG~ BEGIN
+  COMPILE EVALUATE_BUFFER ~EM_Evelyn/bg1/dlg/sod_elara.d~
+END
+ACTION_IF FILE_EXISTS_IN_GAME ~IS#ISOLB.DLG~ BEGIN
+  COMPILE EVALUATE_BUFFER ~EM_Evelyn/bg1/dlg/sod_isolde.d~
+END
+ACTION_IF (FILE_EXISTS_IN_GAME ~ED#ELARB.DLG~ AND FILE_EXISTS_IN_GAME ~IS#ISOLB.DLG~) BEGIN
+  COMPILE EVALUATE_BUFFER ~EM_Evelyn/bg1/dlg/sod_trio.d~
+END
 
 // -----------------------------------------------------------------------------
 // The end of SoD: how she and the player parted, and she leaves the party before

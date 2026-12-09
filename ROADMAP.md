@@ -60,7 +60,7 @@ Not yet: Shadows of Amn and Throne of Bhaal.
 - [ ] **Siege of Dragonspear.** She stays with the party into SoD, with a reunion, a romance follow-up, talks, banters and interjections at least on a par with Elara and Isolde. Plan: `docs/superpowers/plans/2026-12-09-evelyn-sod.md`.
   - [x] Wave 1 (v0.8.0, branch `feat/sod-wave1`): she stays in the party; rejoin at the Ducal Palace and the camps; dismissal in SoD; she refuses to leave in the closing areas of chapter 12; the end of SoD recorded in `EM#EETParting`.
   - [x] Wave 2 (v0.8.0): reunion tones and romance follow-up, twelve interjections, ten banters with SoD companions (Rasaad and Baeloth left out).
-  - [ ] Wave 3: six talks with the player, banters with Elara, Isolde and the trio.
+  - [x] Wave 3 (v0.8.0): six talks with the player, six banters each with Elara and Isolde, three with the trio (one about jealousy), four answers from them in her interjections.
   - [ ] Wave 4: scout senses in SoD, and component 1 in SoD.
 
 Nothing else is planned for Baldur's Gate. Possible later in BG1: banters with the Enhanced Edition companions (Neera, Rasaad, Dorn, Baeloth).

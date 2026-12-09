@@ -193,3 +193,6 @@ EM#SC09.SPL
 # patched: BDGLINTJ.DLG
 # patched: BDVOGHIJ.DLG
 # patched: BDMKHIIJ.DLG
+# Siege of Dragonspear wave 3 (v0.8.0): Elara's and Isolde's banter files (SoD pair and trio banters)
+# patched: ED#ELARB.DLG
+# patched: IS#ISOLB.DLG

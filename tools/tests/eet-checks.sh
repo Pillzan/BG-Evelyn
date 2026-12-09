@@ -807,7 +807,7 @@ for v in 'Global("EM#SoDMet","GLOBAL",0)' 'MoveGlobal("BD0101",Myself' 'MoveGlob
   grep -qF "$v" "$T3/EM#EVELP.d" || fail "EM#EVELP.DLG has no SoD state with $v"
 done
 # No literal text in the SoD source.
-for f in sod sod_flirt sod_banters sod_interjections; do
+for f in sod sod_flirt sod_banters sod_interjections sod_talks sod_elara sod_isolde sod_trio; do
   if grep -E 'SAY[[:space:]]+~|REPLY[[:space:]]+~' "$REPO_DIR/EM_Evelyn/bg1/dlg/$f.d" 2>/dev/null; then
     fail "$f.d has text outside the .tra files"
   fi
@@ -815,7 +815,8 @@ done
 
 # --- Siege of Dragonspear, wave 2 (v0.8.0): romance follow-up, banters, interjections ---------------------
 # Reunion lines after the kiss and after the race, and the march talk: five start states in EM#EVELJ
-# (EM#SoDFlirt 1, chapters 8-12), started by the bottom blocks of her script.
+# (EM#SoDFlirt 1, chapters 8-12), started by the bottom blocks of her script. The start-block needle has
+# its indent so that the SoD talk blocks' !Global("EM#SoDFlirt","GLOBAL",1) does not match.
 for v in 'Global("EM#FlirtEnd","GLOBAL",1)' 'SetGlobal("EM#SoDFlirt","GLOBAL",2)'; do
   grep -qF "$v" "$T3/EM#EVELP.d" || fail "EM#EVELP.DLG has no SoD reunion line with $v"
 done
@@ -828,7 +829,7 @@ PY
 )
 [ "$n" = 5 ] || fail "EM#EVELJ.DLG has $n march-talk start states (EM#SoDFlirt 1, chapter below 13), want 5"
 gate_blocks "$T3/EM#EVELY.baf" 'SetGlobal("EM#SoDFlirt","GLOBAL",1)' "EM#EVELY.baf raise of the SoD march talk" 'GlobalLT("CHAPTER","GLOBAL",13)'
-gate_blocks "$T3/EM#EVELY.baf" 'Global("EM#SoDFlirt","GLOBAL",1)' "EM#EVELY.baf start of the SoD march talk" 'GlobalGT("CHAPTER","GLOBAL",7)'
+gate_blocks "$T3/EM#EVELY.baf" '  Global("EM#SoDFlirt","GLOBAL",1)' "EM#EVELY.baf start of the SoD march talk" 'GlobalGT("CHAPTER","GLOBAL",7)'
 # Ten banters with the SoD companions, each once, in SoD's march only.
 cp "$OV/EM#EVELB.DLG" "$TS/" 2>/dev/null || fail "override/EM#EVELB.DLG is missing"
 for f in BDLIIA BDCAELAR BDBENCE BDHEPHER BDFSCOUT BDDUGRAF BDDELANC BDDEEP BDNEDERL BDDARNAS; do cp "$OV/$f.DLG" "$TS/" 2>/dev/null || fail "override/$f.DLG is missing"; done
@@ -847,6 +848,50 @@ for m in re.finditer(r"IF\s+(?:WEIGHT\s+#-?\d+\s*)?(?:/\*.*?\*/\s*)?~([^~]*)~\s+
         print("check: an SoD banter in EM#EVELB.DLG lacks the chapter 8-12 gate"); bad = 1
 sys.exit(bad)
 PY
+# --- Siege of Dragonspear, wave 3 (v0.8.0): talks with the player, banters with Elara, Isolde and the trio ---
+# Six talks in EM#EVELJ (EM#SoDTalk 2n-1, SoD only), raised and started by her script.
+for n in 1 2 3 4 5 6; do
+  python3 -I - "$T3/EM#EVELJ.d" "$n" <<'PY' || FAILED=1
+import re, sys
+t = open(sys.argv[1], encoding="latin-1").read(); n = int(sys.argv[2])
+ok = [m for m in re.finditer(r"IF\s+(?:WEIGHT\s+#-?\d+\s*)?(?:/\*.*?\*/\s*)?~([^~]*)~\s+THEN\s+BEGIN", t, re.S)
+      if 'Global("EM#SoDTalk","GLOBAL",%d)' % (2 * n - 1) in m.group(1)
+      and 'Global("SOD_fromimport","GLOBAL",1)' in m.group(1) and 'GlobalLT("CHAPTER","GLOBAL",13)' in m.group(1)]
+if len(ok) != 1: print("check: EM#EVELJ.DLG has %d start states for SoD talk %d, want 1" % (len(ok), n)); sys.exit(1)
+if t.count('SetGlobal("EM#SoDTalk","GLOBAL",%d)' % (2 * n)) != 3: print("check: SoD talk %d does not set EM#SoDTalk %d on its three replies" % (n, 2 * n)); sys.exit(1)
+PY
+  gate_blocks "$T3/EM#EVELY.baf" "SetGlobal(\"EM#SoDTalk\",\"GLOBAL\",$((2 * n - 1)))" "EM#EVELY.baf raise of SoD talk $n" 'GlobalLT("CHAPTER","GLOBAL",13)'
+done
+gate_blocks "$T3/EM#EVELY.baf" 'SetGlobal("EM#SoDTalk","GLOBAL",' "EM#EVELY.baf SoD talk raise blocks" 'Global("SOD_fromimport","GLOBAL",1)'
+gate_blocks "$T3/EM#EVELY.baf" 'SetGlobal("EM#SoDTalk","GLOBAL",' "EM#EVELY.baf SoD talk raise blocks" '!Global("EM#SoDFlirt","GLOBAL",1)'
+gate_blocks "$T3/EM#EVELY.baf" 'SetGlobal("EM#SoDTalk","GLOBAL",' "EM#EVELY.baf SoD talk raise blocks" 'CombatCounter(0)'
+# Banters with Elara, Isolde and the trio: only with their mods; counters and the SoD gate.
+WANT_E=0; WANT_I=0
+[ -f "$OV/ED#ELARB.DLG" ] && WANT_E=1
+[ -f "$OV/IS#ISOLB.DLG" ] && WANT_I=1
+for f in ED#ELARB IS#ISOLB; do [ -f "$OV/$f.DLG" ] && cp "$OV/$f.DLG" "$TS/"; done
+(cd "$TMP" && for f in ED#ELARB IS#ISOLB; do [ -f "tsod/$f.DLG" ] && printf 'tsod/%s.DLG\0' "$f"; done |
+  xargs -0 "$WEIDU" --game . --use-lang en_US --noautoupdate --nofrom --out tsod >"$TMP/decompile-sod3.log" 2>&1)
+cnt() { cat "$TS"/EM#EVELB.d "$TS"/ED#ELARB.d "$TS"/IS#ISOLB.d 2>/dev/null | grep -c "$1"; }
+[ "$(cnt 'IncrementGlobal("EM#BElaraSoD"')" = $((6 * WANT_E)) ] || fail "SoD banters with Elara: $(cnt 'IncrementGlobal("EM#BElaraSoD"') openings, want $((6 * WANT_E))"
+[ "$(cnt 'IncrementGlobal("EM#BIsoldeSoD"')" = $((6 * WANT_I)) ] || fail "SoD banters with Isolde: $(cnt 'IncrementGlobal("EM#BIsoldeSoD"') openings, want $((6 * WANT_I))"
+[ "$(cnt 'IncrementGlobal("EM#BTrioSoD"')" = $((2 * WANT_E * WANT_I)) ] || fail "SoD trio banters: wrong number of EM#BTrioSoD openings"
+[ "$(cnt 'SetGlobal("EM#BTrioSoDJ"')" = $((WANT_E * WANT_I)) ] || fail "SoD jealousy banter: wrong number of openings"
+python3 -I - "$TS" <<'PY' || FAILED=1
+import glob, re, sys
+bad = 0
+for f in glob.glob(sys.argv[1] + "/*.d"):
+    t = open(f, encoding="latin-1").read()
+    for m in re.finditer(r"IF\s+(?:WEIGHT\s+#-?\d+\s*)?(?:/\*.*?\*/\s*)?~([^~]*)~\s+THEN\s+BEGIN", t, re.S):
+        g = m.group(1)
+        if any(k in g for k in ("EM#BElaraSoD", "EM#BIsoldeSoD", "EM#BTrioSoD")):
+            if not ('GlobalLT("CHAPTER","GLOBAL",13)' in g and 'GlobalGT("bd_plot","GLOBAL",' in g and '!RealGlobalTimerNotExpired("EM#BTimer","GLOBAL")' in g):
+                print("check: an SoD partner banter in %s lacks the SoD gates or the shared timer" % f.split("/")[-1]); bad = 1
+sys.exit(bad)
+PY
+# Interjection answers: Elara's two and Isolde's two only with their mods.
+grep -rqs 'ED#E2J\|ED#ELARJ' "$REPO_DIR/EM_Evelyn/bg1/dlg/sod_interjections.d" && fail "sod_interjections.d names Elara's join file directly (it must come from lib/sod.tpa)"
+
 # Twelve interjections, each once.
 for i in 1 2 3 4 5 6 7 8 9 10 11 12; do
   grep -qs "EM#SoDI$i\"" "$TS"/*.d || fail "no SoD interjection EM#SoDI$i in the decompiled SoD dialogues"

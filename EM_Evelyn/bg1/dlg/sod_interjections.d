@@ -13,6 +13,13 @@
 // 1-6: the scenes Elara and Isolde use (their bg1/dlg/sod_interjections*.d,
 // which record how the states were checked). 7-12: scenes for a scout, found by
 // decompiling EET's SoD dialogues (DEVELOPMENT.md, "Siege of Dragonspear").
+//
+// Wave 3: four of them get an answer from Elara or Isolde, when that mod is
+// installed and she is in the party: the variables em_sod_br_3 (Isolde, 3),
+// em_sod_br_6 (Elara, 6), em_sod_br_8 (Elara, 8), em_sod_br_10 (Isolde, 10),
+// placed before each END below. lib/sod.tpa
+// sets each to the partner's line (from her SoD join file, read from
+// BDDIALOG.2DA) and Evelyn's reply, or to nothing.
 
 // 1. Ducal Palace (bd0103), chapter 7: Liia Jannath believes she can save
 //    Imoen from the poison. State 2 has the player's replies (EXTERN and GOTO,
@@ -32,7 +39,7 @@ END
 //    northern edge of the camp is on fire. Three replies, no actions.
 I_C_T ~BDBENCE~ 55 EM#SoDI3
   == ~EM#EVELJ~ IF ~InParty("EM#EVELY") IsValidForPartyDialogue("EM#EVELY")~ THEN @8202
-END
+%em_sod_br_3%END
 
 // 4. Dragonspear's vault (bd4300): Caelar, every sacrifice worthwhile. The
 //    replies only set bd_plot.
@@ -50,7 +57,7 @@ END
 //    any reputation, before the player answers).
 I_C_T ~BDBENCE~ 68 EM#SoDI6
   == ~EM#EVELJ~ IF ~InParty("EM#EVELY") IsValidForPartyDialogue("EM#EVELY")~ THEN @8205
-END
+%em_sod_br_6%END
 
 // Scenes for a scout. States read from EET's decompiled SoD dialogues (override/
 // BD*.DLG, 2026-12-09). On each, every copied transition was read: none has
@@ -71,7 +78,7 @@ END
 //    1 lead here through every reply.
 I_C_T ~BDDUGRAF~ 2 EM#SoDI8
   == ~EM#EVELJ~ IF ~InParty("EM#EVELY") IsValidForPartyDialogue("EM#EVELY")~ THEN @8207
-END
+%em_sod_br_8%END
 
 // 9. The coalition camp (bd3000), chapter 10: De Lancie, caverns beneath the
 //    castle and a way in from below. Three replies, GOTO and EXTERN, no actions.
@@ -83,7 +90,7 @@ END
 //     wights. Three replies, each sets BD_DOD_KNOW_DEEPVEIN 1 (speaker-neutral).
 I_C_T ~BDDEEP~ 13 EM#SoDI10
   == ~EM#EVELJ~ IF ~InParty("EM#EVELY") IsValidForPartyDialogue("EM#EVELY")~ THEN @8209
-END
+%em_sod_br_10%END
 
 // 11. The siege of Dragonspear (bd4000), chapter 11: Nederlok, someone must
 //     stop the troops from the crusader camp. Three replies, GOTOs only.

@@ -128,7 +128,8 @@ She follows you. If she is in the party when Sarevok falls, she stays in it.
 - **Banters.** Ten with Siege of Dragonspear's companions: two each with Jaheira and Minsc, and one each with Corwin, Glint, Voghiln, M'Khiin, Dorn and Neera.
 - **Interjections.** Twelve, in the big scenes of the campaign and in places where a scout has something to say.
 
-Talks with you and banters with Elara and Isolde in Siege of Dragonspear come in a later version.
+- **Six talks with you.** One for each stage of the campaign: the city after Sarevok, counting an army's boots, scouting for soldiers instead of sheep, the symbol on Boareskyr Bridge, what you want after the war, and what Caelar's story teaches about trust.
+- **With Elara and Isolde.** If their mods are installed, six banters with each that follow the campaign from the parley to the last night, three with all three of them, and four scenes where they answer her.
 
 ## In the party
 
