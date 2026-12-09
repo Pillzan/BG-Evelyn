@@ -155,7 +155,7 @@ You need the Enhanced Edition Trilogy (EET), installed and working. Evelyn canno
 
 The order is: **EET, then Elara Dawnshield, then Isolde Ashveil, then Evelyn Marlowe, then EET_end.** If you do not play Elara or Isolde, leave them out; Evelyn installs and works without either.
 
-1. From the latest release, download `EM_Evelyn-v0.7.0.zip`.
+1. From the latest release, download `EM_Evelyn-v0.8.0.zip`.
 2. Unzip it into your game folder, the one that contains `chitin.key`.
 3. Run the installer:
    - On Windows, double-click `setup-EM_Evelyn.exe`. It is the official WeiDU v251 and is included in the zip.
