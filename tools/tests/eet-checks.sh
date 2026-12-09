@@ -44,15 +44,16 @@ python3 -I - "$OV" <<'PY' || FAILED=1
 import struct, sys, os
 ov = sys.argv[1]
 bad = 0
-for suffix, (w, h) in {"L": (210, 330), "M": (169, 266), "S": (54, 84)}.items():
-    p = os.path.join(ov, f"EM#EVEL{suffix}.BMP")
+for stem in ("EM#EVEL", "EM#JORA", "EM#GRAT", "EM#ALDO", "EM#PELL"):
+  for suffix, (w, h) in {"L": (210, 330), "M": (169, 266), "S": (54, 84)}.items():
+    p = os.path.join(ov, f"{stem}{suffix}.BMP")
     if not os.path.exists(p):
         continue  # reported by check-install.sh
     d = open(p, "rb").read(30)
     gw, gh = struct.unpack("<ii", d[18:26])
     bpp = struct.unpack("<H", d[28:30])[0]
     if d[:2] != b"BM" or (gw, abs(gh), bpp) != (w, h, 24):
-        print(f"check: EM#EVEL{suffix}.BMP is {gw}x{gh} {bpp}-bit, want {w}x{h} 24-bit"); bad = 1
+        print(f"check: {stem}{suffix}.BMP is {gw}x{gh} {bpp}-bit, want {w}x{h} 24-bit"); bad = 1
 sys.exit(bad)
 PY
 

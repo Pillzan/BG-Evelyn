@@ -32,7 +32,7 @@ EM_Evelyn/
   scout/                 EM#SCLAB.2DA (the kit's CLAB, 40 levels), LUEMS.2DA (its HLA table)
   tra/english/           setup, bg1_evelyn, bg1_scout, bg1_talks, bg1_talks_c, bg1_banters, bg1_vbanters, bg1_interjections,
                          bg1_world, bg1_scout_talk, bg1_story (+ local bg1_mature)
-  portraits/             EM#EVELL/M/S.bmp, and the quest's EM#JORAL/S, EM#GRATL/S, EM#ALDOL/S, EM#PELLL/S
+  portraits/             EM#EVELL/M/S.bmp, and the quest's EM#JORAL/M/S, EM#GRATL/M/S, EM#ALDOL/M/S, EM#PELLL/M/S
 portraits/               the four source PNGs of the quest NPCs (Joram, Grath, Aldo, Pell); not packaged
 tools/
   weidu/                 WeiDU v251 for macOS (arm64) and Windows, with COPYING
@@ -350,7 +350,7 @@ EM_MATURE=1 tools/tests/check-install.sh ~/Games/EET/bg2ee-evelyn tools/tests/ee
 
 Each takes minutes. `check-install.sh` leaves the folder as it found it. `eet-checks.sh` calls the Python checkers (`cre.py`, `cre_fx.py`, `talks_check.py`, `banter_states.py`, `interjections_check.py`, `mature_check.py`, `dlg_walk.py`, `mature_leak.py`, `scout_check.py`) on dialogue and scripts decompiled from the installed game, and `chapter-gate.sh` for the chapter gates. `scout_check.py` has six subcommands: `tables`, `clab`, `spells`, `kit` and `bows` read the installed game; `text REPO_DIR` reads the tra files and fails on any string that says "ranger" unless its number is in `RANGER_ALLOWED` (empty today; each entry is a reviewed decision). `bg1_mature.tra` is not checked. "Archer" stays where it describes her shooting (for example `@1679`, `@2023`, `@2037`, `@343`, `@346`, `@591`) and in Garrick's ballad `@1820`. Test hooks of `dev-install.sh`: `EM_MATURE=1` installs component 1, `EM_TEST_BAD_COMPONENT=N` checks failure reporting, `EM_TEST_SKIP_EET_END=1` leaves `EET_end` off (to read the state before it).
 
-Packaging: commit, then `tools/package.sh`. It builds `dist/EM_Evelyn-v0.6.0.zip` from `HEAD` only, so nothing untracked ships. `unzip -l` must show `bg1_story.tra` and the eight quest portrait BMPs (`EM#JORAL/S`, `EM#GRATL/S`, `EM#ALDOL/S`, `EM#PELLL/S`), and no top-level `portraits/*.png` sources, no `bg1_mature.tra`, no `dialogues_mature.md` and no `.pages` file.
+Packaging: commit, then `tools/package.sh`. It builds `dist/EM_Evelyn-v0.6.0.zip` from `HEAD` only, so nothing untracked ships. `unzip -l` must show `bg1_story.tra` and the twelve quest portrait BMPs (`EM#JORAL/M/S`, `EM#GRATL/M/S`, `EM#ALDOL/M/S`, `EM#PELLL/M/S`), and no top-level `portraits/*.png` sources, no `bg1_mature.tra`, no `dialogues_mature.md` and no `.pages` file.
 
 ## In-game checklist
 
@@ -431,7 +431,7 @@ The steps, with the area, the value of `EM#Q` that marks it and the journal entr
 | `EM#QFIST.CRE/.DLG/.BCS` | The Flaming Fist guard who takes Joram away | `story.tpa`, `story_grath.d`, `EM#QFIST.baf` |
 | `EM#BOW2.ITM` | Marlowe's Hunting Bow, Restrung: a copy of `EM#BOW`, +1, +2 THAC0 and +2 damage in all, opcode 319 for `EM#EVELY` kept | `story.tpa` |
 | `EM#ORDER.ITM` | Joram's order (a copy of `SCRL2L`), names the cave; on the captain and on Joram | `story.tpa` |
-| `EM#JORAL/S`, `EM#GRATL/S`, `EM#ALDOL/S`, `EM#PELLL/S` (BMP) | Portraits of Joram, Grath, Aldo Tessan and Pell (210x330 and 54x84, 24-bit), from `portraits/*.png` with `tools/make_portraits.py`. `EM#PELL.CRE` is patched to use Pell's | `story.tpa` (end block "Portraits (v0.3.0)") |
+| `EM#JORAL/M/S`, `EM#GRATL/M/S`, `EM#ALDOL/M/S`, `EM#PELLL/M/S` (BMP) | Portraits of Joram, Grath, Aldo Tessan and Pell (210x330, 169x266 and 54x84, 24-bit; the medium is what EEUI shows in dialogue), from `portraits/*.png` with `tools/make_portraits.py`. `EM#PELL.CRE` is patched to use Pell's | `story.tpa` (end block "Portraits (v0.3.0)") |
 
 Patched or extended in place, restored on uninstall: `EM#EVELY.BCS` (`EXTEND_TOP` with `story.baf`: the quest blocks and the talk driver), `EM#EVELJ.DLG` (quest states appended), `EM#PELL.BCS` (`story_pell.baf`) and `EM#PELL.DLG`. With Elara or Isolde installed, `I_C_T` hooks on their EM#EVELJ-lines (below). Journal: `ADD_JOURNAL` with 15 entries in `story.tpa`.
 
