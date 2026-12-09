@@ -636,6 +636,9 @@ if grep -E 'SAY[[:space:]]+~|REPLY[[:space:]]+~' "$REPO_DIR/EM_Evelyn/bg1/dlg/pa
   fail "party_story.d has text outside the .tra files"
 fi
 
+# --- Hidden Scout kit: class tables (scout_check.py tables) ------------------------
+python3 -I "$REPO_DIR/tools/tests/scout_check.py" tables "$GAME_DIR" || FAILED=1
+
 # --- Later tasks append checks here ---------------------------------------------
 
 if [ "$FAILED" = 0 ]; then echo "eet-checks: all checks passed"; exit 0; fi

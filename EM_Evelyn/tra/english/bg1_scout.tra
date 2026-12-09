@@ -1,0 +1,19 @@
+// Strings for the hidden Scout kit (EM#SCOUT): lower name, mixed name and the
+// kit help text (4000-4009). Ability names and descriptions follow from 4010.
+// The kit is Evelyn's alone; it is not offered at character creation.
+
+@4000 = ~scout~
+@4001 = ~Scout~
+@4002 = ~WILDERNESS SCOUT: Unlike the common thief, the scout has honed their skills far from crowded cities and shadowy alleyways. Raised among hunters, travelers and explorers, the scout relies on sharp senses, agility and practical knowledge to survive the dangers of the untamed world. Capable of moving unseen, finding hidden dangers and opening locked passages, the scout has little interest in theft or assassination. In combat, they favor precision, adaptability and awareness over brute strength.
+
+Advantages:
+- +15 bonus to Find Traps, +10 bonus to Open Locks, Move Silently and Hide in Shadows at 1st level.
+- May use longbows.
+- May specialize in selected weapons and fighting styles.
+- Gains unique combat and survival abilities at higher levels.
+
+Disadvantages:
+- Backstab multiplier is limited to x2.
+- May not use Pick Pockets or Set Traps.
+- May not specialize in heavy weapons.
+- May not be of evil alignment.~

@@ -1,0 +1,200 @@
+// =============================================================================
+// Evelyn Marlowe - the hidden Scout thief kit (EM#SCOUT).
+//
+// Self-contained and game-neutral: no BG1 variable, area or resource from
+// lib/platform.tpa, nothing EET-only. It needs only the strings in
+// tra/english/bg1_scout.tra and the files in EM_Evelyn/scout/, so a BG2:EE or
+// SoD/SoA/ToB component can include it as it is. Safe to include twice: a kit
+// that is already in KITLIST.2DA is not added again, and no table gets a
+// second EM#SCOUT row or column.
+//
+// The kit is Evelyn's alone: ADD_KIT gets no KITTABLE entries, so it is absent
+// at character creation. Every table is based on the plain Thief.
+//
+// Sets:  em_scout_kit   the kit id for a CRE (0x4000 + the KITLIST.2DA row)
+// Files: EM#SCLAB.2DA (the kit's CLAB), LUEMS.2DA (its HLA table, LUABBR "EMS")
+// =============================================================================
+
+// --- Local helpers: copy the Thief's row or column of an EE table ---------------
+
+// RET row: the THIEF row of FILE as space-separated values (label left out).
+// MODE 1: BACKSTAB, level 0 as the Thief and 2 from level 1 on.
+// MODE 2: ALIGNMNT, the three evil columns (3, 6, 9) are 0.
+DEFINE_ACTION_FUNCTION em_scout_get_row INT_VAR mode = 0 STR_VAR file = ~~ RET row BEGIN
+  OUTER_SPRINT row ~~
+  COPY_EXISTING ~%file%.2da~ ~override~
+    COUNT_2DA_COLS num_col
+    READ_2DA_ENTRIES_NOW em_t num_col
+    FOR (i = 0; i < em_t; ++i) BEGIN
+      READ_2DA_ENTRY_FORMER em_t i 0 label
+      PATCH_IF ~%label%~ STRING_EQUAL_CASE ~THIEF~ BEGIN
+        FOR (j = 1; j < num_col; ++j) BEGIN
+          READ_2DA_ENTRY_FORMER em_t i j item
+          PATCH_IF (mode = 1 AND j > 1) OR (mode = 2 AND (j = 3 OR j = 6 OR j = 9)) BEGIN
+            PATCH_IF mode = 2 BEGIN SPRINT item ~0~ END ELSE BEGIN SPRINT item ~2~ END
+          END
+          SPRINT row ~%row% %item%~
+        END
+      END
+    END
+  BUT_ONLY
+END
+
+// RET column: the THIEF column of FILE, header row left out, space-separated.
+// MODE 1: WEAPPROF, with the Scout's proficiency caps (by weapon ID).
+// MODE 2: THIEFSCL, Pick Pockets and Set Traps are 0.
+DEFINE_ACTION_FUNCTION em_scout_get_column INT_VAR mode = 0 STR_VAR file = ~~ RET column BEGIN
+  OUTER_SPRINT column ~~
+  COPY_EXISTING ~%file%.2da~ ~override~
+    COUNT_2DA_COLS num_col
+    // One column fewer than a data row has: the header row is then row 0 of the array.
+    READ_2DA_ENTRIES_NOW em_t num_col - 1
+    FOR (i = 0; i < num_col - 1; ++i) BEGIN
+      READ_2DA_ENTRY_FORMER em_t 0 i label
+      PATCH_IF ~%label%~ STRING_EQUAL_CASE ~THIEF~ BEGIN
+        FOR (j = 1; j < em_t; ++j) BEGIN
+          READ_2DA_ENTRY_FORMER em_t j (i + 1) item
+          PATCH_IF mode = 1 BEGIN
+            READ_2DA_ENTRY_FORMER em_t j 1 weapon_id
+            // IDs: 90 Long Sword, 91 Short Sword, 96 Dagger, 95 Scimitar/Wakizashi/Ninja-To, 105 Shortbow,
+            // 104 Longbow, 114 Two-Weapon Style, 113 Single-Weapon Style: 2.
+            // 103 Crossbow (light), 102 Quarterstaff, 115 Club, 106 Dart, 107 Sling,
+            // 112 Sword and Shield Style, 111 Two-Handed Style: 1.
+            PATCH_MATCH ~%weapon_id%~ WITH
+              ~90~ ~91~ ~96~ ~95~ ~105~ ~104~ ~114~ ~113~ BEGIN SPRINT item ~2~ END
+              ~103~ ~102~ ~115~ ~106~ ~107~ ~112~ ~111~ BEGIN SPRINT item ~1~ END
+              DEFAULT
+            END
+          END
+          PATCH_IF mode = 2 BEGIN
+            READ_2DA_ENTRY_FORMER em_t j 0 skill
+            PATCH_MATCH ~%skill%~ WITH
+              ~PICK_POCKETS~ ~SET_TRAPS~ BEGIN SPRINT item ~0~ END
+              DEFAULT
+            END
+          END
+          SPRINT column ~%column% %item%~
+        END
+      END
+    END
+  BUT_ONLY
+END
+
+// Append an EM#SCOUT row to FILE: the Thief's (see em_scout_get_row), or INPUT if it is given.
+DEFINE_ACTION_FUNCTION em_scout_add_row INT_VAR mode = 0 STR_VAR file = ~~ input = ~~ BEGIN
+  ACTION_IF FILE_EXISTS_IN_GAME ~%file%.2da~ BEGIN
+    ACTION_IF ~%input%~ STR_EQ ~~ BEGIN
+      LAF em_scout_get_row INT_VAR mode STR_VAR file RET row END
+    END ELSE BEGIN
+      OUTER_SPRINT row ~%input%~
+    END
+    // A table without a THIEF row gets nothing.
+    ACTION_IF NOT (~%row%~ STR_EQ ~~) BEGIN
+      APPEND ~%file%.2da~ ~EM#SCOUT %row%~ UNLESS ~EM#SCOUT~
+    END
+  END
+END
+
+// Append an EM#SCOUT column to FILE: the Thief's (see em_scout_get_column), or INPUT if it is given.
+DEFINE_ACTION_FUNCTION em_scout_add_column INT_VAR mode = 0 STR_VAR file = ~~ input = ~~ BEGIN
+  ACTION_IF FILE_EXISTS_IN_GAME ~%file%.2da~ BEGIN
+    ACTION_IF ~%input%~ STR_EQ ~~ BEGIN
+      LAF em_scout_get_column INT_VAR mode STR_VAR file RET column END
+    END ELSE BEGIN
+      OUTER_SPRINT column ~%input%~
+    END
+    // A table without a THIEF column gets nothing.
+    ACTION_IF NOT (~%column%~ STR_EQ ~~) BEGIN
+      APPEND_COL ~%file%.2da~ ~$ $ EM#SCOUT %column%~ UNLESS ~EM#SCOUT~
+    END
+  END
+END
+
+// --- The kit -------------------------------------------------------------------
+// Row of EM#SCOUT in KITLIST.2DA, or -1 if it is not there yet.
+OUTER_SET em_scout_row = 0 - 1
+COPY_EXISTING ~kitlist.2da~ ~override~
+  COUNT_2DA_ROWS 9 em_kl_rows
+  FOR (i = 0; i < em_kl_rows; ++i) BEGIN
+    READ_2DA_ENTRY i 1 9 em_kl_name
+    PATCH_IF ~%em_kl_name%~ STRING_EQUAL_CASE ~EM#SCOUT~ BEGIN
+      READ_2DA_ENTRY i 0 9 em_kl_number
+      SET em_scout_row = em_kl_number
+    END
+  END
+BUT_ONLY
+
+ACTION_IF em_scout_row < 0 BEGIN
+  LAF em_scout_get_row STR_VAR file = ~clasweap~ RET row END
+  OUTER_SPRINT em_sc_clasweap ~EM#SCOUT %row%~
+  LAF em_scout_get_column INT_VAR mode = 1 STR_VAR file = ~weapprof~ RET column END
+  OUTER_SPRINT em_sc_weapprof ~EM#SCOUT %column%~
+  LAF em_scout_get_row STR_VAR file = ~abclasrq~ RET row END
+  OUTER_SPRINT em_sc_abclasrq ~EM#SCOUT %row%~
+  LAF em_scout_get_row STR_VAR file = ~abclsmod~ RET row END
+  OUTER_SPRINT em_sc_abclsmod ~EM#SCOUT %row%~
+  LAF em_scout_get_row STR_VAR file = ~abdcdsrq~ RET row END
+  OUTER_SPRINT em_sc_abdcdsrq ~EM#SCOUT %row%~
+  LAF em_scout_get_row STR_VAR file = ~abdcscrq~ RET row END
+  OUTER_SPRINT em_sc_abdcscrq ~EM#SCOUT %row%~
+  LAF em_scout_get_row INT_VAR mode = 2 STR_VAR file = ~alignmnt~ RET row END
+  OUTER_SPRINT em_sc_alignmnt ~EM#SCOUT %row%~
+  LAF em_scout_get_row STR_VAR file = ~dualclas~ RET row END
+  OUTER_SPRINT em_sc_dualclas ~EM#SCOUT %row%~
+
+  ADD_KIT ~EM#SCOUT~
+    ~%em_sc_clasweap%~
+    ~%em_sc_weapprof%~
+    ~%em_sc_abclasrq%~
+    ~%em_sc_abclsmod%~
+    ~%em_sc_abdcdsrq%~
+    ~%em_sc_abdcscrq%~
+    ~%em_sc_alignmnt%~
+    ~%em_sc_dualclas%~
+    ~EM_Evelyn/scout/EM#SCLAB.2DA~
+    ~~
+    ~0x00000000 4~
+    ~EMS~
+    ~* * * * * * * * * * * * * * * * * * * *~
+    SAY @4000
+    SAY @4001
+    SAY @4002
+
+  OUTER_SET em_scout_row = %EM#SCOUT%
+
+  // The KITIDS column (0x0000402a style) that ADD_KIT leaves off, read from KIT.IDS like every vanilla kit.
+  COPY_EXISTING ~kit.ids~ ~override~
+    READ_2DA_ENTRIES_NOW em_ids 2
+    FOR (i = 0; i < em_ids; ++i) BEGIN
+      READ_2DA_ENTRY_FORMER em_ids i 1 em_ids_name
+      PATCH_IF ~%em_ids_name%~ STRING_EQUAL_CASE ~EM#SCOUT~ BEGIN
+        READ_2DA_ENTRY_FORMER em_ids i 0 em_ids_hex
+      END
+    END
+  BUT_ONLY
+  OUTER_INNER_PATCH_SAVE em_ids_padded ~%em_ids_hex%~ BEGIN
+    REPLACE_TEXTUALLY ~0x\([0-9a-fA-F]+\)~ ~0x0000\1~
+  END
+  COPY_EXISTING ~kitlist.2da~ ~override~
+    REPLACE_TEXTUALLY
+      ~\(EM#SCOUT[ %TAB%]+[0-9]+[ %TAB%]+[0-9]+[ %TAB%]+[0-9]+[ %TAB%]+EM#SCLAB[ %TAB%]+[0-9]+[ %TAB%]+0x[0-9a-fA-F]+[ %TAB%]+4\)~
+      ~\1 %em_ids_padded%~
+  BUT_ONLY
+END
+OUTER_SET em_scout_kit = 0x4000 + em_scout_row
+
+// HLA table (Task 2 replaces its rows) and the abbreviation that points to it.
+COPY ~EM_Evelyn/scout/LUEMS.2DA~ ~override/LUEMS.2DA~
+APPEND ~luabbr.2da~ ~EM#SCOUT EMS~ UNLESS ~EM#SCOUT~
+
+// --- EE tables a thief kit needs a row or column in ---------------------------------
+LAF em_scout_add_row INT_VAR mode = 1 STR_VAR file = ~backstab~ END   // x2 from level 1
+LAF em_scout_add_row STR_VAR file = ~thiefskl~ input = ~40 25~ END
+LAF em_scout_add_column INT_VAR mode = 2 STR_VAR file = ~thiefscl~ END // no Pick Pockets, no Set Traps
+ACTION_FOR_EACH em_file IN ~clsrcreq~ ~clswpbon~ ~hpclass~ ~numwslot~ ~traplimt~ ~sneakatt~ ~crippstr~ BEGIN
+  LAF em_scout_add_row STR_VAR file = EVAL ~%em_file%~ END
+END
+// 25STWEAP.2DA (armor and shield styles) gets its column from ADD_KIT.
+ACTION_FOR_EACH em_file IN ~clascolr~ ~clasiskl~ ~clasthac~ ~bdstweap~ BEGIN
+  LAF em_scout_add_column STR_VAR file = EVAL ~%em_file%~ END
+END
