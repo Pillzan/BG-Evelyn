@@ -1,10 +1,10 @@
 # Evelyn Marlowe
 
-*The Hunter: a Ranger for the Enhanced Edition Trilogy (EET)*
+*The Hunter: a Scout for the Enhanced Edition Trilogy (EET)*
 
 <img src="Evelyn.png" alt="Evelyn Marlowe" width="300">
 
-Evelyn Marlowe is a joinable companion for Baldur's Gate in the Enhanced Edition Trilogy (EET). She is nineteen, human, a Ranger with the Archer kit, and Neutral Good. She grew up in a happy home in the countryside near Trademeet, left it because she wanted to see the world, and has spent her first weeks on the Sword Coast finding out how much of it was never in her father's stories.
+Evelyn Marlowe is a joinable companion for Baldur's Gate in the Enhanced Edition Trilogy (EET). She is nineteen, human, a Thief with the Scout kit, and Neutral Good. She grew up in a happy home in the countryside near Trademeet, left it because she wanted to see the world, and has spent her first weeks on the Sword Coast finding out how much of it was never in her father's stories.
 
 She is warm, cheeky and quick to laugh. She is sharp about the wilderness, a little naive about people, and quiet when something is not funny. She believes the world is worth the trouble, and what she meets on the way tests that belief without breaking it.
 
@@ -12,8 +12,14 @@ Evelyn is for the Baldur's Gate part of the trilogy. She joins in Beregost and l
 
 ## Features
 
-- **A young Ranger archer.** She is level 1 when she joins, with her father's hunting bow, a quiver of forty arrows, a short sword, leather armor and two Potions of Healing. She grows with the party like any other companion.
-- **Marlowe's Hunting Bow.** A plain longbow with her family's name on it. Only Evelyn can use it.
+- **A young Scout.** A thief of the wilds, with a longbow and a hunter's eye. She is level 1 when she joins, with her father's hunting bow, a quiver of forty arrows, a short sword, leather armor and two Potions of Healing. She grows with the party like any other companion.
+- **The Scout kit.** A hidden kit that exists for Evelyn alone; it is not offered at character creation. It lets a thief keep a longbow, and gives her, as she levels:
+  - Level 1: Wilderness Training (better Find Traps, Open Locks, Move Silently and Hide in Shadows) and Quickstep (faster and harder to hit for a few rounds, once a day).
+  - Level 4: Keen Senses. Level 6: Precision Strike (better to hit and more damage for a few rounds, once a day).
+  - Level 10: Skirmisher (more attacks per round). Level 15: Survivor's Instinct (a short defensive stand).
+  - Level 20: Veteran Scout. Later: two high-level abilities of her own, Master Skirmisher and Perfect Awareness, beside the usual thief ones (no assassination or traps).
+  - Her backstab is limited to x2. The same tables serve the whole trilogy, so the kit works through Siege of Dragonspear, Shadows of Amn and Throne of Bhaal in EET.
+- **Marlowe's Hunting Bow.** A plain longbow with her family's name on it. Only Evelyn can use it, and she can use no other longbow.
 - **A meeting in Beregost.** Outside Feldepost's Inn you find her haggling with a trader called Pell. You can step in, stand back or walk away, and she offers to travel with you whichever you choose (see *Meeting Evelyn*).
 - **Talks with you.** Fourteen talks while she travels with you, one at a time, about why she left home, her father's bow, Candlekeep and Gorion, teaching you to track, a quarrel after she trusted the wrong man, the poor quarter of Baldur's Gate, your dreams and a near miss in a fight. Some of your answers are remembered (see *Talks*).
 - **A romance, or a friendship.** She flirts with a male or female protagonist alike. Whether it becomes a romance, or stays a friendship, is decided in one more talk in Chapter 7 (see *Romance*).
@@ -111,12 +117,13 @@ She does not follow you. When the party leaves Baldur's Gate for Siege of Dragon
 
 | | |
 |---|---|
-| Class | Ranger (Archer) 1 |
+| Class | Thief (Scout kit) 1 |
 | Race | Human |
 | Alignment | Neutral Good |
-| Hit points | 12 |
+| Hit points | 8 |
 | Abilities | STR 15 · DEX 18 · CON 16 · INT 12 · WIS 14 · CHA 13 |
-| Skills | Long Bow ★★, Short Sword ★ |
+| Weapons | Long Bow ★★, Short Sword ★ |
+| Thief skills | Open Locks, Find Traps, Move Silently, Hide in Shadows (no Pick Pockets, no Set Traps) |
 | Equipment | Marlowe's Hunting Bow, 40 Arrows, Short Sword, Leather Armor, 2 × Potion of Healing |
 
 ## The 18+ component
@@ -129,7 +136,7 @@ You need the Enhanced Edition Trilogy (EET), installed and working. Evelyn canno
 
 The order is: **EET, then Elara Dawnshield, then Isolde Ashveil, then Evelyn Marlowe, then EET_end.** If you do not play Elara or Isolde, leave them out; Evelyn installs and works without either.
 
-1. From the latest release, download `EM_Evelyn-v0.4.0.zip`.
+1. From the latest release, download `EM_Evelyn-v0.5.0.zip`.
 2. Unzip it into your game folder, the one that contains `chitin.key`.
 3. Run the installer:
    - On Windows, double-click `setup-EM_Evelyn.exe`. It is the official WeiDU v251 and is included in the zip.
@@ -140,7 +147,7 @@ The order is: **EET, then Elara Dawnshield, then Isolde Ashveil, then Evelyn Mar
    - On Linux, get [WeiDU](https://github.com/WeiDUorg/weidu/releases) for your system, rename it to `setup-EM_Evelyn` and run it in the game folder.
 4. Choose English and install "Evelyn Marlowe, the Hunter, for the Enhanced Edition Trilogy (EET)".
 5. Install EET_end last.
-6. Start a new game, or load a save from before you first walk into Beregost.
+6. Start a new game. A game where Evelyn has already appeared keeps her as an Archer.
 
 To uninstall, uninstall EET_end, run the installer again and choose Uninstall, then install EET_end again. Don't load saves that contain Evelyn after you uninstall.
 
@@ -154,7 +161,7 @@ A Shadows of Amn and Throne of Bhaal part comes later. See [ROADMAP.md](ROADMAP.
 
 ## About this version
 
-Version 0.4.0 adds Evelyn's part of the group dialogue: three talks about Elara, Isolde and the three of you, five more banters with each of Elara and Isolde, eight more with both, three light flirt teases, eight story scenes with Elara and Isolde, and in the 18+ component a teasing banter after each of its four scenes. If you use Elara or Isolde, install their latest versions before Evelyn. Version 0.3.0 added Evelyn's quest, *Tracks the Wrong Way*, with new characters, their portraits, journal entries and her father's bow restrung and 2,500 experience points as the reward. Her skin is now light, to match her portrait. It is a quest of its own: your talks, banters and comments are as they were. Version 0.2.0 added thirty comments on the road and five small conversations, six more talks (fourteen in all, plus the one in Chapter 7), twenty-five banters with the original companions and fifteen more story comments (twenty-nine in all). Version 0.1.0 was the first release: Evelyn in Baldur's Gate on EET, with her meeting, nine talks, banters with Elara and Isolde, fourteen story comments and the optional 18+ component.
+Version 0.5.0 turns Evelyn from a Ranger into a Thief with the hidden Scout kit: thief skills (without Pick Pockets and Set Traps), a backstab limited to x2, her own abilities from level 1 to 40, and a longbow she may still use. Her dialogue is reworded to match; she is a scout now, not a ranger. Start a new game: a game where Evelyn has already appeared keeps her as an Archer. Version 0.4.0 adds Evelyn's part of the group dialogue: three talks about Elara, Isolde and the three of you, five more banters with each of Elara and Isolde, eight more with both, three light flirt teases, eight story scenes with Elara and Isolde, and in the 18+ component a teasing banter after each of its four scenes. If you use Elara or Isolde, install their latest versions before Evelyn. Version 0.3.0 added Evelyn's quest, *Tracks the Wrong Way*, with new characters, their portraits, journal entries and her father's bow restrung and 2,500 experience points as the reward. Her skin is now light, to match her portrait. It is a quest of its own: your talks, banters and comments are as they were. Version 0.2.0 added thirty comments on the road and five small conversations, six more talks (fourteen in all, plus the one in Chapter 7), twenty-five banters with the original companions and fifteen more story comments (twenty-nine in all). Version 0.1.0 was the first release: Evelyn in Baldur's Gate on EET, with her meeting, nine talks, banters with Elara and Isolde, fourteen story comments and the optional 18+ component.
 
 ## Credits and licence
 

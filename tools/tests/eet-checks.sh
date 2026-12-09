@@ -647,6 +647,8 @@ fi
 python3 -I "$REPO_DIR/tools/tests/scout_check.py" tables "$GAME_DIR" || FAILED=1
 python3 -I "$REPO_DIR/tools/tests/scout_check.py" clab "$GAME_DIR" || FAILED=1
 python3 -I "$REPO_DIR/tools/tests/scout_check.py" spells "$GAME_DIR" || FAILED=1
+# Text: Evelyn is a Scout, not a ranger (reads the .tra files, not the game).
+python3 -I "$REPO_DIR/tools/tests/scout_check.py" text "$REPO_DIR" || FAILED=1
 
 # --- Later tasks append checks here ---------------------------------------------
 

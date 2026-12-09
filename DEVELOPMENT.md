@@ -2,7 +2,7 @@
 
 Technical notes for working on the mod. For players, see `README.md`; for other mods, `CROSSMOD.md`; for what is planned, `ROADMAP.md`. The story is in `Evelyn-Marlowe-Companion-Design.md`, the approved tone in `docs/dialogues.md`, the design of version 1 in `docs/superpowers/specs/`. The layout follows Elara's and Roderick's notes.
 
-The mod (`EM_Evelyn/EM_Evelyn.tp2`, version v0.4.0) has two components in one installer:
+The mod (`EM_Evelyn/EM_Evelyn.tp2`, version v0.5.0) has two components in one installer:
 
 - Component 0, `EM_Evelyn_EET` (`GAME_IS eet`, refused once `EET_end` is installed): everything below, except the 18+ part.
 - Component 1, `EM_Evelyn_Mature` (optional, needs component 0): two jokes, four scenes and four teasing banters. Its text, `EM_Evelyn/tra/english/bg1_mature.tra`, and its source document, `docs/dialogues_mature.md`, are local only: both are in `.gitignore` and are never committed or packaged. The component refuses to install when the tra file is missing (the file test comes first, so the refusal shows whether or not component 0 is installed). The repository and the zips stay SFW: no committed file names explicit words. `tools/tests/mature_leak.py` enforces it.
@@ -17,6 +17,7 @@ EM_Evelyn/
   lib/
     config.tpa           settings: spawn and wait points (with their checks), voice, timers
     platform.tpa         EET variables (BG1 areas, dialogue names, tables, partners' script names); includes config.tpa
+    scout.tpa            the hidden Scout thief kit EM#SCOUT (v0.5.0): game-neutral, included before evelyn.tpa
     evelyn.tpa           creature, bow, Pell, NPC rows, scripts and dialogues, the spawn block, the world comments (em_w_* settings)
     story.tpa            the story quest (v0.3.0): creatures, items, scripts, dialogues, portraits, journal
     banters.tpa          EM#EVELB, the banters with Elara and Isolde (guarded by their files) and with the vanilla companions
@@ -28,7 +29,8 @@ EM_Evelyn/
   bg1/baf/               EM#EVELY.baf, EM#EVELD.baf, EM#PELL.baf, spawn.baf, world.baf, mature.baf, and the
                          quest: story.baf, story_pell.baf, EM#JORAM.baf, EM#GFOE.baf, EM#QFOE.baf,
                          EM#TESSA.baf, EM#QFIST.baf
-  tra/english/           setup, bg1_evelyn, bg1_talks, bg1_banters, bg1_vbanters, bg1_interjections,
+  scout/                 EM#SCLAB.2DA (the kit's CLAB, 40 levels), LUEMS.2DA (its HLA table)
+  tra/english/           setup, bg1_evelyn, bg1_scout, bg1_talks, bg1_banters, bg1_vbanters, bg1_interjections,
                          bg1_world, bg1_story (+ local bg1_mature)
   portraits/             EM#EVELL/M/S.bmp, and the quest's EM#JORAL/S, EM#GRATL/S, EM#ALDOL/S, EM#PELLL/S
 portraits/               the four source PNGs of the quest NPCs (Joram, Grath, Aldo, Pell); not packaged
@@ -44,15 +46,16 @@ tools/
 
 | Resource | What | Made by |
 |---|---|---|
-| `EM#EVELY.CRE` | Human female Ranger (Archer kit `FERALAN`, 0x4007) 1, NG, 12 HP, STR 15 INT 12 WIS 14 DEX 18 CON 16 CHA 13, voice `BGFEML3`. `CREATE CRE`, nothing inherited | `lib/evelyn.tpa` |
+| `EM#EVELY.CRE` | Human female Thief (hidden kit `EM#SCOUT`, id from `em_scout_kit`) 1, NG, 8 HP, saves 13/14/12/16/15, THAC0 20, Longbow 2 only, Open Locks 20 and Find Traps 20 stored as points, level 1 CLAB baked in (see the Scout section), STR 15 INT 12 WIS 14 DEX 18 CON 16 CHA 13, voice `BGFEML3`. `CREATE CRE`, nothing inherited | `lib/evelyn.tpa` |
 | `EM#EVELY.DLG` | The meeting, recruitment and the "back again" offer | `bg1/dlg/EM#EVELY.d` |
 | `EM#EVELP.DLG` | Post dialogue (dismissed): stay, wait here, go back to Beregost; rejoin | `bg1/dlg/EM#EVELP.d` |
 | `EM#EVELJ.DLG` | Joined dialogue: talks 1 to 14, talk 9 (Chapter 7), the five world dialogues, the interjection helper states, and with component 1 the jokes and scenes | `EM#EVELY.d` creates it; `talks.d`, `talk9.d`, `world.d`, `interjections.d`, `mature.d` append |
 | `EM#EVELB.DLG` | Her banter file, empty; `elara.d`, `isolde.d`, `trio.d`, `vanilla_banters.d` append their openings | `EM#EVELB.d`, `lib/banters.tpa` |
 | `EM#EVELY.BCS` | Override script: SoD exit and clean-up, talk scheduler, and at the bottom (`EXTEND_BOTTOM`) the world comments. Component 1 puts its blocks on top (`EXTEND_TOP`) | `bg1/baf/EM#EVELY.baf`, `world.baf`, `mature.baf` |
 | `EM#EVELD.BCS` | Dream script, empty (`BGDIALOG.2DA` column) | `EM#EVELD.baf` |
-| `EM#BOW.ITM` | Marlowe's Hunting Bow: a copy of `BOW03` (Long Bow), own name and description; opcode 319, power 1, parameter 2 = 11, resource `EM#EVELY` | `lib/evelyn.tpa` |
+| `EM#BOW.ITM` | Marlowe's Hunting Bow: a copy of `BOW03` (Long Bow), own name and description, Thief usability bit cleared (`EM#BOW2` copies it and inherits that); opcode 319, power 1, parameter 2 = 11, resource `EM#EVELY` | `lib/evelyn.tpa` |
 | `EM#PELL.CRE/.DLG/.BCS` | Pell the trader: `MTOWBE` (a Beregost commoner) with name, script, dialogue reset; the script destroys him from Chapter 8 | `lib/evelyn.tpa`, `EM#PELL.d`, `EM#PELL.baf` |
+| `EM#SCOUT` kit, `EM#SCLAB.2DA`, `LUEMS.2DA`, `EM#SC01.SPL` to `EM#SC09.SPL` | The hidden Scout kit, its ability table, its high-level ability table and its nine abilities (see the Scout section) | `lib/scout.tpa`, `scout/` |
 | `EM#EVELL/M/S.BMP` | Portraits 210x330, 169x266, 54x84, 24-bit | `lib/evelyn.tpa` (copy) |
 
 Patched in place, restored on uninstall:
@@ -136,6 +139,7 @@ All player-visible text is in `tra/english/*.tra`; none in `.tp2`, `.tpa`, `.d` 
 |---|---|---|
 | `@1-@99` | `setup.tra` | installer strings (in use: 1 to 6) |
 | `@100-@299` | `bg1_evelyn.tra` | creature name and bio, the bow, the meeting and Pell, the post dialogue (in use: 100 to 214) |
+| `@4000-@4027` | `bg1_scout.tra` | the Scout kit: lower and mixed name, kit help text (4000 to 4002), then ability names and descriptions, name at 4010 + 2n, description at 4011 + 2n (in use: 4000 to 4027) |
 | `@300-@699` | `bg1_talks.tra` | talks 1 to 14 and the Chapter 7 talk (in use: 300 to 589; the Chapter 7 talk from 450) |
 | `@700-@999` | `bg1_banters.tra` | Elara 700 to 799, Isolde 800 to 899, trio and queue 900 to 999 (in use: 700 to 955) |
 | `@1000-@1199` | `bg1_interjections.tra` | the interjections (in use: 1000 to 1027) |
@@ -206,6 +210,32 @@ Its structure is public; its text is not. `mature.baf` goes on top of `EM#EVELY.
 - Never give her `DPLAYER2` as a default script: its first block starts the leave-party dialogue on any creature out of the party. The default script is empty; the engine sets it when she joins.
 - Install order: EET, Elara, Isolde, Evelyn, `EET_end`. `dev-install.sh` takes `EET_end` off before touching the mod and puts it back afterwards.
 
+## Scout kit (v0.5.0)
+
+Evelyn is a Thief with a hidden kit, `EM#SCOUT`. The author's draft is `docs/scout-kit-draft.md`; the design is `docs/superpowers/specs/2026-12-09-evelyn-scout-kit-design.md`. The kit is hers alone: `ADD_KIT` gets no `KITTABLE` entries (`~~`), so it is not offered at character creation, and no other creature has it.
+
+### How it is built
+
+`lib/scout.tpa` is game-neutral and idempotent: no BG1 variable, area or resource, nothing EET-only, and safe to include twice (a kit already in `KITLIST.2DA` is not added again, and no table gets a second `EM#SCOUT` row or column). A future BG2:EE, SoA or ToB component can include it as it is. The author wants the kit to work through SoD, SoA and ToB. On EET it does, because one set of tables serves the whole trilogy: the same `KITLIST`, `CLAB`, `THIEFSKL`, `BACKSTAB` and the rest apply in every part, and the Scout's rows go to level 40.
+
+- **Tables cloned from the Thief at install:** `BACKSTAB` (x2 from level 1; level 0 as the Thief), `THIEFSKL` (40 points at start, 25 per level), `THIEFSCL` (Pick Pockets and Set Traps 0), `WEAPPROF` (the draft's caps by weapon id), `ALIGNMNT` (the three evil columns 0), and the EE tables that carry a kit row or column. `KITIDS.2DA` is filled by `ADD_KIT`.
+- **Kit id:** never hard-coded. `em_scout_kit = 0x4000 + the row of EM#SCOUT in KITLIST.2DA`. The CRE writes it as `em_scout_kit << 16` at 0x244 (class 4 at 0x273).
+- **Static files:** `scout/EM#SCLAB.2DA` (40 levels: `AP_EM#SC01` at 1, `GA_EM#SC02` at 1, 9, 17, 25 and 33, `AP_EM#SC03` at 4, `GA_EM#SC04` at 6, 14, 22, 30 and 38, `AP_EM#SC05` at 10, `GA_EM#SC06` at 15, `AP_EM#SC07` at 20) and `scout/LUEMS.2DA` (the HLA table, LUABBR abbreviation `EMS`). Both are copied; `LUEMS.2DA` keeps the Thief's Evasion, Greater Evasion, Use Any Item, Avoid Death, Alchemy and Scribe Scrolls and drops Set Spike Trap, Set Exploding Trap, Set Time Trap and Assassination, plus `GA_EM#SC08` (Master Skirmisher) and `GA_EM#SC09` (Perfect Awareness).
+- **Spells:** `EM#SC01` Wilderness Training, `SC02` Quickstep, `SC03` Keen Senses, `SC04` Precision Strike, `SC05` Skirmisher, `SC06` Survivor's Instinct, `SC07` Veteran Scout, `SC08` Master Skirmisher, `SC09` Perfect Awareness. Each is copied from the vanilla `SPCL913` and rewritten by `em_sc_spl_base`; the effects are added by `em_sc_fx` and `em_sc_saves`. Strings are in `bg1_scout.tra` (`@4000` to `@4027`, see Text ranges); icons are vanilla spell BAMs.
+- **Opcodes:** Find Traps 91, Open Locks 90, Move Silently 59, Hide in Shadows 275, Detect Illusions 276 (all timing 9, added to the skill; scaled by the kit's `THIEFSCL` column); saves 33 to 37 (positive is a bonus); movement 126 (150, type 5); AC 0 (negative improves it); THAC0 54; damage 73; attacks per round 1 (cumulative, type 0: key 6 is half an attack, key 1 is one, and they stack with Haste and Improved Haste; never type 1 or 3); damage resistance 86 to 89; backstab immunity 292 (p2 = 1); blindness immunity 101 (p2 = 74). The `GA_` spells run 18 s (Quickstep, Precision Strike) or 30 s (Survivor's Instinct, Master Skirmisher, Perfect Awareness).
+- **Bows:** `EM#BOW` has the Thief usability bit (0x00400000) cleared, and `EM#BOW2`, a copy of `EM#BOW` made in `story.tpa` after `evelyn.tpa`, inherits it. The opcode 319 restriction to `EM#EVELY` stays, and no other item changes, so no other longbow is open to a thief.
+
+### Her creature
+
+`EM#EVELY.CRE`: class 4 (Thief), kit from `em_scout_kit`, HP 8, saves 13/14/12/16/15 (`SAVEROG` at level 1), THAC0 20, Longbow 2 only (opcode 233, one entry). Level 1 `CLAB` is baked in, as it is for Elara and Roderick.
+
+- **Thief skills are stored as points.** The CRE holds points only: vanilla Imoen (`IMOEN.CRE`, script name `IMOEN2`, human Thief 1, Dex 18) has Move Silently 15 and Find Traps 25 (the 40 points of `THIEFSKL` at start), everything else 0, lore 3 (+3 per level: `IMOEN4` has 12). The engine adds race (`SKILLRAC.2DA`) and Dexterity (`SKILLDEX.2DA`) on top, and the kit bonus comes from effects (opcodes 90, 91, 59, 275). So Evelyn stores Open Locks 20 and Find Traps 20, the rest 0, lore 3: the 40 points, no kit bonus and no Dexterity, nothing counted twice. The record screen therefore shows more than the stored points: for a human with Dex 18 it adds the race bonus (Pick Pockets 15, Open Locks 10, Find Traps 5, Move Silently 10, Hide in Shadows 5) and the Dexterity bonus, and Pick Pockets and Set Traps show a number although the kit's `THIEFSCL` column zeroes their scaling. Offsets: 0x64 detect illusion, 0x65 set traps, 0x66 lore, 0x67 open locks, 0x68 move silently, 0x69 find traps, 0x6a pick pockets, and hide in shadows at 0x45.
+- **Level 1 CLAB on a `CREATE CRE`: the engine does not apply it.** Vanilla evidence: Kivan (ranger 2) and Imoen (thief 1, 4 and 6) carry no `CLAB` innates, although `CLABRN01` and `CLABTH01` have level 1 entries; Elara and Roderick bake theirs in (`ADD_MEMORIZED_SPELL`, timing 9 effects). So Quickstep (`EM#SC02`, known and memorized once) and Wilderness Training (`EM#SC01` as permanent effects 91:15, 90:10, 59:10, 275:10) are written into the CRE. The in-game test is Task 5's: if an effect shows twice, remove the baked ones.
+
+### Existing saves
+
+Her CRE is read when she spawns, so a game where she has already appeared keeps her as an Archer. The README says to start a new game.
+
 ## Testing
 
 All scripts are POSIX shell or Python 3 (run with `-I`), in `tools/tests/`. Game folders are `~/Games/EET/bg2ee-evelyn` (EET, Elara, Isolde, `EET_end`) and `~/Games/EET/bg2ee-evelyn-bare` (EET and `EET_end` only); the story quest was built and tested on clones of them, `bg2ee-evelyn-story` and `bg2ee-evelyn-story-bare`. Never install into the other `bg2ee-*` folders.
@@ -219,9 +249,9 @@ tools/tests/check-install.sh ~/Games/EET/bg2ee-evelyn-bare tools/tests/eet-files
 EM_MATURE=1 tools/tests/check-install.sh ~/Games/EET/bg2ee-evelyn tools/tests/eet-files.txt tools/tests/eet-checks.sh
 ```
 
-Each takes minutes. `check-install.sh` leaves the folder as it found it. `eet-checks.sh` calls the Python checkers (`cre.py`, `cre_fx.py`, `talks_check.py`, `banter_states.py`, `interjections_check.py`, `mature_check.py`, `dlg_walk.py`, `mature_leak.py`) on dialogue and scripts decompiled from the installed game, and `chapter-gate.sh` for the chapter gates. Test hooks of `dev-install.sh`: `EM_MATURE=1` installs component 1, `EM_TEST_BAD_COMPONENT=N` checks failure reporting, `EM_TEST_SKIP_EET_END=1` leaves `EET_end` off (to read the state before it).
+Each takes minutes. `check-install.sh` leaves the folder as it found it. `eet-checks.sh` calls the Python checkers (`cre.py`, `cre_fx.py`, `talks_check.py`, `banter_states.py`, `interjections_check.py`, `mature_check.py`, `dlg_walk.py`, `mature_leak.py`, `scout_check.py`). `scout_check.py` has six subcommands: `tables`, `clab`, `spells`, `kit` and `bows` read the installed game; `text REPO_DIR` reads the tra files and fails on any string that says "ranger" unless its number is in `RANGER_ALLOWED` (empty today; each entry is a reviewed decision). `bg1_mature.tra` is not checked. "Archer" stays where it describes her shooting (for example `@1679`, `@2023`, `@2037`, `@343`, `@346`, `@591`) and in Garrick's ballad `@1820` on dialogue and scripts decompiled from the installed game, and `chapter-gate.sh` for the chapter gates. Test hooks of `dev-install.sh`: `EM_MATURE=1` installs component 1, `EM_TEST_BAD_COMPONENT=N` checks failure reporting, `EM_TEST_SKIP_EET_END=1` leaves `EET_end` off (to read the state before it).
 
-Packaging: commit, then `tools/package.sh`. It builds `dist/EM_Evelyn-v0.4.0.zip` from `HEAD` only, so nothing untracked ships. `unzip -l` must show `bg1_story.tra` and the eight quest portrait BMPs (`EM#JORAL/S`, `EM#GRATL/S`, `EM#ALDOL/S`, `EM#PELLL/S`), and no top-level `portraits/*.png` sources, no `bg1_mature.tra`, no `dialogues_mature.md` and no `.pages` file.
+Packaging: commit, then `tools/package.sh`. It builds `dist/EM_Evelyn-v0.5.0.zip` from `HEAD` only, so nothing untracked ships. `unzip -l` must show `bg1_story.tra` and the eight quest portrait BMPs (`EM#JORAL/S`, `EM#GRATL/S`, `EM#ALDOL/S`, `EM#PELLL/S`), and no top-level `portraits/*.png` sources, no `bg1_mature.tra`, no `dialogues_mature.md` and no `.pages` file.
 
 ## In-game checklist
 

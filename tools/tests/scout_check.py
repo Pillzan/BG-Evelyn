@@ -3,12 +3,14 @@
 
 Usage: scout_check.py SUBCOMMAND GAME_DIR
 
-Subcommands: tables, clab, spells, kit, bows.
+Subcommands: tables, clab, spells, kit, bows; and text REPO_DIR (no game needed).
 Only the game folder is read. A 2DA is taken from override/ when it is there,
 else extracted from the game's biffs into a temporary folder (WeiDU --biff-get).
 Prints "check: <reason>" for each failure and exits 1; exit 0 when all pass.
 """
+import glob
 import os
+import re
 import shutil
 import struct
 import subprocess
@@ -455,10 +457,34 @@ def check_bows(g):
             err("%s.ITM has no equipping opcode 319 (power 1, parameter 2 = 11) naming EM#EVELY" % res)
 
 
+# Strings in EM_Evelyn/tra/english/*.tra that may still say "ranger". Each number
+# is a reviewed decision; Evelyn is a Scout now, so none is allowed so far.
+# bg1_mature.tra is local only (gitignored) and not checked.
+RANGER_ALLOWED = set()
+
+
+def check_text(repo):
+    """No string says "ranger" unless its number is in RANGER_ALLOWED."""
+    word = re.compile(r"\branger\b", re.I)
+    files = sorted(glob.glob(os.path.join(repo, "EM_Evelyn", "tra", "english", "*.tra")))
+    if not files:
+        err("no .tra files under %s" % repo)
+    for f in files:
+        if os.path.basename(f) == "bg1_mature.tra":
+            continue
+        for line in open(f, encoding="utf-8").read().splitlines():
+            m = re.match(r"@(\d+)\s*=", line)
+            if m and word.search(line) and int(m.group(1)) not in RANGER_ALLOWED:
+                err("@%s in %s says ranger" % (m.group(1), os.path.basename(f)))
+
+
 def main(argv):
-    if len(argv) != 3 or argv[1] not in ("tables", "clab", "spells", "kit", "bows"):
+    if len(argv) != 3 or argv[1] not in ("tables", "clab", "spells", "kit", "bows", "text"):
         print(__doc__, file=sys.stderr)
         return 2
+    if argv[1] == "text":
+        check_text(argv[2])
+        return 1 if bad else 0
     g = Game(argv[2])
     try:
         if argv[1] == "tables":

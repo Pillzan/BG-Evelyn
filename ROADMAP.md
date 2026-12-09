@@ -6,7 +6,7 @@ What is done, what comes next and what comes later. Every task that changes the 
 
 ### v0.1.0
 
-- [x] Evelyn the Archer: a level 1 human Ranger (Archer kit), Neutral Good, with the design's abilities. Script name `EM#EVELY`, EET only.
+- [x] Evelyn the Archer: a level 1 human Ranger (Archer kit), Neutral Good, with the design's abilities (a Thief with the Scout kit from v0.5.0). Script name `EM#EVELY`, EET only.
 - [x] Marlowe's Hunting Bow, a plain longbow that only she can use, her short sword, armor, arrows and two Potions of Healing.
 - [x] Portraits (large, medium and small), made from one source image. The built-in female voice `BGFEML3`.
 - [x] The meeting in Beregost outside Feldepost's Inn, with the trader Pell: the player helps, watches or walks away, and she offers to join in every case.
@@ -42,11 +42,20 @@ What is done, what comes next and what comes later. Every task that changes the 
 - [x] Eight story scenes with Elara and/or Isolde, from Chapter 3 to the Elder City, played once even if the pair's own build in the partner mods has played them.
 - [x] Component 1: a teasing banter after each of its four scenes, with a little envy if the partner is being courted.
 
+### v0.5.0
+
+- [x] **The Scout kit.** Evelyn is a level 1 Thief with the hidden kit Scout (`EM#SCOUT`): thief skills without Pick Pockets and Set Traps, backstab x2, the longbow, nine abilities of her own (`EM#SC01` to `EM#SC09`) and her own high-level ability table, level 1 to 40. See `docs/scout-kit-draft.md`.
+- [x] Her two bows can be used by a thief; no other longbow can.
+- [x] Dialogue reworded: "scout" where she was a ranger or an archer, in her introduction, the recruitment, her talks, banters and jokes.
+- [x] The kit is game-neutral and idempotent (`lib/scout.tpa`), so a later BG2:EE, SoA or ToB component can include it.
+
 Not yet: any content after Baldur's Gate.
 
 ## Next
 
-Nothing is planned for Baldur's Gate. The next part is the one below.
+- [ ] **Scout dialogue in BG1.** Her class shows in what she says: tracks and footprints, camps, ambushes, wildlife, hunting talk with Minsc, Jaheira and Kivan, humour about the city, and unease about theft.
+
+Nothing else is planned for Baldur's Gate. The next part is the one below.
 
 ## Later
 
