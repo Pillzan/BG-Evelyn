@@ -230,6 +230,17 @@ Plan: `docs/superpowers/plans/2026-12-09-evelyn-sod.md`. Wave 1 (this version) k
 - **Dismissal** (`sod.d`, WEIGHTs -12 to -5 before the BG1 states): after the arrest she cannot follow (`em_sod_closed`); chapter 12 in `BD4100`, `BD4300`, `BD4400`-`BD4700` she refuses and rejoins; chapters 8-12 stay, wait here, or go to the current camp; SoD's chapter 7 stay, wait at the palace, or go to it. Every state that leaves her out sets `bd_joined` (LOCALS) 0. The reunion checks the party size (`em_sod_reunion_full`, the text of the BG1 `rejoin_full`).
 - **The end of SoD.** `BDCUT61` (the arrest) records `EM#EETParting` 3 while she is in the party. `K#TELBGT` (EET's move to SoA) makes her leave the party before its destroy blocks and records 1 or 2 if nothing was set; she stays alive and global, so a later SoA component can move her with her items and experience.
 
+### SoD in-game checklist (wave 1, not played yet)
+
+- [ ] With her in the party when Sarevok falls: she is still in the party in Korlasz's tomb (`BD0120`) and in the palace; no greeting plays.
+- [ ] Dismissed in Beregost before Sarevok: she stands at [656.912] in `BD0101` and greets the party; "Come with us" brings her back.
+- [ ] The same with a full party: she says the party is full and waits; talking to her later offers the rejoin.
+- [ ] Dismissed in SoD's chapter 7 in the palace, and outside it: she waits in the palace.
+- [ ] Dismissed at Coast Way Crossing, Troll Claw Woods and the coalition camp: "go back to the camp" moves her there; "wait here" is collected by the next camp.
+- [ ] Dismissed in Avernus or in Dragonspear's keep after Avernus: she refuses and stays in the party.
+- [ ] After the arrest, talking to her gives the goodbye line and no rejoin.
+- [ ] The move to SoA finishes normally with her out of the party.
+
 Research kept from v0.1.0 (Task 4): BG1 ends when Sarevok dies: `BG0125` starts the cutscene `BDSODTRN`, which sets `EndOfBG1` 1 and `SOD_fromimport` 1, resurrects and rejuvenates `Player2` to `Player6`, then runs `MoveToCampaign("SoD")`. Decompiled from a game folder with EET and these mods:
 
 - `BDSODTRN` names no companion. A mod NPC in the party travels with the party to `BD0120` (Korlasz's tomb) and SoD's Chapter 7. Only vanilla BG1 NPCs are removed (`BD0103` and `BD0120` destroy a fixed list). So nothing in vanilla or EET removes her.
