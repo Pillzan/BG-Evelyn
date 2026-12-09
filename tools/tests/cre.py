@@ -8,7 +8,10 @@ alignment (0x27b, hex ok), saves (0x54-0x58 as a/b/c/d/e), script_name (0x280),
 dialog (0x2cc), small_portrait (0x34), large_portrait (0x3c), override_script (0x248), default_script (0x268, empty = none),
 flags (0x10, hex ok), ea (0x270), general (0x271), kit (0x244, as stored: high word first),
 race (0x272), gender (0x275), animation (0x28), stats (0x238-0x23e as str/int/wis/dex/con/cha, STR bonus skipped),
-xp_value (0x14).
+xp_value (0x14),
+thief skills as stored (points; the game adds race, Dexterity and effects): detect_illusion (0x64),
+set_traps (0x65), lore (0x66), open_locks (0x67), move_silently (0x68), find_traps (0x69),
+pick_pockets (0x6a), hide_in_shadows (0x45).
 Exit 0 when every field matches; exit 1 and print a diff otherwise.
 """
 import struct
@@ -46,6 +49,14 @@ FIELDS = {
     "animation": (lambda d: struct.unpack_from("<I", d, 0x28)[0], num),
     "stats": (lambda d: "/".join(str(d[o]) for o in (0x238, 0x23C, 0x23D, 0x23A, 0x23B, 0x23E)), str),
     "xp_value": (lambda d: struct.unpack_from("<i", d, 0x14)[0], num),
+    "hide_in_shadows": (lambda d: d[0x45], num),
+    "detect_illusion": (lambda d: d[0x64], num),
+    "set_traps": (lambda d: d[0x65], num),
+    "lore": (lambda d: d[0x66], num),
+    "open_locks": (lambda d: d[0x67], num),
+    "move_silently": (lambda d: d[0x68], num),
+    "find_traps": (lambda d: d[0x69], num),
+    "pick_pockets": (lambda d: d[0x6A], num),
 }
 
 

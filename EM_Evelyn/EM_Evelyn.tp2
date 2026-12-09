@@ -1,6 +1,6 @@
 // =============================================================================
-// Evelyn Marlowe, the Hunter - a joinable Ranger NPC for Baldur's Gate in the
-// Enhanced Edition Trilogy (EET). She joins in Beregost and travels through
+// Evelyn Marlowe, the Hunter - a joinable Thief NPC (hidden kit Scout) for
+// Baldur's Gate in the Enhanced Edition Trilogy (EET). She joins in Beregost and travels through
 // Baldur's Gate and Siege of Dragonspear's start; she leaves before Siege of
 // Dragonspear proper.
 //
@@ -20,7 +20,7 @@
 
 BACKUP ~weidu_external/backup/EM_Evelyn~
 SUPPORT ~See README.md~
-VERSION ~v0.4.0~
+VERSION ~v0.5.0~
 
 AUTO_TRA ~EM_Evelyn/tra/%s~
 
@@ -28,6 +28,8 @@ AUTO_TRA ~EM_Evelyn/tra/%s~
 LANGUAGE ~English~ ~english~
   ~EM_Evelyn/tra/english/setup.tra~
   ~EM_Evelyn/tra/english/bg1_evelyn.tra~
+  // Hidden Scout kit (v0.5.0)
+  ~EM_Evelyn/tra/english/bg1_scout.tra~
   ~EM_Evelyn/tra/english/bg1_talks.tra~
   ~EM_Evelyn/tra/english/bg1_group.tra~
   ~EM_Evelyn/tra/english/bg1_banters.tra~
@@ -48,6 +50,9 @@ INCLUDE ~EM_Evelyn/lib/platform.tpa~   // also includes lib/config.tpa
 ACTION_FOR_EACH em_size IN L M S BEGIN
   COPY ~EM_Evelyn/portraits/EM#EVEL%em_size%.bmp~ ~override/EM#EVEL%em_size%.BMP~
 END
+
+// Hidden Scout thief kit (v0.5.0); Evelyn's CRE reads %em_scout_kit%
+INCLUDE ~EM_Evelyn/lib/scout.tpa~
 
 INCLUDE ~EM_Evelyn/lib/evelyn.tpa~
 INCLUDE ~EM_Evelyn/lib/banters.tpa~

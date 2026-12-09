@@ -39,7 +39,7 @@ COPY_EXISTING ~CHARSND.2DA~ ~override~
 // -----------------------------------------------------------------------------
 // Marlowe's Hunting Bow: her father's old bow, made from the plain Longbow
 // (BOW03: no magic, speed factor 7, proficiency Longbow). Only the name,
-// description and the restriction are new: opcode 319 on the item itself,
+// description, the restriction and the Thief bit (cleared) are new: opcode 319 on the item itself,
 // power 1, parameter 2 = 11 (script name held in the resource), so only the
 // creature with script name EM#EVELY can use it. The "special" strref is the
 // message shown to anyone else.
@@ -51,6 +51,8 @@ COPY_EXISTING ~BOW03.ITM~ ~override/EM#BOW.ITM~
   SAY DESC @111
   SET em_msg = RESOLVE_STR_REF(@112)
   WRITE_SHORT 0x42 0                // lore to identify: none needed
+  READ_LONG 0x1e em_bow_unusable
+  WRITE_LONG 0x1e (em_bow_unusable BAND (BNOT 0x00400000)) // usable by Thieves (she is one)
   LPF ADD_ITEM_EQEFFECT INT_VAR
     opcode = 319
     target = 1
@@ -64,21 +66,32 @@ COPY_EXISTING ~BOW03.ITM~ ~override/EM#BOW.ITM~
 
 // -----------------------------------------------------------------------------
 // Creature. Built from an empty CRE so nothing is inherited from another NPC.
-// Human female Ranger, Archer kit, level 1, Neutral Good.
-//   Kit     KITLIST.2DA row 7: the Archer is listed under the internal name
-//           FERALAN (kit id 0x4007; EET's CLASTEXT.2DA calls it ARCHER). Stored
-//           high word first at 0x244, like every vanilla CRE.
-//   THAC0   THAC0.2DA, Ranger = Fighter row, level 1: 20.
-//   Saves   SAVEWAR.2DA (the warrior table, level 1): 14/16/15/17/17. The
-//           Archer has no save bonus.
-//   HP      Ranger d10: 10 at level 1 + 2 (Constitution 16, HPCONBON.2DA) = 12.
-//   Innates The Archer's table is CLABRN02.2DA (KITLIST.2DA ABILITIES): its first
-//           entries are AP_SPCL122 at level 3 and GA_SPCL121 at level 4, so a
-//           level 1 Archer has no innate abilities and none are added here.
-//           (CLABRN01.2DA, the plain Ranger's Charm Animal, does not apply to
-//           the kit: the kit's file replaces the class file.)
-//   Profs   Longbow 2 pips (id 104) and Short Sword 1 pip (id 91): the Archer
-//           may put 2 in a weapon at level 1 (WEAPPROF.2DA, column FERALAN).
+// Human female Thief, Scout kit (lib/scout.tpa), level 1, Neutral Good.
+//   Class   Thief (class 4, CLASS.IDS). The kit is hidden: only she has it.
+//   Kit     Stored high word first at 0x244, like every vanilla CRE, from
+//           em_scout_kit (0x4000 + the EM#SCOUT row of KITLIST.2DA, set by
+//           lib/scout.tpa); the id is never written out by hand.
+//   THAC0   THAC0.2DA, Thief level 1: 20.
+//   Saves   SAVEROG.2DA (the rogue table), level 1: 13/14/12/16/15. A human has
+//           no save bonus and the Scout adds none.
+//   HP      Thief d6: 6 at level 1 + 2 (Constitution 16, HPCONBON.2DA) = 8.
+//   Skills  THIEFSKL.2DA gives 40 points at level 1, all in Open Locks (20) and
+//           Find Traps (20), so she can stand in for Imoen from the first
+//           dungeon; Pick Pockets and Set Traps are set to 0 by two permanent effects (below).
+//           The CRE stores points only: the engine adds the race (SKILLRAC.2DA,
+//           human) and Dexterity 18 (SKILLDEX.2DA) bonuses and the effects. Lore
+//           3 is the Thief's level 1 value (vanilla Imoen has the same).
+//           Hide in Shadows is at 0x45, apart from the others.
+//   Innates A CRE built with CREATE CRE never receives CLAB entries, so those
+//           of level 1 (EM#SCLAB.2DA) are baked in by hand: GA_EM#SC02,
+//           Quickstep, is the innate EM#SC02, known and memorized once;
+//           AP_EM#SC01, Wilderness Training, is its four permanent effects
+//           (opcodes 91 Find Traps +15, 90 Open Locks +10, 59 Move Silently
+//           +10, 275 Hide in Shadows +10; timing 9) and two that set Pick Pockets (92)
+//           and Set Traps (277) to 0 (parameter 2 = 1, flat value), the contents of EM#SC01.SPL.
+//           The skill points above do not include this bonus.
+//   Profs   A level 1 Thief has 2 slots (PROFS.2DA): both in Longbow (id 104),
+//           the most the Scout column of WEAPPROF.2DA allows.
 //   Look    chestnut hair, green cloak over brown leather (MPALETTE.BMP rows).
 // -----------------------------------------------------------------------------
 CREATE CRE ~EM#EVELY~
@@ -102,8 +115,8 @@ CREATE CRE ~EM#EVELY~
   WRITE_LONG  0x14 0            // XP value when killed
   WRITE_LONG  0x18 0            // current XP
   WRITE_LONG  0x1c 0            // gold
-  WRITE_SHORT 0x24 12           // current HP
-  WRITE_SHORT 0x26 12           // maximum HP
+  WRITE_SHORT 0x24 8            // current HP
+  WRITE_SHORT 0x26 8            // maximum HP
   WRITE_LONG  0x28 0x6110       // animation: FIGHTER_FEMALE_HUMAN (carries a bow)
   WRITE_BYTE  0x2c 27           // colour: metal (steel)
   WRITE_BYTE  0x2d 37           // colour: minor (olive green cloak trim)
@@ -118,11 +131,20 @@ CREATE CRE ~EM#EVELY~
   WRITE_SHORT 0x48 10           // effective AC
   WRITE_BYTE  0x52 20           // THAC0
   WRITE_BYTE  0x53 1            // attacks per round
-  WRITE_BYTE  0x54 14           // save vs. death
-  WRITE_BYTE  0x55 16           // save vs. wands
-  WRITE_BYTE  0x56 15           // save vs. polymorph
-  WRITE_BYTE  0x57 17           // save vs. breath
-  WRITE_BYTE  0x58 17           // save vs. spells
+  WRITE_BYTE  0x54 13           // save vs. death
+  WRITE_BYTE  0x55 14           // save vs. wands
+  WRITE_BYTE  0x56 12           // save vs. polymorph
+  WRITE_BYTE  0x57 16           // save vs. breath
+  WRITE_BYTE  0x58 15           // save vs. spells
+  // Thief skills: points (see the comment above), not totals
+  WRITE_BYTE  0x45 0            // hide in shadows
+  WRITE_BYTE  0x64 0            // detect illusion
+  WRITE_BYTE  0x65 0            // set traps
+  WRITE_BYTE  0x66 3            // lore
+  WRITE_BYTE  0x67 20           // open locks
+  WRITE_BYTE  0x68 0            // move silently
+  WRITE_BYTE  0x69 20           // find traps
+  WRITE_BYTE  0x6a 0            // pick pockets
   WRITE_BYTE  0x234 1           // level (first class)
   WRITE_BYTE  0x235 0
   WRITE_BYTE  0x236 0
@@ -138,7 +160,7 @@ CREATE CRE ~EM#EVELY~
   WRITE_BYTE  0x240 2           // morale break
   WRITE_BYTE  0x241 255         // racial enemy: none
   WRITE_SHORT 0x242 60          // morale recovery time
-  WRITE_LONG  0x244 0x40070000  // kit: ARCHER (KIT.IDS FERALAN 0x4007, high word first)
+  WRITE_LONG  0x244 (em_scout_kit << 16) // kit: SCOUT (lib/scout.tpa), high word first
   WRITE_ASCII 0x248 ~EM#EVELY~ #8 // override script (written by a later task)
   // Default script: none. DPLAYER2 must not be set here: its first block runs
   // on any creature out of the party and starts the leave-party dialogue. The
@@ -147,7 +169,7 @@ CREATE CRE ~EM#EVELY~
   WRITE_BYTE  0x270 128         // EA: NEUTRAL
   WRITE_BYTE  0x271 1           // GENERAL: HUMANOID
   WRITE_BYTE  0x272 1           // RACE: HUMAN
-  WRITE_BYTE  0x273 12          // CLASS: RANGER
+  WRITE_BYTE  0x273 4           // CLASS: THIEF
   WRITE_BYTE  0x275 2           // GENDER: FEMALE
   WRITE_BYTE  0x27b 0x21        // ALIGNMENT: NEUTRAL_GOOD (ALIGNMEN.IDS)
   WRITE_ASCII 0x280 ~EM#EVELY~ #32 // script name / death variable
@@ -155,7 +177,16 @@ CREATE CRE ~EM#EVELY~
 
   // Weapon proficiencies (opcode 233; parameter 1 = pips, parameter 2 = STATS.IDS id)
   LPF ADD_CRE_EFFECT INT_VAR opcode = 233 target = 1 timing = 9 parameter1 = 2 parameter2 = 104 END // Longbow
-  LPF ADD_CRE_EFFECT INT_VAR opcode = 233 target = 1 timing = 9 parameter1 = 1 parameter2 = 91  END // Short Sword
+
+  // Level 1 of the Scout's CLAB (EM#SCLAB.2DA), by hand: see the comment above.
+  LPF ADD_CRE_EFFECT INT_VAR opcode = 91  target = 1 timing = 9 parameter1 = 15 END // Wilderness Training: Find Traps +15
+  LPF ADD_CRE_EFFECT INT_VAR opcode = 90  target = 1 timing = 9 parameter1 = 10 END // Open Locks +10
+  LPF ADD_CRE_EFFECT INT_VAR opcode = 59  target = 1 timing = 9 parameter1 = 10 END // Move Silently +10
+  LPF ADD_CRE_EFFECT INT_VAR opcode = 275 target = 1 timing = 9 parameter1 = 10 END // Hide in Shadows +10
+  LPF ADD_CRE_EFFECT INT_VAR opcode = 92  target = 1 timing = 9 parameter1 = 0 parameter2 = 1 END // Pick Pockets set to 0 (flat value)
+  LPF ADD_CRE_EFFECT INT_VAR opcode = 277 target = 1 timing = 9 parameter1 = 0 parameter2 = 1 END // Set Traps set to 0 (flat value)
+  ADD_KNOWN_SPELL ~EM#SC02~ #0 ~innate~                // Quickstep
+  ADD_MEMORIZED_SPELL ~EM#SC02~ #0 ~innate~            // once per rest
 
   // Starting equipment: her father's bow, a quiver of 40 arrows (AROW01), a
   // short sword (SW1H07), leather armour (LEAT01) and 2 Potions of Healing

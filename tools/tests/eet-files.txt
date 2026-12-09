@@ -110,3 +110,46 @@ EM#PELLS.BMP
 # patched: ED#E2J.DLG
 # patched: IS#ISOLJ.DLG
 # patched: IS#I2J.DLG
+
+# Scout kit (v0.5.0): class tables and the kit's own CLAB and HLA table
+EM#SCLAB.2DA
+LUEMS.2DA
+EM#SC01.SPL
+EM#SC02.SPL
+EM#SC03.SPL
+EM#SC04.SPL
+EM#SC05.SPL
+EM#SC06.SPL
+EM#SC07.SPL
+EM#SC08.SPL
+EM#SC09.SPL
+# patched: KITLIST.2DA
+# patched: KITTABLE.2DA
+# patched: WEAPPROF.2DA
+# patched: LUABBR.2DA
+# patched: CLASWEAP.2DA
+# patched: ALIGNMNT.2DA
+# patched: DUALCLAS.2DA
+# patched: ABCLASRQ.2DA
+# patched: ABCLSMOD.2DA
+# patched: ABDCDSRQ.2DA
+# patched: ABDCSCRQ.2DA
+# patched: BACKSTAB.2DA
+# patched: THIEFSKL.2DA
+# patched: THIEFSCL.2DA
+# patched: CLSRCREQ.2DA
+# patched: CLSWPBON.2DA
+# patched: HPCLASS.2DA
+# patched: NUMWSLOT.2DA
+# patched: TRAPLIMT.2DA
+# patched: CLASCOLR.2DA
+# patched: CLASISKL.2DA
+# patched: CLASTHAC.2DA
+# patched: SNEAKATT.2DA
+# patched: CRIPPSTR.2DA
+# patched: BDSTWEAP.2DA
+# patched: 25STWEAP.2DA
+# patched: KIT.IDS
+# patched: CLASTEXT.2DA
+# patched: BGCLATXT.2DA
+# patched: SODCLTXT.2DA

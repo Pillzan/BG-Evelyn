@@ -28,7 +28,7 @@
 @3023 = ~Don't count too carefully. You may not like the total.~
 @3024 = ~I did! And the best one is that I don't mind the noise. My brothers would never believe it. (She laughs.) They'd want to meet all of you, and then they'd want to check my pockets.~
 @3025 = ~(She goes a little pink, and for once says nothing clever for a moment.) So am I. I keep waiting for it to get less odd. It gets less odd and more precious, and I haven't found a joke for that yet. I'll let you know when I do.~
-@3026 = ~(She holds up four fingers, solemnly.) Four. A paladin, a priest, a trouble-maker and an archer. If the bards ever write us down, they'll have to leave something out, or nobody will believe a word.~
+@3026 = ~(She holds up four fingers, solemnly.) Four. A paladin, a priest, a trouble-maker and a scout. If the bards ever write us down, they'll have to leave something out, or nobody will believe a word.~
 
 // Evelyn's new banters (3100-3499): five more with Elara (3100-3199), five more with Isolde (3200-3299),
 // eight more with both (3300-3499). Each banter has its own block of 16 numbers.
@@ -56,7 +56,7 @@
 @3118 = ~I owe my father a letter. I have begun it eleven times. Each begins "Father, I am well," and then I cannot say what I am well in the middle of.~
 @3119 = ~Eleven! What does the second line say?~
 @3120 = ~"The weather is acceptable."~
-@3121 = ~(She laughs, then pulls herself together.) Good, that's honest. But listen. He's a smith. Smiths like lists. Things I have done: carried a shield, slept under stars, been called Shiny by an archer who means it kindly.~
+@3121 = ~(She laughs, then pulls herself together.) Good, that's honest. But listen. He's a smith. Smiths like lists. Things I have done: carried a shield, slept under stars, been called Shiny by a scout who means it kindly.~
 @3122 = ~He would think I had fallen among thieves.~
 @3123 = ~You've fallen among friends. It looks the same from far away.~
 @3124 = ~...May I borrow that? "Father, I have fallen among friends." (Quietly.) I will write the twelfth tonight.~
@@ -89,7 +89,7 @@
 @3164 = ~Elara, you've been smiling at nothing since breakfast. Out with it.~
 @3165 = ~I have been preparing a joke. I mean to deliver it now, before I lose my nerve.~
 @3166 = ~You. A joke. Hold on, let me sit down. Ready.~
-@3167 = ~Why did the ranger cross the road?~
+@3167 = ~Why did the scout cross the road?~
 @3168 = ~To get to the other side?~
 @3169 = ~No. Because a paladin was walking behind her, the sun was coming off the breastplate, and she could not see where she was going.~
 @3170 = ~(A pause, then a whoop that sends a bird out of a tree.) Elara! You made Shiny a joke about Shiny!~
@@ -236,9 +236,9 @@
 @3397 = ~There is a house in Athkatla where the lamps go out in order, one by one, every night. It is haunted by a clerk. He never finished counting.~
 @3398 = ~...That is unsettling, in a way I cannot account for.~
 @3399 = ~It is unsettling because it is accurate.~
-@3400 = ~Mine's better. It's about a ranger and a very long walk. And the ending is that the trail was a circle.~
+@3400 = ~Mine's better. It's about a scout and a very long walk. And the ending is that the trail was a circle.~
 @3401 = ~That is not a ghost story.~
-@3402 = ~It is if you're the ranger.~
+@3402 = ~It is if you're the scout.~
 @3403 = ~Mine is brief. A knight kept vigil in a chapel. Something stood behind her all night. In the morning she turned. It was her own shadow. It had been keeping vigil too.~
 @3404 = ~That is rather good, Elara.~
 @3405 = ~She's stealing my job! Isolde, tell me you're getting this.~
@@ -275,7 +275,7 @@
 @3517 = ~I do not hum.~
 @3518 = ~You hum whenever <CHARNAME> is within ten paces. I've measured. I used my bow, which is five paces, twice.~
 @3519 = ~That is an absurd unit of measurement.~
-@3520 = ~It's a ranger's one. And last night you turned a page for a quarter of an hour without reading it. A priest of Jergal, a keeper of endings, sitting there looking so very much alive.~
+@3520 = ~It's a scout's one. And last night you turned a page for a quarter of an hour without reading it. A priest of Jergal, a keeper of endings, sitting there looking so very much alive.~
 @3521 = ~I was thinking. The page was merely where I did it.~
 @3522 = ~Of course. Thinking. With your ears, I assume, since they're quite pink.~
 @3523 = ~The fire is warm, and that is all the fire is. (A pause.) You will not let this go.~

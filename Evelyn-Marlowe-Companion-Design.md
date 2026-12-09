@@ -7,7 +7,7 @@ Version 1.0 | Baldur's Gate II: Shadows of Amn & Throne of Bhaal | EET
 
 ## 1. Character vision
 
-Evelyn Marlowe is a nineteen-year-old human ranger who has left a happy, sheltered home to experience the world beyond the forests of her childhood. She is a capable archer, an enthusiastic adventurer and a genuinely kind young adult whose confidence often exceeds her experience.
+Evelyn Marlowe is a nineteen-year-old human scout, a thief of the wilds rather than of the cities, who has left a happy, sheltered home to experience the world beyond the forests of her childhood. She is a capable archer, an enthusiastic adventurer and a genuinely kind young adult whose confidence often exceeds her experience.
 
 Unlike companions defined by tragedy, vengeance or an ancient destiny, Evelyn is motivated by curiosity and the simple desire to live a meaningful, exciting life. Her family is alive, she is loved, and she is not running from anything. Her story begins now, rather than being an attempt to repair her past.
 
@@ -24,13 +24,13 @@ Her central narrative theme is **growing wiser without losing the joy of living*
 | Age | 19 (adult throughout her story) |
 | Gender | Female |
 | Race | Human |
-| Class | Ranger |
-| Kit | Archer |
+| Class | Thief |
+| Kit | Scout (hidden kit `EM#SCOUT`, Evelyn's alone; see `docs/scout-kit-draft.md`) |
 | Alignment | Neutral Good |
 | Deity | Mielikki |
 | Homeland | Countryside near Trademeet, Amn |
 | Height | 168 cm |
-| Role | Dedicated ranged damage, wilderness expertise |
+| Role | Ranged damage, scouting and wilderness expertise |
 | Romance | Optional, with an adult protagonist |
 | Campaigns | Shadows of Amn and Throne of Bhaal |
 | EET | Intended to continue naturally from SoA into ToB |
@@ -42,14 +42,14 @@ Her central narrative theme is **growing wiser without losing the joy of living*
 | Strength | 15 | Years of hunting, climbing and drawing a heavy bow. |
 | Dexterity | 18 | Exceptional coordination and archery. |
 | Constitution | 16 | Physically fit from an active outdoor life. |
-| Intelligence | 13 | Curious, observant and quick to learn. |
-| Wisdom | 13 | Limited experience of deception and difficult moral decisions. |
+| Intelligence | 12 | Curious, observant and quick to learn. |
+| Wisdom | 14 | Good instincts from years outdoors, but little experience of deception and difficult moral decisions. |
 | Charisma | 13 | Friendly and attractive, but not a polished diplomat. |
 | **Total** | **88** | |
 
-These are the requested canonical design values. The ordinary Archer character-creation minimum for Wisdom is 14; Wisdom 13 is an intentional NPC design exception rather than an ordinary player-character roll. If that exception proves unsuitable, the suggested alternative is Wisdom 14 and Intelligence 12 (still 88 total), subject to approval. Her optimism and lack of worldly experience should remain unchanged in either case. See [Archer class reference](https://baldursgate.fandom.com/wiki/Archer).
+These are her canonical design values, and the ones her creature file carries. Her optimism and lack of worldly experience should remain unchanged in either case.
 
-Evelyn should specialize in longbows, with a modest melee backup such as a short sword. Use ordinary Archer progression and abilities. She should excel at ranged combat without gaining unnecessary exclusive powers or becoming a replacement for a dedicated thief. Exact recruitment level, proficiency distribution and equipment remain open balance decisions.
+Evelyn is a Thief with the Scout kit: six-sided hit dice, Thief experience, THAC0 and saves, and a backstab limited to x2. She specializes in the longbow (two proficiency stars, the most the kit allows), with a short sword as a modest melee backup. She has Open Locks, Find Traps, Move Silently and Hide in Shadows, but no use for Pick Pockets or Set Traps: she is a wilderness adventurer who happens to have thieving skills, not a thief by trade. Only her own two bows, Marlowe's Hunting Bow and its restrung version, are bows a Scout may use; other longbows stay closed to her, as to any thief. She excels at ranged combat and scouting without replacing a dedicated archer, fighter or trap specialist. The kit's abilities are in `docs/scout-kit-draft.md`.
 
 Her father's old hunting bow is an important personal possession. It need not be magically powerful; its sentimental value matters more than its statistics. A named or upgraded version can be designed later if desired.
 
@@ -137,7 +137,7 @@ Once introduced, she offers her archery skills in exchange for companionship and
 
 Example tone:
 
-> “Evelyn Marlowe. Archer, traveller, and, according to my mother, entirely too pleased with myself. I was hoping to find some proper adventurers. Would you happen to know any?”
+> “Evelyn Marlowe. Scout, traveller, and, according to my mother, entirely too pleased with myself. I was hoping to find some proper adventurers. Would you happen to know any?”
 
 The final recruitment location and complete dialogue remain open for further design. An early introduction is preferable to requiring a visit to Trademeet, as her family quest is intended to give that return journey personal significance.
 
@@ -304,7 +304,7 @@ These are directions for future writing, not fixed endings. Her future must not 
 | Elara | Paladin; courage, duty and melee protection |
 | Isolde | Fighter/Cleric; philosophical depth, divine magic and dry humor |
 | Roderick | Swashbuckler; thief skills, experience and wit |
-| Evelyn | Archer; ranged damage, optimism and playful humor |
+| Evelyn | Scout; thief skills, longbow, optimism and playful humor |
 | Flexible companion slot | A returning original companion such as Minsc, Jaheira, Keldorn, Anomen or Viconia |
 
 This is an illustrative party, not a required roster. Evelyn must remain a fully realized companion without the other custom NPCs installed or recruited. Their cross-companion banters enrich the experience but are optional.

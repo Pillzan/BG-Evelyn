@@ -58,10 +58,11 @@ PY
 
 # --- Evelyn: creature, bow, NPC table rows (Task 2) ----------------------------
 CRE_PY="$REPO_DIR/tools/tests/cre.py"
-python3 -I "$CRE_PY" "$OV/EM#EVELY.CRE" level=1 class=12 kit=0x40070000 alignment=0x21 \
+python3 -I "$CRE_PY" "$OV/EM#EVELY.CRE" level=1 class=4 alignment=0x21 \
   race=1 gender=2 animation=0x6110 stats=15/18/16/12/14/13 script_name='EM#EVELY' \
   dialog='EM#EVELY' override_script='EM#EVELY' default_script= \
-  small_portrait='EM#EVELS' large_portrait='EM#EVELL' ea=128 hp_max=12 thac0=20 saves=14/16/15/17/17 \
+  small_portrait='EM#EVELS' large_portrait='EM#EVELL' ea=128 hp_max=8 thac0=20 saves=13/14/12/16/15 \
+  open_locks=20 find_traps=20 move_silently=0 hide_in_shadows=0 pick_pockets=0 detect_illusion=0 set_traps=0 lore=3 \
   || FAILED=1
 EM_VOICE=$(sed -n 's/^OUTER_SPRINT em_voice[[:space:]]*~\([A-Za-z0-9_]*\)~.*/\1/p' "$REPO_DIR/EM_Evelyn/lib/config.tpa")
 [ -n "$EM_VOICE" ] || fail "no em_voice in lib/config.tpa"
@@ -135,15 +136,21 @@ for t in (() if eet_end else ("BDDIALOG", "PDIALOG", "25DIALOG", "BDBANTER", "IN
 sys.exit(bad)
 PY
 
-# Proficiencies (opcode 233): Long Bow 2 pips (id 104), Short Sword 1 (id 91), nothing else,
-# none above the Archer kit's limit in WEAPPROF.2DA (the Archer kit is FERALAN there).
+# Proficiencies (opcode 233): Long Bow 2 pips (id 104), nothing else, none above the Scout
+# column of WEAPPROF.2DA (the kit's own column, EM#SCOUT).
 (cd "$TMP" && "$WEIDU" --game . --out out --biff-get WEAPPROF.2DA >/dev/null 2>&1)
 PROFS=$(python3 -I "$REPO_DIR/tools/tests/cre_fx.py" fx "$OV/EM#EVELY.CRE" | awk '$1==233{print $2":"$3}' | sort | tr '\n' ' ')
-[ "$PROFS" = "1:91 2:104 " ] || fail "EM#EVELY.CRE proficiencies are '$PROFS', want '1:91 2:104 '"
-python3 -I "$REPO_DIR/tools/tests/cre_fx.py" profs "$OV/EM#EVELY.CRE" "$TMP/out/WEAPPROF.2DA" FERALAN || FAILED=1
-# Level 1 Archer: CLABRN02.2DA has no level 1 entry, so no innate abilities.
-SPELLS=$(python3 -I "$REPO_DIR/tools/tests/cre_fx.py" spells "$OV/EM#EVELY.CRE") || fail "cre_fx.py spells crashed on EM#EVELY.CRE"
-[ -z "$SPELLS" ] || fail "EM#EVELY.CRE has spells or innates (the Archer has none at level 1)"
+[ "$PROFS" = "2:104 " ] || fail "EM#EVELY.CRE proficiencies are '$PROFS', want '2:104 '"
+WP="$TMP/out/WEAPPROF.2DA"; [ -f "$OV/WEAPPROF.2DA" ] && WP="$OV/WEAPPROF.2DA"
+python3 -I "$REPO_DIR/tools/tests/cre_fx.py" profs "$OV/EM#EVELY.CRE" "$WP" EM#SCOUT || FAILED=1
+# Level 1 Scout: Quickstep (GA_EM#SC02, spell EM#SC02) is her only innate, known and memorized once.
+# The kit's level 1 passive (AP_EM#SC01) is baked in as six permanent effects (opcodes 91, 90, 59, 275, and 92 and 277 set to 0).
+SPELLS=$(python3 -I "$REPO_DIR/tools/tests/cre_fx.py" spells "$OV/EM#EVELY.CRE" | tr '\n' ';') || fail "cre_fx.py spells crashed on EM#EVELY.CRE"
+[ "$SPELLS" = "known EM#SC02 2;mem EM#SC02;" ] || fail "EM#EVELY.CRE spells are '$SPELLS', want only 'known EM#SC02 2;mem EM#SC02;'"
+KITFX=$(python3 -I "$REPO_DIR/tools/tests/cre_fx.py" fx "$OV/EM#EVELY.CRE" | awk '$1==91||$1==90||$1==59||$1==275||$1==92||$1==277{print $1":"$2":"$3":"$4}' | sort | tr '\n' ' ')
+[ "$KITFX" = "275:10:0:9 277:0:1:9 59:10:0:9 90:10:0:9 91:15:0:9 92:0:1:9 " ] || fail "EM#EVELY.CRE kit effects (opcode:p1:p2:timing) are '$KITFX', want '275:10:0:9 277:0:1:9 59:10:0:9 90:10:0:9 91:15:0:9 92:0:1:9 ' (Wilderness Training, Pick Pockets and Set Traps set to 0)"
+python3 -I "$REPO_DIR/tools/tests/scout_check.py" kit "$GAME_DIR" || FAILED=1
+python3 -I "$REPO_DIR/tools/tests/scout_check.py" bows "$GAME_DIR" || FAILED=1
 
 # --- Meeting, Pell, recruitment and dismissal (Task 3) ---------------------------
 # Decompile the scripts and dialogues into $TMP/t3 (the game folder is only read).
@@ -635,6 +642,13 @@ python3 -I "$REPO_DIR/tools/tests/party_story_check.py" "$T3" BG $STORY_PARTNERS
 if grep -E 'SAY[[:space:]]+~|REPLY[[:space:]]+~' "$REPO_DIR/EM_Evelyn/bg1/dlg/party_story.d" 2>/dev/null; then
   fail "party_story.d has text outside the .tra files"
 fi
+
+# --- Hidden Scout kit: class tables, abilities (scout_check.py tables, clab, spells) --
+python3 -I "$REPO_DIR/tools/tests/scout_check.py" tables "$GAME_DIR" || FAILED=1
+python3 -I "$REPO_DIR/tools/tests/scout_check.py" clab "$GAME_DIR" || FAILED=1
+python3 -I "$REPO_DIR/tools/tests/scout_check.py" spells "$GAME_DIR" || FAILED=1
+# Text: Evelyn is a Scout, not a ranger (reads the .tra files, not the game).
+python3 -I "$REPO_DIR/tools/tests/scout_check.py" text "$REPO_DIR" || FAILED=1
 
 # --- Later tasks append checks here ---------------------------------------------
 
