@@ -167,3 +167,14 @@ END
 I_C_T2 ~%em_dlg_KARLAT%~ 0 EM#IKarlat
   == ~EM#EVELJ~ IF ~InParty("EM#EVELY") IsValidForPartyDialogue("EM#EVELY") GlobalLT("CHAPTER","GLOBAL",8) Global("SOD_fromimport","GLOBAL",0)~ THEN @1027
 END
+
+// v0.6.0 (Scout dialogue): Alatos Thuibuld, master of the Thieves' Guild in Baldur's Gate.
+// State 1 is his introduction (every reply goes on without an action). State 10 follows
+// every way of accepting the burglary; its one transition keeps its action with Alatos.
+I_C_T2 ~%em_dlg_ALATOS%~ 1 EM#IAlatos
+  == ~EM#EVELJ~ IF ~InParty("EM#EVELY") IsValidForPartyDialogue("EM#EVELY") GlobalLT("CHAPTER","GLOBAL",8) Global("SOD_fromimport","GLOBAL",0)~ THEN @1028
+END
+
+I_C_T2 ~%em_dlg_ALATOS%~ 10 EM#IAlatos2
+  == ~EM#EVELJ~ IF ~InParty("EM#EVELY") IsValidForPartyDialogue("EM#EVELY") GlobalLT("CHAPTER","GLOBAL",8) Global("SOD_fromimport","GLOBAL",0)~ THEN @1029
+END
