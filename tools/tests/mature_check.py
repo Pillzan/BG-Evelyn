@@ -348,8 +348,10 @@ def stease_source():
             envy = []
             for cond, ref in lines:
                 cs = dw.squash(cond or "")
-                if dw.squash(inp) not in cs:
-                    err(f"stease_envy: {key} line @{ref} in {name} is not behind {inp}")
+                dv = inp[len('InParty("'):-2]
+                for g in (inp, 'IsValidForPartyDialogue("%s")' % dv, 'See("%s")' % dv):
+                    if dw.squash(g) not in cs:
+                        err(f"stease_envy: {key} line @{ref} in {name} is not behind {g} (a partner who is not valid or not in sight must be skipped)")
                 if dw.squash(flirt) in cs:
                     envy.append(ref)
                     if dw.squash('!Global("%s","GLOBAL",2)' % fend) not in cs:
@@ -360,13 +362,36 @@ def stease_source():
                 err(f"stease_envy: {name} has {len(envy)} {who} envy lines (behind {flirt}), want 1")
             elif envy[0] != lines[-1][1]:
                 err(f"stease_envy: {who}'s envy line in {name} is not her last line")
-        for sp, cond, ref in seq:
+        STOP = set("about after again against always because before being could every first great heard might never other should still their there these thing those through where which while would your yours".split())
+
+        def words(t):
+            return {w for w in re.findall(r"[a-z']+", t.lower()) if len(w) >= 5 and w not in STOP}
+        for idx, (sp, cond, ref) in enumerate(seq):
             if sp == "EM#EVELB":
                 if cond:
                     err(f"stease_envy: Evelyn's line @{ref} in {name} is conditional (she must read whole with either partner)")
                 for nm in ("Elara", "Isolde"):
                     if nm in defined.get(ref, ""):
                         err(f"stease_envy: Evelyn's line @{ref} in {name} names {nm} (she may be absent)")
+                # pair_readable: an Evelyn line must not pick up words of the partner lines just before
+                # it (the run of partner lines since her previous line), or it dangles when that partner
+                # is the one who is absent. Words she uses herself earlier in the chain are allowed.
+                if idx > 0 and defined:
+                    j = idx - 1
+                    run = []
+                    while j >= 0 and seq[j][0] != "EM#EVELB":
+                        run.append(seq[j][2])
+                        j -= 1
+                    own = set()
+                    for k in range(j + 1):
+                        if seq[k][0] == "EM#EVELB":
+                            own |= words(defined.get(seq[k][2], ""))
+                    mine = words(defined.get(ref, "")) - own
+                    for r in run:
+                        shared = mine & words(defined.get(r, ""))
+                        if shared:
+                            err(f"stease_envy: Evelyn's line @{ref} in {name} echoes @{r} of one partner ({', '.join(sorted(shared))}); "
+                                "she must react to the situation, not to a quote")
             elif sp not in PART:
                 err(f"stease_envy: CHAIN {name} has a line by {sp}")
             else:

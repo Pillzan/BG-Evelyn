@@ -8,8 +8,8 @@
 //
 // Tease n opens on EM#Scene<n> 2 (the scene has played), with a male protagonist, her in the party
 // and at least one installed partner in the party, valid and in sight (em_ts_open, built in
-// lib/mature.tpa), the BG1 gates and no combat. Each partner's lines sit behind InParty of that
-// partner and in the guard comment of lib/mature.tpa (em_ts_eo/em_ts_ec for Elara, em_ts_io/em_ts_ic
+// lib/mature.tpa), the BG1 gates and no combat. Each partner's lines sit behind InParty, IsValidForPartyDialogue and See of that
+// partner (a partner who is not valid or not in sight is skipped silently) and in the guard comment of lib/mature.tpa (em_ts_eo/em_ts_ec for Elara, em_ts_io/em_ts_ic
 // for Isolde): without her banter file they become a comment, so no ED#ELARB or IS#ISOLB name is
 // compiled without it. Evelyn's lines are never conditional, never name a partner and answer no
 // particular line of one, so the banter reads whole with Elara only, Isolde only or both.
@@ -32,14 +32,14 @@ CombatCounter(0)
 %em_ts_open%
 RealGlobalTimerExpired("EM#BTimer","GLOBAL")~ THEN ~EM#EVELB~ em_stease1
   @5300 DO ~SetGlobal("EM#STease1","GLOBAL",1) RealSetGlobalTimer("EM#BTimer","GLOBAL",%em_banter_delay%)~
-  %em_ts_eo% == ~ED#ELARB~ IF ~InParty("ED#ELARA")~ THEN @5301 %em_ts_ec%
-  %em_ts_io% == ~IS#ISOLB~ IF ~InParty("IS#ISOL")~ THEN @5302 %em_ts_ic%
+  %em_ts_eo% == ~ED#ELARB~ IF ~InParty("ED#ELARA") IsValidForPartyDialogue("ED#ELARA") See("ED#ELARA")~ THEN @5301 %em_ts_ec%
+  %em_ts_io% == ~IS#ISOLB~ IF ~InParty("IS#ISOL") IsValidForPartyDialogue("IS#ISOL") See("IS#ISOL")~ THEN @5302 %em_ts_ic%
   == ~EM#EVELB~ @5303
-  %em_ts_eo% == ~ED#ELARB~ IF ~InParty("ED#ELARA")~ THEN @5304 %em_ts_ec%
-  %em_ts_io% == ~IS#ISOLB~ IF ~InParty("IS#ISOL")~ THEN @5305 %em_ts_ic%
+  %em_ts_eo% == ~ED#ELARB~ IF ~InParty("ED#ELARA") IsValidForPartyDialogue("ED#ELARA") See("ED#ELARA")~ THEN @5304 %em_ts_ec%
+  %em_ts_io% == ~IS#ISOLB~ IF ~InParty("IS#ISOL") IsValidForPartyDialogue("IS#ISOL") See("IS#ISOL")~ THEN @5305 %em_ts_ic%
   == ~EM#EVELB~ @5306
-  %em_ts_eo% == ~ED#ELARB~ IF ~InParty("ED#ELARA") GlobalGT("ED#ElaraFlirt","GLOBAL",0) !Global("ED#ElaraFlirtEnd","GLOBAL",2)~ THEN @5307 %em_ts_ec%
-  %em_ts_io% == ~IS#ISOLB~ IF ~InParty("IS#ISOL") GlobalGT("IS#Flirt","GLOBAL",0) !Global("IS#FlirtEnd","GLOBAL",2)~ THEN @5308 %em_ts_ic%
+  %em_ts_eo% == ~ED#ELARB~ IF ~InParty("ED#ELARA") IsValidForPartyDialogue("ED#ELARA") See("ED#ELARA") GlobalGT("ED#ElaraFlirt","GLOBAL",0) !Global("ED#ElaraFlirtEnd","GLOBAL",2)~ THEN @5307 %em_ts_ec%
+  %em_ts_io% == ~IS#ISOLB~ IF ~InParty("IS#ISOL") IsValidForPartyDialogue("IS#ISOL") See("IS#ISOL") GlobalGT("IS#Flirt","GLOBAL",0) !Global("IS#FlirtEnd","GLOBAL",2)~ THEN @5308 %em_ts_ic%
   == ~EM#EVELB~ @5309
 EXIT
 
@@ -56,14 +56,14 @@ CombatCounter(0)
 %em_ts_open%
 RealGlobalTimerExpired("EM#BTimer","GLOBAL")~ THEN ~EM#EVELB~ em_stease2
   @5310 DO ~SetGlobal("EM#STease2","GLOBAL",1) RealSetGlobalTimer("EM#BTimer","GLOBAL",%em_banter_delay%)~
-  %em_ts_eo% == ~ED#ELARB~ IF ~InParty("ED#ELARA")~ THEN @5311 %em_ts_ec%
-  %em_ts_io% == ~IS#ISOLB~ IF ~InParty("IS#ISOL")~ THEN @5312 %em_ts_ic%
+  %em_ts_eo% == ~ED#ELARB~ IF ~InParty("ED#ELARA") IsValidForPartyDialogue("ED#ELARA") See("ED#ELARA")~ THEN @5311 %em_ts_ec%
+  %em_ts_io% == ~IS#ISOLB~ IF ~InParty("IS#ISOL") IsValidForPartyDialogue("IS#ISOL") See("IS#ISOL")~ THEN @5312 %em_ts_ic%
   == ~EM#EVELB~ @5313
-  %em_ts_eo% == ~ED#ELARB~ IF ~InParty("ED#ELARA")~ THEN @5314 %em_ts_ec%
-  %em_ts_io% == ~IS#ISOLB~ IF ~InParty("IS#ISOL")~ THEN @5315 %em_ts_ic%
+  %em_ts_eo% == ~ED#ELARB~ IF ~InParty("ED#ELARA") IsValidForPartyDialogue("ED#ELARA") See("ED#ELARA")~ THEN @5314 %em_ts_ec%
+  %em_ts_io% == ~IS#ISOLB~ IF ~InParty("IS#ISOL") IsValidForPartyDialogue("IS#ISOL") See("IS#ISOL")~ THEN @5315 %em_ts_ic%
   == ~EM#EVELB~ @5316
-  %em_ts_eo% == ~ED#ELARB~ IF ~InParty("ED#ELARA") GlobalGT("ED#ElaraFlirt","GLOBAL",0) !Global("ED#ElaraFlirtEnd","GLOBAL",2)~ THEN @5317 %em_ts_ec%
-  %em_ts_io% == ~IS#ISOLB~ IF ~InParty("IS#ISOL") GlobalGT("IS#Flirt","GLOBAL",0) !Global("IS#FlirtEnd","GLOBAL",2)~ THEN @5318 %em_ts_ic%
+  %em_ts_eo% == ~ED#ELARB~ IF ~InParty("ED#ELARA") IsValidForPartyDialogue("ED#ELARA") See("ED#ELARA") GlobalGT("ED#ElaraFlirt","GLOBAL",0) !Global("ED#ElaraFlirtEnd","GLOBAL",2)~ THEN @5317 %em_ts_ec%
+  %em_ts_io% == ~IS#ISOLB~ IF ~InParty("IS#ISOL") IsValidForPartyDialogue("IS#ISOL") See("IS#ISOL") GlobalGT("IS#Flirt","GLOBAL",0) !Global("IS#FlirtEnd","GLOBAL",2)~ THEN @5318 %em_ts_ic%
   == ~EM#EVELB~ @5319
 EXIT
 
@@ -80,14 +80,14 @@ CombatCounter(0)
 %em_ts_open%
 RealGlobalTimerExpired("EM#BTimer","GLOBAL")~ THEN ~EM#EVELB~ em_stease3
   @5320 DO ~SetGlobal("EM#STease3","GLOBAL",1) RealSetGlobalTimer("EM#BTimer","GLOBAL",%em_banter_delay%)~
-  %em_ts_eo% == ~ED#ELARB~ IF ~InParty("ED#ELARA")~ THEN @5321 %em_ts_ec%
-  %em_ts_io% == ~IS#ISOLB~ IF ~InParty("IS#ISOL")~ THEN @5322 %em_ts_ic%
+  %em_ts_eo% == ~ED#ELARB~ IF ~InParty("ED#ELARA") IsValidForPartyDialogue("ED#ELARA") See("ED#ELARA")~ THEN @5321 %em_ts_ec%
+  %em_ts_io% == ~IS#ISOLB~ IF ~InParty("IS#ISOL") IsValidForPartyDialogue("IS#ISOL") See("IS#ISOL")~ THEN @5322 %em_ts_ic%
   == ~EM#EVELB~ @5323
-  %em_ts_eo% == ~ED#ELARB~ IF ~InParty("ED#ELARA")~ THEN @5324 %em_ts_ec%
-  %em_ts_io% == ~IS#ISOLB~ IF ~InParty("IS#ISOL")~ THEN @5325 %em_ts_ic%
+  %em_ts_eo% == ~ED#ELARB~ IF ~InParty("ED#ELARA") IsValidForPartyDialogue("ED#ELARA") See("ED#ELARA")~ THEN @5324 %em_ts_ec%
+  %em_ts_io% == ~IS#ISOLB~ IF ~InParty("IS#ISOL") IsValidForPartyDialogue("IS#ISOL") See("IS#ISOL")~ THEN @5325 %em_ts_ic%
   == ~EM#EVELB~ @5326
-  %em_ts_eo% == ~ED#ELARB~ IF ~InParty("ED#ELARA") GlobalGT("ED#ElaraFlirt","GLOBAL",0) !Global("ED#ElaraFlirtEnd","GLOBAL",2)~ THEN @5327 %em_ts_ec%
-  %em_ts_io% == ~IS#ISOLB~ IF ~InParty("IS#ISOL") GlobalGT("IS#Flirt","GLOBAL",0) !Global("IS#FlirtEnd","GLOBAL",2)~ THEN @5328 %em_ts_ic%
+  %em_ts_eo% == ~ED#ELARB~ IF ~InParty("ED#ELARA") IsValidForPartyDialogue("ED#ELARA") See("ED#ELARA") GlobalGT("ED#ElaraFlirt","GLOBAL",0) !Global("ED#ElaraFlirtEnd","GLOBAL",2)~ THEN @5327 %em_ts_ec%
+  %em_ts_io% == ~IS#ISOLB~ IF ~InParty("IS#ISOL") IsValidForPartyDialogue("IS#ISOL") See("IS#ISOL") GlobalGT("IS#Flirt","GLOBAL",0) !Global("IS#FlirtEnd","GLOBAL",2)~ THEN @5328 %em_ts_ic%
   == ~EM#EVELB~ @5329
 EXIT
 
@@ -104,13 +104,13 @@ CombatCounter(0)
 %em_ts_open%
 RealGlobalTimerExpired("EM#BTimer","GLOBAL")~ THEN ~EM#EVELB~ em_stease4
   @5330 DO ~SetGlobal("EM#STease4","GLOBAL",1) RealSetGlobalTimer("EM#BTimer","GLOBAL",%em_banter_delay%)~
-  %em_ts_eo% == ~ED#ELARB~ IF ~InParty("ED#ELARA")~ THEN @5331 %em_ts_ec%
-  %em_ts_io% == ~IS#ISOLB~ IF ~InParty("IS#ISOL")~ THEN @5332 %em_ts_ic%
+  %em_ts_eo% == ~ED#ELARB~ IF ~InParty("ED#ELARA") IsValidForPartyDialogue("ED#ELARA") See("ED#ELARA")~ THEN @5331 %em_ts_ec%
+  %em_ts_io% == ~IS#ISOLB~ IF ~InParty("IS#ISOL") IsValidForPartyDialogue("IS#ISOL") See("IS#ISOL")~ THEN @5332 %em_ts_ic%
   == ~EM#EVELB~ @5333
-  %em_ts_eo% == ~ED#ELARB~ IF ~InParty("ED#ELARA")~ THEN @5334 %em_ts_ec%
-  %em_ts_io% == ~IS#ISOLB~ IF ~InParty("IS#ISOL")~ THEN @5335 %em_ts_ic%
+  %em_ts_eo% == ~ED#ELARB~ IF ~InParty("ED#ELARA") IsValidForPartyDialogue("ED#ELARA") See("ED#ELARA")~ THEN @5334 %em_ts_ec%
+  %em_ts_io% == ~IS#ISOLB~ IF ~InParty("IS#ISOL") IsValidForPartyDialogue("IS#ISOL") See("IS#ISOL")~ THEN @5335 %em_ts_ic%
   == ~EM#EVELB~ @5336
-  %em_ts_eo% == ~ED#ELARB~ IF ~InParty("ED#ELARA") GlobalGT("ED#ElaraFlirt","GLOBAL",0) !Global("ED#ElaraFlirtEnd","GLOBAL",2)~ THEN @5337 %em_ts_ec%
-  %em_ts_io% == ~IS#ISOLB~ IF ~InParty("IS#ISOL") GlobalGT("IS#Flirt","GLOBAL",0) !Global("IS#FlirtEnd","GLOBAL",2)~ THEN @5338 %em_ts_ic%
+  %em_ts_eo% == ~ED#ELARB~ IF ~InParty("ED#ELARA") IsValidForPartyDialogue("ED#ELARA") See("ED#ELARA") GlobalGT("ED#ElaraFlirt","GLOBAL",0) !Global("ED#ElaraFlirtEnd","GLOBAL",2)~ THEN @5337 %em_ts_ec%
+  %em_ts_io% == ~IS#ISOLB~ IF ~InParty("IS#ISOL") IsValidForPartyDialogue("IS#ISOL") See("IS#ISOL") GlobalGT("IS#Flirt","GLOBAL",0) !Global("IS#FlirtEnd","GLOBAL",2)~ THEN @5338 %em_ts_ic%
   == ~EM#EVELB~ @5339
 EXIT
