@@ -3,7 +3,7 @@
 
 Usage: scout_check.py SUBCOMMAND GAME_DIR
 
-Subcommands: tables, clab, spells, kit, bows (later tasks fill the last two in).
+Subcommands: tables, clab, spells, kit, bows.
 Only the game folder is read. A 2DA is taken from override/ when it is there,
 else extracted from the game's biffs into a temporary folder (WeiDU --biff-get).
 Prints "check: <reason>" for each failure and exits 1; exit 0 when all pass.
@@ -395,8 +395,68 @@ def check_spells(g):
             err("%s.SPL has %d effects, want %d" % (res, len(fx), len(want)))
 
 
+def check_kit(g):
+    """The CRE's kit (0x244, high word first) is 0x4000 + the KITLIST.2DA row of EM#SCOUT."""
+    t = need(g, "KITLIST")
+    if t is None:
+        return
+    mine = [r for r in t[1] if r[1].upper() == KIT]
+    if len(mine) != 1:
+        err("KITLIST.2DA has %d %s rows, want 1" % (len(mine), KIT))
+        return
+    want = 0x4000 + int(mine[0][0])
+    p = g.path("EM#EVELY.CRE")
+    if p is None:
+        err("EM#EVELY.CRE not found")
+        return
+    d = open(p, "rb").read()
+    got, = struct.unpack_from("<I", d, 0x244)
+    if got != want << 16:
+        err("EM#EVELY.CRE kit at 0x244 is 0x%08x, want 0x%08x (0x%04x high word first)" % (got, want << 16, want))
+
+
+THIEF_BIT = 0x00400000
+RANGER_BIT = 0x00200000
+
+
+def item_flags(path):
+    d = open(path, "rb").read()
+    return d, struct.unpack_from("<I", d, 0x1e)[0]
+
+
+def check_bows(g):
+    """Her two bows: Thief bit clear, the other usability bits as BOW03.ITM's (the Ranger bit may differ),
+    opcode 319 (power 1, parameter 2 = 11, resource EM#EVELY) still on the item."""
+    base = g.path("BOW03.ITM")
+    if base is None:
+        err("BOW03.ITM not found")
+        return
+    _, base_flags = item_flags(base)
+    for res in ("EM#BOW", "EM#BOW2"):
+        p = g.path(res + ".ITM")
+        if p is None or not os.path.exists(p):
+            err("%s.ITM not found" % res)
+            continue
+        d, flags = item_flags(p)
+        if flags & THIEF_BIT:
+            err("%s.ITM is unusable by Thieves (flags 0x%08x)" % (res, flags))
+        if (flags ^ base_flags) & ~(THIEF_BIT | RANGER_BIT) & 0xFFFFFFFF:
+            err("%s.ITM usability flags 0x%08x differ from BOW03.ITM's 0x%08x beyond the Thief and Ranger bits" % (res, flags, base_flags))
+        foff, = struct.unpack_from("<I", d, 0x6a)
+        first, count = struct.unpack_from("<HH", d, 0x6e)
+        found = False
+        for i in range(first, first + count):
+            o = foff + i * 0x30
+            op, _tgt, power = struct.unpack_from("<HBB", d, o)
+            p2, = struct.unpack_from("<i", d, o + 8)
+            if op == 319 and power == 1 and p2 == 11 and d[o + 0x14:o + 0x1c].split(b"\0", 1)[0].upper() == b"EM#EVELY":
+                found = True
+        if not found:
+            err("%s.ITM has no equipping opcode 319 (power 1, parameter 2 = 11) naming EM#EVELY" % res)
+
+
 def main(argv):
-    if len(argv) != 3 or argv[1] not in ("tables", "clab", "spells"):
+    if len(argv) != 3 or argv[1] not in ("tables", "clab", "spells", "kit", "bows"):
         print(__doc__, file=sys.stderr)
         return 2
     g = Game(argv[2])
@@ -405,8 +465,12 @@ def main(argv):
             check_tables(g)
         elif argv[1] == "clab":
             check_clab(g)
-        else:
+        elif argv[1] == "spells":
             check_spells(g)
+        elif argv[1] == "kit":
+            check_kit(g)
+        else:
+            check_bows(g)
     finally:
         g.close()
     return 1 if bad else 0
