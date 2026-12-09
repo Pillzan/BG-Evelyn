@@ -275,11 +275,11 @@
 @3517 = ~I do not hum.~
 @3518 = ~You hum whenever <CHARNAME> is within ten paces. I've measured. I used my bow, which is five paces, twice.~
 @3519 = ~That is an absurd unit of measurement.~
-@3520 = ~It's an elven one. And last night you turned a page for a quarter of an hour without reading it. A priest of Jergal, a keeper of endings, sitting there looking so very much alive.~
+@3520 = ~It's a ranger's one. And last night you turned a page for a quarter of an hour without reading it. A priest of Jergal, a keeper of endings, sitting there looking so very much alive.~
 @3521 = ~I was thinking. The page was merely where I did it.~
 @3522 = ~Of course. Thinking. With your ears, I assume, since they're quite pink.~
 @3523 = ~The fire is warm, and that is all the fire is. (A pause.) You will not let this go.~
-@3524 = ~Not while there's breath in me, and I breathe a great deal. But I'll be gentle. I'll only mention it in front of everyone. (She looks around the fire.) ...Ah. Well. I did say I'd be gentle.~
+@3524 = ~Not while there's breath in me, and I breathe a great deal. But I'll be gentle. I'll only mention it in front of the whole camp. ...Ah. Well. I did say I'd be gentle.~
 @3525 = ~If you do, I shall write your epitaph. It will be accurate, and it will be long.~
 
 // --- Tease 3: Isolde and Elara tease Evelyn (3532-3547) ---
@@ -287,7 +287,7 @@
 @3533 = ~Four days? I had counted five. There was the bridge, the pine tree and the wolf, and you brought all three round to <CHARNAME>'s shoulders.~
 @3534 = ~I'm an observant person. The shoulders are relevant to the wolf. They were between us.~
 @3535 = ~A thorough defence. You lack only a witness.~
-@3536 = ~I would stand witness, but it would be improper to discuss such things aloud. (She coughs.) Do not look at me so. That is a matter of principle.~
+@3536 = ~I would stand witness, but it would be improper to discuss such things aloud. (She coughs, and her ears colour.) Do not look at me so. The subject alone is enough to make a person warm.~
 @3537 = ~Isolde, she's blushing. Isolde, look! And I'm the one in the dock!~
 @3538 = ~I noticed it earlier. I have also noticed that you are changing the subject.~
 @3539 = ~I'm not changing it, I'm widening it. ...Fine. Yes. I talk about <CHARNAME>. Often. It isn't my fault the road is long and the scenery is good.~
