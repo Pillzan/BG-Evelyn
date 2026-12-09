@@ -84,7 +84,12 @@ ELARA = 'InParty("ED#ELARA")'
 ISOL = 'InParty("IS#ISOL")'
 EM_S = 'Global("EM#Story%d","GLOBAL",%s)'
 IS_S = 'Global("IS#Story%d","GLOBAL",2)'
-T9 = ['!Global("ED#ElaraTalk9","GLOBAL",1)', '!Global("IS#Talk9","GLOBAL",1)', '!Global("EM#Talk9","GLOBAL",1)']
+# Her own talk 9 is bare (she is in the party); a partner's talk 9 stays 1 when the partner leaves
+# the party with it ready, so it counts only while that partner is in the party.
+T9 = ['!Global("EM#Talk9","GLOBAL",1)']
+T9G = [['!Global("ED#ElaraTalk9","GLOBAL",1)', '!InParty("ED#ELARA")'],
+       ['!Global("IS#Talk9","GLOBAL",1)', '!InParty("IS#ISOL")']]
+T9S = ['OR(2)' + ''.join(g) for g in T9G]
 
 
 def parse_blocks(text):
@@ -112,7 +117,9 @@ def has_group(b, items):
 
 
 blocks = parse_blocks(baf)
-story = [b for b in blocks if "EM#Story" in b["text"]]
+# The group-talk start blocks also name the story globals (they wait for a ready scene), but they are
+# talk blocks, not story blocks (group_check.py checks them).
+story = [b for b in blocks if "EM#Story" in b["text"] and not re.search(r"EM#Talk[EIG]\b", b["text"])]
 
 
 def sets(b, n, v):
@@ -255,7 +262,12 @@ for n in range(1, 9):
         if not has_group(b, g):
             fail("story_once: scene %d start block lacks the OR group %s" % (n, g))
     # Scene 4 starts only in a city area, scene 5 only in Candlekeep (BG26xx): their lines name the place.
-    want_g = 3 + (n in (4, 5))
+    for g in T9G:
+        if not has_group(b, g):
+            fail("story_once: scene %d start block lacks the OR group %s (a partner's talk 9 counts only while she is in the party)" % (n, g))
+        if g[0] in b["conds"]:
+            fail("story_once: scene %d start block has a bare %s" % (n, g[0]))
+    want_g = 5 + (n in (4, 5))
     if len(b["groups"]) != want_g:
         fail("story_once: scene %d start block has %d OR groups (want %d)" % (n, len(b["groups"]), want_g))
     if n == 4 and not has_group(b, ['AreaCheck("%s")' % c for c in cities]):
@@ -275,7 +287,7 @@ for n in range(1, 9):
         continue
     t, body = states[st[0]]
     tq = re.sub(r"\s+", "", t)
-    need = list(BG1) + ['!' + IS_S % n] + T9
+    need = list(BG1) + ['!' + IS_S % n] + T9 + T9S
     for c in need:
         if re.sub(r"\s+", "", c) not in tq:
             fail("story_once: the start state of scene %d lacks %s" % (n, c))
@@ -329,7 +341,7 @@ for n, ks in ((7, (6,)), (8, (6, 7))):
 # --- story_top -------------------------------------------------------------------
 def kind(b):
     t = b["text"]
-    if "EM#Story" in t:
+    if "EM#Story" in t and not re.search(r"EM#Talk[EIG]\b", t):
         return "story"
     if "EM#Mature" in t or "EM#Scene" in t:
         return "mature"
@@ -352,6 +364,21 @@ if story:
         if kind(b) in ("mature", "quest") and b["i"] > first_s:
             fail("story_top: a %s block (block %d) is below a story block (block %d); the scenes sit below them" % (kind(b), b["i"], first_s))
             break
+
+# --- story_talk9 (source) ----------------------------------------------------------
+# A partner's talk 9 is set to 1 by her own script and cleared only by her dialogue, so it stays 1
+# when she leaves the party: every new gate on it is OR(2) !Global(talk 9) !InParty(partner).
+for rel in (("lib", "party_story.tpa"), ("bg1", "dlg", "party_story.d")):
+    t = rd(os.path.join(EM, *rel))
+    if t is None:
+        fail("story_talk9: %s is missing" % "/".join(rel))
+        continue
+    t = re.sub(r"(?m)//[^\n]*", "", t)
+    for g, who in (("ED#ElaraTalk9", "em_elara_dv"), ("IS#Talk9", "em_isolde_dv")):
+        bare = len(re.findall(r'!Global\("%s","GLOBAL",1\)' % g, t))
+        ored = len(re.findall(r'OR\(2\)\s*!Global\("%s","GLOBAL",1\)\s*!InParty\("%%%s%%"\)' % (g, who), t))
+        if bare != ored or not ored:
+            fail("story_talk9: %s has %d checks of %s but %d of them are OR(2) with !InParty(%%%s%%)" % ("/".join(rel), bare, g, ored, who))
 
 # --- story_lines (source) --------------------------------------------------------
 tra = rd(os.path.join(EM, "tra", "english", "bg1_group.tra"))

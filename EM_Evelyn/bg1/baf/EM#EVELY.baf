@@ -313,7 +313,9 @@ END
 // the party with the bond above 1, and no other of the three ready. They never write
 // EM#Talk, EM#Flirt or EM#FlirtEnd. A ready talk whose subject left stays 1 until
 // she is back; the start block also needs her in the party. The start waits while
-// any talk 9 is ready. They sit at the bottom of the main script (before the world
+// any talk 9 is ready (Elara's and Isolde's only while that companion can talk, as a
+// talk 9 stays 1 when its owner leaves) and while any story scene is ready (IS#Story1-8,
+// EM#Story1-8, empty without a partner's join file: talk 9 > story > flirt > talk). They sit at the bottom of the main script (before the world
 // comments, mature jokes and quest blocks added around it).
 // -----------------------------------------------------------------------------
 
@@ -461,6 +463,7 @@ IF
     !Global("IS#Talk9","GLOBAL",1)
     !IsValidForPartyDialogue("IS#ISOL")
   !Global("EM#Talk9","GLOBAL",1)
+  %em_story_wait%
   IsValidForPartyDialogue(Myself)
   IsValidForPartyDialogue(Player1)
   !StateCheck(Myself,STATE_SLEEPING)
@@ -485,6 +488,7 @@ IF
     !Global("IS#Talk9","GLOBAL",1)
     !IsValidForPartyDialogue("IS#ISOL")
   !Global("EM#Talk9","GLOBAL",1)
+  %em_story_wait%
   IsValidForPartyDialogue(Myself)
   IsValidForPartyDialogue(Player1)
   !StateCheck(Myself,STATE_SLEEPING)
@@ -512,6 +516,7 @@ IF
     !Global("IS#Talk9","GLOBAL",1)
     !IsValidForPartyDialogue("IS#ISOL")
   !Global("EM#Talk9","GLOBAL",1)
+  %em_story_wait%
   IsValidForPartyDialogue(Myself)
   IsValidForPartyDialogue(Player1)
   !StateCheck(Myself,STATE_SLEEPING)

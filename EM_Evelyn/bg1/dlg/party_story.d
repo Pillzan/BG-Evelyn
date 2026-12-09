@@ -1,7 +1,7 @@
 // The eight story scenes with the party, Evelyn build. Compiled by lib/party_story.tpa with
 // EVALUATE_BUFFER, only if ED#ELARJ.DLG or IS#ISOLJ.DLG exists (a partner mod is installed).
 // Started by bg1/baf/party_story.baf (StartDialogueNoSet(Player1) from EM#EVELY.BCS); text in
-// bg1_group.tra @3600-@3919, scene n at @3600 + 40 * (n - 1).
+// bg1_group.tra @3600-@3999 reserved (the scenes use @3600-@3919), scene n at @3600 + 40 * (n - 1).
 //
 // Each scene is a CHAIN of EM#EVELJ that opens on EM#Story<n> 1 (and not on IS#Story<n> 2, the
 // Isolde build's scene), one of Elara and Isolde in the party, no talk 9 ready, both BG1 gates.
@@ -18,7 +18,7 @@
 
 // --- Scene 1: the Nashkel mines ---
 
-CHAIN IF WEIGHT #-1 ~Global("EM#Story1","GLOBAL",1) !Global("IS#Story1","GLOBAL",2) !Global("EM#Talk9","GLOBAL",1) !Global("ED#ElaraTalk9","GLOBAL",1) !Global("IS#Talk9","GLOBAL",1) OR(2) InParty("%em_elara_dv%") InParty("%em_isolde_dv%") GlobalLT("CHAPTER","GLOBAL",8) Global("SOD_fromimport","GLOBAL",0)~ THEN EM#EVELJ em_story1
+CHAIN IF WEIGHT #-1 ~Global("EM#Story1","GLOBAL",1) !Global("IS#Story1","GLOBAL",2) !Global("EM#Talk9","GLOBAL",1) OR(2) !Global("ED#ElaraTalk9","GLOBAL",1) !InParty("%em_elara_dv%") OR(2) !Global("IS#Talk9","GLOBAL",1) !InParty("%em_isolde_dv%") OR(2) InParty("%em_elara_dv%") InParty("%em_isolde_dv%") GlobalLT("CHAPTER","GLOBAL",8) Global("SOD_fromimport","GLOBAL",0)~ THEN EM#EVELJ em_story1
   @3600 DO ~SetGlobal("EM#Story1","GLOBAL",2)~
   %em_st_eo% == ED#ELARJ IF ~InParty("%em_elara_dv%")~ THEN @3601 %em_st_ec%
   %em_st_io% == IS#ISOLJ IF ~InParty("%em_isolde_dv%")~ THEN @3602 %em_st_ic%
@@ -51,7 +51,7 @@ EXIT
 
 // --- Scene 2: Tazok's letters ---
 
-CHAIN IF WEIGHT #-1 ~Global("EM#Story2","GLOBAL",1) !Global("IS#Story2","GLOBAL",2) !Global("EM#Talk9","GLOBAL",1) !Global("ED#ElaraTalk9","GLOBAL",1) !Global("IS#Talk9","GLOBAL",1) OR(2) InParty("%em_elara_dv%") InParty("%em_isolde_dv%") GlobalLT("CHAPTER","GLOBAL",8) Global("SOD_fromimport","GLOBAL",0)~ THEN EM#EVELJ em_story2
+CHAIN IF WEIGHT #-1 ~Global("EM#Story2","GLOBAL",1) !Global("IS#Story2","GLOBAL",2) !Global("EM#Talk9","GLOBAL",1) OR(2) !Global("ED#ElaraTalk9","GLOBAL",1) !InParty("%em_elara_dv%") OR(2) !Global("IS#Talk9","GLOBAL",1) !InParty("%em_isolde_dv%") OR(2) InParty("%em_elara_dv%") InParty("%em_isolde_dv%") GlobalLT("CHAPTER","GLOBAL",8) Global("SOD_fromimport","GLOBAL",0)~ THEN EM#EVELJ em_story2
   @3640 DO ~SetGlobal("EM#Story2","GLOBAL",2)~
   %em_st_eo% == ED#ELARJ IF ~InParty("%em_elara_dv%")~ THEN @3641 %em_st_ec%
   %em_st_io% == IS#ISOLJ IF ~InParty("%em_isolde_dv%")~ THEN @3642 %em_st_ic%
@@ -76,7 +76,7 @@ EXIT
 
 // --- Scene 3: the flooded Cloakwood mine ---
 
-CHAIN IF WEIGHT #-1 ~Global("EM#Story3","GLOBAL",1) !Global("IS#Story3","GLOBAL",2) !Global("EM#Talk9","GLOBAL",1) !Global("ED#ElaraTalk9","GLOBAL",1) !Global("IS#Talk9","GLOBAL",1) OR(2) InParty("%em_elara_dv%") InParty("%em_isolde_dv%") GlobalLT("CHAPTER","GLOBAL",8) Global("SOD_fromimport","GLOBAL",0)~ THEN EM#EVELJ em_story3
+CHAIN IF WEIGHT #-1 ~Global("EM#Story3","GLOBAL",1) !Global("IS#Story3","GLOBAL",2) !Global("EM#Talk9","GLOBAL",1) OR(2) !Global("ED#ElaraTalk9","GLOBAL",1) !InParty("%em_elara_dv%") OR(2) !Global("IS#Talk9","GLOBAL",1) !InParty("%em_isolde_dv%") OR(2) InParty("%em_elara_dv%") InParty("%em_isolde_dv%") GlobalLT("CHAPTER","GLOBAL",8) Global("SOD_fromimport","GLOBAL",0)~ THEN EM#EVELJ em_story3
   @3680 DO ~SetGlobal("EM#Story3","GLOBAL",2)~
   %em_st_eo% == ED#ELARJ IF ~InParty("%em_elara_dv%")~ THEN @3681 %em_st_ec%
   %em_st_io% == IS#ISOLJ IF ~InParty("%em_isolde_dv%")~ THEN @3682 %em_st_ic%
@@ -109,7 +109,7 @@ EXIT
 
 // --- Scene 4: the first night in Baldur's Gate ---
 
-CHAIN IF WEIGHT #-1 ~Global("EM#Story4","GLOBAL",1) !Global("IS#Story4","GLOBAL",2) !Global("EM#Talk9","GLOBAL",1) !Global("ED#ElaraTalk9","GLOBAL",1) !Global("IS#Talk9","GLOBAL",1) OR(2) InParty("%em_elara_dv%") InParty("%em_isolde_dv%") GlobalLT("CHAPTER","GLOBAL",8) Global("SOD_fromimport","GLOBAL",0)~ THEN EM#EVELJ em_story4
+CHAIN IF WEIGHT #-1 ~Global("EM#Story4","GLOBAL",1) !Global("IS#Story4","GLOBAL",2) !Global("EM#Talk9","GLOBAL",1) OR(2) !Global("ED#ElaraTalk9","GLOBAL",1) !InParty("%em_elara_dv%") OR(2) !Global("IS#Talk9","GLOBAL",1) !InParty("%em_isolde_dv%") OR(2) InParty("%em_elara_dv%") InParty("%em_isolde_dv%") GlobalLT("CHAPTER","GLOBAL",8) Global("SOD_fromimport","GLOBAL",0)~ THEN EM#EVELJ em_story4
   @3720 DO ~SetGlobal("EM#Story4","GLOBAL",2)~
   %em_st_eo% == ED#ELARJ IF ~InParty("%em_elara_dv%")~ THEN @3721 %em_st_ec%
   %em_st_io% == IS#ISOLJ IF ~InParty("%em_isolde_dv%")~ THEN @3722 %em_st_ic%
@@ -134,7 +134,7 @@ EXIT
 
 // --- Scene 5: the cells beneath Candlekeep ---
 
-CHAIN IF WEIGHT #-1 ~Global("EM#Story5","GLOBAL",1) !Global("IS#Story5","GLOBAL",2) !Global("EM#Talk9","GLOBAL",1) !Global("ED#ElaraTalk9","GLOBAL",1) !Global("IS#Talk9","GLOBAL",1) OR(2) InParty("%em_elara_dv%") InParty("%em_isolde_dv%") GlobalLT("CHAPTER","GLOBAL",8) Global("SOD_fromimport","GLOBAL",0)~ THEN EM#EVELJ em_story5
+CHAIN IF WEIGHT #-1 ~Global("EM#Story5","GLOBAL",1) !Global("IS#Story5","GLOBAL",2) !Global("EM#Talk9","GLOBAL",1) OR(2) !Global("ED#ElaraTalk9","GLOBAL",1) !InParty("%em_elara_dv%") OR(2) !Global("IS#Talk9","GLOBAL",1) !InParty("%em_isolde_dv%") OR(2) InParty("%em_elara_dv%") InParty("%em_isolde_dv%") GlobalLT("CHAPTER","GLOBAL",8) Global("SOD_fromimport","GLOBAL",0)~ THEN EM#EVELJ em_story5
   @3760 DO ~SetGlobal("EM#Story5","GLOBAL",2)~
   %em_st_eo% == ED#ELARJ IF ~InParty("%em_elara_dv%")~ THEN @3761 %em_st_ec%
   %em_st_io% == IS#ISOLJ IF ~InParty("%em_isolde_dv%")~ THEN @3762 %em_st_ic%
@@ -159,7 +159,7 @@ EXIT
 
 // --- Scene 6: what Bhaal was ---
 
-CHAIN IF WEIGHT #-1 ~Global("EM#Story6","GLOBAL",1) !Global("IS#Story6","GLOBAL",2) !Global("EM#Talk9","GLOBAL",1) !Global("ED#ElaraTalk9","GLOBAL",1) !Global("IS#Talk9","GLOBAL",1) OR(2) InParty("%em_elara_dv%") InParty("%em_isolde_dv%") GlobalLT("CHAPTER","GLOBAL",8) Global("SOD_fromimport","GLOBAL",0)~ THEN EM#EVELJ em_story6
+CHAIN IF WEIGHT #-1 ~Global("EM#Story6","GLOBAL",1) !Global("IS#Story6","GLOBAL",2) !Global("EM#Talk9","GLOBAL",1) OR(2) !Global("ED#ElaraTalk9","GLOBAL",1) !InParty("%em_elara_dv%") OR(2) !Global("IS#Talk9","GLOBAL",1) !InParty("%em_isolde_dv%") OR(2) InParty("%em_elara_dv%") InParty("%em_isolde_dv%") GlobalLT("CHAPTER","GLOBAL",8) Global("SOD_fromimport","GLOBAL",0)~ THEN EM#EVELJ em_story6
   @3800 DO ~SetGlobal("EM#Story6","GLOBAL",2)~
   %em_st_eo% == ED#ELARJ IF ~InParty("%em_elara_dv%")~ THEN @3801 %em_st_ec%
   %em_st_io% == IS#ISOLJ IF ~InParty("%em_isolde_dv%")~ THEN @3802 %em_st_ic%
@@ -192,7 +192,7 @@ EXIT
 
 // --- Scene 7: Sarevok unmasked ---
 
-CHAIN IF WEIGHT #-1 ~Global("EM#Story7","GLOBAL",1) !Global("IS#Story7","GLOBAL",2) !Global("EM#Talk9","GLOBAL",1) !Global("ED#ElaraTalk9","GLOBAL",1) !Global("IS#Talk9","GLOBAL",1) OR(2) InParty("%em_elara_dv%") InParty("%em_isolde_dv%") GlobalLT("CHAPTER","GLOBAL",8) Global("SOD_fromimport","GLOBAL",0)~ THEN EM#EVELJ em_story7
+CHAIN IF WEIGHT #-1 ~Global("EM#Story7","GLOBAL",1) !Global("IS#Story7","GLOBAL",2) !Global("EM#Talk9","GLOBAL",1) OR(2) !Global("ED#ElaraTalk9","GLOBAL",1) !InParty("%em_elara_dv%") OR(2) !Global("IS#Talk9","GLOBAL",1) !InParty("%em_isolde_dv%") OR(2) InParty("%em_elara_dv%") InParty("%em_isolde_dv%") GlobalLT("CHAPTER","GLOBAL",8) Global("SOD_fromimport","GLOBAL",0)~ THEN EM#EVELJ em_story7
   @3840 DO ~SetGlobal("EM#Story7","GLOBAL",2)~
   %em_st_eo% == ED#ELARJ IF ~InParty("%em_elara_dv%")~ THEN @3841 %em_st_ec%
   %em_st_io% == IS#ISOLJ IF ~InParty("%em_isolde_dv%")~ THEN @3842 %em_st_ic%
@@ -217,7 +217,7 @@ EXIT
 
 // --- Scene 8: the Undercity, before the last fight ---
 
-CHAIN IF WEIGHT #-1 ~Global("EM#Story8","GLOBAL",1) !Global("IS#Story8","GLOBAL",2) !Global("EM#Talk9","GLOBAL",1) !Global("ED#ElaraTalk9","GLOBAL",1) !Global("IS#Talk9","GLOBAL",1) OR(2) InParty("%em_elara_dv%") InParty("%em_isolde_dv%") GlobalLT("CHAPTER","GLOBAL",8) Global("SOD_fromimport","GLOBAL",0)~ THEN EM#EVELJ em_story8
+CHAIN IF WEIGHT #-1 ~Global("EM#Story8","GLOBAL",1) !Global("IS#Story8","GLOBAL",2) !Global("EM#Talk9","GLOBAL",1) OR(2) !Global("ED#ElaraTalk9","GLOBAL",1) !InParty("%em_elara_dv%") OR(2) !Global("IS#Talk9","GLOBAL",1) !InParty("%em_isolde_dv%") OR(2) InParty("%em_elara_dv%") InParty("%em_isolde_dv%") GlobalLT("CHAPTER","GLOBAL",8) Global("SOD_fromimport","GLOBAL",0)~ THEN EM#EVELJ em_story8
   @3880 DO ~SetGlobal("EM#Story8","GLOBAL",2)~
   %em_st_eo% == ED#ELARJ IF ~InParty("%em_elara_dv%")~ THEN @3881 %em_st_ec%
   %em_st_io% == IS#ISOLJ IF ~InParty("%em_isolde_dv%")~ THEN @3882 %em_st_ic%

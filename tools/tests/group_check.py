@@ -67,6 +67,8 @@ def check_script(d):
         err("EM#EVELY.baf was not decompiled")
         return
     blocks = baf_blocks(path)
+    ej = os.path.join(d, "EM#EVELJ.d")
+    has_story = os.path.exists(ej) and "EM#Story" in open(ej, encoding="latin-1").read()
     for x in "EIG":
         g = f'"EM#Talk{x}","GLOBAL"'
         raises = [(c, a) for c, a in blocks if f'SetGlobal({g},1)' in a]
@@ -113,6 +115,15 @@ def check_script(d):
             for need in BASE + SAFE + SUBJECT[x] + TALK9:
                 if not has(c, need):
                     err(f"talk {x} start block lacks {need}")
+            # talk 9 > story > flirt > talk: a ready story scene (either build) goes first
+            # (only when the scenes exist: bare EET has no EM#Story or IS#Story name at all)
+            for pre in ("IS", "EM"):
+                for k in range(1, 9):
+                    here = f'!Global("{pre}#Story{k}","GLOBAL",1)' in c
+                    if has_story and not here:
+                        err(f"talk {x} start block does not wait for {pre}#Story{k}")
+                    if not has_story and f"{pre}#Story" in c:
+                        err(f"talk {x} start block names {pre}#Story{k} although no scene is installed")
             if WRITE.search(a):
                 err(f"talk {x} start block writes EM#Talk, EM#Flirt or EM#FlirtEnd")
 

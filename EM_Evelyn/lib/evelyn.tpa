@@ -276,6 +276,18 @@ Global("EM#Talk","GLOBAL",24)
 Global("EM#Talk","GLOBAL",26)
 Global("EM#Talk","GLOBAL",28)~
 
+// The group-talk start blocks wait while a story scene is ready (talk 9 > story > flirt >
+// talk). The scenes exist only with Elara's or Isolde's join file (lib/party_story.tpa), and
+// a game without them must hold no EM#Story or IS#Story name, so the wait is empty then.
+OUTER_SPRINT em_story_wait ~~
+ACTION_IF (FILE_EXISTS_IN_GAME ~ED#ELARJ.DLG~ OR FILE_EXISTS_IN_GAME ~IS#ISOLJ.DLG~) BEGIN
+  ACTION_FOR_EACH em_sw_pre IN IS EM BEGIN
+    OUTER_FOR (em_sw_n = 1; em_sw_n <= 8; ++em_sw_n) BEGIN
+      OUTER_SPRINT em_story_wait ~%em_story_wait%
+!Global("%em_sw_pre%#Story%em_sw_n%","GLOBAL",1)~
+    END
+  END
+END
 COMPILE EVALUATE_BUFFER ~EM_Evelyn/bg1/baf/EM#EVELY.baf~
                         ~EM_Evelyn/bg1/baf/EM#PELL.baf~
 COMPILE EVALUATE_BUFFER ~EM_Evelyn/bg1/dlg/EM#PELL.d~

@@ -6,7 +6,7 @@
 //   bg1/baf/party_story.baf  raise, drop and start blocks, EXTEND_TOP onto EM#EVELY.BCS
 //   bg1/dlg/party_story.d    the eight scenes, CHAINed into EM#EVELJ with Elara's lines in
 //                            ED#ELARJ and Isolde's in IS#ISOLJ
-//   text                     tra/english/bg1_group.tra @3600-@3919
+//   text                     tra/english/bg1_group.tra @3600-@3999 reserved (scenes use @3600-@3919)
 //
 // The scenes play when she is in the party with Elara, with Isolde or with both. Each partner's
 // lines exist only when her join file is in the game; without either file (bare EET) nothing
@@ -35,7 +35,8 @@ END
 //   em_st_raise  she is in the party with Elara or Isolde, both BG1 gates
 //   em_st_safe   the same, and she and the player can take part in a dialogue, awake, every partner
 //                in the party can too, no combat, no enemy in sight, no talk 9 ready (talk 9 first:
-//                Elara's, Isolde's and her own) and no quest talk ready
+//                Elara's and Isolde's only while that partner is in the party, a talk 9 stays 1
+//                when its owner leaves; her own) and no quest talk ready
 OUTER_SPRINT em_st_raise ~InParty(Myself)
 OR(2)
 InParty("%em_elara_dv%")
@@ -54,8 +55,12 @@ OR(2)
 IsValidForPartyDialogue("%em_isolde_dv%")
 CombatCounter(0)
 !See([ENEMY])
+OR(2)
 !Global("ED#ElaraTalk9","GLOBAL",1)
+!InParty("%em_elara_dv%")
+OR(2)
 !Global("IS#Talk9","GLOBAL",1)
+!InParty("%em_isolde_dv%")
 !Global("EM#Talk9","GLOBAL",1)
 Global("EM#QTalk","GLOBAL",0)~
 
