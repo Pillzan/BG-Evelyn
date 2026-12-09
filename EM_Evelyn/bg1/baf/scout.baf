@@ -1,0 +1,196 @@
+// Evelyn's Scout dialogue (v0.6.0): place one-liners, creature warnings, camp remarks
+// and the raise and start blocks of four small dialogues (bg1/dlg/scout_world.d).
+// Added to the BOTTOM of EM#EVELY.BCS after world.baf (EXTEND_BOTTOM in lib/evelyn.tpa,
+// EVALUATE_BUFFER), so every older block keeps its place and runs first.
+// Text: tra/english/bg1_scout_talk.tra (@6000-).
+//
+// Talk only: no block changes the game, it only speaks and writes its own EM#W globals.
+//  - Place lines and camp remarks follow world.baf's rules: em_w_safe, the shared
+//    EM#WTimer, and a once-global set only when the line plays.
+//  - Globals: EM#WX<Name> 0/1 per place line, EM#WZ<Type> 0/1 per creature warning,
+//    EM#WCamp 0-8 (camp remarks played), EM#WD<Name> 0/1/2 per small dialogue,
+//    timers EM#WZTimer and EM#WCampTimer, started once by EM#WTimerStarted2.
+
+// --- Place one-liners ---
+
+// Upper Chionthar (the farms)
+IF
+  %em_w_safe%
+  RealGlobalTimerExpired("EM#WTimer","GLOBAL")
+  AreaCheck("%em_ar%0400")
+  Global("EM#WXFarms","GLOBAL",0)
+THEN
+  RESPONSE #100
+    SetGlobal("EM#WXFarms","GLOBAL",1)
+    RealSetGlobalTimer("EM#WTimer","GLOBAL",%em_w_gap%)
+    DisplayStringHead(Myself,@6000)
+END
+
+// Wyrm's Crossing
+IF
+  %em_w_safe%
+  RealGlobalTimerExpired("EM#WTimer","GLOBAL")
+  AreaCheck("%em_ar%0900")
+  Global("EM#WXWyrm","GLOBAL",0)
+THEN
+  RESPONSE #100
+    SetGlobal("EM#WXWyrm","GLOBAL",1)
+    RealSetGlobalTimer("EM#WTimer","GLOBAL",%em_w_gap%)
+    DisplayStringHead(Myself,@6001)
+END
+
+// Temple of Lathander
+IF
+  %em_w_safe%
+  RealGlobalTimerExpired("EM#WTimer","GLOBAL")
+  AreaCheck("%em_ar%3400")
+  Global("EM#WXTemple","GLOBAL",0)
+THEN
+  RESPONSE #100
+    SetGlobal("EM#WXTemple","GLOBAL",1)
+    RealSetGlobalTimer("EM#WTimer","GLOBAL",%em_w_gap%)
+    DisplayStringHead(Myself,@6002)
+END
+
+// Sharp Teeth Plain (the basilisk's garden)
+IF
+  %em_w_safe%
+  RealGlobalTimerExpired("EM#WTimer","GLOBAL")
+  AreaCheck("%em_ar%3500")
+  Global("EM#WXBasilisk","GLOBAL",0)
+THEN
+  RESPONSE #100
+    SetGlobal("EM#WXBasilisk","GLOBAL",1)
+    RealSetGlobalTimer("EM#WTimer","GLOBAL",%em_w_gap%)
+    DisplayStringHead(Myself,@6003)
+END
+
+// Seawatcher (the lighthouse)
+IF
+  %em_w_safe%
+  RealGlobalTimerExpired("EM#WTimer","GLOBAL")
+  AreaCheck("%em_ar%3600")
+  Global("EM#WXLight","GLOBAL",0)
+THEN
+  RESPONSE #100
+    SetGlobal("EM#WXLight","GLOBAL",1)
+    RealSetGlobalTimer("EM#WTimer","GLOBAL",%em_w_gap%)
+    DisplayStringHead(Myself,@6004)
+END
+
+// Red Canyons
+IF
+  %em_w_safe%
+  RealGlobalTimerExpired("EM#WTimer","GLOBAL")
+  AreaCheck("%em_ar%3700")
+  Global("EM#WXCanyon","GLOBAL",0)
+THEN
+  RESPONSE #100
+    SetGlobal("EM#WXCanyon","GLOBAL",1)
+    RealSetGlobalTimer("EM#WTimer","GLOBAL",%em_w_gap%)
+    DisplayStringHead(Myself,@6005)
+END
+
+// Ulcaster
+IF
+  %em_w_safe%
+  RealGlobalTimerExpired("EM#WTimer","GLOBAL")
+  AreaCheck("%em_ar%3900")
+  Global("EM#WXUlcaster","GLOBAL",0)
+THEN
+  RESPONSE #100
+    SetGlobal("EM#WXUlcaster","GLOBAL",1)
+    RealSetGlobalTimer("EM#WTimer","GLOBAL",%em_w_gap%)
+    DisplayStringHead(Myself,@6006)
+END
+
+// Gullykin
+IF
+  %em_w_safe%
+  RealGlobalTimerExpired("EM#WTimer","GLOBAL")
+  AreaCheck("%em_ar%4000")
+  Global("EM#WXGully","GLOBAL",0)
+THEN
+  RESPONSE #100
+    SetGlobal("EM#WXGully","GLOBAL",1)
+    RealSetGlobalTimer("EM#WTimer","GLOBAL",%em_w_gap%)
+    DisplayStringHead(Myself,@6007)
+END
+
+// Ancient Ruins (the dig)
+IF
+  %em_w_safe%
+  RealGlobalTimerExpired("EM#WTimer","GLOBAL")
+  AreaCheck("%em_ar%4100")
+  Global("EM#WXRuins","GLOBAL",0)
+THEN
+  RESPONSE #100
+    SetGlobal("EM#WXRuins","GLOBAL",1)
+    RealSetGlobalTimer("EM#WTimer","GLOBAL",%em_w_gap%)
+    DisplayStringHead(Myself,@6008)
+END
+
+// Bear River
+IF
+  %em_w_safe%
+  RealGlobalTimerExpired("EM#WTimer","GLOBAL")
+  AreaCheck("%em_ar%4600")
+  Global("EM#WXBear","GLOBAL",0)
+THEN
+  RESPONSE #100
+    SetGlobal("EM#WXBear","GLOBAL",1)
+    RealSetGlobalTimer("EM#WTimer","GLOBAL",%em_w_gap%)
+    DisplayStringHead(Myself,@6009)
+END
+
+// Xvart Village
+IF
+  %em_w_safe%
+  RealGlobalTimerExpired("EM#WTimer","GLOBAL")
+  AreaCheck("%em_ar%4700")
+  Global("EM#WXXvart","GLOBAL",0)
+THEN
+  RESPONSE #100
+    SetGlobal("EM#WXXvart","GLOBAL",1)
+    RealSetGlobalTimer("EM#WTimer","GLOBAL",%em_w_gap%)
+    DisplayStringHead(Myself,@6010)
+END
+
+// Valley of the Tombs
+IF
+  %em_w_safe%
+  RealGlobalTimerExpired("EM#WTimer","GLOBAL")
+  AreaCheck("%em_ar%5000")
+  Global("EM#WXTombs","GLOBAL",0)
+THEN
+  RESPONSE #100
+    SetGlobal("EM#WXTombs","GLOBAL",1)
+    RealSetGlobalTimer("EM#WTimer","GLOBAL",%em_w_gap%)
+    DisplayStringHead(Myself,@6011)
+END
+
+// Fire Leaf Forest
+IF
+  %em_w_safe%
+  RealGlobalTimerExpired("EM#WTimer","GLOBAL")
+  AreaCheck("%em_ar%5300")
+  Global("EM#WXFireLeaf","GLOBAL",0)
+THEN
+  RESPONSE #100
+    SetGlobal("EM#WXFireLeaf","GLOBAL",1)
+    RealSetGlobalTimer("EM#WTimer","GLOBAL",%em_w_gap%)
+    DisplayStringHead(Myself,@6012)
+END
+
+// Gibberling Mountains
+IF
+  %em_w_safe%
+  RealGlobalTimerExpired("EM#WTimer","GLOBAL")
+  AreaCheck("%em_ar%5500")
+  Global("EM#WXGibber","GLOBAL",0)
+THEN
+  RESPONSE #100
+    SetGlobal("EM#WXGibber","GLOBAL",1)
+    RealSetGlobalTimer("EM#WTimer","GLOBAL",%em_w_gap%)
+    DisplayStringHead(Myself,@6013)
+END

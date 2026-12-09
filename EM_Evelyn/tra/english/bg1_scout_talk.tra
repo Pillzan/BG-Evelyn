@@ -1,0 +1,23 @@
+// Evelyn's Scout dialogue in BG1 (v0.6.0): bg1/baf/scout.baf, bg1/dlg/scout_world.d,
+// bg1/dlg/scout_banters.d. Range @6000-@6999.
+//   @6000-@6049  place one-liners      @6050-@6099  creature warnings
+//   @6100-@6149  camp remarks          @6150-@6249  small dialogues
+//   @6250-@6999  banters, 16 numbers each
+// She is a hunter's daughter with a thief's skills, never a city thief: sharp about
+// the wilds, naive about people, uneasy about theft and killing for pay. Text only.
+
+// --- Place one-liners ---
+@6000 = ~Farm dogs on every porch and a fence round every field. The deer still cross by that ditch, though; see the hoof-cuts in the bank? Nobody has told them about fences.~
+@6001 = ~A queue. To cross a bridge. At home we'd have walked over on a fallen tree, and nobody would have charged us for the privilege.~
+@6002 = ~The path to the doors is worn hollow down the middle. That's years of pilgrims' feet. Funny: you can read faith the same way you read a deer run.~
+@6003 = ~No birds. Not one. And those statues have the most surprised faces I've ever seen in stone. Eyes on the ground, everyone, and if you meet a lizard, don't look it in the face.~
+@6004 = ~Watch the gulls. When they all lift off the rocks at once, something is coming out of the water. Best sentries on the coast, and they work for crusts.~
+@6005 = ~Dry gullies, loose stone and no water anywhere. Bad ground to be chased on. If we have to run, run uphill; gullies have ends.~
+@6006 = ~Owl pellets under that arch, full of bones far too big for an owl. Something nests in these ruins, and it isn't the students.~
+@6007 = ~Look at the doors! Round, and lower than my shoulder. I'm going to bump my head on something in this village; I can feel it coming.~
+@6008 = ~Dig trenches, cold lamp oil, and not one footprint newer than a tenday. Whoever was digging here left in a hurry, or didn't leave at all.~
+@6009 = ~Claw marks on that alder, higher than my head, and ogre prints in the mud beside them. Something here eats bears. Let's not be bears.~
+@6010 = ~Small feet, dozens of them, bare and all in a hurry. Xvarts, running back and forth all morning. I'd say they know we're here.~
+@6011 = ~Nothing grazes in this valley. Not a rabbit dropping, not a hoofprint. Animals know a place is wrong long before people do.~
+@6012 = ~Fire-leaf maples, a stream you can drink from, and deer sign everywhere. If you ever want to find me after all this, look somewhere like here.~
+@6013 = ~Torn turf, gnawed bones and a stink like a wet dog left in the sun. A gibberling pack came through, and not long ago. Arrows ready.~

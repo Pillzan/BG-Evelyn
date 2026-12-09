@@ -414,6 +414,27 @@ if grep -E 'SAY[[:space:]]+~|REPLY[[:space:]]+~' "$REPO_DIR/EM_Evelyn/bg1/dlg/wo
   fail "world.d has text outside the .tra files"
 fi
 
+# --- Scout dialogue (v0.6.0) ---------------------------------------------------
+# bg1/baf/scout.baf is added below world.baf; its blocks are world blocks too (they name
+# EM#W... globals), so the checks above cover their gates. Here: the counts of each kind.
+grep -q '~EM_Evelyn/tra/english/bg1_scout_talk.tra~' "$REPO_DIR/EM_Evelyn/EM_Evelyn.tp2" ||
+  fail "the LANGUAGE block does not list bg1_scout_talk.tra"
+for f in scout_world scout_banters; do
+  if [ -f "$REPO_DIR/EM_Evelyn/bg1/dlg/$f.d" ] && grep -E 'SAY[[:space:]]+~|REPLY[[:space:]]+~' "$REPO_DIR/EM_Evelyn/bg1/dlg/$f.d"; then
+    fail "$f.d has text outside the .tra files"
+  fi
+done
+r=$(/usr/bin/awk '
+  function done_block() {
+    if (inblk && index(blk, "DisplayStringHead") > 0 && match(blk, /Global\("EM#WX[A-Za-z]+","GLOBAL",0\)/)) places++
+    inblk = 0; blk = ""
+  }
+  /^IF/ { done_block(); inblk = 1 }
+  inblk { blk = blk $0 "\n" }
+  /^END/ { done_block() }
+  END { printf "%d\n", places }' "$T3/EM#EVELY.baf")
+[ "$r" -ge 14 ] || fail "EM#EVELY.baf has only $r Scout place lines (EM#WX...), want 14"
+
 # --- Banters with Elara and Isolde (Task 6) -------------------------------------
 # EM#EVELB is her banter file. The pieces that need Elara's or Isolde's banter
 # file (ED#ELARB, IS#ISOLB) exist only if that file is in the game: on bare EET

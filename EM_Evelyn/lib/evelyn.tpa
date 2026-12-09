@@ -333,6 +333,8 @@ COMPILE EVALUATE_BUFFER ~EM_Evelyn/bg1/dlg/EM#PELL.d~
 // World comments go to the bottom of her script (the SoD exit, the talk blocks and
 // component 1's blocks keep running first).
 EXTEND_BOTTOM ~EM#EVELY.BCS~ ~EM_Evelyn/bg1/baf/world.baf~ EVALUATE_BUFFER
+// Scout dialogue (v0.6.0) below the world comments: places, warnings, camp, dialogues.
+EXTEND_BOTTOM ~EM#EVELY.BCS~ ~EM_Evelyn/bg1/baf/scout.baf~ EVALUATE_BUFFER
 
 // -----------------------------------------------------------------------------
 // Spawn (once per game, guarded by EM#Spawned): the block goes into the area's
