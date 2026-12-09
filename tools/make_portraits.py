@@ -15,13 +15,14 @@ Output per stem (24-bit uncompressed BMP, the format the games read):
     <STEM>S.bmp   54x84   small  - party sidebar
 
     EM#EVEL    Evelyn.png                 Evelyn Marlowe
-    EM#JORA    portraits/Joram.png        Joram     (L and S only)
-    EM#GRAT    portraits/Grath.png        Grath     (L and S only)
-    EM#ALDO    portraits/Aldo.png         Aldo Tessan, the farmer (L and S only)
-    EM#PELL    portraits/Pell.png         Pell the trader (L and S only)
+    EM#JORA    portraits/Joram.png        Joram    
+    EM#GRAT    portraits/Grath.png        Grath    
+    EM#ALDO    portraits/Aldo.png         Aldo Tessan, the farmer
+    EM#PELL    portraits/Pell.png         Pell the trader
 
-The quest NPCs use only the small and large portraits (CRE offsets 0x34 and
-0x3c), so no M file is built for them: a crops table builds the sizes it lists.
+The quest NPCs get an M file too: the EE dialogue window of lefreut's EEUI
+shows the CRE's small portrait (0x34) and swaps in <STEM>M.bmp when it exists,
+so without one the 54x84 face crop is blown up. M uses the large crop.
 
 The image is cropped to each target's aspect ratio, never stretched. The
 crop boxes are given as fractions of the source so a new source image of a
@@ -48,11 +49,11 @@ EVELYN_CROPS = {
 }
 
 # Quest NPCs (v0.3.0): sources are 1024x1536 paintings in portraits/. Large: the
-# head and shoulders; small: tight on the face so it reads at 54x84.
-JORAM_CROPS = {"L": (0.50, 0.85, 0.00), "S": (0.50, 0.46, 0.00)}
-GRATH_CROPS = {"L": (0.48, 0.78, 0.00), "S": (0.49, 0.37, 0.01)}
-ALDO_CROPS = {"L": (0.50, 0.85, 0.00), "S": (0.48, 0.48, 0.02)}
-PELL_CROPS = {"L": (0.48, 0.85, 0.00), "S": (0.48, 0.44, 0.00)}
+# head and shoulders (also the medium); small: tight on the face so it reads at 54x84.
+JORAM_CROPS = {"L": (0.50, 0.85, 0.00), "M": (0.50, 0.85, 0.00), "S": (0.50, 0.46, 0.00)}
+GRATH_CROPS = {"L": (0.48, 0.78, 0.00), "M": (0.48, 0.78, 0.00), "S": (0.49, 0.37, 0.01)}
+ALDO_CROPS = {"L": (0.50, 0.85, 0.00), "M": (0.50, 0.85, 0.00), "S": (0.48, 0.48, 0.02)}
+PELL_CROPS = {"L": (0.48, 0.85, 0.00), "M": (0.48, 0.85, 0.00), "S": (0.48, 0.44, 0.00)}
 
 # stem, source (relative to the repository root), crops per size. The source
 # is a 1024x1536 head-and-shoulders painting.

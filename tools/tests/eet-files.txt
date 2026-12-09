@@ -106,12 +106,16 @@ EM#TESSA.BCS
 
 # Story quest, portraits (Task 7b): large and small, as the CREs use only those
 EM#JORAL.BMP
+EM#JORAM.BMP
 EM#JORAS.BMP
 EM#GRATL.BMP
+EM#GRATM.BMP
 EM#GRATS.BMP
 EM#ALDOL.BMP
+EM#ALDOM.BMP
 EM#ALDOS.BMP
 EM#PELLL.BMP
+EM#PELLM.BMP
 EM#PELLS.BMP
 # patched: ED#ELARJ.DLG
 # patched: ED#E2J.DLG
