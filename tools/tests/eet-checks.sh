@@ -144,11 +144,11 @@ PROFS=$(python3 -I "$REPO_DIR/tools/tests/cre_fx.py" fx "$OV/EM#EVELY.CRE" | awk
 WP="$TMP/out/WEAPPROF.2DA"; [ -f "$OV/WEAPPROF.2DA" ] && WP="$OV/WEAPPROF.2DA"
 python3 -I "$REPO_DIR/tools/tests/cre_fx.py" profs "$OV/EM#EVELY.CRE" "$WP" EM#SCOUT || FAILED=1
 # Level 1 Scout: Quickstep (GA_EM#SC02, spell EM#SC02) is her only innate, known and memorized once.
-# The kit's level 1 passive (AP_EM#SC01) is baked in as four permanent effects (opcodes 91, 90, 59, 275).
+# The kit's level 1 passive (AP_EM#SC01) is baked in as six permanent effects (opcodes 91, 90, 59, 275, and 92 and 277 set to 0).
 SPELLS=$(python3 -I "$REPO_DIR/tools/tests/cre_fx.py" spells "$OV/EM#EVELY.CRE" | tr '\n' ';') || fail "cre_fx.py spells crashed on EM#EVELY.CRE"
 [ "$SPELLS" = "known EM#SC02 2;mem EM#SC02;" ] || fail "EM#EVELY.CRE spells are '$SPELLS', want only 'known EM#SC02 2;mem EM#SC02;'"
-KITFX=$(python3 -I "$REPO_DIR/tools/tests/cre_fx.py" fx "$OV/EM#EVELY.CRE" | awk '$1==91||$1==90||$1==59||$1==275{print $1":"$2":"$4}' | sort | tr '\n' ' ')
-[ "$KITFX" = "275:10:9 59:10:9 90:10:9 91:15:9 " ] || fail "EM#EVELY.CRE kit effects are '$KITFX', want '275:10:9 59:10:9 90:10:9 91:15:9 '"
+KITFX=$(python3 -I "$REPO_DIR/tools/tests/cre_fx.py" fx "$OV/EM#EVELY.CRE" | awk '$1==91||$1==90||$1==59||$1==275||$1==92||$1==277{print $1":"$2":"$3":"$4}' | sort | tr '\n' ' ')
+[ "$KITFX" = "275:10:0:9 277:0:1:9 59:10:0:9 90:10:0:9 91:15:0:9 92:0:1:9 " ] || fail "EM#EVELY.CRE kit effects (opcode:p1:p2:timing) are '$KITFX', want '275:10:0:9 277:0:1:9 59:10:0:9 90:10:0:9 91:15:0:9 92:0:1:9 ' (Wilderness Training, Pick Pockets and Set Traps set to 0)"
 python3 -I "$REPO_DIR/tools/tests/scout_check.py" kit "$GAME_DIR" || FAILED=1
 python3 -I "$REPO_DIR/tools/tests/scout_check.py" bows "$GAME_DIR" || FAILED=1
 

@@ -201,6 +201,28 @@ def check_tables(g):
             if r[sc] != w:
                 err("THIEFSCL.2DA %s %s is %s, want %s" % (r[0], KIT, r[sc], w))
 
+    # CLASTEXT / BGCLATXT / SODCLTXT (kit names and help, where the game has the table): one Scout row
+    # modelled on the Swashbuckler's, with the kit's own strings and its KITLIST row number as KITID.
+    for name in ("CLASTEXT", "BGCLATXT", "SODCLTXT"):
+        tt = g.table(name)
+        if tt is None:
+            continue
+        th_, trows = tt
+        sw = find_rows(trows, "SWASHBUCKLER")
+        sr = find_rows(trows, KIT)
+        if len(sr) != 1:
+            err("%s.2DA has %d %s rows, want 1" % (name, len(sr), KIT))
+            continue
+        if not sw:
+            err("%s.2DA has no SWASHBUCKLER row" % name)
+            continue
+        got = dict(zip(th_, sr[0][1:]))
+        base = dict(zip(th_, sw[0][1:]))
+        want = dict(base)
+        want.update(KITID=k["IDX"], LOWER=k["LOWER"], MIXED=k["MIXED"], DESCSTR=k["HELP"])
+        if got != want:
+            err("%s.2DA %s row is %s, want %s" % (name, KIT, " ".join(sr[0][1:]), " ".join(want[c] for c in th_)))
+
     # Every other EE table: one Scout row or column, equal to the Thief's.
     by_row = ["CLASWEAP", "ALIGNMNT", "DUALCLAS", "ABCLASRQ", "ABCLSMOD", "ABDCDSRQ", "ABDCSCRQ",
               "CLSRCREQ", "CLSWPBON", "HPCLASS", "NUMWSLOT", "TRAPLIMT", "SNEAKATT", "CRIPPSTR"]
@@ -326,19 +348,23 @@ def check_clab(g):
 
 
 # Effects of each spell: (kind, seconds, [(opcode, parameter1, parameter2)]). Kind AP is permanent
-# (timing 9), GA is limited (timing 0, SECONDS long). AC is lower-is-better, so a bonus is negative;
-# attacks per round +1/2 is key 6 and +1 is key 1, both cumulative (type 0), so they add to Haste.
+# (timing 9), GA is limited (timing 0, SECONDS long). AC is a plain bonus: opcode 0 with +N and
+# parameter 2 = 0, as on the vanilla RING06.ITM (+1) and CLCK01.ITM (+1); attacks per round +1/2 is
+# key 6 and +1 is key 1, both cumulative (type 0), so they add to Haste.
+# Opcode 92 (Pick Pockets) and 277 (Set Traps) with parameter 2 = 1 set the skill to 0 (flat value).
+# Opcode 142 shows a portrait icon (parameter 2 = STATES.BAM / STATDESC.2DA number): 38 Haste,
+# 82 Called Shot, 62 Iron Skins, 84 Offensive Spin, 57 Perception.
 SAVES = [33, 34, 35, 36, 37]
 SPELLS = {
-    "EM#SC01": ("AP", 0, [(91, 15, 0), (90, 10, 0), (59, 10, 0), (275, 10, 0)]),
-    "EM#SC02": ("GA", 18, [(126, 150, 5), (0, -2, 0)]),
+    "EM#SC01": ("AP", 0, [(91, 15, 0), (90, 10, 0), (59, 10, 0), (275, 10, 0), (92, 0, 1), (277, 0, 1)]),
+    "EM#SC02": ("GA", 18, [(126, 150, 5), (0, 2, 0), (142, 0, 38)]),
     "EM#SC03": ("AP", 0, [(91, 10, 0), (276, 15, 0), (36, 1, 0)]),
-    "EM#SC04": ("GA", 18, [(54, 3, 0), (73, 2, 0)]),
-    "EM#SC05": ("AP", 0, [(1, 6, 0), (0, -1, 0)]),
-    "EM#SC06": ("GA", 30, [(0, -3, 0)] + [(o, 3, 0) for o in SAVES] + [(86, 20, 0), (87, 20, 0), (88, 20, 0), (89, 20, 0)]),
-    "EM#SC07": ("AP", 0, [(1, 6, 0), (54, 1, 0), (0, -1, 0)]),
-    "EM#SC08": ("GA", 30, [(54, 2, 0), (1, 1, 0), (0, -2, 0)]),
-    "EM#SC09": ("GA", 30, [(292, 0, 1), (101, 0, 74)] + [(o, 4, 0) for o in SAVES]),
+    "EM#SC04": ("GA", 18, [(54, 3, 0), (73, 2, 0), (142, 0, 82)]),
+    "EM#SC05": ("AP", 0, [(1, 6, 0), (0, 1, 0)]),
+    "EM#SC06": ("GA", 30, [(0, 3, 0)] + [(o, 3, 0) for o in SAVES] + [(86, 20, 0), (87, 20, 0), (88, 20, 0), (89, 20, 0), (142, 0, 62)]),
+    "EM#SC07": ("AP", 0, [(1, 6, 0), (54, 1, 0), (0, 1, 0)]),
+    "EM#SC08": ("GA", 30, [(54, 2, 0), (1, 1, 0), (0, 2, 0), (142, 0, 84)]),
+    "EM#SC09": ("GA", 30, [(292, 0, 1), (101, 0, 74), (142, 0, 57)] + [(o, 4, 0) for o in SAVES]),
 }
 
 

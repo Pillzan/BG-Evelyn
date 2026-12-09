@@ -77,7 +77,7 @@ COPY_EXISTING ~BOW03.ITM~ ~override/EM#BOW.ITM~
 //   HP      Thief d6: 6 at level 1 + 2 (Constitution 16, HPCONBON.2DA) = 8.
 //   Skills  THIEFSKL.2DA gives 40 points at level 1, all in Open Locks (20) and
 //           Find Traps (20), so she can stand in for Imoen from the first
-//           dungeon; Pick Pockets and Set Traps stay 0 (the Scout has neither).
+//           dungeon; Pick Pockets and Set Traps are set to 0 by two permanent effects (below).
 //           The CRE stores points only: the engine adds the race (SKILLRAC.2DA,
 //           human) and Dexterity 18 (SKILLDEX.2DA) bonuses and the effects. Lore
 //           3 is the Thief's level 1 value (vanilla Imoen has the same).
@@ -87,7 +87,8 @@ COPY_EXISTING ~BOW03.ITM~ ~override/EM#BOW.ITM~
 //           Quickstep, is the innate EM#SC02, known and memorized once;
 //           AP_EM#SC01, Wilderness Training, is its four permanent effects
 //           (opcodes 91 Find Traps +15, 90 Open Locks +10, 59 Move Silently
-//           +10, 275 Hide in Shadows +10; timing 9), the contents of EM#SC01.SPL.
+//           +10, 275 Hide in Shadows +10; timing 9) and two that set Pick Pockets (92)
+//           and Set Traps (277) to 0 (parameter 2 = 1, flat value), the contents of EM#SC01.SPL.
 //           The skill points above do not include this bonus.
 //   Profs   A level 1 Thief has 2 slots (PROFS.2DA): both in Longbow (id 104),
 //           the most the Scout column of WEAPPROF.2DA allows.
@@ -182,6 +183,8 @@ CREATE CRE ~EM#EVELY~
   LPF ADD_CRE_EFFECT INT_VAR opcode = 90  target = 1 timing = 9 parameter1 = 10 END // Open Locks +10
   LPF ADD_CRE_EFFECT INT_VAR opcode = 59  target = 1 timing = 9 parameter1 = 10 END // Move Silently +10
   LPF ADD_CRE_EFFECT INT_VAR opcode = 275 target = 1 timing = 9 parameter1 = 10 END // Hide in Shadows +10
+  LPF ADD_CRE_EFFECT INT_VAR opcode = 92  target = 1 timing = 9 parameter1 = 0 parameter2 = 1 END // Pick Pockets set to 0 (flat value)
+  LPF ADD_CRE_EFFECT INT_VAR opcode = 277 target = 1 timing = 9 parameter1 = 0 parameter2 = 1 END // Set Traps set to 0 (flat value)
   ADD_KNOWN_SPELL ~EM#SC02~ #0 ~innate~                // Quickstep
   ADD_MEMORIZED_SPELL ~EM#SC02~ #0 ~innate~            // once per rest
 

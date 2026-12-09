@@ -122,7 +122,7 @@ She does not follow you. When the party leaves Baldur's Gate for Siege of Dragon
 | Alignment | Neutral Good |
 | Hit points | 8 |
 | Abilities | STR 15 · DEX 18 · CON 16 · INT 12 · WIS 14 · CHA 13 |
-| Weapons | Long Bow ★★, Short Sword ★ |
+| Weapons | Long Bow ★★ |
 | Thief skills | Open Locks, Find Traps, Move Silently, Hide in Shadows (no Pick Pockets, no Set Traps) |
 | Equipment | Marlowe's Hunting Bow, 40 Arrows, Short Sword, Leather Armor, 2 × Potion of Healing |
 
@@ -147,7 +147,7 @@ The order is: **EET, then Elara Dawnshield, then Isolde Ashveil, then Evelyn Mar
    - On Linux, get [WeiDU](https://github.com/WeiDUorg/weidu/releases) for your system, rename it to `setup-EM_Evelyn` and run it in the game folder.
 4. Choose English and install "Evelyn Marlowe, the Hunter, for the Enhanced Edition Trilogy (EET)".
 5. Install EET_end last.
-6. Start a new game. A game where Evelyn has already appeared keeps her as an Archer.
+6. Start a new game, or load a save from before you first enter Beregost. A game where Evelyn has already appeared keeps her as an Archer.
 
 To uninstall, uninstall EET_end, run the installer again and choose Uninstall, then install EET_end again. Don't load saves that contain Evelyn after you uninstall.
 

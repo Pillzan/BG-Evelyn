@@ -186,10 +186,12 @@ OUTER_SET em_scout_kit = 0x4000 + em_scout_row
 // --- The abilities: nine innate spells (AP_ permanent, GA_ with a duration) -----------
 // Every spell is made from SPCL913 (Evasion, a thief HLA in every EE game): the effects and the
 // ability header are rebuilt, the rest of its header (flags, innate type) is what an AP_/GA_
-// spell needs. AC is lower-is-better, so a bonus is a negative opcode 0 value; saves, THAC0 and
-// damage are bonuses when positive. Attacks per round use opcode 1 type 0 (cumulative): key 6 is
+// spell needs. AC is a plain bonus when positive (opcode 0, parameter 1 = +N, parameter 2 = 0, as on
+// the vanilla RING06.ITM and CLCK01.ITM); saves, THAC0 and damage likewise. Attacks per round use opcode 1 type 0 (cumulative): key 6 is
 // +1/2, key 1 is +1, and effects add their attacks, so Haste and Improved Haste still stack.
-// The icons are vanilla (SPxxnnnB for the ability, SPxxnnnC for the spell).
+// The icons are vanilla (SPxxnnnB for the ability, SPxxnnnC for the spell). Each timed spell also shows a
+// portrait icon while it runs: opcode 142, parameter 2 = the STATES.BAM / STATDESC.2DA number (38 Haste,
+// 82 Called Shot, 62 Iron Skins, 84 Offensive Spin, 57 Perception).
 
 // (Both description fields, 0x50 and 0x54, are set: SPCL913 has its own text in 0x50.)
 // Start a spell: no effects, one ability aimed at the caster, innate, level 1, icon ICON.
@@ -222,6 +224,8 @@ DEFINE_PATCH_FUNCTION em_sc_saves INT_VAR amount = 0 timing = 0 duration = 0 BEG
 END
 
 // EM#SC01 Wilderness Training: Find Traps +15, Open Locks +10, Move Silently +10, Hide in Shadows +10 (59, 90, 91, 275).
+// Pick Pockets (92) and Set Traps (277) are set to 0 (parameter 2 = 1, flat value): the race and Dexterity
+// bonuses would otherwise give her skills the kit does not have.
 COPY_EXISTING ~SPCL913.SPL~ ~override/EM#SC01.SPL~
   LPF em_sc_spl_base STR_VAR icon = ~SPPR202~ END
   SAY NAME1 @4010 SAY NAME2 @4010 SAY 0x50 @4011 SAY 0x54 @4011
@@ -229,6 +233,8 @@ COPY_EXISTING ~SPCL913.SPL~ ~override/EM#SC01.SPL~
   LPF em_sc_fx INT_VAR opcode = 90  parameter1 = 10 timing = 9 END
   LPF em_sc_fx INT_VAR opcode = 59  parameter1 = 10 timing = 9 END
   LPF em_sc_fx INT_VAR opcode = 275 parameter1 = 10 timing = 9 END
+  LPF em_sc_fx INT_VAR opcode = 92  parameter1 = 0 parameter2 = 1 timing = 9 END
+  LPF em_sc_fx INT_VAR opcode = 277 parameter1 = 0 parameter2 = 1 timing = 9 END
 BUT_ONLY
 
 // EM#SC02 Quickstep: movement x1.5 (126, type 5, multiplies with Haste), AC +2, 18 s.
@@ -236,7 +242,8 @@ COPY_EXISTING ~SPCL913.SPL~ ~override/EM#SC02.SPL~
   LPF em_sc_spl_base STR_VAR icon = ~SPWI305~ END
   SAY NAME1 @4012 SAY NAME2 @4012 SAY 0x50 @4013 SAY 0x54 @4013
   LPF em_sc_fx INT_VAR opcode = 126 parameter1 = 150 parameter2 = 5 duration = 18 END
-  LPF em_sc_fx INT_VAR opcode = 0   parameter1 = 0 - 2 duration = 18 END
+  LPF em_sc_fx INT_VAR opcode = 0   parameter1 = 2 duration = 18 END
+  LPF em_sc_fx INT_VAR opcode = 142 parameter2 = 38 duration = 18 END
 BUT_ONLY
 
 // EM#SC03 Keen Senses: Find Traps +10, Detect Illusions +15 (276), save vs. breath +1 (36).
@@ -254,6 +261,7 @@ COPY_EXISTING ~SPCL913.SPL~ ~override/EM#SC04.SPL~
   SAY NAME1 @4016 SAY NAME2 @4016 SAY 0x50 @4017 SAY 0x54 @4017
   LPF em_sc_fx INT_VAR opcode = 54 parameter1 = 3 duration = 18 END
   LPF em_sc_fx INT_VAR opcode = 73 parameter1 = 2 duration = 18 END
+  LPF em_sc_fx INT_VAR opcode = 142 parameter2 = 82 duration = 18 END
 BUT_ONLY
 
 // EM#SC05 Skirmisher: +1/2 attack per round (1, key 6, cumulative), AC +1.
@@ -261,19 +269,20 @@ COPY_EXISTING ~SPCL913.SPL~ ~override/EM#SC05.SPL~
   LPF em_sc_spl_base STR_VAR icon = ~SPCL414~ END
   SAY NAME1 @4018 SAY NAME2 @4018 SAY 0x50 @4019 SAY 0x54 @4019
   LPF em_sc_fx INT_VAR opcode = 1 parameter1 = 6 timing = 9 END
-  LPF em_sc_fx INT_VAR opcode = 0 parameter1 = 0 - 1 timing = 9 END
+  LPF em_sc_fx INT_VAR opcode = 0 parameter1 = 1 timing = 9 END
 BUT_ONLY
 
 // EM#SC06 Survivor's Instinct: AC +3, all saves +3, 20% resistance to crushing, slashing, piercing, missile (86 to 89), 30 s.
 COPY_EXISTING ~SPCL913.SPL~ ~override/EM#SC06.SPL~
   LPF em_sc_spl_base STR_VAR icon = ~SPPR403~ END
   SAY NAME1 @4020 SAY NAME2 @4020 SAY 0x50 @4021 SAY 0x54 @4021
-  LPF em_sc_fx INT_VAR opcode = 0 parameter1 = 0 - 3 duration = 30 END
+  LPF em_sc_fx INT_VAR opcode = 0 parameter1 = 3 duration = 30 END
   LPF em_sc_saves INT_VAR amount = 3 duration = 30 END
   LPF em_sc_fx INT_VAR opcode = 86 parameter1 = 20 duration = 30 END
   LPF em_sc_fx INT_VAR opcode = 87 parameter1 = 20 duration = 30 END
   LPF em_sc_fx INT_VAR opcode = 88 parameter1 = 20 duration = 30 END
   LPF em_sc_fx INT_VAR opcode = 89 parameter1 = 20 duration = 30 END
+  LPF em_sc_fx INT_VAR opcode = 142 parameter2 = 62 duration = 30 END
 BUT_ONLY
 
 // EM#SC07 Veteran Scout: another +1/2 attack per round, THAC0 +1, AC +1.
@@ -282,7 +291,7 @@ COPY_EXISTING ~SPCL913.SPL~ ~override/EM#SC07.SPL~
   SAY NAME1 @4022 SAY NAME2 @4022 SAY 0x50 @4023 SAY 0x54 @4023
   LPF em_sc_fx INT_VAR opcode = 1  parameter1 = 6 timing = 9 END
   LPF em_sc_fx INT_VAR opcode = 54 parameter1 = 1 timing = 9 END
-  LPF em_sc_fx INT_VAR opcode = 0  parameter1 = 0 - 1 timing = 9 END
+  LPF em_sc_fx INT_VAR opcode = 0  parameter1 = 1 timing = 9 END
 BUT_ONLY
 
 // EM#SC08 Master Skirmisher (HLA): THAC0 +2, +1 attack per round (key 1), AC +2, 30 s.
@@ -291,7 +300,8 @@ COPY_EXISTING ~SPCL913.SPL~ ~override/EM#SC08.SPL~
   SAY NAME1 @4024 SAY NAME2 @4024 SAY 0x50 @4025 SAY 0x54 @4025
   LPF em_sc_fx INT_VAR opcode = 54 parameter1 = 2 duration = 30 END
   LPF em_sc_fx INT_VAR opcode = 1  parameter1 = 1 duration = 30 END
-  LPF em_sc_fx INT_VAR opcode = 0  parameter1 = 0 - 2 duration = 30 END
+  LPF em_sc_fx INT_VAR opcode = 0  parameter1 = 2 duration = 30 END
+  LPF em_sc_fx INT_VAR opcode = 142 parameter2 = 84 duration = 30 END
 BUT_ONLY
 
 // EM#SC09 Perfect Awareness (HLA): immune to backstab (292, stat value 1) and blindness (101, opcode 74), all saves +4, 30 s.
@@ -301,6 +311,7 @@ COPY_EXISTING ~SPCL913.SPL~ ~override/EM#SC09.SPL~
   LPF em_sc_fx INT_VAR opcode = 292 parameter2 = 1  duration = 30 END
   LPF em_sc_fx INT_VAR opcode = 101 parameter2 = 74 duration = 30 END
   LPF em_sc_saves INT_VAR amount = 4 duration = 30 END
+  LPF em_sc_fx INT_VAR opcode = 142 parameter2 = 57 duration = 30 END
 BUT_ONLY
 
 // HLA table (LUEMS: six of the ten thief HLAs plus EM#SC08 and EM#SC09) and the abbreviation that points to it.
@@ -317,4 +328,56 @@ END
 // 25STWEAP.2DA (armor and shield styles) gets its column from ADD_KIT.
 ACTION_FOR_EACH em_sc_file IN ~clascolr~ ~clasiskl~ ~clasthac~ ~bdstweap~ BEGIN
   LAF em_scout_add_column STR_VAR file = EVAL ~%em_sc_file%~ END
+END
+
+// --- Kit name and help in the class text tables ---------------------------------------
+// CLASTEXT.2DA (and BGCLATXT.2DA, SODCLTXT.2DA where the game has them) hold a row per kit; the
+// Swashbuckler's is the model: every column is kept but the label, the kit number (KITID = the
+// KITLIST.2DA row) and the kit's own lower, help (DESCSTR) and mixed strings.
+DEFINE_ACTION_FUNCTION em_scout_add_text_row INT_VAR kit = 0 lower = 0 mixed = 0 help = 0 STR_VAR file = ~~ BEGIN
+  ACTION_IF FILE_EXISTS_IN_GAME ~%file%.2da~ BEGIN
+    OUTER_SPRINT em_sc_trow ~~
+    COPY_EXISTING ~%file%.2da~ ~override~
+      COUNT_2DA_COLS em_sc_cols
+      READ_2DA_ENTRIES_NOW em_sc_tt em_sc_cols
+      FOR (i = 0; i < em_sc_tt; ++i) BEGIN
+        READ_2DA_ENTRY_FORMER em_sc_tt i 0 em_sc_label
+        PATCH_IF ~%em_sc_label%~ STRING_EQUAL_CASE ~SWASHBUCKLER~ BEGIN
+          SPRINT em_sc_trow ~EM#SCOUT~
+          FOR (j = 1; j < em_sc_cols; ++j) BEGIN
+            READ_2DA_ENTRY_FORMER em_sc_tt i j em_sc_item
+            PATCH_MATCH ~%j%~ WITH
+              ~2~ BEGIN SPRINT em_sc_item ~%kit%~ END
+              ~3~ BEGIN SPRINT em_sc_item ~%lower%~ END
+              ~4~ BEGIN SPRINT em_sc_item ~%help%~ END
+              ~5~ BEGIN SPRINT em_sc_item ~%mixed%~ END
+              DEFAULT
+            END
+            SPRINT em_sc_trow ~%em_sc_trow% %em_sc_item%~
+          END
+        END
+      END
+    BUT_ONLY
+    // A table without a SWASHBUCKLER row gets nothing.
+    ACTION_IF NOT (~%em_sc_trow%~ STR_EQ ~~) BEGIN
+      APPEND ~%file%.2da~ ~%em_sc_trow%~ UNLESS ~EM#SCOUT~
+    END
+  END
+END
+
+// The kit's row of KITLIST.2DA gives its strings (columns 2 LOWER, 3 MIXED, 4 HELP).
+COPY_EXISTING ~kitlist.2da~ ~override~
+  COUNT_2DA_ROWS 9 em_kl_rows
+  FOR (i = 0; i < em_kl_rows; ++i) BEGIN
+    READ_2DA_ENTRY i 1 9 em_kl_name
+    PATCH_IF ~%em_kl_name%~ STRING_EQUAL_CASE ~EM#SCOUT~ BEGIN
+      READ_2DA_ENTRY i 2 9 em_sc_lower
+      READ_2DA_ENTRY i 3 9 em_sc_mixed
+      READ_2DA_ENTRY i 4 9 em_sc_help
+    END
+  END
+BUT_ONLY
+ACTION_FOR_EACH em_sc_file IN ~clastext~ ~bgclatxt~ ~sodcltxt~ BEGIN
+  LAF em_scout_add_text_row INT_VAR kit = em_scout_row lower = em_sc_lower mixed = em_sc_mixed help = em_sc_help
+    STR_VAR file = EVAL ~%em_sc_file%~ END
 END

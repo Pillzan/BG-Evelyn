@@ -42,12 +42,12 @@ Her central narrative theme is **growing wiser without losing the joy of living*
 | Strength | 15 | Years of hunting, climbing and drawing a heavy bow. |
 | Dexterity | 18 | Exceptional coordination and archery. |
 | Constitution | 16 | Physically fit from an active outdoor life. |
-| Intelligence | 13 | Curious, observant and quick to learn. |
-| Wisdom | 13 | Limited experience of deception and difficult moral decisions. |
+| Intelligence | 12 | Curious, observant and quick to learn. |
+| Wisdom | 14 | Good instincts from years outdoors, but little experience of deception and difficult moral decisions. |
 | Charisma | 13 | Friendly and attractive, but not a polished diplomat. |
 | **Total** | **88** | |
 
-These are the requested canonical design values. Wisdom 13 is an intentional NPC design exception rather than an ordinary player-character roll. If that exception proves unsuitable, the suggested alternative is Wisdom 14 and Intelligence 12 (still 88 total), subject to approval. Her optimism and lack of worldly experience should remain unchanged in either case.
+These are her canonical design values, and the ones her creature file carries. Her optimism and lack of worldly experience should remain unchanged in either case.
 
 Evelyn is a Thief with the Scout kit: six-sided hit dice, Thief experience, THAC0 and saves, and a backstab limited to x2. She specializes in the longbow (two proficiency stars, the most the kit allows), with a short sword as a modest melee backup. She has Open Locks, Find Traps, Move Silently and Hide in Shadows, but no use for Pick Pockets or Set Traps: she is a wilderness adventurer who happens to have thieving skills, not a thief by trade. Only her own two bows, Marlowe's Hunting Bow and its restrung version, are bows a Scout may use; other longbows stay closed to her, as to any thief. She excels at ranged combat and scouting without replacing a dedicated archer, fighter or trap specialist. The kit's abilities are in `docs/scout-kit-draft.md`.
 

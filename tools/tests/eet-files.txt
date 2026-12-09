@@ -150,3 +150,6 @@ EM#SC09.SPL
 # patched: BDSTWEAP.2DA
 # patched: 25STWEAP.2DA
 # patched: KIT.IDS
+# patched: CLASTEXT.2DA
+# patched: BGCLATXT.2DA
+# patched: SODCLTXT.2DA
