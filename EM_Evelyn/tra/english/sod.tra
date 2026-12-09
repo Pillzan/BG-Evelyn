@@ -1,0 +1,24 @@
+// Siege of Dragonspear (v0.8.0). Text only. Numbers 8000-8999.
+// 8000-8099  reunion, dismissal and the arrest (bg1/dlg/sod.d)
+
+// --- Reunion: the first talk in SoD after she was moved to a rejoin point ---
+@8000 = ~(She is sitting on a crate, restringing her bow. She looks up and her face splits into a grin.) <CHARNAME>! There you are. Half the city says you're a hero and the other half says you're trouble. I told them both they were right. Do you still need a scout?~
+@8001 = ~I do. Come with us, Evelyn.~
+@8002 = ~Not yet. Wait for me here.~
+@8003 = ~(She salutes with the bow.) Then I'll be here, looking patient. I'm terrible at it, but I'm practising.~
+
+// --- Dismissal in SoD ---
+@8010 = ~(She glances north, where the army is going.) Leaving me behind? Out here? All right. Where do you want me?~
+@8011 = ~Stay with us.~
+@8012 = ~Wait here.~
+@8013 = ~Go to the Ducal Palace and wait for me there.~
+@8014 = ~The palace. Me, among dukes and their cushions. I'll try not to steal anything. Come and get me before I start liking it.~
+@8015 = ~Go back to the camp and wait for me there.~
+@8016 = ~Back to camp, then. I'll keep a fire going and an ear open. Don't make me come looking for you.~
+@8017 = ~Here? All right. I'll find a rock and look mysterious. Come back for me, won't you?~
+@8018 = ~(Relief, quickly hidden.) Good. I'd only have followed you anyway, and then we'd both be embarrassed.~
+// Dismissed in chapter 12 in an area that closes behind the party (sod.d em_sod_dismissed_closed): she refuses and stays.
+@8019 = ~Leave you? Here? There's no road back from this place, <CHARNAME>, and I'm not finding my own way out of it. I'm staying right behind you.~
+
+// --- After the arrest (chapter 13): she cannot follow ---
+@8020 = ~(Her eyes are red, but her voice is steady.) They're taking you away, and they won't let me come. So I'll do what a scout does. I'll keep my head down, keep my ears open, and find you again. Don't you dare give up before I do.~

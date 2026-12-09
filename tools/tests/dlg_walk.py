@@ -33,7 +33,8 @@ import os
 import re
 import sys
 
-STATE = re.compile(r"IF\s+(?:WEIGHT\s+#-?\d+\s*)?~(?P<trig>[^~]*)~\s+THEN\s+BEGIN\s+(?P<label>\S+)", re.S)
+# WeiDU puts a /* Triggers after states ... */ comment after WEIGHT when the weights reorder the states.
+STATE = re.compile(r"IF\s+(?:WEIGHT\s+#-?\d+\s*)?(?:/\*.*?\*/\s*)?~(?P<trig>[^~]*)~\s+THEN\s+BEGIN\s+(?P<label>\S+)", re.S)
 TRANS = re.compile(
     r"IF\s+~(?P<cond>[^~]*)~\s+THEN\s+"
     r"(?P<reply>REPLY\s+(?:~[^~]*~|#\d+)\s*(?:\[[^\]]*\]\s*)?)?"

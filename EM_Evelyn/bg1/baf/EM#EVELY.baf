@@ -22,30 +22,27 @@
 // not block Evelyn. Both globals are 0 when Elara's or Isolde's mod is absent.
 //
 // -----------------------------------------------------------------------------
-// SoD research (Task 4; decompiled BDSODTRN.BCS and EET's K#TELBGT.BCS from a
-// game folder with EET, Elara, Isolde and this mod; DEVELOPMENT.md has it too):
+// Siege of Dragonspear (v0.8.0; research in DEVELOPMENT.md, "Siege of
+// Dragonspear"): she goes on with the party.
 //  - Sarevok dies -> BG0125 starts the cutscene BDSODTRN. It sets EndOfBG1 1
 //    and SOD_fromimport 1, resurrects (bdresurr), dispels and rejuvenates
 //    Player2-6, then MoveToCampaign("SoD"). It names no companion: a mod NPC
 //    in the party travels with the party into Korlasz's tomb (BD0120) and
 //    SoD's chapter 7. Only vanilla BG1 NPCs are removed there (BD0103 and
 //    BD0120 destroy a fixed list). So nothing in vanilla or EET removes her.
-//  - Her script runs again in BD0120 with SOD_fromimport 1: the SoD-exit block
-//    below makes her leave the party and destroys her, with no dialogue and no
-//    text. She is never in an SoD area for more than a moment, and no copy is
-//    left in a BG1 area (she was in the party, so she was not standing in one).
-//  - An Evelyn dismissed earlier (left waiting in a BG1 area) is untouched by
-//    BDSODTRN. From CHAPTER 8 on, her script destroys her whenever that area
-//    is loaded (SoA and ToB can reach BG1 areas on EET), so no copy remains.
-//  - EET's K#TELBGT (end of SoD) runs LeaveParty() + DestroySelf() on every
-//    Player2-6 anyway; she never gets that far.
-//  - Her items leave with her; the backpack move at BD0103 is not reached.
+//  - An Evelyn dismissed earlier (left waiting in a BG1 area) is moved to the
+//    Ducal Palace or a camp of the march by SoD's area scripts
+//    (bg1/baf/sod_move.baf, lib/sod.tpa) and greets the party there.
+//  - At the end of SoD she leaves the party before EET's K#TELBGT destroys it
+//    (bg1/baf/eet_parting.baf).
+//  - This script's BG1 talks, world lines and scout lines stay gated to BG1
+//    (CHAPTER below 8, SOD_fromimport 0).
 // -----------------------------------------------------------------------------
 
 // A BG1 Evelyn who never joined the party leaves once BG1 is over (CHAPTER 8
-// on: SoD, and on EET also SoA and ToB). On EET the party can walk back into
-// BG1 areas, and the one left waiting in Beregost would otherwise stand there
-// for ever.
+// on: SoD, and on EET also SoA and ToB). She cannot be met for the first time
+// in SoD, and on EET the party can walk back into BG1 areas, where the one left
+// waiting in Beregost would otherwise stand for ever.
 // "Never joined" is EM#TalkTimerStarted 0: only the first-join block below
 // sets it, on her first pass in the party. BeenInParty cannot be used: it takes
 // a script name, not an object (BeenInParty(Myself) would test a creature
@@ -59,37 +56,9 @@ THEN
     DestroySelf()
 END
 
-// An Evelyn who was in the party and was dismissed (left waiting in a BG1 area)
-// goes too once BG1 is over, so no copy remains in BG1 areas.
-IF
-  !InPartyAllowDead(Myself)
-  Global("EM#TalkTimerStarted","GLOBAL",1)
-  OR(2)
-    Global("SOD_fromimport","GLOBAL",1)
-    GlobalGT("CHAPTER","GLOBAL",7)
-THEN
-  RESPONSE #100
-    DestroySelf()
-END
-
-// Review Focus 2: in the party at the BG1 to SoD transition (BDSODTRN sets
-// SOD_fromimport 1 and moves the party to SoD; see the research above) she
-// leaves silently and is destroyed: no dialogue, no text, nothing else.
-// First among the joined blocks so no talk block can run before it.
-IF
-  InParty(Myself)
-  OR(2)
-    Global("SOD_fromimport","GLOBAL",1)
-    GlobalGT("CHAPTER","GLOBAL",7)
-THEN
-  RESPONSE #100
-    LeaveParty()
-    DestroySelf()
-END
-
 // Start the first timer when she first joins. This also marks her as having
 // joined (EM#TalkTimerStarted 1), so the never-joined block above never
-// destroys a dismissed Evelyn while BG1 lasts.
+// destroys an Evelyn who has been in the party.
 IF
   InParty(Myself)
   Global("EM#TalkTimerStarted","GLOBAL",0)

@@ -5,11 +5,11 @@
 //                  the dialogue and script files are written by later tasks)
 //   EM#BOW.ITM     Marlowe's Hunting Bow
 //   EM#EVELD.BCS   dream script (empty)
-//   EM#EVELY.BCS   her override script (talk scheduler, SoD exit, cleanup)
+//   EM#EVELY.BCS   her override script (talk scheduler, cleanup)
 //   EM#PELL.CRE/.BCS/.DLG  Pell the trader, copied from the vanilla commoner MTOWBE
 //   EM#EVELY.DLG, EM#EVELP.DLG, EM#EVELJ.DLG  meeting, post and (empty) joined dialogue
 //   BG3300.BCS     spawn block (Beregost's area script), once per game
-//   BGDIALOG.2DA / BGBANTER.2DA  her rows (BG1 only; SoD, SoA and ToB get none)
+//   BGDIALOG.2DA / BGBANTER.2DA  her BG1 rows (SoD's: lib/sod.tpa; SoA and ToB get none)
 
 // -----------------------------------------------------------------------------
 // Dream script: empty on purpose (BGDIALOG.2DA's DREAM_SCRIPT_FILE column).
@@ -198,7 +198,7 @@ CREATE CRE ~EM#EVELY~
   ADD_CRE_ITEM ~POTN08~  #2  #0 #0 ~IDENTIFIED~ ~QITEM1~
 
 // -----------------------------------------------------------------------------
-// NPC registration, keyed by script name: BG1 only. BGDIALOG.2DA holds the post,
+// NPC registration, keyed by script name: BG1 here, SoD in lib/sod.tpa. BGDIALOG.2DA holds the post,
 // join and dream files; BGBANTER.2DA the banter file. The engine reads missing
 // trailing columns as empty. The dialogues are written by later tasks.
 // -----------------------------------------------------------------------------
@@ -357,7 +357,7 @@ COMPILE EVALUATE_BUFFER ~EM_Evelyn/bg1/dlg/EM#PELL.d~
                         ~EM_Evelyn/bg1/dlg/talks_group.d~
                         ~EM_Evelyn/bg1/dlg/talks_c.d~
 
-// World comments go to the bottom of her script (the SoD exit, the talk blocks and
+// World comments go to the bottom of her script (the cleanup, the talk blocks and
 // component 1's blocks keep running first).
 EXTEND_BOTTOM ~EM#EVELY.BCS~ ~EM_Evelyn/bg1/baf/world.baf~ EVALUATE_BUFFER
 // Scout dialogue (v0.6.0) below the world comments: places, warnings, camp, dialogues.

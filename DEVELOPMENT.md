@@ -134,6 +134,9 @@ All `GLOBAL`.
 | `EM#WCamp` | Scout camp remarks played, 0 to 8 (v0.6.0) |
 | `EM#WDCamp`, `EM#WDRoute`, `EM#WDCarnival`, `EM#WDAmbush` | Scout small dialogues: 0 not yet, 1 ready, 2 done (v0.6.0) |
 | `EM#WZTimer`, `EM#WCampTimer`, `EM#WTimerStarted2` | Real-time gaps between creature warnings (`em_ws_gap`, 60 s) and camp remarks (`em_wc_gap`, 7200 s); `EM#WTimerStarted2` 1 once both have been started |
+| `EM#SoDMoved` | SoD (`sod_move.baf`, `sod.d`): 0 not placed, 1 Ducal Palace `BD0101` (or in the party when SoD reached it), 2-4 the camp of `bd_npc_camp_chapter` 2-4 |
+| `EM#SoDMet` | SoD: 1 after the reunion greeting, or if she was in the party when SoD reached `BD0101` |
+| `EM#EETParting` | 1 parted after BG1, 2 left behind in SoD, 3 with the party at the arrest (`eet_arrest.baf`, `eet_parting.baf`) |
 | `EM#Mature` | Component 1: 1 joke 1 ready, 2 done, 3 joke 2 ready, 4 done |
 | `EM#Scene1` to `EM#Scene4` | Component 1: 0 none, 1 ready, 2 played |
 | `EM#STease1` to `EM#STease4` | Component 1: the teasing banter after scene n has played, 0/1 |
@@ -159,6 +162,7 @@ All player-visible text is in `tra/english/*.tra`; none in `.tp2`, `.tpa`, `.d` 
 | `@2000-@2999` | `bg1_story.tra` | the story quest (in use: 2000 to 2161; free from 2162) |
 | `@3000-@3099` | `bg1_group.tra` | the three talks about the group (in use: 3000 to 3026). The group plan named 2000-2099, which the story quest already holds. |
 | `@3100-@3499` | `bg1_group.tra` | pair banters (Elara 3100-3179, Isolde 3200-3279) and trio banters (3300-3419), 16 numbers each; trio banters C 3428-3475 (C1 3428, C2 3444, C3 3460) |
+| `@8000-@8999` | `sod.tra` | Siege of Dragonspear (v0.8.0): reunion, dismissal and the arrest 8000 to 8099 (in use: 8000 to 8020) |
 | `@5000-@5299` | `bg1_mature.tra` | component 1, local only (in use: 5000 to 5279) |
 | `5300-5499` (numbers without `@`, see below) | `bg1_mature.tra` | component 1 teasing, local only (in use: 5300 to 5339; trio banter 5500 to 5512, same file, same rule, only `mature_trio.d` names them). Public files name these strings only in `mature_tease.d`, so this row and the doc leave out the `@`; `mature_leak.py` enforces it |
 
@@ -214,14 +218,24 @@ Trio banters C (`trio_c.d`, text `bg1_group.tra` @3428-@3475), counter `EM#BTrio
 
 Flirt teasing (`tease_elara.d`, `tease_isolde.d`, `tease_trio.d`, text `bg1_group.tra` @3500-@3547): three banters on the once-globals `EM#Tease1` (Evelyn teases Elara, opens in `EM#EVELB`, only with `ED#ELARB.DLG`), `EM#Tease2` (Evelyn teases Isolde, only with `IS#ISOLB.DLG`) and `EM#Tease3` (Isolde and Elara tease Evelyn, opens in `IS#ISOLB`, only with both). 0 not played, 1 played. All need `CHAPTER` above 2, the usual BG1 gates, the shared `EM#BTimer` (the opening restarts it), and earlier familiarity: `EM#BElara` above 1 (1), `EM#BIsolde` above 1 (2), `EM#BTrio` above 0 (3). Flirt gates, read only: the teased one's flirt above 0 and an `OR(2)` of the other two (`ED#ElaraFlirt`, `IS#Flirt`, `EM#Flirt`), and the teased one's flirt end not 2. No jealousy, nobody is asked to choose. Checked by `group_check.py --tease` (`tease_gates`, from `eet-checks.sh`).
 
-## Siege of Dragonspear (Task 4 finding)
+## Siege of Dragonspear (v0.8.0)
 
-BG1 ends when Sarevok dies: `BG0125` starts the cutscene `BDSODTRN`, which sets `EndOfBG1` 1 and `SOD_fromimport` 1, resurrects and rejuvenates `Player2` to `Player6`, then runs `MoveToCampaign("SoD")`. Decompiled from a game folder with EET and these mods:
+Plan: `docs/superpowers/plans/2026-12-09-evelyn-sod.md`. Wave 1 (this version) keeps her in the party into SoD; the dialogue comes in later waves. Code: `lib/sod.tpa`, `bg1/baf/sod_move.baf`, `bg1/dlg/sod.d`, `bg1/baf/eet_arrest.baf`, `bg1/baf/eet_parting.baf`; text `tra/english/sod.tra` (@8000-@8999, in use 8000 to 8020).
+
+- **The SoD exit is gone.** Her script keeps only the never-joined cleanup (`EM#TalkTimerStarted` 0, `CHAPTER` above 7). All BG1 content stays gated to `CHAPTER` below 8 and `SOD_fromimport` 0; every BG1 `CHAIN` opening in `bg1/dlg/` already carries the chapter gate (checked 2026-12-09).
+- **Tables.** `BDDIALOG.2DA`: `EM#EVELY EM#EVELP EM#EVELJ EM#EVELD`. `BDBANTER.2DA`: `EM#EVELY EM#EVELB`. EET ships both.
+- **Join file: `EM#EVELJ`, not a new file** (the plan suggested `EM#EV2J`). EET_end (`EET_end.tp2`, "Analyzing ... campaign") takes the first table's join file of a row key as the main file and appends every later, different join file to it, remapping EXTERNs. Evelyn has no `PDIALOG` row, so `BGDIALOG` gives `EM#EVELJ`; `BDDIALOG` names the same file, so nothing is appended or remapped, and no PID triggers are added (its array holds only the BG1 key). A later SoA component must keep `EM#EVELJ` as her join file in `PDIALOG`, or check EET_end again.
+- **Rejoin** (`sod_move.baf` in `BD0101`, `BD7100`, `BD3000`, as Elara's and Isolde's): in the party, `EM#SoDMoved` 1 and `EM#SoDMet` 1; out of it (`BeenInParty`, alive, `CHAPTER` below 13), `MoveGlobal` to her point and `EM#KickedOut` 1, once per stage (`EM#SoDMoved` 0 / < 3 / < 4).
+- **Points** (`lib/config.tpa`, `em_sod_*`), found and checked with `tools/sod_points.py` on `~/Games/EET/bg2ee-evelyn` (ARE from `override/`, search maps with `--biff-get`): `BD0101` [656.912], `BD1000` [896.3280], `BD7100` [592.3328], `BD3000` [1104.1552]. The tool reproduces Elara's measured distances (93 px actor and 166 px entrance at her `BD0101` point). `BD0101`'s free floor north of the Flaming Fist block is taken by Elara, Isolde and the vanilla companions; hers is 83 px north of that block, which marches out at once.
+- **Dismissal** (`sod.d`, WEIGHTs -12 to -5 before the BG1 states): after the arrest she cannot follow (`em_sod_closed`); chapter 12 in `BD4100`, `BD4300`, `BD4400`-`BD4700` she refuses and rejoins; chapters 8-12 stay, wait here, or go to the current camp; SoD's chapter 7 stay, wait at the palace, or go to it. Every state that leaves her out sets `bd_joined` (LOCALS) 0. The reunion checks the party size (`em_sod_reunion_full`, the text of the BG1 `rejoin_full`).
+- **The end of SoD.** `BDCUT61` (the arrest) records `EM#EETParting` 3 while she is in the party. `K#TELBGT` (EET's move to SoA) makes her leave the party before its destroy blocks and records 1 or 2 if nothing was set; she stays alive and global, so a later SoA component can move her with her items and experience.
+
+Research kept from v0.1.0 (Task 4): BG1 ends when Sarevok dies: `BG0125` starts the cutscene `BDSODTRN`, which sets `EndOfBG1` 1 and `SOD_fromimport` 1, resurrects and rejuvenates `Player2` to `Player6`, then runs `MoveToCampaign("SoD")`. Decompiled from a game folder with EET and these mods:
 
 - `BDSODTRN` names no companion. A mod NPC in the party travels with the party to `BD0120` (Korlasz's tomb) and SoD's Chapter 7. Only vanilla BG1 NPCs are removed (`BD0103` and `BD0120` destroy a fixed list). So nothing in vanilla or EET removes her.
-- Her override script runs again in `BD0120` with `SOD_fromimport` 1. Its first joined block makes her `LeaveParty()` and `DestroySelf()`, with no dialogue and no text. She is never in an SoD area for more than a moment, and no copy remains in a BG1 area (she was in the party).
-- An Evelyn dismissed earlier, left waiting in a BG1 area, is untouched by `BDSODTRN`. From `CHAPTER` 8 on her script destroys her whenever her area is loaded (SoA and ToB can reach BG1 areas on EET). A never-joined Evelyn (`EM#TalkTimerStarted` 0) is destroyed the same way. `BeenInParty` cannot test this: it takes a script name, not an object.
-- EET's `K#TELBGT` (end of SoD) runs `LeaveParty()` and `DestroySelf()` on every `Player2` to `Player6` anyway; she never gets that far. Her items leave with her; the backpack move at `BD0103` is not reached.
+- An Evelyn dismissed earlier, left waiting in a BG1 area, is untouched by `BDSODTRN`; SoD's `BD0101` moves her (v0.8.0). A never-joined Evelyn (`EM#TalkTimerStarted` 0) is destroyed whenever her area is loaded from `CHAPTER` 8 on. `BeenInParty(Myself)` cannot test this: it takes a script name, not an object.
+- `BD0103` moves every `Player1`-`Player6` backpack (not equipped items) into the container `PlayerChest00` while `BD_PLOT` is below 51 (Elara's DEVELOPMENT.md), hers included.
+- EET's `K#TELBGT` (end of SoD) runs `LeaveParty()` and `DestroySelf()` on every `Player2` to `Player6`; `eet_parting.baf` makes her leave first.
 
 ## Component 1 (18+)
 

@@ -53,14 +53,19 @@ What is done, what comes next and what comes later. Every task that changes the 
 
 - [x] **Scout dialogue in BG1.** Talk only. Fourteen more place lines, warnings about twelve dangerous creature types before a fight, eight camp remarks, four small dialogues (a camp, a deer trail, the Carnival's pickpockets, an ambush site), thirteen banters (hunting with Minsc, Jaheira, Kivan and Faldorn; theft and killing for pay with Safana, Coran, Montaron, Edwin, Shar-Teel, Alora and Eldoth), Imoen's banter 1 rewritten so Evelyn picks the lock, and two interjections with Alatos in the Thieves' Guild. See `docs/superpowers/specs/2026-12-09-evelyn-scout-dialogue-design.md`.
 
-Not yet: any content after Baldur's Gate.
+Not yet: Shadows of Amn and Throne of Bhaal.
 
 ## Next
 
-Nothing else is planned for Baldur's Gate. The next part is the one below. Possible later in BG1: banters with the Enhanced Edition companions (Neera, Rasaad, Dorn, Baeloth).
+- [ ] **Siege of Dragonspear.** She stays with the party into SoD, with a reunion, a romance follow-up, talks, banters and interjections at least on a par with Elara and Isolde. Plan: `docs/superpowers/plans/2026-12-09-evelyn-sod.md`.
+  - [x] Wave 1 (v0.8.0, branch `feat/sod-wave1`): she stays in the party; rejoin at the Ducal Palace and the camps; dismissal in SoD; she refuses to leave in the closing areas of chapter 12; the end of SoD recorded in `EM#EETParting`.
+  - [ ] Wave 2: reunion tones and romance follow-up, twelve interjections, ten banters with SoD companions.
+  - [ ] Wave 3: six talks with the player, banters with Elara, Isolde and the trio.
+  - [ ] Wave 4: scout senses in SoD, and component 1 in SoD.
+
+Nothing else is planned for Baldur's Gate. Possible later in BG1: banters with the Enhanced Edition companions (Neera, Rasaad, Dorn, Baeloth).
 
 ## Later
 
 - [ ] **Shadows of Amn and Throne of Bhaal.** The design continues her story there: the character document describes the whole arc. It needs a BG2:EE component and an EET component that carries her out of Siege of Dragonspear instead of destroying her. The names in `CROSSMOD.md` are stable for it.
-- [ ] **Siege of Dragonspear.** Her leaving is silent today. A proper departure, with a scene, would replace the exit block of her override script.
 - [ ] **More answers remembered** from her talks, in later content.

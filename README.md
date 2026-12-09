@@ -8,7 +8,7 @@ Evelyn Marlowe is a joinable companion for Baldur's Gate in the Enhanced Edition
 
 She is warm, cheeky and quick to laugh. She is sharp about the wilderness, a little naive about people, and quiet when something is not funny. She believes the world is worth the trouble, and what she meets on the way tests that belief without breaking it.
 
-Evelyn is for the Baldur's Gate part of the trilogy. She joins in Beregost and leaves when Siege of Dragonspear begins. She has no component for a game without EET.
+Evelyn is for Baldur's Gate and Siege of Dragonspear. She joins in Beregost and stays with you through Siege of Dragonspear. She is not in Shadows of Amn or Throne of Bhaal yet. She has no component for a game without EET.
 
 ## Features
 
@@ -70,7 +70,7 @@ Evelyn talks to your main character as a friend, whatever your gender or class. 
 - **What about.** Why she left home and the nickname she was given for it; her father's bow and the wager that went with it; a song by the fire; a letter to her brothers; a campfire joke; Gorion, and being fooled; the letters she writes home; the night watch, and her goddess Mielikki; teaching you to track; a quarrel after she trusted the wrong man; Baldur's Gate and its poor quarter; her fear after a hard fight; your dreams; a near miss in a fight.
 - **Nine more talks.** Rabbit stew and who does the skinning; the archery contest she lost at the harvest fair; being lost in a town and lost in the woods; what she would buy with one purse of her own; a memory of the Cloakwood and the Iron Throne's axes; and what she wants to show her brothers. The first two can come at any time, the next two from Chapter 3, the next two from Chapter 5. Late in the story three more look back: a scout's map of the road so far, who she has become since she left home (both from Chapter 6), and, in Chapter 7 after her answer to the Bhaal reveal, what it is like to travel with that blood. They come one at a time, after the ordinary talks of the chapter are done, and none of them has a flirting reply.
 - **Your answers.** You pick how you reply. Six of the talks have a flirting reply, and the number of times you chose it is remembered.
-- **When BG1 is over.** Talks you have not heard by the end of Chapter 7 simply stop. She does not come to Siege of Dragonspear.
+- **When BG1 is over.** Talks you have not heard by the end of Chapter 7 simply stop. She comes with you to Siege of Dragonspear (see below).
 
 ## Romance
 
@@ -117,7 +117,14 @@ Evelyn only reads what Elara's and Isolde's mods store. She changes nothing in t
 
 ## Evelyn in the Siege of Dragonspear
 
-She does not follow you. When the party leaves Baldur's Gate for Siege of Dragonspear, Evelyn leaves the party quietly, without a scene, and her things go with her. That includes any item you gave her: take it back before Sarevok falls, because anything she carries leaves the party with her. An Evelyn you never recruited, or dismissed earlier, is gone as well: no copy of her is left standing in a Baldur's Gate area.
+She follows you. If she is in the party when Sarevok falls, she stays in it.
+
+- **Left behind in Baldur's Gate.** If you dismissed her earlier, she finds you again. She waits in the Ducal Palace when you first come back to it, or at the camps of the march if you go north without her, and greets you once.
+- **Dismissed in Siege of Dragonspear.** She can stay, wait where she is, wait at the Ducal Palace in the first chapter, or go back to the current camp, as the game's own companions do. In the last chapter, in places with no road back, she refuses to leave.
+- **The end.** After the arrest she cannot follow you. She is not in Shadows of Amn yet.
+- **Never recruited.** An Evelyn you never took along is gone when Baldur's Gate is over; you cannot meet her for the first time in Siege of Dragonspear.
+
+Talks, banters and interjections for Siege of Dragonspear come in later versions.
 
 ## In the party
 

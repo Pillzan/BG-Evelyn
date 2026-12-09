@@ -225,7 +225,7 @@ CK_AREAS=$(cd "$OV" && ls BG26[0-9][0-9].ARE 2>/dev/null | sed 's/\.ARE$//' | tr
 CK_TRIG=$(python3 -I - "$T3/EM#EVELP.d" <<'PY'
 import re, sys
 t = re.sub(r"\s+", "", open(sys.argv[1], encoding="latin-1").read())
-m = re.search(r'IF~(Global\("EM#KickedOut","GLOBAL",0\)OR\(\d+\)[^~]*)~THENBEGIN', t)
+m = re.search(r'IF(?:WEIGHT#-?\d+)?(?:/\*.*?\*/)?~(Global\("EM#KickedOut","GLOBAL",0\)OR\(\d+\)[^~]*)~THENBEGIN', t)
 print(m.group(1) if m else "")
 PY
 )
@@ -239,9 +239,9 @@ python3 -I "$DW" "$T3" replies EM#EVELP '^Global\("EM#KickedOut","GLOBAL",0\)$' 
 python3 -I "$DW" "$T3" some EM#EVELP 'Global\("EM#KickedOut","GLOBAL",0\)OR\(\d+\)AreaCheck' 'MoveGlobal("BG3300",Myself,[' || FAILED=1
 python3 -I "$DW" "$T3" some EM#EVELP '^Global\("EM#KickedOut","GLOBAL",0\)$' 'MoveGlobal("BG3300",Myself,[' || FAILED=1
 python3 -I "$DW" "$T3" some EM#EVELP '^Global\("EM#KickedOut","GLOBAL",0\)$' '=SetGlobal("EM#KickedOut","GLOBAL",1)' || FAILED=1
-# Rejoin offer while waiting; with a full party she stays.
+# Rejoin offer while waiting; with a full party she stays (the BG1 rejoin offer and the SoD reunion, v0.8.0).
 python3 -I "$DW" "$T3" some EM#EVELP '^Global\("EM#KickedOut","GLOBAL",1\)$' 'JoinParty()' || FAILED=1
-python3 -I "$DW" "$T3" condavoid EM#EVELP 'NumInPartyGT(5)' 'JoinParty()' 1 || FAILED=1
+python3 -I "$DW" "$T3" condavoid EM#EVELP 'NumInPartyGT(5)' 'JoinParty()' 2 || FAILED=1
 
 # --- No literal asterisks in player-visible text (BG:EE shows them as typed) -------
 for t in "$REPO_DIR"/EM_Evelyn/tra/english/*.tra; do
@@ -304,26 +304,15 @@ done
   index($0, "RealSetGlobalTimer(\"EM#TalkTimer\",\"GLOBAL\",") { t = 1 }
   /^END/ { if (i && z && s && t) found = 1 }
   END { exit !found }' "$EBAF" || fail "EM#EVELY.BCS has no first-join block (InParty, EM#TalkTimerStarted 0 -> 1, starts EM#TalkTimer)"
-# Review Focus 2: in the party at the SoD transition she leaves silently and is destroyed.
+# Siege of Dragonspear (v0.8.0): she goes on with the party. The only DestroySelf() left in her script is
+# the never-joined cleanup (EM#TalkTimerStarted 0), and nothing makes her leave the party.
 /usr/bin/awk '
-  /^IF/ { i = f = g = l = d = x = 0 }
-  index($0, "InParty(Myself)") { i = 1 }
-  index($0, "Global(\"SOD_fromimport\",\"GLOBAL\",1)") { f = 1 }
-  index($0, "GlobalGT(\"CHAPTER\",\"GLOBAL\",7)") { g = 1 }
-  index($0, "LeaveParty()") { l = 1 }
+  /^IF/ { t = d = 0 }
+  index($0, "Global(\"EM#TalkTimerStarted\",\"GLOBAL\",0)") { t = 1 }
   index($0, "DestroySelf()") { d = 1 }
-  /Dialog|DisplayString|SayText|SetGlobal|Wait\(|Face|MoveGlobal|Create/ { x = 1 }
-  /^END/ { if (i && f && g && l && d && !x) found = 1 }
-  END { exit !found }' "$EBAF" || fail "EM#EVELY.BCS has no silent SoD-exit block (InParty, SOD_fromimport 1 or CHAPTER > 7 -> LeaveParty(), DestroySelf())"
-# Dismissed (ever in the party) and left in a BG1 area: she is destroyed too, no copy remains.
-/usr/bin/awk '
-  /^IF/ { n = t = g = d = 0 }
-  index($0, "!InPartyAllowDead(Myself)") { n = 1 }
-  index($0, "Global(\"EM#TalkTimerStarted\",\"GLOBAL\",1)") { t = 1 }
-  index($0, "GlobalGT(\"CHAPTER\",\"GLOBAL\",7)") { g = 1 }
-  index($0, "DestroySelf()") { d = 1 }
-  /^END/ { if (n && t && g && d) found = 1 }
-  END { exit !found }' "$EBAF" || fail "EM#EVELY.BCS does not destroy a dismissed Evelyn after chapter 7 (!InPartyAllowDead, EM#TalkTimerStarted 1)"
+  /^END/ { if (d && !t) bad++ }
+  END { exit bad > 0 }' "$EBAF" || fail "EM#EVELY.BCS destroys an Evelyn who has joined (the SoD exit must be gone, v0.8.0)"
+grep -q 'LeaveParty()' "$EBAF" && fail "EM#EVELY.BCS still makes her leave the party (the SoD exit must be gone, v0.8.0)"
 # The fourteen talks: start states, gates, replies, flirt counter and friendship ending.
 python3 -I "$REPO_DIR/tools/tests/talks_check.py" "$T3" || FAILED=1
 # No hard-coded text in the talk dialogue.
@@ -363,9 +352,9 @@ done
   index($0, "!See([ENEMY])") { en = 1 }
   /^END/ { if (i && s && e && p && k && sl && c && ch && so && en) found = 1 }
   END { exit !found }' "$EBAF" || fail "EM#EVELY.BCS has no talk 9 start block (EM#Talk9 1, not while ED#ElaraTalk9 or IS#Talk9 is 1)"
-# The SoD-exit block is still the first joined block.
-/usr/bin/awk '/^IF/ { n++; blk = "" } { blk = blk $0 "\n" } /^END/ { if (n == 3) { exit !(index(blk, "LeaveParty()") && index(blk, "DestroySelf()")) } }' "$EBAF" \
-  || fail "EM#EVELY.BCS: the SoD-exit block is not the third block (after the two cleanup blocks)"
+# The never-joined cleanup is still the first block (the SoD exit is gone from v0.8.0).
+/usr/bin/awk '/^IF/ { n++; blk = "" } { blk = blk $0 "\n" } /^END/ { if (n == 1) { exit !(index(blk, "Global(\"EM#TalkTimerStarted\",\"GLOBAL\",0)") && index(blk, "DestroySelf()")) } }' "$EBAF" \
+  || fail "EM#EVELY.BCS: the never-joined cleanup is not the first block"
 # Dialogue: one start state, three endings (talks_check.py above). Text only in .tra.
 if grep -E 'SAY[[:space:]]+~|REPLY[[:space:]]+~' "$REPO_DIR/EM_Evelyn/bg1/dlg/talk9.d" 2>/dev/null; then
   fail "talk9.d has text outside the .tra files"
@@ -764,6 +753,57 @@ python3 -I "$REPO_DIR/tools/tests/scout_check.py" clab "$GAME_DIR" || FAILED=1
 python3 -I "$REPO_DIR/tools/tests/scout_check.py" spells "$GAME_DIR" || FAILED=1
 # Text: Evelyn is a Scout, not a ranger (reads the .tra files, not the game).
 python3 -I "$REPO_DIR/tools/tests/scout_check.py" text "$REPO_DIR" || FAILED=1
+
+# --- Siege of Dragonspear, wave 1 (v0.8.0): tables, rejoin points, dismissal, the end of SoD ---------------
+python3 -I - "$OV" <<'PY' || FAILED=1
+import os, sys
+ov = sys.argv[1]
+bad = 0
+def row(table, key):
+    for l in open(os.path.join(ov, table), encoding="latin-1").read().splitlines():
+        r = l.split()
+        if r and r[0].upper() == key: return [x.upper() for x in r]
+    return None
+r = row("BDDIALOG.2DA", "EM#EVELY")
+if r != ["EM#EVELY", "EM#EVELP", "EM#EVELJ", "EM#EVELD"]:
+    print("check: BDDIALOG.2DA row for EM#EVELY is %s, want EM#EVELP EM#EVELJ EM#EVELD" % r); bad = 1
+r = row("BDBANTER.2DA", "EM#EVELY")
+if r != ["EM#EVELY", "EM#EVELB"]:
+    print("check: BDBANTER.2DA row for EM#EVELY is %s, want EM#EVELB" % r); bad = 1
+sys.exit(bad)
+PY
+TS="$TMP/tsod"
+mkdir -p "$TS"
+for f in BD0101.BCS BD7100.BCS BD3000.BCS BDCUT61.BCS K#TELBGT.BCS; do
+  if [ -f "$OV/$f" ]; then cp "$OV/$f" "$TS/$f"; else fail "override/$f is missing"; fi
+done
+(cd "$TMP" && ls tsod | sed 's|^|tsod/|' | tr '\n' '\0' |
+  xargs -0 "$WEIDU" --game . --use-lang en_US --noautoupdate --nofrom --out tsod >"$TMP/decompile-sod.log" 2>&1)
+# Each rejoin script moves a former companion out of the party to her point, once per stage, before chapter 13.
+for a in BD0101 BD7100 BD3000; do
+  /usr/bin/awk '
+    /^IF/ { b = n = d = c = m = 0 }
+    index($0, "BeenInParty(\"EM#EVELY\")") { b = 1 }
+    index($0, "!InParty(\"EM#EVELY\")") { n = 1 }
+    index($0, "!Dead(\"EM#EVELY\")") { d = 1 }
+    index($0, "GlobalLT(\"CHAPTER\",\"GLOBAL\",13)") { c = 1 }
+    index($0, "MoveGlobal(\"" AREA "\",\"EM#EVELY\"") { m = 1 }
+    /^END/ { if (b && n && d && c && m) found = 1 }
+    END { exit !found }' AREA="$a" "$TS/$a.baf" || fail "$a.BCS has no EM#EVELY rejoin block (BeenInParty, out of the party, alive, chapter < 13, MoveGlobal to $a)"
+done
+grep -q 'SetGlobal("EM#EETParting","GLOBAL",3)' "$TS/BDCUT61.baf" || fail "BDCUT61.BCS does not record EM#EETParting 3"
+grep -q 'ActionOverride("EM#EVELY",LeaveParty())' "$TS/K#TELBGT.baf" || fail "K#TELBGT.BCS does not make her leave the party before EET destroys it"
+for v in 1 2; do
+  grep -q "SetGlobal(\"EM#EETParting\",\"GLOBAL\",$v)" "$TS/K#TELBGT.baf" || fail "K#TELBGT.BCS does not record EM#EETParting $v"
+done
+# Post dialogue: the SoD states (reunion, palace, camps, closing areas, after the arrest).
+for v in 'Global("EM#SoDMet","GLOBAL",0)' 'MoveGlobal("BD0101",Myself' 'MoveGlobal("BD1000",Myself' 'MoveGlobal("BD7100",Myself' 'MoveGlobal("BD3000",Myself' 'AreaCheck("BD4700")' 'GlobalGT("CHAPTER","GLOBAL",12)' 'SetGlobal("bd_joined","LOCALS",0)'; do
+  grep -qF "$v" "$T3/EM#EVELP.d" || fail "EM#EVELP.DLG has no SoD state with $v"
+done
+# No literal text in the SoD source.
+if grep -E 'SAY[[:space:]]+~|REPLY[[:space:]]+~' "$REPO_DIR/EM_Evelyn/bg1/dlg/sod.d" 2>/dev/null; then
+  fail "sod.d has text outside the .tra files"
+fi
 
 # --- Later tasks append checks here ---------------------------------------------
 

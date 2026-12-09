@@ -1,0 +1,19 @@
+// Siege of Dragonspear (v0.8.0): added to the top of SoD's arrest cutscene
+// BDCUT61.BCS (lib/sod.tpa) with EVALUATE_BUFFER. BDCUT61 makes every
+// Player2-6 leave the party at the end of SoD's chapter 12, so this is the last
+// moment at which "with the party when SoD ended" can be seen. A cutscene
+// script runs every block whose trigger is true, like BDCUT61's own blocks,
+// which also start with CutSceneId(Player1). The same as Elara's
+// bg2/baf/eet_arrest.baf.
+//
+// EM#EETParting: 1 parted after BG1, 2 left behind in SoD, 3 with the party
+// when SoD ended (1 and 2 are set by bg1/baf/eet_parting.baf). Nothing reads it
+// yet: it is kept for a later Shadows of Amn component, which can greet the
+// player by how they parted.
+IF
+  InParty("EM#EVELY")
+THEN
+  RESPONSE #100
+    CutSceneId(Player1)
+    SetGlobal("EM#EETParting","GLOBAL",3)
+END

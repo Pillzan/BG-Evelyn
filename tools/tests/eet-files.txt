@@ -160,3 +160,12 @@ EM#SC09.SPL
 # patched: CLASTEXT.2DA
 # patched: BGCLATXT.2DA
 # patched: SODCLTXT.2DA
+
+# Siege of Dragonspear (v0.8.0): SoD tables, rejoin scripts, the arrest and EET's move to SoA
+# patched: BDDIALOG.2DA
+# patched: BDBANTER.2DA
+# patched: BD0101.BCS
+# patched: BD7100.BCS
+# patched: BD3000.BCS
+# patched: BDCUT61.BCS
+# patched: K#TELBGT.BCS
