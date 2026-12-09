@@ -1,6 +1,6 @@
 # Evelyn in Siege of Dragonspear: plan
 
-Date: 2026-12-09. Status: waves 1 to 3 built on `feat/sod-wave1` (see "Wave 1 as built" below; wave 2 leaves out Rasaad and Baeloth, and the six scout scenes are listed in `DEVELOPMENT.md`). Target releases: v0.8.0 (waves 1–2) and v0.9.0 (waves 3–4).
+Date: 2026-12-09. Status: waves 1 to 4 built (component 1 in SoD still open) on `feat/sod-wave1` (see "Wave 1 as built" below; wave 2 leaves out Rasaad and Baeloth, and the six scout scenes are listed in `DEVELOPMENT.md`). Target releases: v0.8.0 (waves 1–2) and v0.9.0 (waves 3–4).
 
 ## Goal
 
