@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Check Evelyn's interjections (twenty-nine, and two with Alatos in v0.6.0) in decompiled dialogues (Task 7).
+"""Check Evelyn's interjections (twenty-nine, two with Alatos in v0.6.0, five on Melicamp and Landrin) in decompiled dialogues (Task 7).
 
 Usage: interjections_check.py DIR
 
@@ -47,6 +47,9 @@ TARGETS = [
     ("RAMAZI", "15", "Ramazith"),
     # v0.6.0: Alatos at the Thieves' Guild (his greeting, state 0, so state 1's reaction-gated replies keep Alatos's context; the burglary accepted)
     ("ALATOS", "0", "Alatos"), ("ALATOS", "10", "Alatos2"),
+    # Melicamp the chicken (his explanation; Thalantyr's cure), Landrin's spider request (three versions by reaction)
+    ("MELICA", "10", "Melicamp"), ("MELICA", "23", "Melicamp2"),
+    ("LANDRI", "0", "Landrin"), ("LANDRI", "1", "Landrin"), ("LANDRI", "2", "Landrin"),
     ("BRIELB", "5", "Brielbara"),
     ("FLAM5", "2", "Arrest"),
     ("SHOAL", "0", "Shoal"),

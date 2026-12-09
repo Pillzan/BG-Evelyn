@@ -47,6 +47,8 @@ EM#PELL.DLG
 # patched: ELMINS.DLG
 # patched: KARLAT.DLG
 # patched: ALATOS.DLG
+# patched: MELICA.DLG
+# patched: LANDRI.DLG
 # patched: BIMOEN.DLG
 # patched: BJAHEI.DLG
 # patched: BKHALI.DLG

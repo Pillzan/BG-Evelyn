@@ -29,9 +29,9 @@ Evelyn is for the Baldur's Gate part of the trilogy. She joins in Beregost and l
 - **Banters with Elara and Isolde.** If you also play the Elara Dawnshield and Isolde Ashveil mods, Evelyn has six banters with each, two with both, and a short one for each woman about the line the three of them are standing in (see *Evelyn, Elara and Isolde*).
 - **A story of her own.** "Tracks the Wrong Way": a caravan captain asks Evelyn, the tracker, for help in Beregost, and a raided farm on the Coast Way is where it starts. It starts in Chapters 2 to 6 (see *The quest*).
 - **Talks about the group.** If Elara or Isolde travels with her, Evelyn has a talk about each of them, and one about all three of you, in later chapters (see *Evelyn, Elara and Isolde*).
-- **More banters and a few teases.** Five more banters with each of Elara and Isolde, eight more with both, and a few light teases about flirting.
+- **More banters and a few teases.** Five more banters with each of Elara and Isolde, eight more with both, three more with both that begin with a different one of them each (hair, the habits of the one they follow, and what to wear to a ducal ball), and a few light teases about flirting.
 - **Eight story scenes with the party.** Evelyn, Elara and Isolde react together to eight moments of the Baldur's Gate story, from the road to Sarevok's fall.
-- **Comments on the story.** She speaks up in thirty-one places in twenty-eight conversations of the Baldur's Gate main story and side quests, two of them with the master of the Thieves' Guild.
+- **Comments on the story.** She speaks up in thirty-six places in thirty conversations of the Baldur's Gate main story and side quests, two of them with the master of the Thieves' Guild.
 - **Easy to recruit and re-recruit.** Dismiss her where you stand or send her back to Beregost, and bring her back whenever you like.
 - **An optional 18+ component.** It is not part of the public download (see *The 18+ component*).
 - **Fits the original game.** She has her own portrait, her skin is light to match it, and she uses a built-in female voice. All her dialogue is written text, in the style of the original game.
@@ -103,7 +103,7 @@ Evelyn is cheerful where Elara is solemn and optimistic where Isolde is not. The
 - **All three.** Two banters, when Evelyn, Elara and Isolde travel together: a bet on who can make Elara laugh, and what each would do after the adventure.
 - **The queue.** If both Elara and Evelyn have started flirting with you and Evelyn's own story is not yet decided, she takes a number and waits her turn. There is one such banter for each woman.
 
-**More of the same.** Later in the story each pair has five more banters (about calluses and bowstrings, a letter never sent, trading lessons, a vow, a grave under an oak, a silence wager, laughing). The three of you have eight more, from the rules of the fire to ghost stories and a toast. Evelyn also has three talks with you about the group: one about Elara, one about Isolde, and one about all three of you in Chapter 5 or later. Each needs the one it is about in your party (the third needs both).
+**More of the same.** Later in the story each pair has five more banters (about calluses and bowstrings, a letter never sent, trading lessons, a vow, a grave under an oak, a silence wager, laughing). The three of you have eight more, from the rules of the fire to ghost stories and a toast, and three after those, each started by a different one of you: Elara's hair, the habits of the one you follow (from Chapter 3), and what the three would wear to a ducal ball (from Chapter 5). Evelyn also has three talks with you about the group: one about Elara, one about Isolde, and one about all three of you in Chapter 5 or later. Each needs the one it is about in your party (the third needs both).
 
 **Teasing.** Once the flirting has started with one of them, Evelyn teases Elara or Isolde about it, and Isolde and Elara tease Evelyn, in three short banters. Nobody is asked to choose and nobody quarrels.
 

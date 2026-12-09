@@ -78,6 +78,17 @@ for line in refs.stdout.splitlines():
     if f not in ("EM_Evelyn/bg1/dlg/mature_tease.d",) and not f.startswith(".superpowers/") and f != "tools/tests/mature_leak.py" and f != "tools/tests/mature_check.py":
         problems.append(f"stease_leak: a public file refers to a teasing string: {line[:60]}")
 
+# mtrio_leak: the 18+ trio banter text is @5500-@5599, in the local tra only; a public file may
+# name those strings only in bg1/dlg/mature_trio.d, and they must exist locally.
+if not any(5500 <= i <= 5599 for i in ids):
+    problems.append("mtrio_leak: bg1_mature.tra has no text in @5500-@5599")
+refs = subprocess.run(["git", "-C", repo, "grep", "-I", "--untracked", "-n", "-E", r"@55[0-9][0-9]\b"],
+                      capture_output=True, text=True)
+for line in refs.stdout.splitlines():
+    f = line.split(":", 1)[0]
+    if f not in ("EM_Evelyn/bg1/dlg/mature_trio.d", "tools/tests/mature_leak.py", "tools/tests/mature_check.py") and not f.startswith(".superpowers/"):
+        problems.append(f"mtrio_leak: a public file refers to a trio-banter string: {line[:60]}")
+
 for p in problems:
     print("mature_leak: " + p)
 sys.exit(1 if problems else 0)

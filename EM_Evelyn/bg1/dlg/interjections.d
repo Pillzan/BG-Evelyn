@@ -179,3 +179,28 @@ END
 I_C_T2 ~%em_dlg_ALATOS%~ 10 EM#IAlatos2
   == ~EM#EVELJ~ IF ~InParty("EM#EVELY") IsValidForPartyDialogue("EM#EVELY") GlobalLT("CHAPTER","GLOBAL",8) Global("SOD_fromimport","GLOBAL",0)~ THEN @1029
 END
+
+// Side quests (v0.7.x): Melicamp the chicken, and Landrin's spider-ridden house.
+// MELICA 10: Melicamp, still a chicken, says who he is and how he got that way (replies carry no actions).
+I_C_T2 ~%em_dlg_MELICA%~ 10 EM#IMelicamp
+  == ~EM#EVELJ~ IF ~InParty("EM#EVELY") IsValidForPartyDialogue("EM#EVELY") GlobalLT("CHAPTER","GLOBAL",8) Global("SOD_fromimport","GLOBAL",0)~ THEN @1030
+END
+
+// MELICA 23: Thalantyr has changed him back ("I have arms!"); one transition, its action stays with Melicamp.
+I_C_T2 ~%em_dlg_MELICA%~ 23 EM#IMelicamp2
+  == ~EM#EVELJ~ IF ~InParty("EM#EVELY") IsValidForPartyDialogue("EM#EVELY") GlobalLT("CHAPTER","GLOBAL",8) Global("SOD_fromimport","GLOBAL",0)~ THEN @1031
+END
+
+// Landrin at the Friendly Arm Inn asks the party to clear the spiders out of her house in Beregost. States 0, 1 and 2 are
+// the three versions of the request by reaction (one global, so she speaks once); each has one non-reply transition.
+I_C_T2 ~%em_dlg_LANDRI%~ 0 EM#ILandrin
+  == ~EM#EVELJ~ IF ~InParty("EM#EVELY") IsValidForPartyDialogue("EM#EVELY") GlobalLT("CHAPTER","GLOBAL",8) Global("SOD_fromimport","GLOBAL",0)~ THEN @1032
+END
+
+I_C_T2 ~%em_dlg_LANDRI%~ 1 EM#ILandrin
+  == ~EM#EVELJ~ IF ~InParty("EM#EVELY") IsValidForPartyDialogue("EM#EVELY") GlobalLT("CHAPTER","GLOBAL",8) Global("SOD_fromimport","GLOBAL",0)~ THEN @1032
+END
+
+I_C_T2 ~%em_dlg_LANDRI%~ 2 EM#ILandrin
+  == ~EM#EVELJ~ IF ~InParty("EM#EVELY") IsValidForPartyDialogue("EM#EVELY") GlobalLT("CHAPTER","GLOBAL",8) Global("SOD_fromimport","GLOBAL",0)~ THEN @1032
+END

@@ -139,3 +139,9 @@ END
 ACTION_IF (em_ts_e = 1 OR em_ts_i = 1) BEGIN
   COMPILE EVALUATE_BUFFER ~EM_Evelyn/bg1/dlg/mature_tease.d~
 END
+
+// A trio banter (bg1/dlg/mature_trio.d, text bg1_mature.tra @5500-@5512): needs both banter files and
+// reads EM#BTrio3, which component 0 writes (trio_c.d, compiled only with both banter files too).
+ACTION_IF (FILE_EXISTS_IN_GAME ~ED#ELARB.DLG~ AND FILE_EXISTS_IN_GAME ~IS#ISOLB.DLG~) BEGIN
+  COMPILE EVALUATE_BUFFER ~EM_Evelyn/bg1/dlg/mature_trio.d~
+END

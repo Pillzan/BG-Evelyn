@@ -5,7 +5,7 @@ Technical notes for working on the mod. For players, see `README.md`; for other 
 The mod (`EM_Evelyn/EM_Evelyn.tp2`, version v0.6.0) has two components in one installer:
 
 - Component 0, `EM_Evelyn_EET` (`GAME_IS eet`, refused once `EET_end` is installed): everything below, except the 18+ part.
-- Component 1, `EM_Evelyn_Mature` (optional, needs component 0): two jokes, four scenes and four teasing banters. Its text, `EM_Evelyn/tra/english/bg1_mature.tra`, and its source document, `docs/dialogues_mature.md`, are local only: both are in `.gitignore` and are never committed or packaged. The component refuses to install when the tra file is missing (the file test comes first, so the refusal shows whether or not component 0 is installed). The repository and the zips stay SFW: no committed file names explicit words. `tools/tests/mature_leak.py` enforces it.
+- Component 1, `EM_Evelyn_Mature` (optional, needs component 0): two jokes, four scenes, four teasing banters and one frank trio banter. Its text, `EM_Evelyn/tra/english/bg1_mature.tra`, and its source document, `docs/dialogues_mature.md`, are local only: both are in `.gitignore` and are never committed or packaged. The component refuses to install when the tra file is missing (the file test comes first, so the refusal shows whether or not component 0 is installed). The repository and the zips stay SFW: no committed file names explicit words. `tools/tests/mature_leak.py` enforces it.
 
 Every new resource and global uses the prefix `EM#`. The script name, the CRE, the dialogue and the override script are `EM#EVELY`: the plan's `EM#EVELYN` is superseded, because resource names are at most eight characters.
 
@@ -50,7 +50,7 @@ tools/
 | `EM#EVELY.DLG` | The meeting, recruitment and the "back again" offer | `bg1/dlg/EM#EVELY.d` |
 | `EM#EVELP.DLG` | Post dialogue (dismissed): stay, wait here, go back to Beregost; rejoin | `bg1/dlg/EM#EVELP.d` |
 | `EM#EVELJ.DLG` | Joined dialogue: talks 1 to 14, talk 9 (Chapter 7), the five world dialogues, the interjection helper states, and with component 1 the jokes and scenes | `EM#EVELY.d` creates it; `talks.d`, `talk9.d`, `world.d`, `interjections.d`, `mature.d` append |
-| `EM#EVELB.DLG` | Her banter file, empty; `elara.d`, `isolde.d`, `trio.d`, `vanilla_banters.d` append their openings | `EM#EVELB.d`, `lib/banters.tpa` |
+| `EM#EVELB.DLG` | Her banter file, empty; `elara.d`, `isolde.d`, `trio.d`, `trio_c.d`, `vanilla_banters.d` append their openings | `EM#EVELB.d`, `lib/banters.tpa` |
 | `EM#EVELY.BCS` | Override script: SoD exit and clean-up, talk scheduler, and at the bottom (`EXTEND_BOTTOM`) the world comments. Component 1 puts its blocks on top (`EXTEND_TOP`) | `bg1/baf/EM#EVELY.baf`, `world.baf`, `mature.baf` |
 | `EM#EVELD.BCS` | Dream script, empty (`BGDIALOG.2DA` column) | `EM#EVELD.baf` |
 | `EM#BOW.ITM` | Marlowe's Hunting Bow: a copy of `BOW03` (Long Bow), own name and description, Thief usability bit cleared (`EM#BOW2` copies it and inherits that); opcode 319, power 1, parameter 2 = 11, resource `EM#EVELY` | `lib/evelyn.tpa` |
@@ -94,6 +94,8 @@ Patched in place, restored on uninstall:
   | `SHOAL` | 0 | `EM#IShoal` |
   | `ELMINS` | 0 | `EM#IElminster` |
   | `KARLAT` | 0 | `EM#IKarlat` |
+  | `MELICA` | 10, 23 | `EM#IMelicamp`, `EM#IMelicamp2` (his explanation as a chicken; Thalantyr's cure) |
+  | `LANDRI` | 0, 1, 2 | `EM#ILandrin` (the three versions of her spider request; one global) |
 
   They use `I_C_T2` (`INTERJECT_COPY_TRANS2`), not `I_C_T`: the original transitions of the state are copied so none is lost. Each carries `InParty`, `IsValidForPartyDialogue`, its global 0, `CHAPTER` below 8 and `SOD_fromimport` 0.
 
@@ -118,6 +120,7 @@ All `GLOBAL`.
 | `EM#BTrio` | Trio banters played: 0 to 2 |
 | `EM#BElara2`, `EM#BIsolde2` | The five extra banters with each, after the six: 0 to 5 |
 | `EM#BTrio2` | The eight extra trio banters: 0 to 8 |
+| `EM#BTrio3` | The three trio banters C, opened by Elara, Isolde and Evelyn (`trio_c.d`): 0 to 3 |
 | `EM#Story1`-`EM#Story8` | The eight story scenes with the party: 0 not yet, 1 ready, 2 played, 3 dropped (`party_story.baf`, `party_story.d`) |
 | `EM#BQueueE`, `EM#BQueueI` | 0/1, the queue banter with Elara or Isolde has played |
 | `EM#VImoen`, `EM#VJaheira`, ... | Banters played with each vanilla BG1 companion: 0 to 3 for Minsc, Jaheira, Kivan, Coran and Edwin; 0 to 2 for Imoen, Khalid, Viconia, Safana, Montaron, Faldorn (`EM#VFaldorn`) and Shar-Teel (`EM#VSharteel`); 0 to 1 for the rest, Alora (`EM#VAlora`) and Eldoth (`EM#VEldoth`) included |
@@ -148,16 +151,16 @@ All player-visible text is in `tra/english/*.tra`; none in `.tp2`, `.tpa`, `.d` 
 | `@4000-@4027` | `bg1_scout.tra` | the Scout kit: lower and mixed name, kit help text (4000 to 4002), then ability names and descriptions, name at 4010 + 2n, description at 4011 + 2n (in use: 4000 to 4027) |
 | `@300-@699` | `bg1_talks.tra` | talks 1 to 14 and the Chapter 7 talk (in use: 300 to 589; the Chapter 7 talk from 450) |
 | `@700-@999` | `bg1_banters.tra` | Elara 700 to 799, Isolde 800 to 899, trio and queue 900 to 999 (in use: 700 to 955) |
-| `@1000-@1199` | `bg1_interjections.tra` | the interjections (in use: 1000 to 1029) |
+| `@1000-@1199` | `bg1_interjections.tra` | the interjections (in use: 1000 to 1032) |
 | `@1200-@1499` | `bg1_world.tra` | world one-liners and the five world dialogues (in use: 1200 to 1345; dialogues from 1300) |
 | `@1500-@1999` | `bg1_vbanters.tra` | Banters with vanilla BG1 companions, 16 numbers each (in use: 1500 to 1889; Imoen 1 is 1500 to 1508 since v0.6.0) |
 | `@7000-@7179` | `bg1_talks_c.tra` | talks C, nine talks, 20 numbers each, talk n at 7000 + 20 * (n - 1): +0 opening, +1 to +3 the replies, +4 to +6 the answers, +7 a closing line, +8 and +9 two replies inside one answer, +10 and +11 what she says to them (in use: 7000 to 7011 of each block) |
 | `@6000-@6999` | `bg1_scout_talk.tra` | Scout dialogue (v0.6.0): place lines 6000 to 6013, creature warnings 6050 to 6061, camp remarks 6100 to 6107, small dialogues 6150 to 6185 (ten numbers each), banters 6250 to 6449 (16 numbers each) |
 | `@2000-@2999` | `bg1_story.tra` | the story quest (in use: 2000 to 2161; free from 2162) |
 | `@3000-@3099` | `bg1_group.tra` | the three talks about the group (in use: 3000 to 3026). The group plan named 2000-2099, which the story quest already holds. |
-| `@3100-@3499` | `bg1_group.tra` | pair banters (Elara 3100-3179, Isolde 3200-3279) and trio banters (3300-3419), 16 numbers each |
+| `@3100-@3499` | `bg1_group.tra` | pair banters (Elara 3100-3179, Isolde 3200-3279) and trio banters (3300-3419), 16 numbers each; trio banters C 3428-3475 (C1 3428, C2 3444, C3 3460) |
 | `@5000-@5299` | `bg1_mature.tra` | component 1, local only (in use: 5000 to 5279) |
-| `5300-5499` (numbers without `@`, see below) | `bg1_mature.tra` | component 1 teasing, local only (in use: 5300 to 5339). Public files name these strings only in `mature_tease.d`, so this row and the doc leave out the `@`; `mature_leak.py` enforces it |
+| `5300-5499` (numbers without `@`, see below) | `bg1_mature.tra` | component 1 teasing, local only (in use: 5300 to 5339; trio banter 5500 to 5512, same file, same rule, only `mature_trio.d` names them). Public files name these strings only in `mature_tease.d`, so this row and the doc leave out the `@`; `mature_leak.py` enforces it |
 
 ## Talks and the flirt track
 
@@ -207,6 +210,8 @@ Every opening needs `CHAPTER` below 8, `SOD_fromimport` 0, the partner in the pa
 
 Extra banters (`elara_group.d`, `isolde_group.d`, `trio_group.d`): five with each partner, needing the old counter at 6 and `EM#BElara2` / `EM#BIsolde2` at n-1 (1-2 `CHAPTER` above 2, 3-5 above 4; Evelyn opens 1, 3, 5). Eight trio banters on `EM#BTrio2`: 1-2 any chapter (stiff, polite), 3-4 `CHAPTER` above 2 with `EM#BTrio` above 0, 5-8 above 4 with `EM#BTrio` 2. They mention no quest. Checked by `banter_states.py` (`pair2`, `trio2`, `trio_both`).
 
+Trio banters C (`trio_c.d`, text `bg1_group.tra` @3428-@3475), counter `EM#BTrio3` 0-3 (only this file writes it). Unlike the other trios each is opened by a different one of the three, in that girl's own banter file (`CHAIN ... THEN ~ED#ELARB~`, `~IS#ISOLB~`, `~EM#EVELB~`; `tease_trio.d` already opens in `IS#ISOLB` the same way), so the trigger runs there and checks the other two (`InParty`, `IsValidForPartyDialogue`, `See`; Evelyn as `EM#EVELY`). 1 Elara opens, any chapter, `EM#BTrio2` above 1: hair (Isolde trims the dead, Evelyn braids Elara). 2 Isolde opens, `CHAPTER` above 2, `EM#BTrio2` above 3: three habits of the protagonist, named with `<CHARNAME>` only, no pronouns, no flirt. 3 Evelyn opens, `CHAPTER` above 4, `EM#BTrio2` above 7: what to wear to a ball at the ducal palace. Each needs the previous (`EM#BTrio3` 0, 1, 2), the BG1 gates and `EM#BTimer`; the gates on `EM#BTrio2` are "at least" (`GlobalGT`), so one can become eligible beside the old trio banter with the same `EM#BTrio2`, and the two simply both play, each once. Compiled by `lib/banters.tpa` only when both `ED#ELARB.DLG` and `IS#ISOLB.DLG` exist. Checked by `banter_states.py` (`trio3_order`).
+
 Flirt teasing (`tease_elara.d`, `tease_isolde.d`, `tease_trio.d`, text `bg1_group.tra` @3500-@3547): three banters on the once-globals `EM#Tease1` (Evelyn teases Elara, opens in `EM#EVELB`, only with `ED#ELARB.DLG`), `EM#Tease2` (Evelyn teases Isolde, only with `IS#ISOLB.DLG`) and `EM#Tease3` (Isolde and Elara tease Evelyn, opens in `IS#ISOLB`, only with both). 0 not played, 1 played. All need `CHAPTER` above 2, the usual BG1 gates, the shared `EM#BTimer` (the opening restarts it), and earlier familiarity: `EM#BElara` above 1 (1), `EM#BIsolde` above 1 (2), `EM#BTrio` above 0 (3). Flirt gates, read only: the teased one's flirt above 0 and an `OR(2)` of the other two (`ED#ElaraFlirt`, `IS#Flirt`, `EM#Flirt`), and the teased one's flirt end not 2. No jealousy, nobody is asked to choose. Checked by `group_check.py --tease` (`tease_gates`, from `eet-checks.sh`).
 
 ## Siege of Dragonspear (Task 4 finding)
@@ -225,6 +230,7 @@ Its structure is public; its text is not. `mature.baf` goes on top of `EM#EVELY.
 - Two jokes (`EM#Mature` 1 to 4), raised after talk 5 (the kiss joke; `EM#Talk` 10 or more) with `EM#Flirt` 2 or more and no friendship decided; the second from Chapter 4.
 - Four scenes (`EM#Scene1` to `EM#Scene4`), for a male protagonist (`Gender(Player1,MALE)`): the first at an inn from Chapter 4 on, after the second joke and with `EM#Flirt` 3 or more; the second outdoors after talk 9, after the kiss ending; the third at an inn after the second; the fourth in any BG1 chapter after the first joke, with `EM#Flirt` 3 or more and no friendship decided, on a wilderness map (`AreaType(OUTDOOR)`, not `CITY`) and not by day. It is written for a woodland camp, but only Cloakwood and a few other maps carry the `FOREST` area flag, so the gate is any wilderness map. Inns are an area list in `lib/mature.tpa` (how it was made is in its comment), checked against the game at install time. Only one joke or scene is ready at a time: the joke raises refuse while a scene is ready, the scene raises while a joke or another scene is. Each scene has two replies; both mark it played and restart `EM#TalkTimer`.
 - Teasing (`bg1/dlg/mature_tease.d`, `EM#STease1` to `EM#STease4`): four banters CHAINed from `EM#EVELB` after her scenes. Tease n opens on `EM#Scene<n>` 2, a male protagonist, her in the party, at least one installed partner (`ED#ELARA`, `IS#ISOL`) in the party, valid and in sight, the BG1 gates, no combat and `EM#BTimer` expired; the opening restarts `EM#BTimer`. The "at least one partner" part is built in `lib/mature.tpa` (`em_ts_open`, a product of `OR(2)` groups, since a trigger list cannot nest an AND in an OR) for the partners whose banter file is in the game; each partner's lines sit behind `InParty`, `IsValidForPartyDialogue` and `See` of her (a partner who is not valid or not in sight is skipped silently) and in a comment guard (`em_ts_eo`/`em_ts_ec`, `em_ts_io`/`em_ts_ic`), so with neither banter file nothing is compiled and with one only hers. Evelyn's lines are unconditional, name no partner and react to the situation, not to a quote of one partner (`stease_envy` flags shared words with the partner lines just before), so each banter reads whole with Elara, with Isolde or with both. The last line of each partner is a little envy, behind her own flirt counter (`ED#ElaraFlirt` or `IS#Flirt` above 0, flirt not ended as friendship); without it she only teases. Scene 4 plays on being overheard. Checked by `mature_check.py` (`stease_gate` on the decompiled `EM#EVELB`, `stease_envy` on the source) and `mature_leak.py` (`stease_leak`).
+- Trio banter (`bg1/dlg/mature_trio.d`, `EM#MTrio` 0/1, text `bg1_mature.tra` @5500-@5512): Isolde opens in `IS#ISOLB`; the three talk frankly about finding the protagonist attractive (crude, no act described, no romance claimed; `<CHARNAME>` and gender tokens only, so any protagonist and flirt state). `CHAPTER` above 4, `EM#BTrio3` above 1 (read only; component 0 writes it), BG1 gates, `EM#BTimer`. Compiled from `lib/mature.tpa` only with both `ED#ELARB.DLG` and `IS#ISOLB.DLG`. `mature_check.py` (`mtrio`) checks that component 0 sources and a component-0-only install have no trace of it and that the opening and chain are right with component 1; `mature_leak.py` (`mtrio_leak`) keeps the numbers out of every other public file.
 - Every raise and start block carries `em_mat_safe`: the shared safety conditions, `CHAPTER` below 8, `SOD_fromimport` 0, no talk 9 ready (hers, Elara's or Isolde's), and `EM#Talk` even.
 
 ## EET notes

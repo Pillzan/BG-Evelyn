@@ -10,6 +10,7 @@ those mods are installed). Name the partners whose mods are installed:
            speaks first), 1, 3, 5 in ED#ELARB (Elara speaks first)
   isolde   the same with EM#BIsolde and IS#ISOLB
   both     two trio openings keyed on EM#BTrio 0-1 in EM#EVELB
+  both     (and) three more trio openings keyed on EM#BTrio3 0-2, opened in ED#ELARB, IS#ISOLB, EM#EVELB
   each     one queue opening per partner (EM#BQueueE / EM#BQueueI) in EM#EVELB
 
 Every opening state needs the BG1 gates, the partner's script name in
@@ -142,6 +143,37 @@ if len(PARTNERS) == 2:
             for w in both2:
                 if dw.squash(w) not in v["trig"]:
                     err(f"trio_both: {k[0]} state {k[1]} uses EM#BTrio without {w}")
+
+# trio3_order: three more trio banters on EM#BTrio3 0-2, each opened by a different one of
+# the three: 1 Elara (any chapter, EM#BTrio2 above 1), 2 Isolde (CHAPTER above 2, EM#BTrio2
+# above 3), 3 Evelyn (CHAPTER above 4, EM#BTrio2 above 7). The opener's own banter file holds
+# the opening; its trigger names the other two; all three files speak in the chain.
+if len(PARTNERS) == 2:
+    TRIO3 = [("ED#ELARB", ["EM#EVELY", "IS#ISOL"], 'GlobalGT("EM#BTrio2","GLOBAL",1)', None),
+             ("IS#ISOLB", ["ED#ELARA", "EM#EVELY"], 'GlobalGT("EM#BTrio2","GLOBAL",3)', 2),
+             ("EM#EVELB", ["ED#ELARA", "IS#ISOL"], 'GlobalGT("EM#BTrio2","GLOBAL",7)', 4)]
+    for n, (ofile, others, prev, ch) in enumerate(TRIO3):
+        wants = BASE + [TIMER, prev]
+        for w in others:
+            wants += [f'IsValidForPartyDialogue("{w}")', f'See("{w}")', f'InParty("{w}")']
+        if ch is not None:
+            wants.append(f'GlobalGT("CHAPTER","GLOBAL",{ch})')
+        opening("EM#BTrio3", n, ofile, wants, f"trio3 banter {n + 1}")
+        got = openings("EM#BTrio3", n)
+        if len(got) == 1:
+            seen, todo = set(), [(got[0][0], got[0][1])]
+            while todo:
+                k = todo.pop()
+                if k in seen or k not in states:
+                    continue
+                seen.add(k)
+                todo += [e["to"] for e in states[k]["edges"] if e["to"]]
+            if {k[0] for k in seen} != {"ED#ELARB", "IS#ISOLB", "EM#EVELB"}:
+                err(f"trio3 banter {n + 1}: the chain does not speak in all three banter files")
+    for k, v in states.items():
+        if "EM#BTrio3" in v["trig"] + "".join(e["act"] for e in v["edges"]):
+            if not re.search(r'Global(GT)?\("EM#BTrio3","GLOBAL",[012]\)', v["trig"]) and "EM#BTrio3" in v["trig"]:
+                err(f"trio3: {k[0]} state {k[1]} reads EM#BTrio3 without a value 0-2")
 
 for p, g, q in (("elara", "ED#ElaraFlirt", "EM#BQueueE"), ("isolde", "IS#Flirt", "EM#BQueueI")):
     if p not in PARTNERS:

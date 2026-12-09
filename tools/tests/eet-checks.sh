@@ -554,7 +554,7 @@ if grep -rnE '(SetGlobal|IncrementGlobal|SetGlobalTimer|RealSetGlobalTimer)\("(E
   fail "EM_Evelyn writes a global of Elara's or Isolde's mod"
 fi
 # Banter text only in .tra files; the compile steps are guarded by the existence of the partner's file.
-for f in elara isolde trio elara_group isolde_group trio_group vanilla_banters mature_tease; do
+for f in elara isolde trio elara_group isolde_group trio_group trio_c vanilla_banters mature_tease mature_trio; do
   if grep -E 'SAY[[:space:]]+~|REPLY[[:space:]]+~' "$REPO_DIR/EM_Evelyn/bg1/dlg/$f.d" 2>/dev/null; then
     fail "$f.d has text outside the .tra files"
   fi
@@ -610,14 +610,14 @@ fi
 python3 -I "$REPO_DIR/tools/tests/mature_check.py" "$T3" "$MODE" "$T6" || FAILED=1
 
 # --- Interjections into BG1 dialogues (Task 7) -----------------------------------
-# Twenty-nine I_C_T2 lines from EM#EVELJ. Each patched dialogue is decompiled from the
+# Thirty-four I_C_T2 lines from EM#EVELJ. Each patched dialogue is decompiled from the
 # installed override (under a ZZ name, since WeiDU prefers a same-named BG2 resource
 # in the game's BIFs, then renamed back) and checked by interjections_check.py:
 # one Evelyn transition per target state, her gates, and every original transition
 # (and every Elara or Isolde chain on the same state) still reached.
 T7="$TMP/t7"
 mkdir -p "$T7/in"
-for n in TARNES BRAGE BASSIL NEB PRISM MULAHE TRANZI TAZOK DAVAEO KOVERA BELT SAREVO FALDOR DRUIDC FIREBE CHARLE MENDA1 DRIENN ALBERT OGRMA3 RIELTA RAMAZI BRIELB FLAM5 SHOAL ELMINS KARLAT ALATOS; do
+for n in TARNES BRAGE BASSIL NEB PRISM MULAHE TRANZI TAZOK DAVAEO KOVERA BELT SAREVO FALDOR DRUIDC FIREBE CHARLE MENDA1 DRIENN ALBERT OGRMA3 RIELTA RAMAZI BRIELB FLAM5 SHOAL ELMINS KARLAT ALATOS MELICA LANDRI; do
   r=$n; [ -f "$OV/${n}_.DLG" ] && r=${n}_
   if [ -f "$OV/$r.DLG" ]; then
     cp "$OV/$r.DLG" "$T7/in/ZZ$r.DLG"
@@ -643,8 +643,8 @@ python3 -I "$REPO_DIR/tools/tests/interjections_check.py" "$T7" || FAILED=1
 # Every interjection is an I_C_T2 from EM#EVELJ with the chapter gate (chapter-gate.sh style).
 IJD="$REPO_DIR/EM_Evelyn/bg1/dlg/interjections.d"
 if [ -f "$IJD" ]; then
-  [ "$(grep -c '^I_C_T2 ' "$IJD")" = 31 ] || fail "interjections.d does not hold exactly 31 I_C_T2 blocks"
-  [ "$(grep -c '== ~EM#EVELJ~ IF ~InParty("EM#EVELY") IsValidForPartyDialogue("EM#EVELY") GlobalLT("CHAPTER","GLOBAL",8) Global("SOD_fromimport","GLOBAL",0)~ THEN @' "$IJD")" = 31 ] \
+  [ "$(grep -c '^I_C_T2 ' "$IJD")" = 36 ] || fail "interjections.d does not hold exactly 36 I_C_T2 blocks"
+  [ "$(grep -c '== ~EM#EVELJ~ IF ~InParty("EM#EVELY") IsValidForPartyDialogue("EM#EVELY") GlobalLT("CHAPTER","GLOBAL",8) Global("SOD_fromimport","GLOBAL",0)~ THEN @' "$IJD")" = 36 ] \
     || fail "interjections.d: not every line carries InParty, IsValidForPartyDialogue and the chapter gates"
   if grep -E 'SAY[[:space:]]+~|THEN[[:space:]]+~' "$IJD" 2>/dev/null; then
     fail "interjections.d has text outside the .tra files"

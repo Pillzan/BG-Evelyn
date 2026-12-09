@@ -45,6 +45,70 @@ def err(m):
 
 baf_text = open(os.path.join(DIR, "EM#EVELY.baf"), encoding="latin-1").read()
 dlg_text = open(os.path.join(DIR, "EM#EVELJ.d"), encoding="latin-1").read()
+# mtrio: the 18+ trio banter (EM#MTrio, bg1/dlg/mature_trio.d) belongs to component 1 only.
+REPO0 = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
+MTRIO_OK = {"lib/mature.tpa", "bg1/dlg/mature_trio.d"}
+for root, _, files in os.walk(os.path.join(REPO0, "EM_Evelyn")):
+    for f in files:
+        full = os.path.join(root, f)
+        rel = os.path.relpath(full, os.path.join(REPO0, "EM_Evelyn"))
+        if rel in MTRIO_OK or f == "bg1_mature.tra" or not f.lower().endswith((".d", ".baf", ".tpa", ".tp2", ".tra")):
+            continue
+        s = open(full, encoding="utf-8", errors="replace").read()
+        if "EM#MTrio" in s or "mature_trio" in s:
+            err(f"mtrio_source: component 0 file {rel} names the 18+ trio banter")
+_src = os.path.join(REPO0, "EM_Evelyn", "bg1", "dlg", "mature_trio.d")
+if os.path.exists(_src):
+    _s = open(_src, encoding="utf-8").read()
+    if sorted(set(int(x) for x in re.findall(r"@(\d+)", _s))) != list(range(5500, 5513)):
+        err("mtrio_source: mature_trio.d does not use @5500-@5512 exactly")
+    for w in ('GlobalGT("CHAPTER","GLOBAL",4)', 'GlobalGT("EM#BTrio3","GLOBAL",1)', 'Global("EM#MTrio","GLOBAL",0)'):
+        if w not in _s:
+            err(f"mtrio_source: mature_trio.d lacks {w}")
+else:
+    err("mtrio_source: bg1/dlg/mature_trio.d is missing")
+
+
+def mtrio_states(bdir, present):
+    bst = dw.load_dir(bdir)
+    hits = {k: v for k, v in bst.items() if "EM#MTrio" in v["trig"] + "".join(e["act"] for e in v["edges"])}
+    if not present:
+        for k in hits:
+            err(f"mtrio: component 1 is not installed but {k[0]} state {k[1]} mentions EM#MTrio")
+        return
+    if not {"ED#ELARB", "IS#ISOLB", "EM#EVELB"} <= {k[0] for k in bst}:
+        return
+    op = [(k, v) for k, v in hits.items() if re.search(r'Global\("EM#MTrio","GLOBAL",0\)', v["trig"])]
+    if len(op) != 1:
+        err(f"mtrio: {len(op)} opening states keyed on Global(EM#MTrio,0), want 1")
+        return
+    (f, label), st = op[0]
+    if f != "IS#ISOLB":
+        err(f"mtrio: opens in {f}, want IS#ISOLB")
+    for w in ['GlobalLT("CHAPTER","GLOBAL",8)', 'Global("SOD_fromimport","GLOBAL",0)', 'GlobalGT("CHAPTER","GLOBAL",4)',
+              'GlobalGT("EM#BTrio3","GLOBAL",1)', 'RealGlobalTimerExpired("EM#BTimer","GLOBAL")',
+              'InParty("ED#ELARA")', 'IsValidForPartyDialogue("ED#ELARA")', 'See("ED#ELARA")',
+              'InParty("EM#EVELY")', 'IsValidForPartyDialogue("EM#EVELY")', 'See("EM#EVELY")']:
+        if w not in st["trig"]:
+            err(f"mtrio: opening trigger lacks {w}")
+    a = "".join(e["act"] for e in st["edges"])
+    if 'SetGlobal("EM#MTrio","GLOBAL",1)' not in a or 'RealSetGlobalTimer("EM#BTimer"' not in a:
+        err("mtrio: the opening does not set EM#MTrio 1 and restart EM#BTimer")
+    seen, todo = set(), [(f, label)]
+    while todo:
+        k = todo.pop()
+        if k in seen or k not in bst:
+            continue
+        seen.add(k)
+        todo += [e["to"] for e in bst[k]["edges"] if e["to"]]
+    if {k[0] for k in seen} != {"ED#ELARB", "IS#ISOLB", "EM#EVELB"}:
+        err("mtrio: the chain does not speak in all three banter files")
+    if len(seen) != 13:
+        err(f"mtrio: the chain has {len(seen)} states, want 13")
+
+
+if MODE == "absent" and BDIR:
+    mtrio_states(BDIR, False)
 if MODE == "absent":
     for name, t in (("EM#EVELY.baf", baf_text), ("EM#EVELJ.d", dlg_text)):
         for g in ("EM#Mature", "EM#Scene1", "EM#Scene2", "EM#Scene3", "EM#Scene4"):
@@ -423,6 +487,7 @@ def stease_source():
 
 stease_source()
 if BDIR:
+    mtrio_states(BDIR, True)
     stease(BDIR)
 else:
     err("stease_gate: no BDIR (decompiled EM#EVELB.d) given")

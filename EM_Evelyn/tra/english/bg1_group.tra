@@ -256,6 +256,50 @@
 @3420 = ~"Present. All three."~
 @3421 = ~...That's a good last line. Drink up.~
 
+// --- Trio banters C (3428-3488): bg1/dlg/trio_c.d, three banters, each opened by a different one of the three ---
+// (16 numbers each: C1 at 3428, C2 at 3444, C3 at 3460. Plain words, no asterisks.)
+
+// --- Trio C1 (Elara opens, any chapter): hair ---
+@3428 = ~(She holds up a lock of her own hair and squints at it in the firelight.) This is a disgrace. I trimmed it with my dagger at the last river, and now one side is shorter than the other. I know a knight is not judged by her hair. I would still prefer not to look as if I had lost an argument with a hedge.~
+@3429 = ~I could even it for you. I have trimmed a great many heads. The dead, mostly. Families ask for it: hair is what they look at longest, so it should be tidy. My scissors are clean, and the company is a little quieter than yours.~
+@3430 = ~Wait, wait. Let me do something with it first. Mine's been braided since I was nine, so a branch can't catch it. A loose lock in the forest and you're hanging from an oak, and your brothers are laughing.~
+@3431 = ~I have been caught by branches. In armour. It was humbling.~
+@3432 = ~Then sit. Cross-legged. No, not like a knight. Like a person.~
+@3433 = ~(Taking the ribbon.) I have never been handed a ribbon in my profession. It is a good ribbon. Hold still, Elara. I have never had a client who held her breath so loudly.~
+@3434 = ~Evelyn, if you tell anyone I let you do this...~
+@3435 = ~Who would I tell? Isolde writes everything down. It would be in ink by sunrise.~
+@3436 = ~"Elara, braided. Did not complain. Cause unknown."~
+@3437 = ~I did not complain. I sighed. It is not the same. (A pause.) It does not pull. Thank you, both. Leave the short side. It has character.~
+
+// --- Trio C2 (Isolde opens, Chapter 3+): the leader's habits ---
+@3444 = ~(Quietly, once <CHARNAME> is far enough up the road to be out of earshot.) I have been keeping a list. Habits, not faults. Everyone's list has both, and I keep the two apart. Item one: <CHARNAME> cannot eat sitting down. A bowl is taken, a step is made, and the meal is finished on the move, looking at the horizon, as though soup were something that might attack.~
+@3445 = ~It is the road in them. I have watched them check the treeline between two spoonfuls. I do the same, and I was trained to. Item two, then: "Trust me." It comes before every plan, and every time half a breath too fast, as if to see whether it is true.~
+@3446 = ~And then it is true! That's the annoying part. I'd like to catch it being wrong just once. Item three: sleep. <CHARNAME> lies facing the fire with one boot still on and one hand on whatever is nearest. I swapped a spoon into that hand once. It was clutched till morning, and I was told it was a sword.~
+@3447 = ~I have seen the dead hold their last possessions with less determination.~
+@3448 = ~Isolde.~
+@3449 = ~It was meant kindly. I find the living tender when they cannot put anything down.~
+@3450 = ~That's the thing, though. All three are the same habit. Keeping something safe.~
+@3451 = ~The company, mostly. I had not seen it so plainly until now. A bowl that might be taken. A promise that must hold. A fire that must not go out.~
+@3452 = ~Then this is why I follow. Not because the road is easy, and not because I was asked. Because the one at the front of it cannot put down the people behind.~
+@3453 = ~Torm would call that a good captain. I call it a great deal of trouble, and I follow regardless.~
+@3454 = ~Same, and don't tell them. (Brightly, as <CHARNAME> turns back.) Oh! Hello! We were saying how nice the weather is!~
+@3455 = ~A thorough discussion of the weather. I shall enter it in the ledger.~
+
+// --- Trio C3 (Evelyn opens, Chapter 5+): a dance at the ducal palace ---
+@3460 = ~(She is looking up at the Ducal Palace across the square, where the lamps are being lit one by one.) Game. If the Duke held a dance in there tonight, and the three of us had to go, what would we wear? I'll start, so you don't think I'm judging: nothing I own has ever been to a dance. Not even mine.~
+@3461 = ~I would come in armour. Polished. Where I come from it is formal dress, and a knight at court has worn it since before the palace had a roof.~
+@3462 = ~I own one black robe, kept for the funerals of people who mattered. It is plain, clean and, I am told, solemn. I would be the best-dressed mourner at any dance in the Gate.~
+@3463 = ~Mine would be a green dress, if I owned one, which I don't, with my boots under it. Nobody looks at boots. (Elara looks at her boots.) ...All right. Somebody looks at boots.~
+@3464 = ~I am not certain I know how to waltz. I know three sword forms and the funeral march of my order. I could adapt the march.~
+@3465 = ~I know a slow processional that is very nearly in three-four time.~
+@3466 = ~Then it's settled: a clanking knight, a priestess and a girl in boots, dancing the slowest waltz in Baldur's Gate. I'd pay to see it.~
+@3467 = ~I could leave one greave at the door. As a courtesy.~
+@3468 = ~Elara removes a greave, I remove the hood, and Evelyn removes nothing. It is a workable plan.~
+@3469 = ~Perfect. So if we're ever invited, we go?~
+@3470 = ~(After a pause.) If it is ever required, I will go. The three of us, together.~
+@3471 = ~Together is the only dress code I accept. I shall bring the robe.~
+@3472 = ~And I'll bring the boots. We'll be the talk of the Gate.~
+
 // --- Flirt teasing (3500-3599): bg1/dlg/tease_elara.d, tease_isolde.d, tease_trio.d ---
 // (The plan gave 2500-2599, but bg1_story.tra holds 2000-2163 and talks use 3000-3099.)
 

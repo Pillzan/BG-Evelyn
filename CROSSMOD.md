@@ -55,6 +55,7 @@ All in `GLOBAL`. Read them, never write them.
 | `EM#BTrio` | Banters with both played: 0 to 2 |
 | `EM#BElara2`, `EM#BIsolde2` | The five extra banters with each, after the six (v0.4.0): 0 to 5 |
 | `EM#BTrio2` | The eight extra banters with both (v0.4.0): 0 to 8 |
+| `EM#BTrio3` | The three trio banters C, opened by Elara, Isolde and Evelyn in turn: 0 to 3 |
 | `EM#Story1`-`EM#Story8` | Story scenes with the party (Evelyn build): 0 not yet, 1 ready, 2 played, 3 dropped. Read by Isolde's build (`IS#Story1-8` is read here the same way) |
 
 The quest globals (v0.3.0, *Tracks the Wrong Way*), also read only:

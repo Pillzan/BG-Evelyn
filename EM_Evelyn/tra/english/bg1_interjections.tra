@@ -95,3 +95,12 @@
 
 // The party takes Alatos's burglary job: unease, no joke
 @1029 = ~(Low, and not smiling.) We've just agreed to sneak into someone's house and rob three sisters. I'll open the doors, because I'd rather it was me than someone who enjoys it. But nobody gets hurt. Not one of them. Promise me.~
+
+// Melicamp, a talking chicken, says he is an apprentice who misread a spell
+@1030 = ~(To the chicken, very politely.) For the record, I have plucked and roasted a great many of your kind. None of them talked. I'll be careful where I put you in the pack.~
+
+// Thalantyr has turned Melicamp back
+@1031 = ~(Cheerfully.) There he is, all of him: no feathers, no beak, no pot. I'm quite glad about the last one.~
+
+// Landrin asks the party to clear the spiders from her house in Beregost
+@1032 = ~Spiders don't break into a house, they move in once nobody's looking. I'll go into that house first and find the biggest web before anyone steps on anything. A web tells a scout what's still at home, the way a ledger does a shopkeeper.~
