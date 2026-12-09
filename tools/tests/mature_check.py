@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Check the optional 18+ component (EM_Evelyn component 1) in decompiled files.
 
-Usage: mature_check.py DIR absent|present
+Usage: mature_check.py DIR absent|present [BDIR]
 
 DIR holds the decompiled EM#EVELJ.d and EM#EVELY.baf. Only structure is
 checked here (triggers, globals, replies); the text lives in the ignored
@@ -21,6 +21,9 @@ present  the two jokes and the four scenes are there:
   - each scene's opening reply sets the scene global to 2 (played), so an
     interrupted scene never replays; later it has a Continue reply and an End
     reply that both set it to 2; the End reply is the shorter way out.
+  - the four 18+ teasing banters (Task 13: stease_gate, stease_envy; see the block at the
+    end). They need BDIR, the folder with the decompiled EM#EVELB.d (and ED#ELARB.d /
+    IS#ISOLB.d when those mods are installed).
 Prints one "mature_check: ..." line per problem; exit 0 = none.
 """
 import os
@@ -31,6 +34,8 @@ sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import dlg_walk as dw  # noqa: E402
 
 DIR, MODE = sys.argv[1], sys.argv[2]
+BDIR = sys.argv[3] if len(sys.argv) > 3 else None
+REPO = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 problems = []
 
 
@@ -45,6 +50,10 @@ if MODE == "absent":
         for g in ("EM#Mature", "EM#Scene1", "EM#Scene2", "EM#Scene3", "EM#Scene4"):
             if g in t:
                 err(f"component 1 is not installed but {name} mentions {g}")
+    if BDIR:
+        for f in os.listdir(BDIR):
+            if f.lower().endswith(".d") and "EM#STease" in open(os.path.join(BDIR, f), encoding="latin-1").read():
+                err(f"component 1 is not installed but {f} mentions EM#STease")
     for p in problems:
         print("mature_check: " + p)
     sys.exit(1 if problems else 0)
@@ -210,6 +219,188 @@ if len(set(inn_sets)) > 1:
     err("the inn lists differ between scene 1 and scene 3 (blocks and states must share one list)")
 if inn_sets and len(inn_sets[0]) < 10:
     err(f"the inn list has only {len(inn_sets[0])} areas")
+
+# --- 18+ teasing (Task 13) --------------------------------------------------------
+# After each scene Elara and Isolde tease Evelyn; she teases back. Four banters opened
+# from EM#EVELB (bg1/dlg/mature_tease.d, text in the local bg1_mature.tra @5300-@5499).
+#   stease_gate  tease n needs EM#Scene<n> 2, Evelyn in the party, one of Elara / Isolde
+#                (as many as are installed) in the party, valid and in sight, a male
+#                protagonist, the BG1 gates, EM#BTimer expired; the opening sets
+#                EM#STease<n> 1 and restarts EM#BTimer. Checked on the decompiled
+#                EM#EVELB.d: the "at least one partner" part is evaluated over every
+#                true/false assignment of its atoms.
+#   stease_envy  (source) every partner line is behind InParty of that partner; the
+#                envy line of Elara is behind GlobalGT("ED#ElaraFlirt","GLOBAL",0),
+#                that of Isolde behind GlobalGT("IS#Flirt","GLOBAL",0), her last line;
+#                every Evelyn line is unconditional (the banter reads whole with either
+#                partner or both) and no line names the other partner.
+ATOM = re.compile(r'!?\w+\((?:[^()]|\([^()]*\))*\)')
+
+
+def trig_parts(trig):
+    """A squashed trigger as (plain atoms, [OR groups as lists of atoms])."""
+    atoms = ATOM.findall(trig)
+    plain, groups, i = [], [], 0
+    while i < len(atoms):
+        m = re.fullmatch(r'OR\((\d+)\)', atoms[i])
+        if m:
+            n = int(m.group(1))
+            groups.append(atoms[i + 1:i + 1 + n])
+            i += 1 + n
+        else:
+            plain.append(atoms[i])
+            i += 1
+    return plain, groups
+
+
+def stease(bdir):
+    import itertools
+    bst = dw.load_dir(bdir)
+    partners = [(p, dv) for p, dv, f in (("elara", "ED#ELARA", "ED#ELARB"), ("isolde", "IS#ISOL", "IS#ISOLB"))
+                if os.path.exists(os.path.join(bdir, f + ".d")) or any(k[0] == f for k in bst)]
+    openings = {}
+    for n in (1, 2, 3, 4):
+        openings[n] = [(k, v) for k, v in bst.items() if k[0] == "EM#EVELB" and
+                       re.search(r'(?<![A-Za-z!])Global\("EM#STease%d","GLOBAL",0\)' % n, v["trig"])]
+    if not partners:
+        for k, v in bst.items():
+            if "EM#STease" in v["trig"] + "".join(e["act"] for e in v["edges"]):
+                err(f"stease_gate: no partner banter file is installed but {k[0]} state {k[1]} mentions EM#STease")
+        return
+    for n, found in openings.items():
+        if len(found) != 1:
+            err(f"stease_gate: tease {n} has {len(found)} opening states in EM#EVELB, want 1")
+            continue
+        (k, st) = found[0]
+        plain, groups = trig_parts(st["trig"])
+        base = ['GlobalLT("CHAPTER","GLOBAL",8)', 'Global("SOD_fromimport","GLOBAL",0)', 'Gender(Player1,MALE)',
+                'Global("EM#Scene%d","GLOBAL",2)' % n, 'Global("EM#STease%d","GLOBAL",0)' % n,
+                'RealGlobalTimerExpired("EM#BTimer","GLOBAL")', 'InParty("EM#EVELY")',
+                'IsValidForPartyDialogue("EM#EVELY")', 'CombatCounter(0)', '!See([ENEMY])']
+        for w in base:
+            if w not in plain:
+                err(f"stease_gate: tease {n} opening lacks {w}")
+        need = {dv: ['InParty("%s")' % dv, 'IsValidForPartyDialogue("%s")' % dv, 'See("%s")' % dv] for _, dv in partners}
+        want_atoms = sorted(a for v in need.values() for a in v)
+        mentioned = set(plain) | {a for g in groups for a in g}
+        for a in want_atoms:
+            if a not in mentioned:
+                err(f"stease_gate: tease {n} opening never mentions {a}")
+        wrong = 0
+        for bits in itertools.product((False, True), repeat=len(want_atoms)):
+            val = dict(zip(want_atoms, bits))
+            got = all(val[a] for a in plain if a in val) and all(any(val.get(a, True) for a in g) for g in groups)
+            spec = any(all(val[a] for a in v) for v in need.values())
+            if got != spec:
+                wrong += 1
+        if wrong:
+            err(f"stease_gate: tease {n} opening is wrong for {wrong} of {2 ** len(want_atoms)} partner states "
+                "(want: at least one installed partner in the party, valid and in sight)")
+        a = "".join(e["act"] for e in st["edges"])
+        if f'SetGlobal("EM#STease{n}","GLOBAL",1)' not in a:
+            err(f"stease_gate: tease {n} opening does not set EM#STease{n} 1")
+        if not ('RealSetGlobalTimer("EM#BTimer","GLOBAL",1200)' in a or 'RealSetGlobalTimer("EM#BTimer","GLOBAL",FOUR_HOURS)' in a):
+            err(f"stease_gate: tease {n} opening does not restart EM#BTimer")
+    # a partner who is not installed is not mentioned in any tease state
+    for p, dv, f in (("elara", "ED#ELARA", "ED#ELARB"), ("isolde", "IS#ISOL", "IS#ISOLB")):
+        if any(x == dv for _, x in partners):
+            continue
+        for k, v in bst.items():
+            blob = v["trig"] + "".join(e["act"] + str(e["to"]) for e in v["edges"])
+            if "EM#STease" in blob and (dv in blob or f in blob):
+                err(f"stease_gate: {p} is not installed but {k[0]} state {k[1]} of a tease mentions her")
+
+
+def stease_source():
+    path = os.path.join(REPO, "EM_Evelyn", "bg1", "dlg", "mature_tease.d")
+    try:
+        src = open(path, encoding="utf-8").read()
+    except OSError:
+        err("stease_envy: EM_Evelyn/bg1/dlg/mature_tease.d is missing")
+        return
+    clean = re.sub(r"(?m)//[^\n]*", "", src)
+    chains = [c for c in re.split(r"(?m)^(?=CHAIN\b)", clean) if c.startswith("CHAIN")]
+    if len(chains) != 4:
+        err(f"stease_envy: mature_tease.d has {len(chains)} CHAINs, want 4")
+    PART = {"ED#ELARB": ('InParty("ED#ELARA")', 'GlobalGT("ED#ElaraFlirt","GLOBAL",0)', "Elara", 'ED#ElaraFlirtEnd'),
+            "IS#ISOLB": ('InParty("IS#ISOL")', 'GlobalGT("IS#Flirt","GLOBAL",0)', "Isolde", 'IS#FlirtEnd')}
+    try:
+        tra = open(os.path.join(REPO, "EM_Evelyn", "tra", "english", "bg1_mature.tra"), encoding="utf-8").read()
+        defined = {int(x): v for x, v in re.findall(r"^@(\d+)\s*=\s*~(.*?)~", tra, re.M | re.S)}
+    except OSError:
+        defined = {}
+    used = []
+    for c in chains:
+        head = re.match(r"CHAIN\s+IF\s+~[^~]*~\s+THEN\s+~?EM#EVELB~?\s+(\S+)\s*\n\s*@(\d+)", c, re.S)
+        if not head:
+            err("stease_envy: a CHAIN does not open with Evelyn's line: " + c.splitlines()[0][:60])
+            continue
+        name = head.group(1)
+        seq = [("EM#EVELB", None, int(head.group(2)))]
+        # a partner line may sit inside a /* ... */ guard (the partner's file is not installed)
+        for m in re.finditer(r"==\s*~?(?P<sp>[\w#]+)~?\s*(?:IF\s*~(?P<cond>[^~]*)~\s*THEN\s*)?@(?P<ref>\d+)", c[head.end():]):
+            seq.append((m.group("sp"), m.group("cond"), int(m.group("ref"))))
+        used += [r for _, _, r in seq]
+        if seq[-1][0] != "EM#EVELB":
+            err(f"stease_envy: CHAIN {name} does not end with an Evelyn line")
+        for key, (inp, flirt, who, fend) in PART.items():
+            lines = [(cond, ref) for sp, cond, ref in seq if sp == key]
+            envy = []
+            for cond, ref in lines:
+                cs = dw.squash(cond or "")
+                if dw.squash(inp) not in cs:
+                    err(f"stease_envy: {key} line @{ref} in {name} is not behind {inp}")
+                if dw.squash(flirt) in cs:
+                    envy.append(ref)
+                    if dw.squash('!Global("%s","GLOBAL",2)' % fend) not in cs:
+                        err(f"stease_envy: {who}'s envy line @{ref} in {name} lacks !Global(\"{fend}\",\"GLOBAL\",2)")
+            if len(lines) < 3:
+                err(f"stease_envy: {name} has {len(lines)} lines of {who}, want teasing lines and one envy line")
+            elif len(envy) != 1:
+                err(f"stease_envy: {name} has {len(envy)} {who} envy lines (behind {flirt}), want 1")
+            elif envy[0] != lines[-1][1]:
+                err(f"stease_envy: {who}'s envy line in {name} is not her last line")
+        for sp, cond, ref in seq:
+            if sp == "EM#EVELB":
+                if cond:
+                    err(f"stease_envy: Evelyn's line @{ref} in {name} is conditional (she must read whole with either partner)")
+                for nm in ("Elara", "Isolde"):
+                    if nm in defined.get(ref, ""):
+                        err(f"stease_envy: Evelyn's line @{ref} in {name} names {nm} (she may be absent)")
+            elif sp not in PART:
+                err(f"stease_envy: CHAIN {name} has a line by {sp}")
+            else:
+                other = "Isolde" if PART[sp][2] == "Elara" else "Elara"
+                if other in defined.get(ref, ""):
+                    err(f"stease_envy: {PART[sp][2]}'s line @{ref} in {name} names {other} (she may be absent)")
+        i = 0
+        while i < len(seq):
+            if seq[i][0] != "EM#EVELB":
+                j = i
+                while j < len(seq) and seq[j][0] != "EM#EVELB":
+                    j += 1
+                if i == 0 or j >= len(seq):
+                    err(f"stease_envy: CHAIN {name} has partner lines without an Evelyn line on both sides")
+                i = j
+            else:
+                i += 1
+    if not any(5300 <= k <= 5499 for k in defined):
+        err("stease_envy: bg1_mature.tra has no text in @5300-@5499")
+    for r in sorted(set(used)):
+        if defined and r not in defined:
+            err(f"stease_envy: mature_tease.d uses @{r}, which bg1_mature.tra does not define")
+        if not 5300 <= r <= 5499:
+            err(f"stease_envy: mature_tease.d uses @{r}, outside @5300-@5499")
+    for r in (k for k in defined if 5300 <= k <= 5499):
+        if r not in set(used):
+            err(f"stease_envy: @{r} is defined but never used")
+
+
+stease_source()
+if BDIR:
+    stease(BDIR)
+else:
+    err("stease_gate: no BDIR (decompiled EM#EVELB.d) given")
 
 for p in problems:
     print("mature_check: " + p)

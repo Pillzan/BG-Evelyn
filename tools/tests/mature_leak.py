@@ -64,6 +64,20 @@ for m in re.finditer(r"^@(\d+)\s*=\s*~(.*?)~", text, re.M | re.S):
             problems.append(f"a run of eight words of @{m.group(1)} is in a tracked file")
             break
 
+# stease_leak (Task 13): the teasing text is @5300-@5499. The strings must exist in the local tra
+# (otherwise the run above checked nothing of them), their eight-word runs are covered by the
+# loop above (every string from @5000), and a public file may refer to them only by number,
+# and only the banter source mature_tease.d may.
+ids = [int(m.group(1)) for m in re.finditer(r"^@(\d+)\s*=", text, re.M)]
+if not any(5300 <= i <= 5499 for i in ids):
+    problems.append("stease_leak: bg1_mature.tra has no text in @5300-@5499")
+refs = subprocess.run(["git", "-C", repo, "grep", "-I", "--untracked", "-n", "-E", r"@5[34][0-9][0-9]\b"],
+                      capture_output=True, text=True)
+for line in refs.stdout.splitlines():
+    f = line.split(":", 1)[0]
+    if f not in ("EM_Evelyn/bg1/dlg/mature_tease.d",) and not f.startswith(".superpowers/") and f != "tools/tests/mature_leak.py" and f != "tools/tests/mature_check.py":
+        problems.append(f"stease_leak: a public file refers to a teasing string: {line[:60]}")
+
 for p in problems:
     print("mature_leak: " + p)
 sys.exit(1 if problems else 0)

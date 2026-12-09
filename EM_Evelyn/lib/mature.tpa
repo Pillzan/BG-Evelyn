@@ -80,3 +80,62 @@ Global("EM#Talk","GLOBAL",28)~
 
 COMPILE EVALUATE_BUFFER ~EM_Evelyn/bg1/dlg/mature.d~
 EXTEND_TOP ~EM#EVELY.BCS~ ~EM_Evelyn/bg1/baf/mature.baf~ EVALUATE_BUFFER
+
+// -----------------------------------------------------------------------------
+// Teasing after the scenes (bg1/dlg/mature_tease.d): Elara and Isolde tease Evelyn, she teases
+// back, a little envy from a partner whose own flirt has started. Four banters CHAINed from
+// EM#EVELB (her banter file, shared with component 0). A partner's lines exist only when her
+// banter file is in the game (the same test as lib/banters.tpa): em_ts_eo / em_ts_ec (Elara) and
+// em_ts_io / em_ts_ic (Isolde) open and close a comment around them otherwise, and em_ts_open, the
+// "at least one partner in the party, valid and in sight" part of every opening, names only the
+// partners that exist. Without either banter file nothing is compiled and no ED#ELARB or
+// IS#ISOLB name appears. Text: bg1_mature.tra, the range after the four scenes.
+// -----------------------------------------------------------------------------
+OUTER_SPRINT em_ts_eo ~/*~
+OUTER_SPRINT em_ts_ec ~*/~
+OUTER_SPRINT em_ts_io ~/*~
+OUTER_SPRINT em_ts_ic ~*/~
+OUTER_SET em_ts_e = 0
+OUTER_SET em_ts_i = 0
+ACTION_IF FILE_EXISTS_IN_GAME ~ED#ELARB.DLG~ BEGIN
+  OUTER_SET em_ts_e = 1
+  OUTER_SPRINT em_ts_eo ~~
+  OUTER_SPRINT em_ts_ec ~~
+END
+ACTION_IF FILE_EXISTS_IN_GAME ~IS#ISOLB.DLG~ BEGIN
+  OUTER_SET em_ts_i = 1
+  OUTER_SPRINT em_ts_io ~~
+  OUTER_SPRINT em_ts_ic ~~
+END
+// One partner: she is in the party, valid and in sight. Both: the same for at least one of them,
+// written as the product of OR(2) groups (a trigger list cannot nest an AND inside an OR).
+OUTER_SPRINT em_ts_open ~~
+ACTION_IF (em_ts_e = 1 AND em_ts_i = 0) BEGIN
+  OUTER_SPRINT em_ts_open ~InParty("%em_elara_dv%")
+IsValidForPartyDialogue("%em_elara_dv%")
+See("%em_elara_dv%")~
+END
+ACTION_IF (em_ts_i = 1 AND em_ts_e = 0) BEGIN
+  OUTER_SPRINT em_ts_open ~InParty("%em_isolde_dv%")
+IsValidForPartyDialogue("%em_isolde_dv%")
+See("%em_isolde_dv%")~
+END
+ACTION_IF (em_ts_e = 1 AND em_ts_i = 1) BEGIN
+  ACTION_FOR_EACH em_ts_a IN ~InParty("%em_elara_dv%")~ ~IsValidForPartyDialogue("%em_elara_dv%")~ ~See("%em_elara_dv%")~ BEGIN
+    ACTION_FOR_EACH em_ts_b IN ~InParty("%em_isolde_dv%")~ ~IsValidForPartyDialogue("%em_isolde_dv%")~ ~See("%em_isolde_dv%")~ BEGIN
+      ACTION_IF ~%em_ts_open%~ STR_EQ ~~ BEGIN
+        OUTER_SPRINT em_ts_open ~OR(2)
+%em_ts_a%
+%em_ts_b%~
+      END ELSE BEGIN
+        OUTER_SPRINT em_ts_open ~%em_ts_open%
+OR(2)
+%em_ts_a%
+%em_ts_b%~
+      END
+    END
+  END
+END
+ACTION_IF (em_ts_e = 1 OR em_ts_i = 1) BEGIN
+  COMPILE EVALUATE_BUFFER ~EM_Evelyn/bg1/dlg/mature_tease.d~
+END

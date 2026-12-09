@@ -449,7 +449,7 @@ if grep -rnE '(SetGlobal|IncrementGlobal|SetGlobalTimer|RealSetGlobalTimer)\("(E
   fail "EM_Evelyn writes a global of Elara's or Isolde's mod"
 fi
 # Banter text only in .tra files; the compile steps are guarded by the existence of the partner's file.
-for f in elara isolde trio elara_group isolde_group trio_group vanilla_banters; do
+for f in elara isolde trio elara_group isolde_group trio_group vanilla_banters mature_tease; do
   if grep -E 'SAY[[:space:]]+~|REPLY[[:space:]]+~' "$REPO_DIR/EM_Evelyn/bg1/dlg/$f.d" 2>/dev/null; then
     fail "$f.d has text outside the .tra files"
   fi
@@ -502,7 +502,7 @@ if grep -qi '^~EM_EVELYN/EM_EVELYN.TP2~ #0 #1 ' "$LOG"; then
 else
   MODE=absent
 fi
-python3 -I "$REPO_DIR/tools/tests/mature_check.py" "$T3" "$MODE" || FAILED=1
+python3 -I "$REPO_DIR/tools/tests/mature_check.py" "$T3" "$MODE" "$T6" || FAILED=1
 
 # --- Interjections into BG1 dialogues (Task 7) -----------------------------------
 # Twenty-nine I_C_T2 lines from EM#EVELJ. Each patched dialogue is decompiled from the

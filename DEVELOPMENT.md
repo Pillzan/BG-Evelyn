@@ -5,7 +5,7 @@ Technical notes for working on the mod. For players, see `README.md`; for other 
 The mod (`EM_Evelyn/EM_Evelyn.tp2`, version v0.3.0) has two components in one installer:
 
 - Component 0, `EM_Evelyn_EET` (`GAME_IS eet`, refused once `EET_end` is installed): everything below, except the 18+ part.
-- Component 1, `EM_Evelyn_Mature` (optional, needs component 0): two jokes and four scenes. Its text, `EM_Evelyn/tra/english/bg1_mature.tra`, and its source document, `docs/dialogues_mature.md`, are local only: both are in `.gitignore` and are never committed or packaged. The component refuses to install when the tra file is missing (the file test comes first, so the refusal shows whether or not component 0 is installed). The repository and the zips stay SFW: no committed file names explicit words. `tools/tests/mature_leak.py` enforces it.
+- Component 1, `EM_Evelyn_Mature` (optional, needs component 0): two jokes, four scenes and four teasing banters. Its text, `EM_Evelyn/tra/english/bg1_mature.tra`, and its source document, `docs/dialogues_mature.md`, are local only: both are in `.gitignore` and are never committed or packaged. The component refuses to install when the tra file is missing (the file test comes first, so the refusal shows whether or not component 0 is installed). The repository and the zips stay SFW: no committed file names explicit words. `tools/tests/mature_leak.py` enforces it.
 
 Every new resource and global uses the prefix `EM#`. The script name, the CRE, the dialogue and the override script are `EM#EVELY`: the plan's `EM#EVELYN` is superseded, because resource names are at most eight characters.
 
@@ -124,6 +124,7 @@ All `GLOBAL`.
 | `EM#WTimer`, `EM#WTimerStarted` | Real-time gap between world comments (`em_w_gap`, 60 s; `em_w_gap2`, 120 s after a dialogue); `EM#WTimerStarted` 1 once the gap has been started on her first pass in the party |
 | `EM#Mature` | Component 1: 1 joke 1 ready, 2 done, 3 joke 2 ready, 4 done |
 | `EM#Scene1` to `EM#Scene4` | Component 1: 0 none, 1 ready, 2 played |
+| `EM#STease1` to `EM#STease4` | Component 1: the teasing banter after scene n has played, 0/1 |
 
 Read only, never written: `ED#ElaraFlirt`, `ED#ElaraFlirtEnd`, `ED#ElaraTalk9`, `IS#Flirt`, `IS#FlirtEnd`, `IS#Talk9`. An unset global of an absent mod reads 0 and blocks nothing.
 
@@ -144,6 +145,7 @@ All player-visible text is in `tra/english/*.tra`; none in `.tp2`, `.tpa`, `.d` 
 | `@3000-@3099` | `bg1_group.tra` | the three talks about the group (in use: 3000 to 3026). The group plan named 2000-2099, which the story quest already holds. |
 | `@3100-@3499` | `bg1_group.tra` | pair banters (Elara 3100-3179, Isolde 3200-3279) and trio banters (3300-3419), 16 numbers each |
 | `@5000-@5299` | `bg1_mature.tra` | component 1, local only (in use: 5000 to 5279) |
+| `@5000` and up, second block | `bg1_mature.tra` | component 1 teasing, local only (numbers 5300 to 5499, in use: 5300 to 5339). Public files name these strings only in `mature_tease.d`; `mature_leak.py` enforces it |
 
 ## Talks and the flirt track
 
@@ -190,6 +192,7 @@ Its structure is public; its text is not. `mature.baf` goes on top of `EM#EVELY.
 
 - Two jokes (`EM#Mature` 1 to 4), raised after talk 5 (the kiss joke; `EM#Talk` 10 or more) with `EM#Flirt` 2 or more and no friendship decided; the second from Chapter 4.
 - Four scenes (`EM#Scene1` to `EM#Scene4`), for a male protagonist (`Gender(Player1,MALE)`): the first at an inn from Chapter 4 on, after the second joke and with `EM#Flirt` 3 or more; the second outdoors after talk 9, after the kiss ending; the third at an inn after the second; the fourth in any BG1 chapter after the first joke, with `EM#Flirt` 3 or more and no friendship decided, on a wilderness map (`AreaType(OUTDOOR)`, not `CITY`) and not by day. It is written for a woodland camp, but only Cloakwood and a few other maps carry the `FOREST` area flag, so the gate is any wilderness map. Inns are an area list in `lib/mature.tpa` (how it was made is in its comment), checked against the game at install time. Only one joke or scene is ready at a time: the joke raises refuse while a scene is ready, the scene raises while a joke or another scene is. Each scene has two replies; both mark it played and restart `EM#TalkTimer`.
+- Teasing (`bg1/dlg/mature_tease.d`, `EM#STease1` to `EM#STease4`): four banters CHAINed from `EM#EVELB` after her scenes. Tease n opens on `EM#Scene<n>` 2, a male protagonist, her in the party, at least one installed partner (`ED#ELARA`, `IS#ISOL`) in the party, valid and in sight, the BG1 gates, no combat and `EM#BTimer` expired; the opening restarts `EM#BTimer`. The "at least one partner" part is built in `lib/mature.tpa` (`em_ts_open`, a product of `OR(2)` groups, since a trigger list cannot nest an AND in an OR) for the partners whose banter file is in the game; each partner's lines sit behind `InParty` of her and in a comment guard (`em_ts_eo`/`em_ts_ec`, `em_ts_io`/`em_ts_ic`), so with neither banter file nothing is compiled and with one only hers. Evelyn's lines are unconditional, name no partner and answer no particular line, so each banter reads whole with Elara, with Isolde or with both. The last line of each partner is a little envy, behind her own flirt counter (`ED#ElaraFlirt` or `IS#Flirt` above 0, flirt not ended as friendship); without it she only teases. Scene 4 plays on being overheard. Checked by `mature_check.py` (`stease_gate` on the decompiled `EM#EVELB`, `stease_envy` on the source) and `mature_leak.py` (`stease_leak`).
 - Every raise and start block carries `em_mat_safe`: the shared safety conditions, `CHAPTER` below 8, `SOD_fromimport` 0, no talk 9 ready (hers, Elara's or Isolde's), and `EM#Talk` even.
 
 ## EET notes
