@@ -253,10 +253,7 @@ OUTER_SPRINT em_candlekeep_check ~OR(%em_ck_count%)%em_ck_list%~
 //   em_w_gap2  the same after a small dialogue (a little longer)
 OUTER_SET em_w_gap  = 60
 OUTER_SET em_w_gap2 = 120
-//   em_ws_gap  real-time seconds between two creature warnings (Scout dialogue, v0.6.0)
-//   em_wc_gap  real-time seconds between two camp remarks (about two hours of play)
-OUTER_SET em_ws_gap = 60
-OUTER_SET em_wc_gap = 7200
+//   em_ws_gap, em_wc_gap  the Scout dialogue gaps, set in lib/config.tpa
 
 // The BG1 inn floors (areas whose innkeeper sells rooms), for the first rest in an
 // inn. The list and how it was made are in lib/mature.tpa; it is repeated here so

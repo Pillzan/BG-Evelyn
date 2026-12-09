@@ -459,12 +459,44 @@ set -- $r
 [ "$3" = 8 ] || fail "EM#EVELY.baf has $3 camp remarks (EM#WCamp 0-7), want 8"
 [ "$4" = 0 ] || fail "$4 camp remarks lack PartyRested(), AreaType(OUTDOOR), EM#WRestOut 1 or the EM#WCampTimer test"
 [ "$5" = 1 ] || fail "EM#EVELY.baf has no block that starts EM#WZTimer and EM#WCampTimer (EM#WTimerStarted2)"
-# Four small Scout dialogues: one start block, every state in EM#EVELJ, each sets its global to 2.
-/usr/bin/awk '
-  /^IF/ { b = "" }
-  { b = b $0 "\n" }
-  /^END/ { if (index(b, "StartDialog") && index(b, "Global(\"EM#WDCamp\",\"GLOBAL\",1)") && index(b, "Global(\"EM#WDRoute\",\"GLOBAL\",1)") && index(b, "Global(\"EM#WDCarnival\",\"GLOBAL\",1)") && index(b, "Global(\"EM#WDAmbush\",\"GLOBAL\",1)") && index(b, "IsValidForPartyDialogue(Player1)")) found = 1 }
-  END { exit !found }' "$T3/EM#EVELY.baf" || fail "EM#EVELY.baf has no Scout dialogue start block (StartDialog, the four EM#WD... 1, safe to talk)"
+# Four small Scout dialogues. Each has its own start block that repeats the dialogue's
+# place (or night outdoors), a reset block that puts a ready dialogue back to 0 once the
+# party has left that place, and a start state in EM#EVELJ guarded by the same place, so a
+# dialogue never plays far from where it belongs (v0.6.0 review).
+for gm in "WDCamp TimeOfDay(NIGHT)" "WDRoute AreaCheck(\"BG2400\")" "WDCarnival AreaCheck(\"BG4900\")" "WDAmbush AreaCheck(\"BG3800\")"; do
+  g=${gm%% *}; m=${gm#* }
+  /usr/bin/awk -v g="$g" -v m="$m" '
+    /^IF/ { b = "" }
+    { b = b $0 "\n" }
+    /^END/ {
+      want = "Global(\"EM#" g "\",\"GLOBAL\",1)"
+      if (index(b, "StartDialog") && index(b, want) && index(b, m) && index(b, "IsValidForPartyDialogue(Player1)") && !index(b, "OR(4)")) start = 1
+      if (index(b, want) && index(b, "SetGlobal(\"EM#" g "\",\"GLOBAL\",0)")) reset = 1
+    }
+    END { exit !(start && reset) }' "$T3/EM#EVELY.baf" || fail "EM#EVELY.baf lacks the start block with its place, or the reset block, for EM#$g"
+  /usr/bin/awk -v g="$g" -v m="$m" '
+    /^IF / { t = ""; intrig = 1 }
+    intrig { t = t $0 "\n" }
+    /THEN BEGIN/ { if (intrig && index(t, "Global(\"EM#" g "\",\"GLOBAL\",1)") && index(t, m)) ok = 1; intrig = 0 }
+    END { exit !ok }' "$T3/EM#EVELJ.d" || fail "EM#EVELJ.d has no EM#$g start state guarded by its place ($m)"
+done
+# Every Scout place line, camp remark and small-dialogue raise carries the whole of em_w_safe
+# (here: no enemy in sight and the player free to talk, beside the gates checked above).
+r=$(/usr/bin/awk '
+  function done_block() {
+    if (inblk && (match(blk, /Global\("EM#WX[A-Za-z]+","GLOBAL",0\)/) || index(blk, "Global(\"EM#WCamp\",\"GLOBAL\",") || match(blk, /SetGlobal\("EM#WD(Camp|Route|Carnival|Ambush)","GLOBAL",1\)/))) {
+      n++
+      if (index(blk, "!See([ENEMY])") == 0 || index(blk, "IsValidForPartyDialogue(Player1)") == 0) bad++
+    }
+    inblk = 0; blk = ""
+  }
+  /^IF/ { done_block(); inblk = 1 }
+  inblk { blk = blk $0 "\n" }
+  /^END/ { done_block() }
+  END { printf "%d %d\n", n, bad }' "$T3/EM#EVELY.baf")
+set -- $r
+[ "$1" -ge 26 ] || fail "only $1 Scout place, camp and raise blocks found (want 14 + 8 + 4)"
+[ "$2" = 0 ] || fail "$2 Scout place, camp or raise blocks lack !See([ENEMY]) or IsValidForPartyDialogue(Player1)"
 # The ambush dialogue waits while her quest leads to the raiders' cave on the same road
 # (EM#Q 6 and 7); the camp dialogue never raises in a town-like outdoor area.
 /usr/bin/awk '

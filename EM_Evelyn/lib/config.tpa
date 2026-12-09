@@ -52,6 +52,8 @@ OUTER_SPRINT em_voice        ~BGFEML3~
 OUTER_SET    em_talk_delay   = 2700    // between her joined talks
 OUTER_SET    em_talk9_delay  = 600     // delay from her first Chapter 7 pass to the Chapter 7 talk, and the gap after it
 OUTER_SET    em_banter_delay = 1200    // between her banters with Elara and Isolde
+OUTER_SET    em_ws_gap       = 60      // real-time seconds between two creature warnings (Scout dialogue)
+OUTER_SET    em_wc_gap       = 7200    // real-time seconds between two camp remarks (about two hours of play)
 
 // =============================================================================
 // Story quest "Tracks the Wrong Way" (v0.3.0): where the quest creatures stand
