@@ -307,7 +307,7 @@
 @3600 = ~(She sits with her bow across her knees, turning the string between two fingers.) The miners in Nashkel looked at us as if we'd lifted a stone off their chests. I've killed for food and I've killed for coin, but I don't think anyone has ever thanked me for it like that.~
 @3601 = ~They thanked a deed, and the deed was good. I will not pretend it was unpleasant to hear. A paladin ought to take thanks quietly, and I am poor at the quiet part. I wanted to bow to every one of them.~
 @3602 = ~I have buried men who died in mines. What I heard in Nashkel was relief, and relief is a plain, honest thing. Let them have it.~
-@3603 = ~Thanks, relief, a quiet bow. I'll take any of it. I'd take it over a medal any day. (She grins.) Though I wouldn't refuse a medal.~
+@3603 = ~(She grins.) I'll take any thanks going. I'd take it over a medal any day. Though I wouldn't refuse a medal.~
 @3604 = ~It felt good. We did something right down there.~
 @3605 = ~The kobolds and the poison were the easy part. Someone sent them, and I want to know who.~
 @3606 = ~Don't get used to the thanks. Next time they'll throw stones.~
@@ -318,40 +318,40 @@
 @3612 = ~Mm. I'd been trying not to think about that bit. A pack of kobolds doesn't plan to put poison in the ore. Someone planned it and paid for it.~
 @3613 = ~Then we shall find them. Evil that hides behind others is still evil, and it still answers for itself.~
 @3614 = ~Someone profited. In my experience a mine's misfortune has a ledger behind it, and a ledger has a hand.~
-@3615 = ~Right. Eyes open, bowstrings dry. It helps, knowing somebody else is counting as well.~
+@3615 = ~Right. Eyes open, bowstrings dry. It helps, knowing I'm not the only one wondering.~
 @3616 = ~(She laughs.) Stones! Fair. Mostly I expect they'll throw questions. Who, why, where's the rest of it. I'd rather have stones.~
 @3617 = ~A question I can bear, if it is honest. My father asked me harder ones when I ruined a blade at his forge.~
 @3618 = ~Stones are honest enough. It is silence I would watch for.~
-@3619 = ~Right. Then I'll handle it the way I handle deer: patience, a good wind, and no sudden moves. On we go.~
+@3619 = ~Right. Then whatever they throw, I'll handle it the way I handle deer: patience, a good wind, and no sudden moves. On we go.~
 
 // --- Scene 2: Tazok's letters (3640-3679) ---
 @3640 = ~(She holds one of the letters to the firelight, frowning.) Whoever wrote these doesn't write like a bandit. Neat hand, sums that add up, orders in the right order. Tazok was only the man who carried them.~
 @3641 = ~A sword at least announces itself. A letter hides the hand that wrote it, and I dislike it for that. Whoever sits behind this has never had to look an enemy in the eye.~
 @3642 = ~I have read wills and burial ledgers, and a careful hand is a worse sign than a rough one. Rough hands make mistakes. This was written by someone who has never had to dig.~
-@3643 = ~That's the part that sits badly with me. A rough hand I can read like a track. A neat one is like a trail somebody has swept.~
+@3643 = ~It sits badly with me. A rough hand I can read like a track. A neat one is like a trail somebody has swept.~
 @3644 = ~Then we follow the paper. It has to lead somewhere.~
 @3645 = ~Not tonight. We'll read it again in daylight, when we've slept.~
 @3648 = ~Follow the paper, then. A trail of ink is only a trail of tidy tracks. I'll manage.~
 @3649 = ~I would follow it to the gates of any hall in the land. Honest anger needs a direction to go.~
 @3650 = ~Follow it with care. Either it was left to be found, or it was left by someone who never thought to hide it. Know which before you step.~
-@3651 = ~Careful and eager. That's the company motto. I'll have it stitched on a banner.~
+@3651 = ~Right. Follow the paper, keep our eyes open. I'll have that stitched on a banner.~
 @3652 = ~A night's sleep first. Fair. Paper keeps, and so do I, given stew.~
 @3653 = ~Rest is a duty too. A blade left drawn only dulls.~
 @3654 = ~Sleep. The letters will read the same by morning, and you will not.~
-@3655 = ~Wise and sleepy, the lot of you. Lovely. Wake me if the letters turn into a map.~
+@3655 = ~Sleep first, paper later. Lovely. Wake me if the letters turn into a map.~
 
 // --- Scene 3: the flooded Cloakwood mine (3680-3719) ---
 @3680 = ~(She is not joking, which is how you know.) I keep hearing the water in that mine. Then the shouting stopping. I'm not saying it wasn't what had to be done. I'm saying I can still hear it.~
 @3681 = ~Some of those who were down there were hired hands, and I do not know that each of them deserved it. I do not say it was wrong. I say I will carry it, and that I would rather carry it than forget it.~
 @3682 = ~I will say their names this evening. The ones I know and the ones I do not. The dead do not need us to have been right. They need us to be honest.~
-@3683 = ~(Quietly.) Carry it, don't forget it. Yes. I can do that. I just hadn't expected it to be so heavy to hold.~
+@3683 = ~(Quietly.) I can do that. I just hadn't expected it to be so heavy to hold.~
 @3684 = ~It had to be done. Left alone, that mine would have done worse.~
 @3685 = ~I'd do it again. I don't have to like it.~
 @3686 = ~Let's not talk about it. Not tonight.~
 @3688 = ~I know. I do know. It's only that knowing and sleeping don't always travel together.~
 @3689 = ~Then let it be a duty done. A duty is also a weight, and no shame lies in feeling it.~
 @3690 = ~Those who sit with a hard thing for a night are not weakened by it. Those who do not are the ones I worry about.~
-@3691 = ~All right. A night of carrying it, then. In the morning I'll put it down where I can find it again.~
+@3691 = ~All right. A night of it, then. In the morning I'll put it down where I can find it again.~
 @3692 = ~That's about where I am. (She breathes out.) Right. I'd do it again and I don't have to like it. I can keep both.~
 @3693 = ~That is a hard honesty, and a good one. I would trust a companion who could say it more than one who could not.~
 @3694 = ~Both of those are true, and in my work one learns to hold two true things at once. It does not become light. It becomes familiar.~
@@ -365,13 +365,13 @@
 @3720 = ~(She crouches and runs her fingers along the cobbles.) A city is the worst place in the world to track anything. Stone keeps no footprints. Ten thousand people walk this street in a day and it remembers none of them. I can't decide whether that's restful or the loneliest thing I've ever heard.~
 @3721 = ~I have never seen so many forges in one place. I would like someone to tell me I am allowed to look at every one of them. (A rueful smile.) And then I would like to be told I am not allowed to buy anything.~
 @3722 = ~Athkatla is larger, and dirtier. Baldur's Gate is only proud. I find it easier to trust a city that is honest about its filth, and this one is still learning to be.~
-@3723 = ~So the verdict on Baldur's Gate: restful, lonely and louder than a barn dance. It sounds like half the people I've ever met. I think I'm going to like it.~
+@3723 = ~So the verdict on Baldur's Gate: restful, lonely and crowded. It sounds like half the people I've ever met. I think I'm going to like it.~
 @3724 = ~Stay close. We keep together here.~
 @3725 = ~Let's enjoy it a while. A drink, a market, an hour that belongs to us.~
 @3728 = ~Staying close. Very close. Bow strung, pack tied shut. (She smiles.) I'll admit it's a relief to be told to.~
 @3729 = ~Together, then. A city is a good place to lose a friend and a better place to keep one. I will watch your back, and the street.~
 @3730 = ~Close, yes. The first thing a city teaches the unwary is how quickly a crowd forgets a face.~
-@3731 = ~Close and quick. Right. Where do we begin, and how do I talk to a guard without staring at his helmet?~
+@3731 = ~Right. Where do we begin, and how do I talk to a guard without staring at his helmet?~
 @3732 = ~An hour that belongs to us. Oh, I like that. I haven't had one of those in a long while.~
 @3733 = ~Gladly. A little ease is no betrayal of the road. It is what the road is for.~
 @3734 = ~One hour, then. The dead will keep. And a drink, I find, makes a city kinder.~
@@ -381,7 +381,7 @@
 @3760 = ~(She sits with her back to the wall, arms around her knees, and makes herself smile.) I've never seen so many books. And I have never been locked beneath them. When I was nine, my brothers shut me in the root cellar for an afternoon, as a joke. I swore never again.~
 @3761 = ~I do not blame the monks. They were afraid of what they did not understand, and a locked door is not always cruelty. It was a hard welcome. I would rather it had been an open one.~
 @3762 = ~Beneath Candlekeep the cells share a wall with the graves. I know that smell, and I know that dark. It is the smell of patience. It is not a thing to be afraid of.~
-@3763 = ~I'm learning a lot from the lot of you. Somebody remind me to be patient. Preferably before I start whistling.~
+@3763 = ~(A short breath.) Right. I'll try to be sensible about it. Please don't let me start whistling.~
 @3764 = ~Thank you for staying with me down here.~
 @3765 = ~Don't worry about it. We're out of it now, and that's what counts.~
 @3768 = ~(Quietly.) I should be thanking you. A cell is half as bad with someone to be scared beside.~
@@ -398,7 +398,7 @@
 @3801 = ~Torm teaches that Bhaal was the Lord of Murder, who killed for the joy of it and called it worship. He died, and his death did not end what he had taught. I fear that, a little. But Torm also teaches that a blade does not choose its work: the hand does. I am a smith's daughter. I know that iron remembers nothing of the fire.~
 @3802 = ~In Jergal's teaching, Bhaal was one of those who held lordship over the dead, and who made an office of killing. Jergal's priests learn the difference between an ending that comes and an ending that is done to someone. I have dug graves for the murdered. The victim and the one who killed are owed the same quiet at the last. What I fear is not the name. It is how far a name is carried by those who cannot put it down.~
 @3803 = ~(She breathes out.) So a god of killing, and the ones who know the frightening version best look at <CHARNAME> and see a person. Good. It's how I see it. I only wanted to hear it from people who know it properly.~
-@3804 = ~I'm afraid of what's in my blood. That's why I asked too.~
+@3804 = ~I'm afraid of what's in my blood. That's why I wanted to hear it too.~
 @3805 = ~Don't treat me as a story. I'm still the one who shared the last of the bread.~
 @3806 = ~He's dead. Let him stay that way.~
 @3808 = ~Then ask it with us. I'd rather be afraid together than clever alone.~
@@ -418,13 +418,13 @@
 @3840 = ~(She is still looking at the doorway.) He just stood there in the middle of the hall and told us everything he'd done. So calm. A man who has done the sums and is content with the total. All of it, the iron, the bandits, the mines, was one hand. I feel as if the whole hunt was a drive into a net.~
 @3841 = ~I wanted to strike him down where he stood. I did not, and I am both proud and ashamed of that. A tyrant finally seen is still a tyrant. What shook me was how little he hid it. He was not afraid of any of us.~
 @3842 = ~I have met his kind in churchyards: the ones who need a witness. He wanted the hall to hear it. That is not strength. It is hunger.~
-@3843 = ~A man who needs an audience is a man who can be looked in the eye. I'll hold on to that.~
+@3843 = ~(She shakes her head slowly.) A man who tells everyone what he's done is a man who can be looked in the eye. I'll hold on to that.~
 @3844 = ~Then we finish this. All of it.~
 @3845 = ~I need a moment. Just a moment, and then we go on.~
 @3848 = ~All of it. (She nods, once, and puts a hand on the bow.) I'll be at your shoulder. I'll count the arrows twice.~
 @3849 = ~And I at the other. He has made himself the enemy of everything I swore to keep. I do not intend to leave the matter half-done.~
 @3850 = ~Then finish it with a clear head. Do not hurry the last of it. The ones who hurry are the ones I have had to bury.~
-@3851 = ~A clear head and a full quiver. It's all I know how to do. Let's go and do it.~
+@3851 = ~A full quiver and a steady hand. It's all I know how to do. Let's go and do it.~
 @3852 = ~Take the moment. (She sits down beside you, quiet.) I'm not in a hurry. For once the net's behind us and not in front.~
 @3853 = ~Take it. A blade rests before it works. There is no shame in it, and no one here would think less of you.~
 @3854 = ~Take as long as the moment needs. The living are allowed to stop for a breath. It is an old custom, and a sound one.~

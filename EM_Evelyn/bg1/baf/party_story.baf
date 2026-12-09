@@ -17,6 +17,7 @@
 //  - A scene is raised only while she and Elara or Isolde (or both) are in the party, the scene is
 //    0, the Isolde build has not played it, and no earlier scene of this build is ready (so 6, 7
 //    and 8 come in order).
+//  - Scene 4 starts only in a city area and scene 5 only in Candlekeep (their lines name the place).
 //  - A scene starts only when she and the player can take part in a dialogue, every partner in the
 //    party can too, nothing is going on (no combat, no enemy in sight), and no talk 9 and no quest
 //    talk is ready (talk 9 first). Starting it is StartDialogueNoSet(Player1); the first
@@ -337,6 +338,15 @@ IF
   %em_st_safe%
   Global("EM#Story4","GLOBAL",1)
   !Global("IS#Story4","GLOBAL",2)
+  OR(8)
+    AreaCheck("%em_ar%0100")
+    AreaCheck("%em_ar%0200")
+    AreaCheck("%em_ar%0300")
+    AreaCheck("%em_ar%0600")
+    AreaCheck("%em_ar%0700")
+    AreaCheck("%em_ar%0800")
+    AreaCheck("%em_ar%1100")
+    AreaCheck("%em_ar%1300")
 THEN
   RESPONSE #100
     StartDialogueNoSet(Player1)
@@ -346,6 +356,7 @@ IF
   %em_st_safe%
   Global("EM#Story5","GLOBAL",1)
   !Global("IS#Story5","GLOBAL",2)
+  %em_candlekeep_check%
 THEN
   RESPONSE #100
     StartDialogueNoSet(Player1)

@@ -254,8 +254,14 @@ for n in range(1, 9):
               ['!InParty("IS#ISOL")', 'IsValidForPartyDialogue("IS#ISOL")']):
         if not has_group(b, g):
             fail("story_once: scene %d start block lacks the OR group %s" % (n, g))
-    if len(b["groups"]) != 3:
-        fail("story_once: scene %d start block has %d OR groups (want 3)" % (n, len(b["groups"])))
+    # Scene 4 starts only in a city area, scene 5 only in Candlekeep (BG26xx): their lines name the place.
+    want_g = 3 + (n in (4, 5))
+    if len(b["groups"]) != want_g:
+        fail("story_once: scene %d start block has %d OR groups (want %d)" % (n, len(b["groups"]), want_g))
+    if n == 4 and not has_group(b, ['AreaCheck("%s")' % c for c in cities]):
+        fail("story_once: scene 4 start block lacks the city area OR list")
+    if n == 5 and not any(len(g) >= 1 and all(re.match(r'AreaCheck\("%s26\d\d"\)$' % pre, x) for x in g) for g in b["groups"]):
+        fail("story_once: scene 5 start block lacks the Candlekeep area OR list")
     if "StartDialogNoSet(Player1)" not in b["act"] and "StartDialogueNoSet(Player1)" not in b["act"]:
         fail("story_once: scene %d start block does not use StartDialogueNoSet(Player1)" % n)
 
