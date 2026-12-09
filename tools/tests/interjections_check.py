@@ -131,10 +131,11 @@ def main():
             ch = chain_edges(states, e["to"], (name.upper(), label))
             who = e["to"][0]
             for o in orig:
-                # Plain I_C_T copies the action into the chain; I_C_T2 (Evelyn) moves it
-                # to the interjection transition, which the original speaker runs.
+                # Plain I_C_T copies the action into the chain; I_C_T2 (Evelyn, and Elara
+                # and Isolde since Elara v0.11.2) moves it to the interjection transition,
+                # which the original speaker runs.
                 if not any(c["to"] == o["to"] and c["reply"] == o["reply"]
-                           and (c["act"] == o["act"] or (e in mine and o["act"] in e["act"] and not c["act"]))
+                           and (c["act"] == o["act"] or (o["act"] in e["act"] and not c["act"]))
                            for c in ch):
                     err(f"{name} {label}: original transition (action '{o['act'][:40]}' -> {o['to']}) "
                         f"not reached from the {who} {e['to'][1]} chain")
