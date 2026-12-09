@@ -77,3 +77,120 @@
 @6183 = ~Bandits. The whole coast is full of them.~
 @6184 = ~Not here. The tracks go east, all together, at a walk, and heavy. They got what they came for. (Quietly.) Whoever was on the road didn't. Let's keep moving, and keep the bows strung.~
 @6185 = ~It is. But these were patient, and patient is worse than many. If I wanted to ambush this road, I'd pick this exact spot. That's the part I don't like: I know how they think.~
+
+// --- Banters (bg1/dlg/scout_banters.d), 16 numbers each ---
+// Minsc 3 (C opens): Boo the tracker
+@6250 = ~Scout Evelyn! Boo has watched you read the ground all morning. He wishes to know: what does the ground say about Minsc?~
+@6251 = ~That you step on every stick in the forest, and that you're heavier than a bear. (She grins.) Yours are the easiest tracks I've ever followed, Minsc.~
+@6252 = ~Ha! In Rashemen we do not hide our tracks. We leave them, so that evil knows who is coming!~
+@6253 = ~That's actually a very good way to hunt, if what you're hunting is meant to run away.~
+@6254 = ~Boo hunts too. Seeds. Crumbs. Once, a whole cheese. He tracked it across three tents.~
+@6255 = ~Three tents? By scent? Boo, I've misjudged you. Would you like to come scouting with me tomorrow? You can ride on my quiver.~
+@6256 = ~Boo accepts, but he will carry nothing. He is a scout of great dignity.~
+// Jaheira 3 (C opens): reading what isn't there
+@6266 = ~You read the ground well, girl. Tell me what you see down by the stream.~
+@6267 = ~A doe and her fawn, this morning. She was nervous; see how her prints dig in at the front? Something moved upwind of her. A fox, by those little ones.~
+@6268 = ~Good. Now tell me what you do not see.~
+@6269 = ~...I don't understand.~
+@6270 = ~No snares. No cut saplings. No blood. For three miles nobody has hunted this valley. That is what a druid watches for: not the prints, but the gaps.~
+@6271 = ~Oh. That's a lovely way to look at it. You read what isn't there.~
+@6272 = ~A hunter reads the animal. A druid reads the land. You may be both one day, if you keep your eyes as open as your mouth.~
+@6273 = ~That was almost a compliment.~
+@6274 = ~Almost.~
+// Kivan 3 (E opens): the shot you don't take
+@6282 = ~Kivan? You had that stag yesterday. Clean shot, no wind. Why didn't you loose?~
+@6283 = ~She was carrying a calf. Her belly hung low.~
+@6284 = ~I didn't see that. I saw antlers. ...No. There were no antlers, were there? I saw 'deer', and my hand went to the string.~
+@6285 = ~You see quickly. That is good in a fight. In a forest it is better to see slowly.~
+@6286 = ~My father always said the best shot is the one you don't take. I thought he was just bad at hunting.~
+@6287 = ~Your father is a wise man. And possibly bad at hunting.~
+@6288 = ~Kivan! That was a joke. I heard it.~
+@6289 = ~Elves do not... (He stops, and very nearly smiles.) You told me to practise. I have been.~
+// Faldorn 1 (C opens): a hunter, not a city thief
+@6298 = ~You. The one with the picks and the pretty bow. You smell of the city.~
+@6299 = ~That's Beregost soap. My mother would be furious to hear it called city. I grew up in the woods, Faldorn. My father is a hunter.~
+@6300 = ~A hunter who raised a lock-picker. The forest weeps.~
+@6301 = ~The picks are for doors. The bow is for supper. I've never taken anything from a forest I didn't need, and I've never taken a single thing from a house.~
+@6302 = ~Words. The city teaches words first.~
+@6303 = ~Then watch my feet instead of my mouth. You'll see I don't break a twig.~
+@6304 = ~...Hm. You walk softly. For now, I will watch.~
+// Faldorn 2 (E opens): one path through the Cloakwood
+@6314 = ~Faldorn, when this is over and the Iron Throne is out of the Cloakwood, what would you do with it?~
+@6315 = ~Let it grow. Let it swallow the roads, and the mines, and the bones of the men who dug them.~
+@6316 = ~All of it? Even the charcoal-burners' huts? The woodcutters?~
+@6317 = ~All of it. The forest does not ask permission.~
+@6318 = ~I'd keep one path. Just one, narrow, for people like my father. People who walk in and come out with a deer and a thank-you.~
+@6319 = ~...One path. (A long pause.) Perhaps. If they say the thank-you aloud.~
+@6320 = ~Oh, he does. To every single one. My mother says he talks to the deer more than to her.~
+@6321 = ~Then he is wiser than most men I have met.~
+// Shar-Teel 1 (C opens): no knife for coin
+@6330 = ~Sneak-girl. I watched you slip up behind that hobgoblin. One step more and your knife would have been in his kidney.~
+@6331 = ~I know. I didn't take the step.~
+@6332 = ~Then you're a coward.~
+@6333 = ~Then I'm a coward who shot him from the front instead. He saw it coming. That seemed fairer.~
+@6334 = ~Fair! You think fights are fair?~
+@6335 = ~No. I think I'm the one who has to remember them. I'll take a back when it's that or lose a friend, Shar-Teel. I've never knifed anyone for coin, and I never will.~
+@6336 = ~...Soft. You'll learn.~
+@6337 = ~Maybe. But I'd rather learn slowly.~
+// Shar-Teel 2 (E opens): a blister, seen from behind
+@6346 = ~You're limping. Left boot. Sit down a moment.~
+@6347 = ~I'm fine. Touch my boot and lose a finger.~
+@6348 = ~You've a blister the size of a coin, and you've been walking on the outside of your foot for two miles. I could see it from behind. Seeing things from behind is my job.~
+@6349 = ~Hmph. So now you track me?~
+@6350 = ~I track everyone. Sit. Moss and a strip of linen; it's what we do for the dogs at home.~
+@6351 = ~...You're comparing me to a dog.~
+@6352 = ~To a very good, very fierce dog. The best one.~
+@6353 = ~(A grunt that might be a laugh.) Be quick about it, sneak-girl. And tell no one.~
+// Safana 2 (C opens): clean hands
+@6362 = ~Darling, those hands are wasted on locks. Three fingers, one breath, and a merchant's purse is yours. I could teach you in an afternoon.~
+@6363 = ~I know you could. Please don't.~
+@6364 = ~Why ever not? They have so much, and you have so little.~
+@6365 = ~Because it's his, Safana. That's rather the point of it. If I wanted his purse, I'd have to want to be the sort of person who takes it. And I don't.~
+@6366 = ~How terribly wholesome. You do know half this party pays for your arrows with gold that wandered?~
+@6367 = ~(A pause.) I didn't know that. I think I'd rather not know which half.~
+@6368 = ~Oh, sweetling, I'm teasing. Mostly. Keep your clean hands. Somebody here should.~
+// Coran 3 (C opens): the comb goes back
+@6378 = ~Evelyn, my lovely, a gift. A silver comb, for the archer who outshoots me.~
+@6379 = ~It's beautiful. Where did you get it?~
+@6380 = ~Ah. It wandered into my pocket in Beregost. Pockets are very welcoming.~
+@6381 = ~Coran. There's a name scratched on the back. 'Mira.' This is someone's.~
+@6382 = ~It was someone's. Now it is yours. That is how gifts work.~
+@6383 = ~No, that is how theft works. (She hands it back.) Next time we pass through Beregost, you'll give it back, and I'll stand right beside you while you do.~
+@6384 = ~And if I refuse?~
+@6385 = ~Then I'll track her down myself and tell her an elf with lovely hair sends his apologies. She'll know which one.~
+@6386 = ~Cruel. Beautifully cruel. Very well, I'll return it. But you owe me a smile for it.~
+@6387 = ~You'll get two. One now, and one when she has it back.~
+// Montaron 2 (C opens): she won't sell the quiet
+@6394 = ~Girl. You move quiet. Quieter than the halfling. Could make good coin with feet like that.~
+@6395 = ~Doing what?~
+@6396 = ~Walking into a room where a man's asleep. Walking out. Him not waking up.~
+@6397 = ~...No. Never.~
+@6398 = ~Gold's the same whoever pays it.~
+@6399 = ~The gold is. I'm not. I'll fight anyone who comes at us, Montaron, and I won't be sorry. But I'll never sell the quiet. My father taught me to walk softly so I could bring supper home, not so some family would wake up without theirs.~
+@6400 = ~Hmph. Waste of good feet.~
+@6401 = ~Then it's my waste. And they're my feet.~
+// Edwin 3 (C opens): not a knife in the dark
+@6410 = ~Child with the stick. I have a commission for someone of your soft-footed talents. A certain colleague of mine sleeps poorly guarded. A small blade, a quiet night, and my gratitude, which is considerable. (As is my modesty.)~
+@6411 = ~Edwin, are you asking me to murder another wizard for you?~
+@6412 = ~'Murder' is such an inelegant word. I prefer 'early retirement'.~
+@6413 = ~No. I'm a scout, not a knife in the dark. I find the traps; I don't become one.~
+@6414 = ~A pity. You have the feet for it, and the face nobody suspects.~
+@6415 = ~Thank you for the face part. The answer is still no. And if your colleague retires early anyway, I'll know whose footprints to look for.~
+@6416 = ~(She would, too. Insufferable.) Forget I asked.~
+// Alora 1 (C opens): the plum pie
+@6426 = ~Evelyn! You've got picks too! Are you a thief? I'm a thief! Well, I'm a thief who mostly gives things back.~
+@6427 = ~I'm a scout. The picks are for doors that won't listen. I've never stolen anything in my life.~
+@6428 = ~Never? Not even a pie off a windowsill?~
+@6429 = ~...One pie. I was seven. It was cooling, it smelled of plums, and I left a whole rabbit on the sill to pay for it.~
+@6430 = ~That isn't stealing, that's trading with extra steps! Oh, I like you.~
+@6431 = ~Good. Then you can help me watch the purses in the next town. Watch them. Not take them.~
+@6432 = ~Watching is less fun. But I'll try! For you, and for plum pie.~
+// Eldoth 1 (E opens): bitter almonds
+@6442 = ~Eldoth, there's a little bottle on your belt that smells of bitter almonds. What is it?~
+@6443 = ~Perfume, my dear. A man of refinement carries many fragrances.~
+@6444 = ~Bitter almond isn't perfume. It's what a dead fox smells of when someone has poisoned the bait.~
+@6445 = ~How rustic of you to know that. A tool of the trade, then. A careful man is a living man.~
+@6446 = ~And the purse you lifted off the innkeeper in Beregost? Was that careful too?~
+@6447 = ~Observant. A shame such eyes are wasted on squirrels.~
+@6448 = ~They're not wasted. They're watching you. If that bottle ever comes near anyone in this party, I'll know before you've pulled the cork.~
+@6449 = ~(He smiles thinly.) Charming. Do keep watching, little hunter. I find it flattering.~

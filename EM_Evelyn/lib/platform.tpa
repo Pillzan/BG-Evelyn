@@ -49,7 +49,7 @@ END
 // BEDWIN_). em_dlg_<NAME> is the file that exists. If neither NAME nor NAME_ is in
 // the game, em_vb_o_ / em_vb_c_ turn that companion's part of the .d file into a
 // comment, so a missing or renamed file never breaks the compile.
-ACTION_FOR_EACH em_name IN BIMOEN BJAHEI BKHALI BMINSC BKIVAN BCORAN BVICON BEDWIN BDYNAH BBRANW BAJANT BSAFAN BGARRI BXZAR BMONTA BKAGAI BTIAX BEGIN
+ACTION_FOR_EACH em_name IN BIMOEN BJAHEI BKHALI BMINSC BKIVAN BCORAN BVICON BEDWIN BDYNAH BBRANW BAJANT BSAFAN BGARRI BXZAR BMONTA BKAGAI BTIAX BFALDO BSHART BALORA BELDOT BEGIN
   OUTER_SPRINT $em_dlg(~%em_name%~) ~%em_name%~
   OUTER_SPRINT $em_vb_o(~%em_name%~) ~/*~
   OUTER_SPRINT $em_vb_c(~%em_name%~) ~*/~
