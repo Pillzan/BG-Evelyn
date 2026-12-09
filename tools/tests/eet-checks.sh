@@ -459,6 +459,16 @@ set -- $r
 [ "$3" = 8 ] || fail "EM#EVELY.baf has $3 camp remarks (EM#WCamp 0-7), want 8"
 [ "$4" = 0 ] || fail "$4 camp remarks lack PartyRested(), AreaType(OUTDOOR), EM#WRestOut 1 or the EM#WCampTimer test"
 [ "$5" = 1 ] || fail "EM#EVELY.baf has no block that starts EM#WZTimer and EM#WCampTimer (EM#WTimerStarted2)"
+# Four small Scout dialogues: one start block, every state in EM#EVELJ, each sets its global to 2.
+/usr/bin/awk '
+  /^IF/ { b = "" }
+  { b = b $0 "\n" }
+  /^END/ { if (index(b, "StartDialog") && index(b, "Global(\"EM#WDCamp\",\"GLOBAL\",1)") && index(b, "Global(\"EM#WDRoute\",\"GLOBAL\",1)") && index(b, "Global(\"EM#WDCarnival\",\"GLOBAL\",1)") && index(b, "Global(\"EM#WDAmbush\",\"GLOBAL\",1)") && index(b, "IsValidForPartyDialogue(Player1)")) found = 1 }
+  END { exit !found }' "$T3/EM#EVELY.baf" || fail "EM#EVELY.baf has no Scout dialogue start block (StartDialog, the four EM#WD... 1, safe to talk)"
+for g in WDCamp WDRoute WDCarnival WDAmbush; do
+  grep -q "SetGlobal(\"EM#$g\",\"GLOBAL\",2)" "$T3/EM#EVELJ.d" || fail "EM#EVELJ.d never sets EM#$g to 2"
+  grep -q "SetGlobal(\"EM#$g\",\"GLOBAL\",1)" "$T3/EM#EVELY.baf" || fail "EM#EVELY.baf never raises EM#$g"
+done
 
 # --- Banters with Elara and Isolde (Task 6) -------------------------------------
 # EM#EVELB is her banter file. The pieces that need Elara's or Isolde's banter

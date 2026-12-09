@@ -45,3 +45,35 @@
 @6105 = ~Listen. That's a nightjar. My mother says it's the forest snoring, and I've never been able to hear it any other way since.~
 @6106 = ~My father's rule: never camp where you'd have to run downhill in the dark. I used to think he was being dramatic. I don't any more.~
 @6107 = ~I've slept under the stars all my life, and it has never felt as safe as this. I think it's the company. Don't tell anyone I said so.~
+
+// --- Small dialogue: choosing a camp (first night in the wilds) ---
+@6150 = ~Before we stop for the night: two places to choose. The hollow down there, out of the wind, or the ridge, with a view of everything that walks.~
+@6151 = ~The hollow's warmer. The ridge is safer. I know which I'd pick, but I'd like to hear yours first. It tells me things about people.~
+@6152 = ~The hollow. It's warm, and you'd be close by.~
+@6153 = ~The ridge. I'd rather see them coming.~
+@6154 = ~(She opens her mouth, shuts it again, and goes a little pink.) That is not a scouting reason. It's a perfectly good reason, mind. The hollow, then. I'll keep my bow on the far side, so nobody gets the wrong idea. Or the right one.~
+@6155 = ~The ridge. Good: cold feet, but nothing gets within a hundred paces without us seeing it. My father would like you. He'd also tell you to wear two pairs of socks.~
+
+// --- Small dialogue: a deer trail at Nashkel Pass ---
+@6160 = ~See that? Where the bracken's bent the same way, off the road and up the slope. It's a deer trail. It cuts straight across the bend the road takes round the hill.~
+@6161 = ~The road's for carts, and for people who like being robbed in comfort. The trail's for us. Shall I lead?~
+@6162 = ~Lead the way. I'll enjoy the view.~
+@6163 = ~We stay on the road. It's easier for everyone to keep up.~
+@6164 = ~The view. (She glances back over her shoulder and laughs.) You mean the hills, of course. Of course you do. Mind the roots, and keep your eyes up, wherever else they want to go.~
+@6165 = ~Fair. Not everyone was raised by a man who thought roads were an insult. I'll keep to the road and grumble quietly, and I'll still reach the next milestone first.~
+
+// --- Small dialogue: pickpockets at the Nashkel Carnival ---
+@6170 = ~Everything here is painted. Even the people. And everyone is so busy watching the jugglers that nobody's watching their own purse.~
+@6171 = ~(She stops, and nods at the crowd.) There. The boy in the green cap. He just took a purse from the man with the feather in his hat. Quick hands. My father taught me to take a snare off a rabbit's leg that fast. Never a purse. I never wanted to learn.~
+@6172 = ~Should we stop him?~
+@6173 = ~Leave it. That's how carnivals work.~
+@6174 = ~I'd like to. But he's thin as a fence post, and I think someone is waiting for that coin. (She sighs.) I'll tell the feather-hat man to keep his purse inside his coat. That's the best I can do without being the person who knocks a hungry boy over in a crowd.~
+@6175 = ~Maybe. But someone at home will go without because of those quick hands. (She tugs her own purse round to the front.) People see my lockpicks and think I'm one of them. I'm not. I open doors that shouldn't be shut, that's all.~
+
+// --- Small dialogue: an ambush site on the Trade Way ---
+@6180 = ~Stop a moment. The grass behind that rise is pressed flat: a dozen men lay there on their bellies. There's a cold fire nobody was meant to see, and a broken arrow they didn't bother to pick up.~
+@6181 = ~Somebody waited here for travellers, and not long ago. Three days, maybe four. They wanted the road and a view of it, and they had both.~
+@6182 = ~Are they still around?~
+@6183 = ~Bandits. The whole coast is full of them.~
+@6184 = ~Not here. The tracks go east, all together, at a walk, and heavy. They got what they came for. (Quietly.) Whoever was on the road didn't. Let's keep moving, and keep the bows strung.~
+@6185 = ~It is. But these were patient, and patient is worse than many. If I wanted to ambush this road, I'd pick this exact spot. That's the part I don't like: I know how they think.~

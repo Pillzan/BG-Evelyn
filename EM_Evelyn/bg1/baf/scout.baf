@@ -209,6 +209,81 @@ THEN
     DisplayStringHead(Myself,@6013)
 END
 
+// --- Small dialogues: raise (sets EM#WD<Name> 1 on the first visit) ---
+// Same safety as a place line and the shared timer; the raise sets a 3 s timer, so the
+// start block below fires on the next passes (as in world.baf).
+
+// Choosing a camp: the first night in an outdoor area that is not a town,
+// Candlekeep or Ulgoth's Beard, from Chapter 2.
+IF
+  %em_w_safe%
+  RealGlobalTimerExpired("EM#WTimer","GLOBAL")
+  GlobalGT("CHAPTER","GLOBAL",1)
+  TimeOfDay(NIGHT)
+  AreaType(OUTDOOR)
+  !AreaType(CITY)
+  !AreaCheck("%em_ar%2600")
+  !AreaCheck("%em_ar%2626")
+  !AreaCheck("%em_ar%1000")
+  Global("EM#WDCamp","GLOBAL",0)
+THEN
+  RESPONSE #100
+    SetGlobal("EM#WDCamp","GLOBAL",1)
+    RealSetGlobalTimer("EM#WTimer","GLOBAL",3)
+END
+
+// A deer trail: Nashkel Pass (Trade Way South).
+IF
+  %em_w_safe%
+  RealGlobalTimerExpired("EM#WTimer","GLOBAL")
+  AreaCheck("%em_ar%4300")
+  Global("EM#WDRoute","GLOBAL",0)
+THEN
+  RESPONSE #100
+    SetGlobal("EM#WDRoute","GLOBAL",1)
+    RealSetGlobalTimer("EM#WTimer","GLOBAL",3)
+END
+
+// Pickpockets: the Nashkel Carnival.
+IF
+  %em_w_safe%
+  RealGlobalTimerExpired("EM#WTimer","GLOBAL")
+  AreaCheck("%em_ar%4900")
+  Global("EM#WDCarnival","GLOBAL",0)
+THEN
+  RESPONSE #100
+    SetGlobal("EM#WDCarnival","GLOBAL",1)
+    RealSetGlobalTimer("EM#WTimer","GLOBAL",3)
+END
+
+// An ambush site: Trade Way North (the badlands).
+IF
+  %em_w_safe%
+  RealGlobalTimerExpired("EM#WTimer","GLOBAL")
+  AreaCheck("%em_ar%3800")
+  Global("EM#WDAmbush","GLOBAL",0)
+THEN
+  RESPONSE #100
+    SetGlobal("EM#WDAmbush","GLOBAL",1)
+    RealSetGlobalTimer("EM#WTimer","GLOBAL",3)
+END
+
+// --- Small dialogues: start (one block for the four; the state in scout_world.d is
+// picked by its own EM#WD<Name> 1). ---
+IF
+  %em_w_safe%
+  RealGlobalTimerExpired("EM#WTimer","GLOBAL")
+  OR(4)
+    Global("EM#WDCamp","GLOBAL",1)
+    Global("EM#WDRoute","GLOBAL",1)
+    Global("EM#WDCarnival","GLOBAL",1)
+    Global("EM#WDAmbush","GLOBAL",1)
+THEN
+  RESPONSE #100
+    RealSetGlobalTimer("EM#WTimer","GLOBAL",%em_w_gap2%)
+    StartDialogueNoSet(Player1)
+END
+
 // --- Creature warnings ---
 // The first time she sees a hostile creature of a dangerous type and no fight has
 // started yet (em_ws_safe: CombatCounter(0), no window opens so the player need not be

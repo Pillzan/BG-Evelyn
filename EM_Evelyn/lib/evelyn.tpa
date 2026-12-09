@@ -342,6 +342,7 @@ COMPILE EVALUATE_BUFFER ~EM_Evelyn/bg1/dlg/EM#PELL.d~
                         ~EM_Evelyn/bg1/dlg/talk9.d~
                         ~EM_Evelyn/bg1/dlg/interjections.d~
                         ~EM_Evelyn/bg1/dlg/world.d~
+                        ~EM_Evelyn/bg1/dlg/scout_world.d~
                         ~EM_Evelyn/bg1/dlg/talks_group.d~
 
 // World comments go to the bottom of her script (the SoD exit, the talk blocks and
