@@ -145,3 +145,11 @@ END
 ACTION_IF (FILE_EXISTS_IN_GAME ~ED#ELARB.DLG~ AND FILE_EXISTS_IN_GAME ~IS#ISOLB.DLG~) BEGIN
   COMPILE EVALUATE_BUFFER ~EM_Evelyn/bg1/dlg/mature_trio.d~
 END
+
+// -----------------------------------------------------------------------------
+// Siege of Dragonspear (v0.8.0): three scenes on the march (bg1/dlg/sod_mature.d,
+// bg1/baf/sod_mature.baf; text bg1_mature.tra @5600-@5699). They use component 0's
+// SoD talk timer, so component 0 must be v0.8.0 or later (its EM#SoDTalkSet block).
+// -----------------------------------------------------------------------------
+COMPILE EVALUATE_BUFFER ~EM_Evelyn/bg1/dlg/sod_mature.d~
+EXTEND_TOP ~EM#EVELY.BCS~ ~EM_Evelyn/bg1/baf/sod_mature.baf~ EVALUATE_BUFFER

@@ -54,6 +54,9 @@ OUTER_SET    em_talk9_delay  = 600     // delay from her first Chapter 7 pass to
 OUTER_SET    em_banter_delay = 1200    // between her banters with Elara and Isolde
 OUTER_SET    em_ws_gap       = 60      // real-time seconds between two creature warnings (Scout dialogue)
 OUTER_SET    em_wc_gap       = 7200    // real-time seconds between two camp remarks (about two hours of play)
+OUTER_SET    em_sod_flirt_delay = 900  // SoD (v0.8.0): from her first pass in the party on the march to her march talk
+OUTER_SET    em_sod_talk_delay  = 1800 // SoD (v0.8.0): between her six SoD talks with the player
+OUTER_SET    em_wcs_gap         = 3600 // SoD (v0.8.0): between two SoD camp remarks (SoD is shorter than BG1)
 
 // =============================================================================
 // Story quest "Tracks the Wrong Way" (v0.3.0): where the quest creatures stand
@@ -293,3 +296,55 @@ OUTER_SET    em_q_close_tess3_face = 12 // E
 OUTER_SET    em_q_close_fist_x     = 3640
 OUTER_SET    em_q_close_fist_y     = 2500
 OUTER_SET    em_q_close_fist_face  = 4  // W
+
+// =============================================================================
+// Siege of Dragonspear (v0.8.0, lib/sod.tpa): where she waits for the party.
+//
+// In SoD a former companion who is alive and out of the party is moved to the
+// Ducal Palace (BD0101) when the party first enters it, and to the camps of the
+// march as the party reaches them. Dismissed in SoD she can be sent to the
+// current camp (bd_npc_camp_chapter 2 = BD1000, 3 = BD7100, 4 = BD3000).
+//
+// Every point was found and checked with tools/sod_points.py against the
+// area's ARE file (EET override/) and its search map (BDxxxxSR.BMP, one cell
+// per 16 x 12 px): every cell within 4 cells passable, reachable from the first
+// entrance, at least 90 px from every actor, from Elara's and Isolde's points
+// (ED_Elara and IS_Isolde lib/config.tpa) and from the vanilla companion spots
+// of the area scripts, 150 px from entrances and travel regions, and inside
+// ff_camp where the area has one.
+// -----------------------------------------------------------------------------
+// Ducal Palace ground floor (BD0101), south-west of Elara [736.560] and Isolde
+// [750.670]. Nearest actor a seagull 92 px, nearest companion spot Viconia
+// [550.800] 154 px, entrance ExitBD0102 514 px, travel region TranBD0102 582
+// px. BD0101.BCS creates a block of Flaming Fist soldiers [465.995]-[865.1095]
+// on first entry, 83 px south of her; they march out at once (BDFISTEX,
+// BDCUT08). The free floor north of it is taken by Elara, Isolde and the
+// vanilla companions.
+OUTER_SPRINT em_sod_area       ~BD0101~
+OUTER_SET    em_sod_x          = 656
+OUTER_SET    em_sod_y          = 912
+OUTER_SET    em_sod_face       = 8      // 8 = N (DIR.IDS)
+
+// Coast Way Crossing (BD1000), chapter 8. Nearest actor Soralis 95 px, Isolde
+// [900.3379] 99 px, container Container010 361 px, entrance ExitSW 673 px;
+// inside ff_camp.
+OUTER_SPRINT em_sod_camp2_area ~BD1000~
+OUTER_SET    em_sod_camp2_x    = 896
+OUTER_SET    em_sod_camp2_y    = 3280
+OUTER_SET    em_sod_camp2_face = 0      // 0 = S
+
+// Troll Claw Woods (BD7100), chapter 9. Nearest actor Bence Duncan 91 px,
+// Elara [760.3370] 173 px, container Container003 291 px, entrance ExitSW
+// 226 px; inside ff_camp.
+OUTER_SPRINT em_sod_camp3_area ~BD7100~
+OUTER_SET    em_sod_camp3_x    = 592
+OUTER_SET    em_sod_camp3_y    = 3328
+OUTER_SET    em_sod_camp3_face = 0      // 0 = S
+
+// The coalition camp (BD3000), chapters 10-12. Nearest actor a camp follower
+// 90 px, Elara [1300.1480] 208 px, container Container005 365 px, entrance
+// ExitN 1506 px; inside ff_camp.
+OUTER_SPRINT em_sod_camp_area  ~BD3000~
+OUTER_SET    em_sod_camp_x     = 1104
+OUTER_SET    em_sod_camp_y     = 1552
+OUTER_SET    em_sod_camp_face  = 0      // 0 = S

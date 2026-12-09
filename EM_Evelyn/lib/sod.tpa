@@ -1,0 +1,225 @@
+// Evelyn Marlowe - Siege of Dragonspear (v0.8.0, waves 1 and 2): she stays with the
+// party into SoD. Included by component 0 after lib/evelyn.tpa (which creates
+// EM#EVELP, EM#EVELJ and EM#EVELB). Needs lib/platform.tpa (which includes
+// lib/config.tpa) first. The plan: docs/superpowers/plans/2026-12-09-evelyn-sod.md.
+//
+// The SoD rules come from Elara's and Isolde's SoD parts (ED_Elara and
+// IS_Isolde lib/sod.tpa, and Elara's DEVELOPMENT.md, which records the research
+// on BDSODTRN, BD0103, BD0120, the camps and the areas that close behind the
+// party). Nothing in vanilla SoD or EET removes a mod NPC before the arrest.
+//
+// In SoD Evelyn can only be met again, never for the first time: a former
+// companion (BeenInParty) who is alive and out of the party is moved to the
+// Ducal Palace (BD0101) when the party first enters it in SoD, or to the camps
+// of the march (BD7100, chapter 9; BD3000, chapters 10-12) as the party reaches
+// them, and greets the party once. Dismissed in SoD she can be sent to the
+// Ducal Palace (chapter 7) or to the current camp, as the vanilla SoD
+// companions are. In chapter 12, in the areas that close behind the party, she
+// refuses to leave. Nothing brings her back after the arrest (chapter 13).
+// Points: lib/config.tpa (em_sod_*), checked with tools/sod_points.py.
+//
+// Files:
+//   BD0101.BCS, BD7100.BCS, BD3000.BCS  the areas' own scripts (named in the
+//                        ARE header), extended with bg1/baf/sod_move.baf
+//   EM#EVELP.DLG         reunion and SoD dismissal states (bg1/dlg/sod.d)
+//   EM#EVELJ.DLG         the march talk (bg1/dlg/sod_flirt.d) and her
+//                        interjection lines (bg1/dlg/sod_interjections.d)
+//   EM#EVELB.DLG         her banters with the SoD companions (bg1/dlg/sod_banters.d)
+//   EM#EVELY.BCS         the march talk's start blocks (bg1/baf/sod.baf)
+//   JAHEIRAJ, MINSCJ, DORNJ, NEERAJ, BDCORWIJ, BDGLINTJ, BDVOGHIJ, BDMKHIIJ.DLG
+//                        the companions' lines in her banters (as BDDIALOG.2DA
+//                        names them on the install)
+//   BDLIIA, BDCAELAR, BDBENCE, BDHEPHER.DLG and the scout scenes: the
+//                        interjections
+//   BDCUT61.BCS          the arrest: EM#EETParting 3 (bg1/baf/eet_arrest.baf)
+//   K#TELBGT.BCS         EET's move to SoA: she leaves the party before EET
+//                        destroys it, and EM#EETParting 1 or 2 is recorded
+//                        (bg1/baf/eet_parting.baf)
+//   BDDIALOG.2DA         her SoD row: post EM#EVELP, join EM#EVELJ, dream EM#EVELD
+//   BDBANTER.2DA         her SoD banter row: EM#EVELB
+//
+// Join file. EET_end merges the join files of a row key: the first table it
+// reads (CAMPAIGN.2DA order, SoA's PDIALOG first) gives the main file, and the
+// join file of every later table that differs is appended to it, its EXTERNs
+// remapped (EET_end.tp2, "Prepare dialogue arrays"). Elara found that a join
+// file listed in two tables next to a different main one is appended twice
+// (ED_Elara lib/eet.tpa). Evelyn has no SoA row, so BGDIALOG gives the main
+// file, EM#EVELJ, and BDDIALOG names the same file: nothing is appended and
+// nothing is remapped, as for vanilla NPCs whose join file is the same in every
+// table. A later SoA component must keep EM#EVELJ as her join file in PDIALOG
+// too. Her SoD states in EM#EVELJ carry their own chapter gates.
+
+// -----------------------------------------------------------------------------
+// Rejoin points: one block set per area, in the script named by its ARE header.
+// -----------------------------------------------------------------------------
+DEFINE_ACTION_FUNCTION EM_SOD_MOVE
+  INT_VAR x = 0 y = 0 face = 0 value = 1
+  STR_VAR area = ~~ guard = ~~
+BEGIN
+  OUTER_SPRINT em_m_area  ~%area%~
+  OUTER_SET    em_m_x     = x
+  OUTER_SET    em_m_y     = y
+  OUTER_SET    em_m_face  = face
+  OUTER_SET    em_m_value = value
+  OUTER_SPRINT em_m_guard ~%guard%~
+  COPY_EXISTING ~%area%.ARE~ ~override~
+    READ_ASCII 0x94 em_m_script (8) NULL
+    BUT_ONLY
+  ACTION_IF (~%em_m_script%~ STRING_EQUAL ~~) BEGIN
+    FAIL ~%area%.ARE has no area script name; choose another SoD point in lib/config.tpa.~
+  END
+  ACTION_IF (FILE_EXISTS_IN_GAME ~%em_m_script%.BCS~) BEGIN
+    EXTEND_TOP ~%em_m_script%.BCS~ ~EM_Evelyn/bg1/baf/sod_move.baf~ EVALUATE_BUFFER
+  END ELSE BEGIN
+    COPY ~EM_Evelyn/bg1/baf/sod_move.baf~ ~override/%em_m_script%.BCS~
+      EVALUATE_BUFFER
+      COMPILE_BAF_TO_BCS
+  END
+END
+
+LAF EM_SOD_MOVE
+  INT_VAR x = em_sod_x y = em_sod_y face = em_sod_face value = 1
+  STR_VAR area = EVAL ~%em_sod_area%~
+          guard = ~Global("EM#SoDMoved","GLOBAL",0)~
+END
+LAF EM_SOD_MOVE
+  INT_VAR x = em_sod_camp3_x y = em_sod_camp3_y face = em_sod_camp3_face value = 3
+  STR_VAR area = EVAL ~%em_sod_camp3_area%~
+          guard = ~GlobalLT("EM#SoDMoved","GLOBAL",3)~
+END
+LAF EM_SOD_MOVE
+  INT_VAR x = em_sod_camp_x y = em_sod_camp_y face = em_sod_camp_face value = 4
+  STR_VAR area = EVAL ~%em_sod_camp_area%~
+          guard = ~GlobalLT("EM#SoDMoved","GLOBAL",4)~
+END
+
+// -----------------------------------------------------------------------------
+// Reunion and dismissal in SoD
+// -----------------------------------------------------------------------------
+COMPILE EVALUATE_BUFFER ~EM_Evelyn/bg1/dlg/sod.d~
+
+// -----------------------------------------------------------------------------
+// Wave 2: the march talk after talk 9, the banters with the SoD companions and
+// the interjections in SoD scenes.
+// -----------------------------------------------------------------------------
+// The march talk (bg1/dlg/sod_flirt.d) and the script blocks that start it
+// (bg1/baf/sod.baf, at the bottom of her script).
+COMPILE EVALUATE_BUFFER ~EM_Evelyn/bg1/dlg/sod_flirt.d~
+EXTEND_BOTTOM ~EM#EVELY.BCS~ ~EM_Evelyn/bg1/baf/sod.baf~ EVALUATE_BUFFER
+
+// The companions' SoD join files, read from EET's BDDIALOG.2DA (column 2) by
+// their script names: em_sod_j_<NAME>. The banters need all eight.
+ACTION_FOR_EACH em_sj IN JAHEIRA MINSC CORWIN GLINT VOGHILN MKHIIN DORN NEERA BEGIN
+  OUTER_SPRINT $em_sod_j(~%em_sj%~) ~~
+END
+COPY_EXISTING ~BDDIALOG.2DA~ ~override~
+  COUNT_2DA_ROWS 4 em_sj_rows
+  FOR (r = 0; r < em_sj_rows; ++r) BEGIN
+    READ_2DA_ENTRY r 0 4 em_sj_dv
+    READ_2DA_ENTRY r 2 4 em_sj_join
+    TO_UPPER em_sj_dv
+    TO_UPPER em_sj_join
+    PATCH_FOR_EACH em_sj IN JAHEIRA MINSC CORWIN GLINT VOGHILN MKHIIN DORN NEERA BEGIN
+      PATCH_IF (~%em_sj_dv%~ STRING_EQUAL ~%em_sj%~) BEGIN
+        SPRINT $em_sod_j(~%em_sj%~) ~%em_sj_join%~
+      END
+    END
+  END
+  BUT_ONLY
+ACTION_FOR_EACH em_sj IN JAHEIRA MINSC CORWIN GLINT VOGHILN MKHIIN DORN NEERA BEGIN
+  OUTER_SPRINT em_sj_file $em_sod_j(~%em_sj%~)
+  ACTION_IF (~%em_sj_file%~ STRING_EQUAL ~~) OR NOT (FILE_EXISTS_IN_GAME ~%em_sj_file%.DLG~) BEGIN
+    FAIL ~BDDIALOG.2DA names no existing SoD join file for %em_sj% (lib/sod.tpa).~
+  END
+END
+COMPILE EVALUATE_BUFFER ~EM_Evelyn/bg1/dlg/sod_banters.d~
+
+// Twelve interjections; her lines go into EM#EVELJ, her SoD join file. Four have
+// an answer from Elara or Isolde (wave 3): em_sod_br_<n> holds the partner's line
+// (from her SoD join file in BDDIALOG.2DA, em_sod_pj_ELARA / em_sod_pj_ISOLDE)
+// and Evelyn's reply, or nothing when that mod is not installed. Text @8960 +
+// 2 * k for the partner, + 1 for Evelyn.
+OUTER_SPRINT em_sod_pj_ELARA  ~~
+OUTER_SPRINT em_sod_pj_ISOLDE ~~
+COPY_EXISTING ~BDDIALOG.2DA~ ~override~
+  COUNT_2DA_ROWS 4 em_pj_rows
+  FOR (r = 0; r < em_pj_rows; ++r) BEGIN
+    READ_2DA_ENTRY r 0 4 em_pj_dv
+    READ_2DA_ENTRY r 2 4 em_pj_join
+    TO_UPPER em_pj_dv
+    TO_UPPER em_pj_join
+    PATCH_IF (~%em_pj_dv%~ STRING_EQUAL ~%em_elara_dv%~)  BEGIN SPRINT em_sod_pj_ELARA  ~%em_pj_join%~ END
+    PATCH_IF (~%em_pj_dv%~ STRING_EQUAL ~%em_isolde_dv%~) BEGIN SPRINT em_sod_pj_ISOLDE ~%em_pj_join%~ END
+  END
+  BUT_ONLY
+// A macro, not a function: it sets em_sod_br_<n> in the outer scope. Set
+// em_br_n, em_br_t, em_br_join, em_br_dv and em_br_bfile first.
+DEFINE_ACTION_MACRO EM_SOD_BRANCH BEGIN
+  OUTER_SET em_br_t_1 = em_br_t + 1
+  OUTER_SPRINT $em_sod_br(~%em_br_n%~) ~~
+  ACTION_IF (FILE_EXISTS_IN_GAME ~%em_br_bfile%.DLG~ AND NOT ~%em_br_join%~ STRING_EQUAL ~~) BEGIN
+    OUTER_SPRINT $em_sod_br(~%em_br_n%~) ~~~~~  == ~%em_br_join%~ IF ~InParty("%em_br_dv%") IsValidForPartyDialogue("%em_br_dv%") InParty("EM#EVELY") IsValidForPartyDialogue("EM#EVELY")~ THEN @%em_br_t%
+  == ~EM#EVELJ~ IF ~InParty("%em_br_dv%") IsValidForPartyDialogue("%em_br_dv%") InParty("EM#EVELY") IsValidForPartyDialogue("EM#EVELY")~ THEN @%em_br_t_1%
+~~~~~
+  END
+END
+OUTER_SET em_br_n = 3  OUTER_SET em_br_t = 8960 OUTER_SPRINT em_br_join ~%em_sod_pj_ISOLDE%~ OUTER_SPRINT em_br_dv ~%em_isolde_dv%~ OUTER_SPRINT em_br_bfile ~IS#ISOLB~
+LAM EM_SOD_BRANCH
+OUTER_SET em_br_n = 6  OUTER_SET em_br_t = 8962 OUTER_SPRINT em_br_join ~%em_sod_pj_ELARA%~  OUTER_SPRINT em_br_dv ~%em_elara_dv%~  OUTER_SPRINT em_br_bfile ~ED#ELARB~
+LAM EM_SOD_BRANCH
+OUTER_SET em_br_n = 8  OUTER_SET em_br_t = 8964 OUTER_SPRINT em_br_join ~%em_sod_pj_ELARA%~  OUTER_SPRINT em_br_dv ~%em_elara_dv%~  OUTER_SPRINT em_br_bfile ~ED#ELARB~
+LAM EM_SOD_BRANCH
+OUTER_SET em_br_n = 10 OUTER_SET em_br_t = 8966 OUTER_SPRINT em_br_join ~%em_sod_pj_ISOLDE%~ OUTER_SPRINT em_br_dv ~%em_isolde_dv%~ OUTER_SPRINT em_br_bfile ~IS#ISOLB~
+LAM EM_SOD_BRANCH
+COMPILE EVALUATE_BUFFER ~EM_Evelyn/bg1/dlg/sod_interjections.d~
+
+// Wave 3: six talks with the player (bg1/dlg/sod_talks.d, started by bg1/baf/sod.baf).
+COMPILE EVALUATE_BUFFER ~EM_Evelyn/bg1/dlg/sod_talks.d~
+
+// Wave 3: banters with Elara and Isolde in SoD, each only with that mod installed
+// (its banter file), and with both together. As lib/banters.tpa does for BG1.
+ACTION_IF FILE_EXISTS_IN_GAME ~ED#ELARB.DLG~ BEGIN
+  COMPILE EVALUATE_BUFFER ~EM_Evelyn/bg1/dlg/sod_elara.d~
+END
+ACTION_IF FILE_EXISTS_IN_GAME ~IS#ISOLB.DLG~ BEGIN
+  COMPILE EVALUATE_BUFFER ~EM_Evelyn/bg1/dlg/sod_isolde.d~
+END
+ACTION_IF (FILE_EXISTS_IN_GAME ~ED#ELARB.DLG~ AND FILE_EXISTS_IN_GAME ~IS#ISOLB.DLG~) BEGIN
+  COMPILE EVALUATE_BUFFER ~EM_Evelyn/bg1/dlg/sod_trio.d~
+END
+
+// -----------------------------------------------------------------------------
+// Wave 4: scout senses in SoD (bg1/baf/sod_scout.baf, at the bottom of her script).
+// -----------------------------------------------------------------------------
+OUTER_SPRINT em_ws_sod_safe ~InParty(Myself)
+GlobalGT("CHAPTER","GLOBAL",7)
+GlobalLT("CHAPTER","GLOBAL",13)
+IsValidForPartyDialogue(Myself)
+!StateCheck(Myself,STATE_SLEEPING)
+CombatCounter(0)~
+OUTER_SPRINT em_w_sod_safe ~%em_ws_sod_safe%
+!See([ENEMY])
+!Global("EM#SoDFlirt","GLOBAL",1)
+!Global("EM#SoDTalk","GLOBAL",1)
+!Global("EM#SoDTalk","GLOBAL",3)
+!Global("EM#SoDTalk","GLOBAL",5)
+!Global("EM#SoDTalk","GLOBAL",7)
+!Global("EM#SoDTalk","GLOBAL",9)
+!Global("EM#SoDTalk","GLOBAL",11)~
+EXTEND_BOTTOM ~EM#EVELY.BCS~ ~EM_Evelyn/bg1/baf/sod_scout.baf~ EVALUATE_BUFFER
+
+// -----------------------------------------------------------------------------
+// The end of SoD: how she and the player parted, and she leaves the party before
+// EET's move to SoA destroys it.
+// -----------------------------------------------------------------------------
+EXTEND_TOP ~BDCUT61.BCS~  ~EM_Evelyn/bg1/baf/eet_arrest.baf~  EVALUATE_BUFFER
+EXTEND_TOP ~K#TELBGT.BCS~ ~EM_Evelyn/bg1/baf/eet_parting.baf~ EVALUATE_BUFFER
+
+// -----------------------------------------------------------------------------
+// SoD NPC tables (EET's BDDIALOG and BDBANTER, the tables CAMPAIGN.2DA names
+// for the SOD campaign).
+// -----------------------------------------------------------------------------
+APPEND ~BDDIALOG.2DA~ ~EM#EVELY          EM#EVELP          EM#EVELJ          EM#EVELD~
+  UNLESS ~^EM#EVELY[ %TAB%]~
+APPEND ~BDBANTER.2DA~ ~EM#EVELY  EM#EVELB~
+  UNLESS ~^EM#EVELY[ %TAB%]~

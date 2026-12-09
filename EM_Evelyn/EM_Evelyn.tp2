@@ -1,8 +1,8 @@
 // =============================================================================
 // Evelyn Marlowe, the Hunter - a joinable Thief NPC (hidden kit Scout) for
 // Baldur's Gate in the Enhanced Edition Trilogy (EET). She joins in Beregost and travels through
-// Baldur's Gate and Siege of Dragonspear's start; she leaves before Siege of
-// Dragonspear proper.
+// Baldur's Gate and Siege of Dragonspear (from v0.8.0); she leaves the party at
+// the end of Siege of Dragonspear (no Shadows of Amn content yet).
 //
 // Resource prefix: EM#   (every new resource and global uses it)
 //
@@ -20,7 +20,7 @@
 
 BACKUP ~weidu_external/backup/EM_Evelyn~
 SUPPORT ~See README.md~
-VERSION ~v0.7.1~
+VERSION ~v0.8.0~
 
 AUTO_TRA ~EM_Evelyn/tra/%s~
 
@@ -41,6 +41,8 @@ LANGUAGE ~English~ ~english~
   ~EM_Evelyn/tra/english/bg1_scout_talk.tra~
   // Story quest (v0.3.0)
   ~EM_Evelyn/tra/english/bg1_story.tra~
+  // Siege of Dragonspear (v0.8.0)
+  ~EM_Evelyn/tra/english/sod.tra~
 
 BEGIN @1
 DESIGNATED 0
@@ -65,6 +67,9 @@ INCLUDE ~EM_Evelyn/lib/party_story.tpa~
 
 // Story quest "Tracks the Wrong Way" (v0.3.0)
 INCLUDE ~EM_Evelyn/lib/story.tpa~
+
+// Siege of Dragonspear (v0.8.0): rejoin, dismissal, SoD table rows, the end of SoD
+INCLUDE ~EM_Evelyn/lib/sod.tpa~
 
 // -----------------------------------------------------------------------------
 // Component 1, optional: 18+ jokes and scenes. Needs component 0. The text is

@@ -25,16 +25,18 @@ Evelyn exists only on EET. She has no BG:EE and no BG2:EE component. Install ord
 | Pell the trader | `EM#PELL.CRE`, `EM#PELL.DLG`, `EM#PELL.BCS`, script name `EM#PELL` |
 | Portraits | `EM#EVELL`, `EM#EVELM`, `EM#EVELS` (BMP); the quest's characters have `EM#JORAL/S`, `EM#GRATL/S`, `EM#ALDOL/S`, `EM#PELLL/S` |
 
-The `EM#` prefix is on every new resource and global. Her rows are in `BGDIALOG.2DA` and `BGBANTER.2DA` (EET's BG1 tables), key `EM#EVELY`. SoD, SoA and ToB have no row for her: she is gone before them (see below).
+The `EM#` prefix is on every new resource and global. Her rows are in `BGDIALOG.2DA` and `BGBANTER.2DA` (EET's BG1 tables) and, from v0.8.0, in `BDDIALOG.2DA` and `BDBANTER.2DA` (SoD), key `EM#EVELY`. Her join file is `EM#EVELJ` in both, and her banter file `EM#EVELB`. SoA and ToB have no row for her yet.
 
 On EET the BG1 areas are `BGxxxx`. She is created in Beregost, `BG3300`, near [1608.2670], the first time the party enters the area (`EM#Spawned` guards it).
 
 ## Where she exists
 
 - **Chapters 1 to 7 of Baldur's Gate** (`CHAPTER` below 8). She can be met from the first chapter.
-- **Siege of Dragonspear.** She is never part of it. When the party arrives in the first SoD area (`SOD_fromimport` 1) with her in it, her script makes her leave the party and destroys her. An Evelyn who was dismissed, or never recruited, is destroyed whenever her area is loaded once `CHAPTER` is above 7. No copy of her is left in any area. Do not write content that needs her in SoD, SoA or ToB.
+- **Siege of Dragonspear (from v0.8.0).** She goes on with the party. A former companion who is alive and out of the party is moved to the Ducal Palace (`BD0101`) or a camp of the march (`BD7100`, `BD3000`) and greets the party once; dismissed in SoD she waits at the palace or the current camp. An Evelyn who was never recruited is destroyed once `CHAPTER` is above 7 and cannot be met in SoD.
+- **The end of SoD.** At the arrest (`BDCUT61`) the party is emptied. At EET's move to SoA (`K#TELBGT`) she leaves the party before EET destroys it and stays alive, out of reach, until an SoA component exists. `EM#EETParting` records how she and the player parted.
+- **Shadows of Amn and Throne of Bhaal.** Not yet. Do not write content that needs her there.
 
-Gate any content that involves her with `GlobalLT("CHAPTER","GLOBAL",8)` and `Global("SOD_fromimport","GLOBAL",0)`.
+Gate BG1 content that involves her with `GlobalLT("CHAPTER","GLOBAL",8)` and `Global("SOD_fromimport","GLOBAL",0)`. Gate SoD content with `GlobalGT("CHAPTER","GLOBAL",7)` (or `Global("SOD_fromimport","GLOBAL",1)` for SoD's chapter 7) and `GlobalLT("CHAPTER","GLOBAL",13)`, and check `InParty("EM#EVELY")`.
 
 ## Globals you can read
 
@@ -43,6 +45,8 @@ All in `GLOBAL`. Read them, never write them.
 | Global | Meaning |
 |---|---|
 | `EM#Spawned` | 1 once she and Pell have been created |
+| `EM#SoDMet` | SoD: 1 once she has been met in SoD (in the party when SoD reached Baldur's Gate, or greeted at a rejoin point) |
+| `EM#EETParting` | How she and the player parted at the end of SoD: 0 never in the party, 1 after BG1, 2 left behind in SoD, 3 with the party at the arrest |
 | `EM#Met` | 1 once the meeting scene has been played |
 | `EM#Pell` | How the player took the scene: 0 none, 1 helped, 2 watched or stayed out |
 | `EM#KickedOut` | 1 while she is dismissed and waiting |
@@ -81,7 +85,7 @@ Only these, and only to wait her turn or to name who she lost to. She never writ
 | `ED#ElaraFlirt`, `ED#ElaraFlirtEnd`, `ED#ElaraTalk9` | Elara Dawnshield (`ED#ELARA`, banter file `ED#ELARB`) | The queue banter, talk 9's ending, and her talk 9 waiting for Elara's |
 | `IS#Flirt`, `IS#FlirtEnd`, `IS#Talk9` | Isolde Ashveil (`IS#ISOL`, banter file `IS#ISOLB`) | The same |
 
-Her banters with the vanilla BG1 companions are appended the same way to their own banter files, when those exist. Her banters with Elara and Isolde are appended with `CHAIN` to `ED#ELARB` and `IS#ISOLB` and compile only if that file exists when Evelyn is installed. If you install Evelyn first, they are left out.
+Her banters with the vanilla BG1 companions are appended the same way to their own banter files, when those exist. Her banters with Elara and Isolde are appended with `CHAIN` to `ED#ELARB` and `IS#ISOLB` and compile only if that file exists when Evelyn is installed. If you install Evelyn first, they are left out. The same holds for her Siege of Dragonspear banters with them (v0.8.0), which also add states to their SoD join files (`ED#E2J`, `IS#I2J` on EET, read from `BDDIALOG.2DA`) for four answers in her interjections. In SoD she banters with Jaheira, Minsc, Corwin, Glint, Voghiln, M'Khiin, Dorn and Neera; their lines go into their SoD join files.
 
 ## Writing a banter with Evelyn
 

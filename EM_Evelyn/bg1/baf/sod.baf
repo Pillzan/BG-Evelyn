@@ -1,0 +1,220 @@
+// Siege of Dragonspear (v0.8.0, waves 2 and 3): starts the march talk of
+// bg1/dlg/sod_flirt.d, the follow-up to talk 9. Added to the bottom of
+// EM#EVELY.BCS by lib/sod.tpa (EXTEND_BOTTOM, EVALUATE_BUFFER).
+//
+//   EM#SoDFlirt       0 not yet, 1 ready, 2 seen (here, or the reunion line in
+//                     bg1/dlg/sod.d)
+//   EM#SoDFlirtTimer  real-time delay (%em_sod_flirt_delay% s) from her first
+//                     pass in the party in SoD's march (chapter 8 on), so she
+//                     does not talk the moment the march begins, when Elara's
+//                     and Isolde's own SoD talks start
+//   EM#SoDFlirtSet    1 once that timer has been started
+//
+// Only in chapters 8 to 12 (the march; the arrest is 13). The raise block needs
+// every condition that makes it safe to talk, so EM#SoDFlirt only becomes 1
+// when she can start at once.
+
+IF
+  InParty(Myself)
+  GlobalGT("CHAPTER","GLOBAL",7)
+  GlobalLT("CHAPTER","GLOBAL",13)
+  Global("EM#SoDFlirt","GLOBAL",0)
+  Global("EM#SoDFlirtSet","GLOBAL",0)
+THEN
+  RESPONSE #100
+    SetGlobal("EM#SoDFlirtSet","GLOBAL",1)
+    RealSetGlobalTimer("EM#SoDFlirtTimer","GLOBAL",%em_sod_flirt_delay%)
+END
+
+IF
+  InParty(Myself)
+  GlobalGT("CHAPTER","GLOBAL",7)
+  GlobalLT("CHAPTER","GLOBAL",13)
+  Global("EM#SoDFlirt","GLOBAL",0)
+  Global("EM#SoDFlirtSet","GLOBAL",1)
+  !RealGlobalTimerNotExpired("EM#SoDFlirtTimer","GLOBAL")
+  IsValidForPartyDialogue(Myself)
+  IsValidForPartyDialogue(Player1)
+  !StateCheck(Myself,STATE_SLEEPING)
+  CombatCounter(0)
+  !See([ENEMY])
+THEN
+  RESPONSE #100
+    SetGlobal("EM#SoDFlirt","GLOBAL",1)
+END
+
+IF
+  InParty(Myself)
+  GlobalGT("CHAPTER","GLOBAL",7)
+  GlobalLT("CHAPTER","GLOBAL",13)
+  Global("EM#SoDFlirt","GLOBAL",1)
+  IsValidForPartyDialogue(Myself)
+  IsValidForPartyDialogue(Player1)
+  !StateCheck(Myself,STATE_SLEEPING)
+  CombatCounter(0)
+  !See([ENEMY])
+THEN
+  RESPONSE #100
+    StartDialogueNoSet(Player1)
+END
+
+// -----------------------------------------------------------------------------
+// Wave 3: six talks with the player in SoD (bg1/dlg/sod_talks.d).
+//
+//   EM#SoDTalk       even = waiting, odd = ready (talk n is 2n-1), 12 = all done
+//   EM#SoDTalkTimer  real-time delay between talks (%em_sod_talk_delay% s),
+//                    started on her first pass in the party in SoD and by each talk
+//   EM#SoDTalkSet    1 once that first delay has been started
+//
+// Gates (all also SOD_fromimport 1 and CHAPTER below 13): talk 1 any time in SoD
+// (chapter 7 in Baldur's Gate on), 2 CHAPTER 8+, 3 CHAPTER 9+, 4 CHAPTER 10+ and
+// bd_plot above 299 (the coalition camp), 5 CHAPTER 11+, 6 CHAPTER 12 and bd_plot
+// above 585 (back from Avernus). The march talk above goes first: no talk is
+// raised or started while EM#SoDFlirt is 1.
+IF
+  InParty(Myself)
+  Global("SOD_fromimport","GLOBAL",1)
+  GlobalLT("CHAPTER","GLOBAL",13)
+  Global("EM#SoDTalkSet","GLOBAL",0)
+THEN
+  RESPONSE #100
+    SetGlobal("EM#SoDTalkSet","GLOBAL",1)
+    RealSetGlobalTimer("EM#SoDTalkTimer","GLOBAL",%em_sod_talk_delay%)
+END
+
+IF
+  InParty(Myself)
+  Global("SOD_fromimport","GLOBAL",1)
+  GlobalLT("CHAPTER","GLOBAL",13)
+  Global("EM#SoDTalk","GLOBAL",0)
+  Global("EM#SoDTalkSet","GLOBAL",1)
+  !RealGlobalTimerNotExpired("EM#SoDTalkTimer","GLOBAL")
+  !Global("EM#SoDFlirt","GLOBAL",1)
+  IsValidForPartyDialogue(Myself)
+  IsValidForPartyDialogue(Player1)
+  !StateCheck(Myself,STATE_SLEEPING)
+  CombatCounter(0)
+  !See([ENEMY])
+THEN
+  RESPONSE #100
+    SetGlobal("EM#SoDTalk","GLOBAL",1)
+END
+
+IF
+  InParty(Myself)
+  Global("SOD_fromimport","GLOBAL",1)
+  GlobalLT("CHAPTER","GLOBAL",13)
+  GlobalGT("CHAPTER","GLOBAL",7)
+  Global("EM#SoDTalk","GLOBAL",2)
+  Global("EM#SoDTalkSet","GLOBAL",1)
+  !RealGlobalTimerNotExpired("EM#SoDTalkTimer","GLOBAL")
+  !Global("EM#SoDFlirt","GLOBAL",1)
+  IsValidForPartyDialogue(Myself)
+  IsValidForPartyDialogue(Player1)
+  !StateCheck(Myself,STATE_SLEEPING)
+  CombatCounter(0)
+  !See([ENEMY])
+THEN
+  RESPONSE #100
+    SetGlobal("EM#SoDTalk","GLOBAL",3)
+END
+
+IF
+  InParty(Myself)
+  Global("SOD_fromimport","GLOBAL",1)
+  GlobalLT("CHAPTER","GLOBAL",13)
+  GlobalGT("CHAPTER","GLOBAL",8)
+  Global("EM#SoDTalk","GLOBAL",4)
+  Global("EM#SoDTalkSet","GLOBAL",1)
+  !RealGlobalTimerNotExpired("EM#SoDTalkTimer","GLOBAL")
+  !Global("EM#SoDFlirt","GLOBAL",1)
+  IsValidForPartyDialogue(Myself)
+  IsValidForPartyDialogue(Player1)
+  !StateCheck(Myself,STATE_SLEEPING)
+  CombatCounter(0)
+  !See([ENEMY])
+THEN
+  RESPONSE #100
+    SetGlobal("EM#SoDTalk","GLOBAL",5)
+END
+
+IF
+  InParty(Myself)
+  Global("SOD_fromimport","GLOBAL",1)
+  GlobalLT("CHAPTER","GLOBAL",13)
+  GlobalGT("CHAPTER","GLOBAL",9)
+  GlobalGT("bd_plot","GLOBAL",299)
+  Global("EM#SoDTalk","GLOBAL",6)
+  Global("EM#SoDTalkSet","GLOBAL",1)
+  !RealGlobalTimerNotExpired("EM#SoDTalkTimer","GLOBAL")
+  !Global("EM#SoDFlirt","GLOBAL",1)
+  IsValidForPartyDialogue(Myself)
+  IsValidForPartyDialogue(Player1)
+  !StateCheck(Myself,STATE_SLEEPING)
+  CombatCounter(0)
+  !See([ENEMY])
+THEN
+  RESPONSE #100
+    SetGlobal("EM#SoDTalk","GLOBAL",7)
+END
+
+IF
+  InParty(Myself)
+  Global("SOD_fromimport","GLOBAL",1)
+  GlobalLT("CHAPTER","GLOBAL",13)
+  GlobalGT("CHAPTER","GLOBAL",10)
+  Global("EM#SoDTalk","GLOBAL",8)
+  Global("EM#SoDTalkSet","GLOBAL",1)
+  !RealGlobalTimerNotExpired("EM#SoDTalkTimer","GLOBAL")
+  !Global("EM#SoDFlirt","GLOBAL",1)
+  IsValidForPartyDialogue(Myself)
+  IsValidForPartyDialogue(Player1)
+  !StateCheck(Myself,STATE_SLEEPING)
+  CombatCounter(0)
+  !See([ENEMY])
+THEN
+  RESPONSE #100
+    SetGlobal("EM#SoDTalk","GLOBAL",9)
+END
+
+IF
+  InParty(Myself)
+  Global("SOD_fromimport","GLOBAL",1)
+  GlobalLT("CHAPTER","GLOBAL",13)
+  GlobalGT("CHAPTER","GLOBAL",11)
+  GlobalGT("bd_plot","GLOBAL",585)
+  Global("EM#SoDTalk","GLOBAL",10)
+  Global("EM#SoDTalkSet","GLOBAL",1)
+  !RealGlobalTimerNotExpired("EM#SoDTalkTimer","GLOBAL")
+  !Global("EM#SoDFlirt","GLOBAL",1)
+  IsValidForPartyDialogue(Myself)
+  IsValidForPartyDialogue(Player1)
+  !StateCheck(Myself,STATE_SLEEPING)
+  CombatCounter(0)
+  !See([ENEMY])
+THEN
+  RESPONSE #100
+    SetGlobal("EM#SoDTalk","GLOBAL",11)
+END
+
+IF
+  InParty(Myself)
+  Global("SOD_fromimport","GLOBAL",1)
+  GlobalLT("CHAPTER","GLOBAL",13)
+  OR(6)
+    Global("EM#SoDTalk","GLOBAL",1)
+    Global("EM#SoDTalk","GLOBAL",3)
+    Global("EM#SoDTalk","GLOBAL",5)
+    Global("EM#SoDTalk","GLOBAL",7)
+    Global("EM#SoDTalk","GLOBAL",9)
+    Global("EM#SoDTalk","GLOBAL",11)
+  !Global("EM#SoDFlirt","GLOBAL",1)
+  IsValidForPartyDialogue(Myself)
+  IsValidForPartyDialogue(Player1)
+  !StateCheck(Myself,STATE_SLEEPING)
+  CombatCounter(0)
+  !See([ENEMY])
+THEN
+  RESPONSE #100
+    StartDialogueNoSet(Player1)
+END

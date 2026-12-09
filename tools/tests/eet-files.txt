@@ -164,3 +164,35 @@ EM#SC09.SPL
 # patched: CLASTEXT.2DA
 # patched: BGCLATXT.2DA
 # patched: SODCLTXT.2DA
+
+# Siege of Dragonspear (v0.8.0): SoD tables, rejoin scripts, the arrest and EET's move to SoA
+# patched: BDDIALOG.2DA
+# patched: BDBANTER.2DA
+# patched: BD0101.BCS
+# patched: BD7100.BCS
+# patched: BD3000.BCS
+# patched: BDCUT61.BCS
+# patched: K#TELBGT.BCS
+
+# Siege of Dragonspear wave 2 (v0.8.0): interjected SoD dialogues and the companions' join files the banters add to
+# patched: BDLIIA.DLG
+# patched: BDCAELAR.DLG
+# patched: BDBENCE.DLG
+# patched: BDHEPHER.DLG
+# patched: BDFSCOUT.DLG
+# patched: BDDUGRAF.DLG
+# patched: BDDELANC.DLG
+# patched: BDDEEP.DLG
+# patched: BDNEDERL.DLG
+# patched: BDDARNAS.DLG
+# patched: JAHEIRAJ.DLG
+# patched: MINSCJ.DLG
+# patched: DORNJ.DLG
+# patched: NEERAJ.DLG
+# patched: BDCORWIJ.DLG
+# patched: BDGLINTJ.DLG
+# patched: BDVOGHIJ.DLG
+# patched: BDMKHIIJ.DLG
+# Siege of Dragonspear wave 3 (v0.8.0): Elara's and Isolde's banter files (SoD pair and trio banters)
+# patched: ED#ELARB.DLG
+# patched: IS#ISOLB.DLG

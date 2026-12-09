@@ -1,0 +1,74 @@
+// Siege of Dragonspear (v0.8.0): added to the top of K#TELBGT.BCS (lib/sod.tpa)
+// with EVALUATE_BUFFER. EET creates K#TELBGT at the end of SoD (BD6100); it
+// takes the party's items, rests the party, then runs LeaveParty() and
+// DestroySelf() on every Player2-6 and moves the game to SoA. EET_end later
+// puts its own item blocks above these. Adapted from Elara's
+// bg2/baf/eet_parting.baf.
+//
+// Evelyn has no Shadows of Amn content yet. She is not destroyed with the
+// party: she leaves it first and stays alive (and global), so that a later SoA
+// component can move her, with her items and experience, instead of making a
+// new creature. Until then she simply stays behind in SoD's last area, which
+// the party never sees again.
+//
+// Safety net: her SoD rejoin is closed from CHAPTER 13 (lib/sod.tpa), and
+// BDCUT61 empties the party, so she should never be in the party here. If she
+// is, she must leave it before the destroy blocks run, and K#TELBGT must still
+// always finish. EET's K#TELBGT counts its own LOCALS K#FrameDelay: its
+// LeaveParty()+DestroySelf() blocks run on the pass at 3.
+//   A  K#FrameDelay below 3, once (EM#EETLeave): her AI on, LeaveParty(),
+//      Continue(), so K#TELBGT goes on as usual.
+//   B  K#FrameDelay 3, last resort: holds the pass (no Continue()) and asks
+//      again, at most 30 passes (EM#EETWait). After that K#TELBGT goes on.
+IF
+  InParty("EM#EVELY")
+  GlobalLT("K#FrameDelay","LOCALS",3)
+  Global("EM#EETLeave","LOCALS",0)
+THEN
+  RESPONSE #100
+    SetGlobal("EM#EETLeave","LOCALS",1)
+    SetGlobal("EM#EETParting","GLOBAL",3)
+    DisableAI("EM#EVELY",FALSE)
+    ActionOverride("EM#EVELY",LeaveParty())
+    Continue()
+END
+
+IF
+  InParty("EM#EVELY")
+  Global("K#FrameDelay","LOCALS",3)
+  GlobalLT("EM#EETWait","LOCALS",30)
+THEN
+  RESPONSE #100
+    IncrementGlobal("EM#EETWait","LOCALS",1)
+    SetGlobal("EM#EETParting","GLOBAL",3)
+    DisableAI("EM#EVELY",FALSE)
+    ActionOverride("EM#EVELY",LeaveParty())
+END
+
+// How she and the player parted, if the arrest (bg1/baf/eet_arrest.baf) did not
+// already record 3: 2 if she was met in SoD (EM#SoDMet 1: in the party when SoD
+// reached Baldur's Gate, rejoined, or greeted and left waiting), else 1. Only
+// for an Evelyn who joined the party in BG1 (EM#TalkTimerStarted 1). Never while
+// she is in the party: block A sets 3 with Continue(), and these blocks are
+// evaluated in the same pass, before its SetGlobal has run.
+IF
+  Global("EM#EETParting","GLOBAL",0)
+  Global("EM#TalkTimerStarted","GLOBAL",1)
+  Global("EM#SoDMet","GLOBAL",1)
+  !InParty("EM#EVELY")
+THEN
+  RESPONSE #100
+    SetGlobal("EM#EETParting","GLOBAL",2)
+    Continue()
+END
+
+IF
+  Global("EM#EETParting","GLOBAL",0)
+  Global("EM#TalkTimerStarted","GLOBAL",1)
+  !Global("EM#SoDMet","GLOBAL",1)
+  !InParty("EM#EVELY")
+THEN
+  RESPONSE #100
+    SetGlobal("EM#EETParting","GLOBAL",1)
+    Continue()
+END

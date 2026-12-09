@@ -226,7 +226,7 @@ CK_AREAS=$(cd "$OV" && ls BG26[0-9][0-9].ARE 2>/dev/null | sed 's/\.ARE$//' | tr
 CK_TRIG=$(python3 -I - "$T3/EM#EVELP.d" <<'PY'
 import re, sys
 t = re.sub(r"\s+", "", open(sys.argv[1], encoding="latin-1").read())
-m = re.search(r'IF~(Global\("EM#KickedOut","GLOBAL",0\)OR\(\d+\)[^~]*)~THENBEGIN', t)
+m = re.search(r'IF(?:WEIGHT#-?\d+)?(?:/\*.*?\*/)?~(Global\("EM#KickedOut","GLOBAL",0\)OR\(\d+\)[^~]*)~THENBEGIN', t)
 print(m.group(1) if m else "")
 PY
 )
@@ -240,9 +240,9 @@ python3 -I "$DW" "$T3" replies EM#EVELP '^Global\("EM#KickedOut","GLOBAL",0\)$' 
 python3 -I "$DW" "$T3" some EM#EVELP 'Global\("EM#KickedOut","GLOBAL",0\)OR\(\d+\)AreaCheck' 'MoveGlobal("BG3300",Myself,[' || FAILED=1
 python3 -I "$DW" "$T3" some EM#EVELP '^Global\("EM#KickedOut","GLOBAL",0\)$' 'MoveGlobal("BG3300",Myself,[' || FAILED=1
 python3 -I "$DW" "$T3" some EM#EVELP '^Global\("EM#KickedOut","GLOBAL",0\)$' '=SetGlobal("EM#KickedOut","GLOBAL",1)' || FAILED=1
-# Rejoin offer while waiting; with a full party she stays.
+# Rejoin offer while waiting; with a full party she stays (the BG1 rejoin offer and the SoD reunion, v0.8.0).
 python3 -I "$DW" "$T3" some EM#EVELP '^Global\("EM#KickedOut","GLOBAL",1\)$' 'JoinParty()' || FAILED=1
-python3 -I "$DW" "$T3" condavoid EM#EVELP 'NumInPartyGT(5)' 'JoinParty()' 1 || FAILED=1
+python3 -I "$DW" "$T3" condavoid EM#EVELP 'NumInPartyGT(5)' 'JoinParty()' 2 || FAILED=1
 
 # --- No literal asterisks in player-visible text (BG:EE shows them as typed) -------
 for t in "$REPO_DIR"/EM_Evelyn/tra/english/*.tra; do
@@ -254,9 +254,10 @@ done
 # With component 1 installed its blocks sit on top of her script (mature_check.py checks them);
 # the checks below are about the component 0 talk blocks only, so those are left out of the copy
 # (the world comment blocks, EM#W..., are checked in their own section; the quest blocks, EM#Q...,
-# by story_check.py, the six talks C, EM#TalkC, by talks_check.py).
+# by story_check.py, the six talks C, EM#TalkC, by talks_check.py, the SoD march talk, EM#SoD..., in the
+# SoD section).
 EBAF="$T3/EM#EVELY.core.baf"
-/usr/bin/awk '/^IF/ { blk = "" } { blk = blk $0 "\n" } /^END/ { if (index(blk, "EM#Mature") == 0 && index(blk, "EM#Scene") == 0 && index(blk, "EM#W") == 0 && index(blk, "EM#Q") == 0 && index(blk, "EM#TalkE") == 0 && index(blk, "EM#TalkI") == 0 && index(blk, "EM#TalkG") == 0 && index(blk, "EM#TalkC") == 0 && index(blk, "SetGlobal(\"EM#Story") == 0) printf "%s\n", blk }' "$T3/EM#EVELY.baf" > "$EBAF"
+/usr/bin/awk '/^IF/ { blk = "" } { blk = blk $0 "\n" } /^END/ { if (index(blk, "EM#Mature") == 0 && index(blk, "EM#Scene") == 0 && index(blk, "EM#W") == 0 && index(blk, "EM#Q") == 0 && index(blk, "EM#TalkE") == 0 && index(blk, "EM#TalkI") == 0 && index(blk, "EM#TalkG") == 0 && index(blk, "EM#TalkC") == 0 && index(blk, "SetGlobal(\"EM#Story") == 0 && index(blk, "EM#SoD") == 0) printf "%s\n", blk }' "$T3/EM#EVELY.baf" > "$EBAF"
 # (WeiDU decompiles StartDialogueNoSet as StartDialogNoSet, so the checks match StartDialog.)
 # Every raise block (timer expired) and every start block carries the chapter
 # gates and every condition that makes it safe to talk.
@@ -305,26 +306,15 @@ done
   index($0, "RealSetGlobalTimer(\"EM#TalkTimer\",\"GLOBAL\",") { t = 1 }
   /^END/ { if (i && z && s && t) found = 1 }
   END { exit !found }' "$EBAF" || fail "EM#EVELY.BCS has no first-join block (InParty, EM#TalkTimerStarted 0 -> 1, starts EM#TalkTimer)"
-# Review Focus 2: in the party at the SoD transition she leaves silently and is destroyed.
+# Siege of Dragonspear (v0.8.0): she goes on with the party. The only DestroySelf() left in her script is
+# the never-joined cleanup (EM#TalkTimerStarted 0), and nothing makes her leave the party.
 /usr/bin/awk '
-  /^IF/ { i = f = g = l = d = x = 0 }
-  index($0, "InParty(Myself)") { i = 1 }
-  index($0, "Global(\"SOD_fromimport\",\"GLOBAL\",1)") { f = 1 }
-  index($0, "GlobalGT(\"CHAPTER\",\"GLOBAL\",7)") { g = 1 }
-  index($0, "LeaveParty()") { l = 1 }
+  /^IF/ { t = d = 0 }
+  index($0, "Global(\"EM#TalkTimerStarted\",\"GLOBAL\",0)") { t = 1 }
   index($0, "DestroySelf()") { d = 1 }
-  /Dialog|DisplayString|SayText|SetGlobal|Wait\(|Face|MoveGlobal|Create/ { x = 1 }
-  /^END/ { if (i && f && g && l && d && !x) found = 1 }
-  END { exit !found }' "$EBAF" || fail "EM#EVELY.BCS has no silent SoD-exit block (InParty, SOD_fromimport 1 or CHAPTER > 7 -> LeaveParty(), DestroySelf())"
-# Dismissed (ever in the party) and left in a BG1 area: she is destroyed too, no copy remains.
-/usr/bin/awk '
-  /^IF/ { n = t = g = d = 0 }
-  index($0, "!InPartyAllowDead(Myself)") { n = 1 }
-  index($0, "Global(\"EM#TalkTimerStarted\",\"GLOBAL\",1)") { t = 1 }
-  index($0, "GlobalGT(\"CHAPTER\",\"GLOBAL\",7)") { g = 1 }
-  index($0, "DestroySelf()") { d = 1 }
-  /^END/ { if (n && t && g && d) found = 1 }
-  END { exit !found }' "$EBAF" || fail "EM#EVELY.BCS does not destroy a dismissed Evelyn after chapter 7 (!InPartyAllowDead, EM#TalkTimerStarted 1)"
+  /^END/ { if (d && !t) bad++ }
+  END { exit bad > 0 }' "$EBAF" || fail "EM#EVELY.BCS destroys an Evelyn who has joined (the SoD exit must be gone, v0.8.0)"
+grep -q 'LeaveParty()' "$EBAF" && fail "EM#EVELY.BCS still makes her leave the party (the SoD exit must be gone, v0.8.0)"
 # The fourteen talks: start states, gates, replies, flirt counter and friendship ending.
 python3 -I "$REPO_DIR/tools/tests/talks_check.py" "$T3" || FAILED=1
 # No hard-coded text in the talk dialogue.
@@ -364,9 +354,9 @@ done
   index($0, "!See([ENEMY])") { en = 1 }
   /^END/ { if (i && s && e && p && k && sl && c && ch && so && en) found = 1 }
   END { exit !found }' "$EBAF" || fail "EM#EVELY.BCS has no talk 9 start block (EM#Talk9 1, not while ED#ElaraTalk9 or IS#Talk9 is 1)"
-# The SoD-exit block is still the first joined block.
-/usr/bin/awk '/^IF/ { n++; blk = "" } { blk = blk $0 "\n" } /^END/ { if (n == 3) { exit !(index(blk, "LeaveParty()") && index(blk, "DestroySelf()")) } }' "$EBAF" \
-  || fail "EM#EVELY.BCS: the SoD-exit block is not the third block (after the two cleanup blocks)"
+# The never-joined cleanup is still the first block (the SoD exit is gone from v0.8.0).
+/usr/bin/awk '/^IF/ { n++; blk = "" } { blk = blk $0 "\n" } /^END/ { if (n == 1) { exit !(index(blk, "Global(\"EM#TalkTimerStarted\",\"GLOBAL\",0)") && index(blk, "DestroySelf()")) } }' "$EBAF" \
+  || fail "EM#EVELY.BCS: the never-joined cleanup is not the first block"
 # Dialogue: one start state, three endings (talks_check.py above). Text only in .tra.
 if grep -E 'SAY[[:space:]]+~|REPLY[[:space:]]+~' "$REPO_DIR/EM_Evelyn/bg1/dlg/talk9.d" 2>/dev/null; then
   fail "talk9.d has text outside the .tra files"
@@ -540,6 +530,10 @@ for f in EM#EVELB ED#ELARB IS#ISOLB; do
 done
 # Vanilla BG1 companions' banter files (banters with them, bg1/dlg/vanilla_banters.d).
 for f in BIMOEN BJAHEI BKHALI BMINSC_ BKIVAN BCORAN BVICON BEDWIN_ BDYNAH BBRANW BAJANT BSAFAN BGARRI BXZAR BMONTA BKAGAI BTIAX BFALDO BSHART BALORA BELDOT; do
+  [ -f "$OV/$f.DLG" ] && cp "$OV/$f.DLG" "$T6/$f.DLG"
+done
+# SoD companions' join files (banters with them, bg1/dlg/sod_banters.d, v0.8.0).
+for f in JAHEIRAJ MINSCJ DORNJ NEERAJ BDCORWIJ BDGLINTJ BDVOGHIJ BDMKHIIJ; do
   [ -f "$OV/$f.DLG" ] && cp "$OV/$f.DLG" "$T6/$f.DLG"
 done
 if [ -f "$T6/EM#EVELB.DLG" ]; then
@@ -765,6 +759,156 @@ python3 -I "$REPO_DIR/tools/tests/scout_check.py" clab "$GAME_DIR" || FAILED=1
 python3 -I "$REPO_DIR/tools/tests/scout_check.py" spells "$GAME_DIR" || FAILED=1
 # Text: Evelyn is a Scout, not a ranger (reads the .tra files, not the game).
 python3 -I "$REPO_DIR/tools/tests/scout_check.py" text "$REPO_DIR" || FAILED=1
+
+# --- Siege of Dragonspear, wave 1 (v0.8.0): tables, rejoin points, dismissal, the end of SoD ---------------
+python3 -I - "$OV" <<'PY' || FAILED=1
+import os, sys
+ov = sys.argv[1]
+bad = 0
+def row(table, key):
+    for l in open(os.path.join(ov, table), encoding="latin-1").read().splitlines():
+        r = l.split()
+        if r and r[0].upper() == key: return [x.upper() for x in r]
+    return None
+r = row("BDDIALOG.2DA", "EM#EVELY")
+if r != ["EM#EVELY", "EM#EVELP", "EM#EVELJ", "EM#EVELD"]:
+    print("check: BDDIALOG.2DA row for EM#EVELY is %s, want EM#EVELP EM#EVELJ EM#EVELD" % r); bad = 1
+r = row("BDBANTER.2DA", "EM#EVELY")
+if r != ["EM#EVELY", "EM#EVELB"]:
+    print("check: BDBANTER.2DA row for EM#EVELY is %s, want EM#EVELB" % r); bad = 1
+sys.exit(bad)
+PY
+TS="$TMP/tsod"
+mkdir -p "$TS"
+for f in BD0101.BCS BD7100.BCS BD3000.BCS BDCUT61.BCS K#TELBGT.BCS; do
+  if [ -f "$OV/$f" ]; then cp "$OV/$f" "$TS/$f"; else fail "override/$f is missing"; fi
+done
+(cd "$TMP" && ls tsod | sed 's|^|tsod/|' | tr '\n' '\0' |
+  xargs -0 "$WEIDU" --game . --use-lang en_US --noautoupdate --nofrom --out tsod >"$TMP/decompile-sod.log" 2>&1)
+# Each rejoin script moves a former companion out of the party to her point, once per stage, before chapter 13.
+for a in BD0101 BD7100 BD3000; do
+  /usr/bin/awk '
+    /^IF/ { b = n = d = c = m = 0 }
+    index($0, "BeenInParty(\"EM#EVELY\")") { b = 1 }
+    index($0, "!InParty(\"EM#EVELY\")") { n = 1 }
+    index($0, "!Dead(\"EM#EVELY\")") { d = 1 }
+    index($0, "GlobalLT(\"CHAPTER\",\"GLOBAL\",13)") { c = 1 }
+    index($0, "MoveGlobal(\"" AREA "\",\"EM#EVELY\"") { m = 1 }
+    /^END/ { if (b && n && d && c && m) found = 1 }
+    END { exit !found }' AREA="$a" "$TS/$a.baf" || fail "$a.BCS has no EM#EVELY rejoin block (BeenInParty, out of the party, alive, chapter < 13, MoveGlobal to $a)"
+done
+grep -q 'SetGlobal("EM#EETParting","GLOBAL",3)' "$TS/BDCUT61.baf" || fail "BDCUT61.BCS does not record EM#EETParting 3"
+grep -q 'ActionOverride("EM#EVELY",LeaveParty())' "$TS/K#TELBGT.baf" || fail "K#TELBGT.BCS does not make her leave the party before EET destroys it"
+for v in 1 2; do
+  grep -q "SetGlobal(\"EM#EETParting\",\"GLOBAL\",$v)" "$TS/K#TELBGT.baf" || fail "K#TELBGT.BCS does not record EM#EETParting $v"
+done
+# Post dialogue: the SoD states (reunion, palace, camps, closing areas, after the arrest).
+for v in 'Global("EM#SoDMet","GLOBAL",0)' 'MoveGlobal("BD0101",Myself' 'MoveGlobal("BD1000",Myself' 'MoveGlobal("BD7100",Myself' 'MoveGlobal("BD3000",Myself' 'AreaCheck("BD4700")' 'GlobalGT("CHAPTER","GLOBAL",12)' 'SetGlobal("bd_joined","LOCALS",0)'; do
+  grep -qF "$v" "$T3/EM#EVELP.d" || fail "EM#EVELP.DLG has no SoD state with $v"
+done
+# No literal text in the SoD source.
+for f in sod sod_flirt sod_banters sod_interjections sod_talks sod_elara sod_isolde sod_trio; do
+  if grep -E 'SAY[[:space:]]+~|REPLY[[:space:]]+~' "$REPO_DIR/EM_Evelyn/bg1/dlg/$f.d" 2>/dev/null; then
+    fail "$f.d has text outside the .tra files"
+  fi
+done
+
+# --- Siege of Dragonspear, wave 2 (v0.8.0): romance follow-up, banters, interjections ---------------------
+# Reunion lines after the kiss and after the race, and the march talk: five start states in EM#EVELJ
+# (EM#SoDFlirt 1, chapters 8-12), started by the bottom blocks of her script. The start-block needle has
+# its indent so that the SoD talk blocks' !Global("EM#SoDFlirt","GLOBAL",1) does not match.
+for v in 'Global("EM#FlirtEnd","GLOBAL",1)' 'SetGlobal("EM#SoDFlirt","GLOBAL",2)'; do
+  grep -qF "$v" "$T3/EM#EVELP.d" || fail "EM#EVELP.DLG has no SoD reunion line with $v"
+done
+n=$(python3 -I - "$T3/EM#EVELJ.d" <<'PY'
+import re, sys
+t = open(sys.argv[1], encoding="latin-1").read()
+print(sum(1 for m in re.finditer(r"IF\s+(?:WEIGHT\s+#-?\d+\s*)?(?:/\*.*?\*/\s*)?~([^~]*)~\s+THEN\s+BEGIN", t, re.S)
+          if 'Global("EM#SoDFlirt","GLOBAL",1)' in m.group(1) and 'GlobalLT("CHAPTER","GLOBAL",13)' in m.group(1)))
+PY
+)
+[ "$n" = 5 ] || fail "EM#EVELJ.DLG has $n march-talk start states (EM#SoDFlirt 1, chapter below 13), want 5"
+gate_blocks "$T3/EM#EVELY.baf" 'SetGlobal("EM#SoDFlirt","GLOBAL",1)' "EM#EVELY.baf raise of the SoD march talk" 'GlobalLT("CHAPTER","GLOBAL",13)'
+gate_blocks "$T3/EM#EVELY.baf" '  Global("EM#SoDFlirt","GLOBAL",1)' "EM#EVELY.baf start of the SoD march talk" 'GlobalGT("CHAPTER","GLOBAL",7)'
+# Ten banters with the SoD companions, each once, in SoD's march only.
+cp "$OV/EM#EVELB.DLG" "$TS/" 2>/dev/null || fail "override/EM#EVELB.DLG is missing"
+for f in BDLIIA BDCAELAR BDBENCE BDHEPHER BDFSCOUT BDDUGRAF BDDELANC BDDEEP BDNEDERL BDDARNAS; do cp "$OV/$f.DLG" "$TS/" 2>/dev/null || fail "override/$f.DLG is missing"; done
+(cd "$TMP" && ls tsod/*.DLG | tr '\n' '\0' |
+  xargs -0 "$WEIDU" --game . --use-lang en_US --noautoupdate --nofrom --out tsod >"$TMP/decompile-sod2.log" 2>&1)
+for g in Jaheira Jaheira2 Minsc Minsc2 Corwin Glint Voghiln MKhiin Dorn Neera; do
+  grep -q "SetGlobal(\"EM#SoDB$g\",\"GLOBAL\",1)" "$TS/EM#EVELB.d" || fail "EM#EVELB.DLG has no SoD banter EM#SoDB$g"
+done
+python3 -I - "$TS/EM#EVELB.d" <<'PY' || FAILED=1
+import re, sys
+t = open(sys.argv[1], encoding="latin-1").read()
+bad = 0
+for m in re.finditer(r"IF\s+(?:WEIGHT\s+#-?\d+\s*)?(?:/\*.*?\*/\s*)?~([^~]*)~\s+THEN\s+BEGIN", t, re.S):
+    trig = m.group(1)
+    if "EM#SoDB" in trig and not ('GlobalGT("CHAPTER","GLOBAL",' in trig and 'GlobalLT("CHAPTER","GLOBAL",13)' in trig):
+        print("check: an SoD banter in EM#EVELB.DLG lacks the chapter 8-12 gate"); bad = 1
+sys.exit(bad)
+PY
+# --- Siege of Dragonspear, wave 3 (v0.8.0): talks with the player, banters with Elara, Isolde and the trio ---
+# Six talks in EM#EVELJ (EM#SoDTalk 2n-1, SoD only), raised and started by her script.
+for n in 1 2 3 4 5 6; do
+  python3 -I - "$T3/EM#EVELJ.d" "$n" <<'PY' || FAILED=1
+import re, sys
+t = open(sys.argv[1], encoding="latin-1").read(); n = int(sys.argv[2])
+ok = [m for m in re.finditer(r"IF\s+(?:WEIGHT\s+#-?\d+\s*)?(?:/\*.*?\*/\s*)?~([^~]*)~\s+THEN\s+BEGIN", t, re.S)
+      if 'Global("EM#SoDTalk","GLOBAL",%d)' % (2 * n - 1) in m.group(1)
+      and 'Global("SOD_fromimport","GLOBAL",1)' in m.group(1) and 'GlobalLT("CHAPTER","GLOBAL",13)' in m.group(1)]
+if len(ok) != 1: print("check: EM#EVELJ.DLG has %d start states for SoD talk %d, want 1" % (len(ok), n)); sys.exit(1)
+if t.count('SetGlobal("EM#SoDTalk","GLOBAL",%d)' % (2 * n)) != 3: print("check: SoD talk %d does not set EM#SoDTalk %d on its three replies" % (n, 2 * n)); sys.exit(1)
+PY
+  gate_blocks "$T3/EM#EVELY.baf" "SetGlobal(\"EM#SoDTalk\",\"GLOBAL\",$((2 * n - 1)))" "EM#EVELY.baf raise of SoD talk $n" 'GlobalLT("CHAPTER","GLOBAL",13)'
+done
+gate_blocks "$T3/EM#EVELY.baf" 'SetGlobal("EM#SoDTalk","GLOBAL",' "EM#EVELY.baf SoD talk raise blocks" 'Global("SOD_fromimport","GLOBAL",1)'
+gate_blocks "$T3/EM#EVELY.baf" 'SetGlobal("EM#SoDTalk","GLOBAL",' "EM#EVELY.baf SoD talk raise blocks" '!Global("EM#SoDFlirt","GLOBAL",1)'
+gate_blocks "$T3/EM#EVELY.baf" 'SetGlobal("EM#SoDTalk","GLOBAL",' "EM#EVELY.baf SoD talk raise blocks" 'CombatCounter(0)'
+# Banters with Elara, Isolde and the trio: only with their mods; counters and the SoD gate.
+WANT_E=0; WANT_I=0
+[ -f "$OV/ED#ELARB.DLG" ] && WANT_E=1
+[ -f "$OV/IS#ISOLB.DLG" ] && WANT_I=1
+for f in ED#ELARB IS#ISOLB; do [ -f "$OV/$f.DLG" ] && cp "$OV/$f.DLG" "$TS/"; done
+(cd "$TMP" && for f in ED#ELARB IS#ISOLB; do [ -f "tsod/$f.DLG" ] && printf 'tsod/%s.DLG\0' "$f"; done |
+  xargs -0 "$WEIDU" --game . --use-lang en_US --noautoupdate --nofrom --out tsod >"$TMP/decompile-sod3.log" 2>&1)
+cnt() { cat "$TS"/EM#EVELB.d "$TS"/ED#ELARB.d "$TS"/IS#ISOLB.d 2>/dev/null | grep -c "$1"; }
+[ "$(cnt 'IncrementGlobal("EM#BElaraSoD"')" = $((6 * WANT_E)) ] || fail "SoD banters with Elara: $(cnt 'IncrementGlobal("EM#BElaraSoD"') openings, want $((6 * WANT_E))"
+[ "$(cnt 'IncrementGlobal("EM#BIsoldeSoD"')" = $((6 * WANT_I)) ] || fail "SoD banters with Isolde: $(cnt 'IncrementGlobal("EM#BIsoldeSoD"') openings, want $((6 * WANT_I))"
+[ "$(cnt 'IncrementGlobal("EM#BTrioSoD"')" = $((2 * WANT_E * WANT_I)) ] || fail "SoD trio banters: wrong number of EM#BTrioSoD openings"
+[ "$(cnt 'SetGlobal("EM#BTrioSoDJ"')" = $((WANT_E * WANT_I)) ] || fail "SoD jealousy banter: wrong number of openings"
+python3 -I - "$TS" <<'PY' || FAILED=1
+import glob, re, sys
+bad = 0
+for f in glob.glob(sys.argv[1] + "/*.d"):
+    t = open(f, encoding="latin-1").read()
+    for m in re.finditer(r"IF\s+(?:WEIGHT\s+#-?\d+\s*)?(?:/\*.*?\*/\s*)?~([^~]*)~\s+THEN\s+BEGIN", t, re.S):
+        g = m.group(1)
+        if any(k in g for k in ("EM#BElaraSoD", "EM#BIsoldeSoD", "EM#BTrioSoD")):
+            if not ('GlobalLT("CHAPTER","GLOBAL",13)' in g and 'GlobalGT("bd_plot","GLOBAL",' in g and '!RealGlobalTimerNotExpired("EM#BTimer","GLOBAL")' in g):
+                print("check: an SoD partner banter in %s lacks the SoD gates or the shared timer" % f.split("/")[-1]); bad = 1
+sys.exit(bad)
+PY
+# Interjection answers: Elara's two and Isolde's two only with their mods.
+grep -rqs 'ED#E2J\|ED#ELARJ' "$REPO_DIR/EM_Evelyn/bg1/dlg/sod_interjections.d" && fail "sod_interjections.d names Elara's join file directly (it must come from lib/sod.tpa)"
+
+# --- Siege of Dragonspear, wave 4 (v0.8.0): scout senses in SoD ---------------------------------------
+# 11 place lines, 8 creature warnings, 6 camp remarks; every block gated to SoD's march (chapter 8-12).
+[ "$(grep -c 'SetGlobal("EM#SoDX[A-Z][A-Za-z]*","GLOBAL",1)' "$T3/EM#EVELY.baf")" -ge 11 ] || fail "EM#EVELY.BCS: fewer than 11 SoD place lines (EM#SoDX<Place>)"
+[ "$(grep -c 'SetGlobal("EM#SoDZ' "$T3/EM#EVELY.baf")" = 8 ] || fail "EM#EVELY.BCS: want 8 SoD creature warnings (EM#SoDZ<Type>)"
+[ "$(grep -c 'SetGlobal("EM#SoDCamp"' "$T3/EM#EVELY.baf")" = 6 ] || fail "EM#EVELY.BCS: want 6 SoD camp remarks (EM#SoDCamp)"
+for pre in EM#SoDX EM#SoDZ EM#SoDCamp; do
+  for g in 'GlobalLT("CHAPTER","GLOBAL",13)' 'GlobalGT("CHAPTER","GLOBAL",7)' 'CombatCounter(0)' 'InParty(Myself)'; do
+    gate_blocks "$T3/EM#EVELY.baf" "SetGlobal(\"$pre" "EM#EVELY.baf SoD scout blocks ($pre)" "$g"
+  done
+  /usr/bin/awk -v pre="SetGlobal(\"$pre" '/^IF/ { blk = "" } { blk = blk $0 "\n" } /^END/ { if (index(blk, pre) && (index(blk, "StartDialog") || index(blk, "Create") || index(blk, "Give") || index(blk, "Enemy()"))) bad++ } END { exit bad > 0 }' "$T3/EM#EVELY.baf" \
+    || fail "EM#EVELY.BCS: an SoD scout block ($pre) does more than speak and set its own globals"
+done
+
+# Twelve interjections, each once.
+for i in 1 2 3 4 5 6 7 8 9 10 11 12; do
+  grep -qs "EM#SoDI$i\"" "$TS"/*.d || fail "no SoD interjection EM#SoDI$i in the decompiled SoD dialogues"
+done
 
 # --- Later tasks append checks here ---------------------------------------------
 

@@ -1,0 +1,357 @@
+// Siege of Dragonspear (v0.8.0). Text only. Numbers 8000-8999.
+// 8000-8099  reunion, dismissal and the arrest (bg1/dlg/sod.d)
+
+// --- Reunion: the first talk in SoD after she was moved to a rejoin point ---
+@8000 = ~(She is sitting on a crate, restringing her bow. She looks up and her face splits into a grin.) <CHARNAME>! There you are. Half the city says you're a hero and the other half says you're trouble. I told them both they were right. Do you still need a scout?~
+@8001 = ~I do. Come with us, Evelyn.~
+@8002 = ~Not yet. Wait for me here.~
+@8003 = ~(She salutes with the bow.) Then I'll be here, looking patient. I'm terrible at it, but I'm practising.~
+
+// --- Dismissal in SoD ---
+@8010 = ~(She glances north, where the army is going.) Leaving me behind? Out here? All right. Where do you want me?~
+@8011 = ~Stay with us.~
+@8012 = ~Wait here.~
+@8013 = ~Go to the Ducal Palace and wait for me there.~
+@8014 = ~The palace. Me, among dukes and their cushions. I'll try not to steal anything. Come and get me before I start liking it.~
+@8015 = ~Go back to the camp and wait for me there.~
+@8016 = ~Back to camp, then. I'll keep a fire going and an ear open. Don't make me come looking for you.~
+@8017 = ~Here? All right. I'll find a rock and look mysterious. Come back for me, won't you?~
+@8018 = ~(Relief, quickly hidden.) Good. I'd only have followed you anyway, and then we'd both be embarrassed.~
+// Dismissed in chapter 12 in an area that closes behind the party (sod.d em_sod_dismissed_closed): she refuses and stays.
+@8019 = ~Leave you? Here? There's no road back from this place, <CHARNAME>, and I'm not finding my own way out of it. I'm staying right behind you.~
+
+// --- After the arrest (chapter 13): she cannot follow ---
+@8020 = ~(Her eyes are red, but her voice is steady.) They're taking you away, and they won't let me come. So I'll do what a scout does. I'll keep my head down, keep my ears open, and find you again. Don't you dare give up before I do.~
+
+// 8100-8199  romance follow-up after talk 9 (bg1/dlg/sod.d reunion lines, bg1/dlg/sod_flirt.d march talk)
+// Reunion, after the kiss (EM#FlirtEnd 1): one warmer line, then the plain reunion.
+@8100 = ~(She sees you, drops the bow on the crate, and for a moment forgets to be cool about it.) You. (She catches herself and picks the bow up again.) I had a whole speech ready. It was very dignified. I've forgotten all of it. I've thought about that kiss every day since Baldur's Gate, so I hope you came for me and not for the scenery.~
+// Reunion, after she lost the race fair and square (the queue ending of talk 9).
+@8101 = ~(She raises a hand before you can speak.) Don't worry, I'm not here to make a scene. Still a good loser. Still the best scout you ever had, too, which is the part that matters.~
+// March talk, after the kiss.
+@8110 = ~(She falls into step beside you, close enough that your sleeves touch.) Can I say something soppy? It's a long march and I've been saving it. Every night in camp, everyone talks about what they'll do when the war's over. Farms, taverns, a rich widow for Voghiln. I keep thinking: I don't need to plan. I'll just be wherever you are, and we'll argue about the map.~
+@8111 = ~I'd like that. Even the arguing.~
+@8112 = ~Let's get through the war first, Evelyn.~
+@8113 = ~(She grins, delighted, and bumps your hip with hers.) Good. I'll practise being right about directions. You practise pretending I'm not.~
+@8114 = ~(She nods, and the grin turns softer.) First the war. Fine. But I'm keeping my place on your left side of the fire, war or no war. That's not soppy. That's tactics.~
+// March talk, after she lost the race.
+@8115 = ~(She walks beside you for a while, then says, very casually.) For the record, I'm not still sulking. I sulked for exactly one evening in Baldur's Gate, with a pie. It was a very good pie. Now I'm just the friend who makes sure you both eat properly.~
+@8116 = ~You're the best friend I could ask for.~
+@8117 = ~You're allowed to sulk a little longer.~
+@8118 = ~(She goes pink and waves it away.) Stop it. I'll cry on the bowstring and it'll go slack. Come on, the scouts say there's a ford ahead.~
+@8119 = ~(She laughs.) Generous. I'll take one more evening, and one more pie. You're paying.~
+// March talk, friendship (or talk 9 never played).
+@8120 = ~(She drops back to walk beside you, sucking a cut thumb.) Do you ever look at all this, the banners, the wagons, the soldiers singing badly, and think, how did I get here? Last year I was chasing my brothers' goat out of the turnips. Now I'm scouting for a war. Mother will never believe a word of it.~
+@8121 = ~I'll write her a letter and swear it's true.~
+@8122 = ~We got here one step at a time. Same way we'll get back.~
+@8123 = ~(She laughs out loud.) Would you? Sign it "the Hero of Baldur's Gate". She'll frame it. Then she'll ask why my handwriting got so neat.~
+@8124 = ~(She thinks about that, and nods.) One step at a time. That's a scout's answer. You've been listening to me, haven't you? I knew it.~
+
+// 8200-8299  interjections (bg1/dlg/sod_interjections.d)
+// 1. BDLIIA 2: Liia believes she can save Imoen from the poison.
+@8200 = ~(Evelyn's knuckles are white on her bow.) Then save her, please. The world's too quiet without her laughing at the wrong moment.~
+// 2. BDCAELAR 26: the Dragonspear dead who cannot die.
+@8201 = ~That's... that's horrible. Even a hunted deer gets an end. Who would keep a soul running for a hundred years?~
+// 3. BDBENCE 55: the crusade attacks the camp.
+@8202 = ~Fire on the north edge! I'll get up high and call where they're coming from. Don't stand in the light!~
+// 4. BDCAELAR 50: Caelar calls every sacrifice worthwhile.
+@8203 = ~(Quietly.) Easy to say when someone else did the paying. I met some of them on the road. They didn't look like it was worth it.~
+// 5. BDHEPHER 19: Aun Argent gave himself in Caelar's place.
+@8204 = ~(Evelyn goes quiet for a moment.) Her uncle. He did that for her. My brothers would do something that stupid for me. I'd never forgive them, and I'd never stop loving them for it.~
+// 6. BDBENCE 68: the arrest for Skie's murder.
+@8205 = ~No! You've got this wrong! I can read a trail. Somebody set this up, and they wanted you to find exactly this. Look properly!~
+
+// 8300-8499  banters with the SoD companions (bg1/dlg/sod_banters.d), 16 numbers each
+// Jaheira 1: Mielikki and Silvanus (Evelyn opens)
+@8300 = ~Jaheira, can I ask you something about druid things? I pray to Mielikki, and you're Silvanus. Does that make us rivals? Should I be glaring at you over the fire?~
+@8301 = ~Silvanus and the Lady of the Forest want much the same, child. The forest whole, and its creatures in balance. Glare if you must. You will only tire your eyes.~
+@8302 = ~Good. I'm terrible at glaring. My brothers say I look like a puppy who's lost a sock.~
+@8303 = ~(The corner of Jaheira's mouth moves.) An apt description. Though a puppy does not read deer sign as well as you do. Who taught you?~
+@8304 = ~My father. He said, the forest tells you everything if you stop talking. (She pauses.) Which is why I'm better in the forest than in camp.~
+@8305 = ~Then perhaps you should spend more time in the forest. For all our sakes.~
+// Jaheira 2: trusting people (Evelyn opens; chapter 10 on)
+@8316 = ~Jaheira, you're a Harper. You must have a rule for this. How do you know who to trust, in a camp full of people who all smile at you?~
+@8317 = ~I do not trust the smile. I watch what they do when they believe no one is watching. And I keep my hand near my blade until they have earned the right to see it relax.~
+@8318 = ~That sounds exhausting. I trusted the wrong man once, in Beregost. He smiled lovely. I nearly helped him rob a family.~
+@8319 = ~And yet you still trust. I have seen you share your food with refugees you met that morning.~
+@8320 = ~I still trust. I just check their boots first now. Muddy boots on a man who says he's been in town all day? (She taps her nose.) Scout's rule.~
+@8321 = ~(Jaheira nods, slowly.) A good rule. You learn faster than most, Evelyn. Do not let the war teach you the rest too quickly.~
+// Minsc 1: Boo the scout (Evelyn opens)
+@8332 = ~Minsc, I've been watching Boo. He sniffs the wind before every fight. Is he... scouting?~
+@8333 = ~Ha! Finally, someone sees it! Boo is the finest scout in all of Rashemen! He smells evil three valleys away, and cheese four valleys away!~
+@8334 = ~Four for cheese? That's a better nose than mine. Could he teach me?~
+@8335 = ~Boo says you must first learn to sit very still in a pocket for many hours. Also to bite the nose of anyone who does not respect you.~
+@8336 = ~(Evelyn considers this seriously.) I can do the second one. The pocket might be a problem.~
+@8337 = ~Boo says the pocket is a matter of spirit, not size! He believes in you, little archer!~
+// Minsc 2: the small ones (Evelyn opens; chapter 10 on)
+@8348 = ~Minsc, why do you always walk between me and the trees when we pass through the woods?~
+@8349 = ~Because you are small and brave and you laugh much, and such people are the ones evil likes best to hurt. Minsc does not allow it. Boo neither.~
+@8350 = ~I'm not that small! I'm taller than Glint!~
+@8351 = ~That is true. But Glint is a gnome, and gnomes are a different sort of small. You are the sort of small with a mother waiting at home. Minsc remembers such things.~
+@8352 = ~(Evelyn goes quiet, then smiles.) All right. You can walk on the tree side. But I'm walking on the side with the good view. Someone has to see the trouble coming.~
+@8353 = ~A fine plan! Minsc hits it, you shoot it, Boo bites it. Evil will have no sides left!~
+// Corwin: two archers (Evelyn opens)
+@8364 = ~Captain Corwin, I've been watching you shoot. You hold your breath halfway out. My father does that.~
+@8365 = ~Your father knew what he was doing. Most of my recruits hold it in until they turn blue and miss anyway. You draw to the cheek, not the ear. Longbow habit?~
+@8366 = ~My father's bow. Too long for me when I was ten, so I learned to cheat it. He said the bow didn't care how I held it, as long as the deer went down.~
+@8367 = ~The Fist would make you unlearn that in a week. (A beat.) The Fist would be wrong. Want a match at the next camp? Twenty paces, wands, loser cleans the other's kit.~
+@8368 = ~You're on. I should warn you, I've been cleaning my own kit for years. I'm very bad at it. You'll be sorry when you win.~
+@8369 = ~Ha. Rohma says the same thing about her chores. Twenty paces, Marlowe.~
+// Glint: a fellow thief (Evelyn opens)
+@8380 = ~Glint, is it true Baravar Cloakshadow's priests have to play a prank a day? Because my socks have been tied in knots three mornings running.~
+@8381 = ~A prank a day? Pfft. That's just a guideline. More of a suggestion, really. And who says it was me? Could have been the goblin. Could have been the wind.~
+@8382 = ~The wind doesn't tie a sheepshank. You do. I watched you practise on the tent ropes.~
+@8383 = ~(Glint looks wounded, then delighted.) You watched me? Without me seeing? Oh, I like you. You've got real promise. Baravar would want you to pick a lock or two. For balance.~
+@8384 = ~I pick locks now. Officially. I'm a thief. Well, a scout. A thief who mostly opens doors for other people. It's very respectable.~
+@8385 = ~That's the most gnomish thing I've ever heard a human say. Here, let me show you a trick with a wire. And I'll untie your socks. Probably.~
+// Voghiln: a marriage proposal (Evelyn opens)
+@8396 = ~Voghiln, you've proposed to every unmarried woman in this camp. Except me. I'm starting to take it personally.~
+@8397 = ~Ah! Little archer! Voghiln has not forgotten you! He was saving the best for last, as with mead and roast boar!~
+@8398 = ~Very smooth. All right, sell yourself. What do I get as Mrs Voghiln?~
+@8399 = ~A husband with a great voice, a great beard, a great belly, and a great talent in the furs, which skalds still sing of in three villages!~
+@8400 = ~Three villages? That's a lot of singing about furs. (She pretends to think.) I'll tell you what. If you can track me through the woods at night, I'll consider it.~
+@8401 = ~Ha! A challenge! Voghiln accepts! (He pauses.) Voghiln will need a torch. And a map. And perhaps a hound. Voghiln withdraws for now, but his heart remains yours!~
+// M'Khiin: the goblin (Evelyn opens)
+@8412 = ~M'Khiin, can I sit here? Everyone else gives you a lot of room. I thought you might like some company. Or at least someone to share the fire.~
+@8413 = ~You are a hunter. I have seen you skin rabbits. Your kind hunted my kind for sport in the hills. Why sit with the goblin?~
+@8414 = ~Goblins raided our sheep every autumn. I've shot at goblins. (She shrugs.) But you're not them. You fixed Glint's arm when no one asked. That's what I judge you by.~
+@8415 = ~(M'Khiin is silent for a long moment.) The spirits say you are a fool. A kind fool. They do not often say kind.~
+@8416 = ~I've been called worse. Mostly by my brothers. Do you want half this rabbit?~
+@8417 = ~(She takes it.) Half. Next time M'Khiin catches the rabbit, and you take half. That is fair.~
+// Dorn: the cheerful one (Evelyn opens)
+@8428 = ~Dorn, do you ever smile? I'm only asking because I made a bet with Glint, and I could use the coin.~
+@8429 = ~I smile when my enemies' blood darkens the ground and their screams fade to nothing. Ask me again after the next battle.~
+@8430 = ~Ah. So that's what that face is. I thought you had a stone in your boot.~
+@8431 = ~(Dorn looks down at her.) You are very brave for someone so easy to kill.~
+@8432 = ~I'm very hard to catch, though. You'd be surprised. And if you ever do catch me, I'll tell everyone you smiled first. Your reputation will never recover.~
+@8433 = ~(For a moment, something like a laugh rumbles in his chest. He stops it.) Go away, little scout. Before your bet pays.~
+// Neera: wild magic (Evelyn opens)
+@8444 = ~Neera, yesterday your spell turned my arrows into fish. Real fish. I had to explain to a sergeant why I was shooting trout at the crusade.~
+@8445 = ~Oh no. Only the arrows? Not your hair? Because last week a goat, um, never mind. It was a nice goat. Fish is good! Fish is practically a success!~
+@8446 = ~The crusader I hit with one fell over, so I suppose it worked. But next time, could it be something I can eat after? Like bread. Arrows of bread.~
+@8447 = ~I'll try! I mean, I won't try, because trying is how it goes wrong, but I'll... think breadly thoughts. Wild magic likes enthusiasm.~
+@8448 = ~Then I'm enthusiastic. Very. Think rye. With butter.~
+@8449 = ~(Neera giggles.) You're the only one in this army who isn't scared of me, you know. Everyone else ducks when I cast. You just hold out your quiver.~
+// 7. BDFSCOUT 2: the Flaming Fist scout, Boareskyr Bridge is a tenday away.
+@8206 = ~A tenday? Not if you cut north of the river bends. (She catches herself.) Sorry. Scout's habit. I'll mark it on the map anyway, in case anyone in charge ever asks a scout.~
+// 8. BDDUGRAF 2: the crusade holds Boareskyr Bridge; take a look for yourself.
+@8207 = ~Let me look first. Low and quiet, from the reeds. If they've got archers on that bridge, I'd rather they shoot at a bush than at you.~
+// 9. BDDELANC 11: caverns beneath Dragonspear, a way in from below.
+@8208 = ~Supply tunnels. Of course. Nobody watches the back door of their own larder. (She grins.) That's how my brothers stole pies for ten years.~
+// 10. BDDEEP 13: Brother Deepvein thanks the party after the wights.
+@8209 = ~(She lowers her bow, still breathing hard.) You're welcome. But next time, could you be lost somewhere with fewer dead things in it? And more daylight?~
+// 11. BDNEDERL 56: someone must stop the troops from the crusader camp.
+@8210 = ~Staunch the flow. Fine words for "go and stand in a gate while they all run at you". I know the camp's paths, though. Give me an hour and I'll know where they bunch up.~
+// 12. BDDARNAS 5: Caelar went toward the gray stone tower.
+@8211 = ~(She kneels and touches the ash on the ground.) She's right. Boots, two sets, one running, one chasing. Even in this place, a trail is a trail. That way.~
+
+// 8500-8619  talks with the player in SoD (bg1/dlg/sod_talks.d), 20 numbers each:
+// +0 opening, +1 to +3 the replies, +4 to +6 her answers
+// Talk 1 (SoD's chapter 7): the city after Sarevok
+@8500 = ~(She is watching the street from a window ledge, legs dangling.) Everyone in this city knows your name now. Children play "Sarevok and the hero" in the alleys. The hero always wins, and the one who plays Sarevok always wants to be the hero next time. (She glances at you.) Does it feel like winning?~
+@8501 = ~Not really. It feels like the start of something worse.~
+@8502 = ~It feels good. We earned it.~
+@8503 = ~Who usually plays me? I want to know if they get the cloak right.~
+@8504 = ~(She nods slowly.) I know. The woods go quiet like that before a storm. Every bird stops at once. That's what this city feels like to me: very loud, and very quiet underneath.~
+@8505 = ~(She grins.) We did. And I'm going to enjoy it, every free pie and every bow from a merchant who once chased me out of his shop. If something worse comes, I'll still have had the pies.~
+@8506 = ~(She laughs.) A tablecloth, mostly. And a stick for a sword. The one I saw yesterday did a very good scowl, though. You'd have been proud.~
+// Talk 2 (chapter 8): counting the army
+@8520 = ~(She has been counting under her breath for a mile.) Four hundred and twelve pairs of boots. I counted. About a third of them won't last to the Winding Water, the stitching's gone. My father would weep. An army marches on its feet, and this army is marching on rotten thread.~
+@8521 = ~You should tell the quartermaster.~
+@8522 = ~Why count boots at all?~
+@8523 = ~Can you fix boots?~
+@8524 = ~I did. He looked at me as if a squirrel had started giving him orders. (She shrugs.) I'll tell him again tomorrow. Squirrels are persistent.~
+@8525 = ~Habit. A scout counts everything. Tracks, smoke, birds, boots. If you count things, you notice when the number changes. That's usually when trouble starts.~
+@8526 = ~(She holds up her hands, covered in small cuts.) I'm fixing the ones in our camp. Slowly. If you hear swearing at night by the wagons, that's not a ghost. That's me and an awl.~
+// Talk 3 (chapter 9): scouting for an army
+@8540 = ~(She comes back from the treeline, muddy to the knees, and drops down beside you.) Scouting for an army is not like scouting for a family. At home, if I saw wolves, we moved the sheep. Here, if I see crusaders, a hundred people march at them. I keep thinking about whose name is on the other end of my report.~
+@8541 = ~Your reports save more lives than they cost.~
+@8542 = ~That's war, Evelyn. You can't carry every name.~
+@8543 = ~Do you want to stop scouting?~
+@8544 = ~(She thinks about that.) Maybe. My father used to say a good hunter takes the deer that has to be taken, and lets the rest run. I'll try to see it like that. Tell me again if I forget.~
+@8545 = ~(A small, stubborn shake of her head.) I can't carry them all. But I can carry the ones I saw. That's what being a witness is. Somebody should be.~
+@8546 = ~Stop? And let someone worse do it? (She snorts.) No. If anyone is going to send soldiers into the woods, it should be someone who knows which way the wind blows. I'll just complain about it to you.~
+// Talk 4 (chapter 10): the Bhaal symbol on the bridge
+@8560 = ~(She sits on an upturned bucket, sharpening an arrowhead that is already sharp.) That symbol at Boareskyr Bridge. The skull and the blood. Stonehand threw it at you like an accusation, and half the camp has been whispering since. I wanted to shoot every one of them. I thought you should know that. In case I do.~
+@8561 = ~Please don't shoot our allies.~
+@8562 = ~Let them whisper. I know what I am.~
+@8563 = ~What if they're right to whisper?~
+@8564 = ~(She sighs dramatically.) Fine. I'll shoot their hats. Just the hats. Hats are not allies.~
+@8565 = ~(She looks up at you, steady.) So do I. I've seen you share the last of the bread. I've seen you go back for people nobody else would. That's what you are. A symbol on a bridge doesn't get a vote.~
+@8566 = ~Then they'd be right about blood and wrong about you. My family has a drunk uncle, a cousin who sold our cow twice, and my grandmother who cheats at cards. I'm still me. You're still you.~
+// Talk 5 (chapter 11): after the war
+@8580 = ~(She is staring up at Dragonspear Castle, a black shape against the sky.) Can I ask you something? When this is over, what do you want? Not the heroic answer. The real one. A house? A farm? Sleep for a month?~
+@8581 = ~Somewhere quiet. With no gods and no blood in it.~
+@8582 = ~I don't know. I've never had time to want anything.~
+@8583 = ~What do you want, Evelyn?~
+@8584 = ~(She smiles.) I know a valley near Trademeet that's very quiet. The only god there is a goat called Lord Grumbles, and he only demands turnips. You'd fit right in.~
+@8585 = ~(She bumps your shoulder.) Then start now. Pick something small. A favourite food. A song. I'll help. That's how wanting starts, with something small.~
+@8586 = ~To go home and tell my brothers every bit of this. Then go away again, because I'll be bored in a week. (She laughs.) And to come back to wherever you are. Don't make that face. You asked.~
+// Talk 6 (chapter 12, after Avernus): people who trust too much
+@8600 = ~(She sits beside you, unusually still.) Caelar's uncle gave his soul so she could live, and she spent her whole life trying to buy it back, and she trusted the one person who was lying to her the whole time. (She rubs her face.) I trusted Joram, back in Beregost. I thought I'd learned. But she was cleverer than me and it still happened to her.~
+@8601 = ~Trusting people isn't the mistake. Not checking is.~
+@8602 = ~She didn't trust too much. She wanted it too much.~
+@8603 = ~You trusted me. That worked out.~
+@8604 = ~(She nods.) Muddy boots. I said that to Jaheira. Trust, but look at their boots. Caelar never looked at Hephernaan's boots. (A tired laugh.) There's a song in that somewhere. A very bad one.~
+@8605 = ~(She turns that over.) Wanting it so badly you stop looking. Yes. That's the trap. I'll remember that one. I think it's the most important thing I've learned since I left home.~
+@8606 = ~(She laughs, properly, for the first time in days.) It did, didn't it. Best wager I ever made. Don't let it go to your head. I still check your boots.~
+
+// 8700-8799  banters with Elara in SoD (bg1/dlg/sod_elara.d), 16 numbers each
+// E1 (Evelyn opens): Caelar's shine
+@8700 = ~Elara, can I ask you a paladin question? When Caelar spoke at the parley, all shining, half the soldiers went quiet. Did you feel it? The pull?~
+@8701 = ~(Elara is slow to answer.) I felt it. She speaks like a hymn. That is what frightens me. A hymn can be sung by anyone.~
+@8702 = ~I thought she was beautiful. Then I thought about the people she marched off to die, and she stopped being beautiful.~
+@8703 = ~That is a better test than most temples teach. Judge the light by what it shines on.~
+@8704 = ~Ooh. Write that down. I'll stitch it on a pillow.~
+@8705 = ~(A small smile.) You will not. You cannot sew.~
+// E2 (Elara opens): after the bridge
+@8716 = ~Evelyn. At the bridge, you went ahead alone. You came back with the crusaders' numbers and a cut on your cheek, and you made a joke about it.~
+@8717 = ~It was a good joke. About the reeds. You laughed.~
+@8718 = ~I laughed because I was relieved. I wish you would let someone go with you.~
+@8719 = ~You'd clank. Sorry, Elara, but you would. The crusaders would hear you before they heard the river.~
+@8720 = ~(She sighs.) Then at least tell me before you go. I will pray for you. Quietly.~
+@8721 = ~(Evelyn softens.) Deal. Quiet prayers I can work with.~
+// E3 (Evelyn opens): moving quietly in plate
+@8732 = ~Right, Elara. Lesson one. Walk across this camp without anyone looking up.~
+@8733 = ~In full plate. Through a camp of four thousand soldiers.~
+@8734 = ~Yes. Heel first, roll the foot, breathe with your steps. Pretend you're a cat. A very big, very shiny cat.~
+@8735 = ~(Elara walks a few paces. Every soldier nearby looks up. One salutes.) This is hopeless.~
+@8736 = ~No, that's lesson two. Being so impressive that nobody thinks to ask what you're doing. You're a natural.~
+@8737 = ~(Elara laughs despite herself.) Torm help me, I think you mean that as praise.~
+// E4 (Elara opens): before the siege
+@8748 = ~Evelyn. May I tell you something I have not told <CHARNAME>? I am afraid of tomorrow. Not of dying. Of failing the people beside me.~
+@8749 = ~(Evelyn is quiet for a moment.) You know what my father says before a hard hunt? Count your arrows, check your string, and then stop thinking. Thinking's for after.~
+@8750 = ~That is very simple advice.~
+@8751 = ~It's very simple fear, too. Everyone has it. Even you. Especially you, because you care about it. (She nudges her.) I'll be on your left. If you fail, I'll be right there to make fun of you about it for years.~
+@8752 = ~(Elara laughs, quietly.) That is a strange comfort.~
+@8753 = ~It's the best kind. Count your arrows, Elara. Then sleep.~
+// E5 (Evelyn opens): Avernus
+@8764 = ~Elara, there aren't any birds here. Or any tracks that make sense. Nothing lives here that should. I keep reaching for a sound I know and there isn't one.~
+@8765 = ~I know. Torm feels very far away. I have been praying anyway, out of habit, like reaching for a sword in the dark.~
+@8766 = ~Does it help?~
+@8767 = ~A little. Not because I hear an answer. Because it is something of home. Something that is mine.~
+@8768 = ~(Evelyn hums under her breath, the first half of a lullaby.) Then I'll do this. It's mine too. It doesn't have an ending either.~
+@8769 = ~Keep humming. It is a better sound than anything else in this place.~
+// E6 (Elara opens): the last night
+@8780 = ~Evelyn. When this is over, will you go home?~
+@8781 = ~For a while. Long enough to tell everyone how brave I was. Then they'll catch me exaggerating and I'll have to leave. What about you? The knighthood?~
+@8782 = ~If Torm wills it. If I have earned it. Some days I think I have. Tonight I am not sure.~
+@8783 = ~Elara, you've marched through Hell in your armour. If that doesn't earn it, I'll go and have a word with Torm myself.~
+@8784 = ~(Elara laughs.) I would very much like to see that.~
+@8785 = ~I'll bring pie. Gods like pie. Everyone likes pie.~
+
+// 8800-8899  banters with Isolde in SoD (bg1/dlg/sod_isolde.d), 16 numbers each
+// I1 (Isolde opens): the dead of Dragonspear
+@8800 = ~You looked ill at the parley, Evelyn, when Caelar spoke of the dead who cannot die.~
+@8801 = ~I was ill. Behind a wagon. Don't tell anyone. Isolde, is it true? Souls kept running forever?~
+@8802 = ~If it is, it is the worst thing I have heard of. Every soul is owed its rest. Even the ones who chose wrongly.~
+@8803 = ~Then we'll get them their rest. You do the praying. I'll do the shooting. That's a good split.~
+@8804 = ~(Isolde inclines her head.) It is. Though you may pray too. Jergal does not mind amateurs.~
+@8805 = ~I'll practise. Quietly. Behind the same wagon.~
+// I2 (Evelyn opens): the bridge dead
+@8816 = ~Isolde, after the bridge, you stayed behind with the dead. All of them, ours and theirs. I watched you close their eyes.~
+@8817 = ~Someone should. The soldiers were busy counting the living. That is right, too. But the dead do not count themselves.~
+@8818 = ~I helped carry one. A crusader boy, younger than my brother. He had a letter in his boot. (Her voice catches.) I didn't read it.~
+@8819 = ~Good. Give it to me. If it names a family, I will see it reaches them.~
+@8820 = ~You'd do that? For a crusader?~
+@8821 = ~For a boy who wrote a letter. The banner is the least of him.~
+// I3 (Isolde opens): laughing in camp
+@8832 = ~Evelyn, the cook says you made the whole supply line laugh last night. Something about a goat and a duke.~
+@8833 = ~Oh, that. It's a very respectable story. The goat is the duke. That's all I'll say in front of a priestess.~
+@8834 = ~I have heard worse at funerals. People laugh hardest when they are most afraid. You know that, I think.~
+@8835 = ~(Evelyn shrugs.) Somebody has to make them laugh. Otherwise they lie awake listening to the wind and thinking about crusaders.~
+@8836 = ~It is a kind of rite, what you do. I mean that. Not every priestess has a temple.~
+@8837 = ~Mine has a goat in it. I'll make you an honorary member.~
+// I4 (Evelyn opens): before the siege
+@8848 = ~Isolde, are you scared? Of tomorrow?~
+@8849 = ~Of dying? No. I have sat with too many of the dead to fear joining them. Of seeing you die, or <CHARNAME>, or Elara? Yes. Very.~
+@8850 = ~That's worse. I'd rather be scared for myself. At least then I can duck.~
+@8851 = ~(A faint smile.) Then duck, Evelyn. For my sake. I do not want to bury you. You would complain about the coffin.~
+@8852 = ~I would. I'd want windows. And a good view of the forest.~
+@8853 = ~I will remember. Now go and sleep, before you talk yourself into being brave.~
+// I5 (Isolde opens): Avernus
+@8864 = ~You keep looking at the sky here, Evelyn.~
+@8865 = ~There isn't one. Not really. Just red and smoke. I keep looking for a bird, so I know which way is up.~
+@8866 = ~This is the one place I have ever been where the dead are not at rest and cannot be. It makes me want to be very quiet.~
+@8867 = ~It makes me want to talk constantly, so I don't hear it. Shall we split the difference? You hold my hand, and I'll whisper.~
+@8868 = ~(Isolde takes her hand without a word, briefly.) Whisper, then.~
+@8869 = ~(Evelyn whispers, very seriously.) The goat was the duke.~
+// I6 (Evelyn opens): the last night
+@8880 = ~Isolde, when this is all done, will you go back to looking for Father Aldren?~
+@8881 = ~Yes. I never stopped. I only put it down for a while, the way you put down a heavy bag to fight.~
+@8882 = ~Can I help? I'm good at finding things. Trails, lost sheep, my brothers when they're hiding from chores.~
+@8883 = ~(Isolde looks at her for a long moment.) You would follow a gravedigger's daughter to the crypts of Athkatla?~
+@8884 = ~I followed a stranger to Hell. A crypt sounds like a holiday.~
+@8885 = ~(Isolde smiles, a real one.) Then yes. Thank you, Evelyn. I will hold you to that.~
+
+// 8900-8959  trio banters in SoD (bg1/dlg/sod_trio.d), 20 numbers each
+// T1 (Evelyn opens): the camp wager
+@8900 = ~New wager. A gold piece says I can get Voghiln to propose to Elara before nightfall.~
+@8901 = ~Evelyn, do not.~
+@8902 = ~Two gold says he proposes to me first. He has asked twice already. I said I am married to my work. He asked whether my work had a sister.~
+@8903 = ~(Elara groans.) Why must every wager in this company involve me suffering?~
+@8904 = ~Because you suffer so beautifully, Elara. It's like watching a sunset with a frown.~
+@8905 = ~(Isolde, very dry.) Three gold says she laughs before she finishes frowning.~
+@8906 = ~(Elara laughs. Then frowns.) That does not count.~
+@8907 = ~It counts. Pay up, Evelyn.~
+// T2 (Isolde opens): who carries whom
+@8920 = ~I have been thinking. If one of us falls tomorrow, who carries whom?~
+@8921 = ~Isolde! You can't just ask that.~
+@8922 = ~I can, and I should. I would rather decide now than argue over a body. I carry Evelyn. She is the lightest.~
+@8923 = ~Then I carry Isolde. My oath demands it, and my shoulders can bear it.~
+@8924 = ~And I carry Elara? In plate? I'd have to drag her by the feet and apologise the whole way.~
+@8925 = ~(Elara, gravely.) Then nobody falls. That is the simplest answer.~
+@8926 = ~(Isolde nods.) Agreed. Nobody falls. I simply wanted us to have said it aloud.~
+@8927 = ~Nobody falls. (Evelyn puts her hand on top of theirs.) Oath. Even if it's a silly one.~
+// T3 (Evelyn opens; only when Evelyn's romance and Elara's or Isolde's are both confirmed): jealousy
+@8940 = ~So. I saw who <CHARNAME> sat beside at supper. Very interesting. Very educational. I'm taking notes.~
+@8941 = ~It was the only place left on the bench.~
+@8942 = ~It was not. There was room by me. There is always room by me. People avoid priestesses of death at supper.~
+@8943 = ~See, this is why we need rules. Rotating supper seats. Rotating watch shifts. A ledger. Isolde, you like ledgers.~
+@8944 = ~I do. I will keep it honestly. Which means you will lose, Evelyn, because you talk with your mouth full.~
+@8945 = ~(Elara, despite everything, laughs.) We are three grown women arguing about a bench in the middle of a war.~
+@8946 = ~(Evelyn grins.) Better than arguing about anything that matters. Besides, I won the last wager. I'm due.~
+
+// 8960-8979  Elara's and Isolde's answers in her interjections (bg1/dlg/sod_interjections.d)
+// I3 BDBENCE 55 (camp attack): Isolde answers
+@8960 = ~Go. I will keep the torches off your back. Jergal is patient; you need not meet him tonight.~
+@8961 = ~Charming as ever. Keep the torches off, then!~
+// I6 BDBENCE 68 (the arrest): Elara answers
+@8962 = ~She is right. I have stood beside <CHARNAME> through all of this. Look again before you condemn.~
+@8963 = ~Thank you, Elara. Finally, someone with a shiny shield agrees with me.~
+// I8 BDDUGRAF 2 (the bridge): Elara answers
+@8964 = ~Then I will wait at the edge of the reeds, ready. If you are not back by the second bell, I come for you, clanking or not.~
+@8965 = ~Clanking is allowed in emergencies. Second bell.~
+// I10 BDDEEP 13 (Dead Man's Pass): Isolde answers
+@8966 = ~Before we go deeper, give me a moment for those wights. They were dwarves once. Someone loved them.~
+@8967 = ~(Evelyn lowers her voice.) Take your time. I'll watch the tunnel.~
+
+// 8620-8699  scout senses in SoD (bg1/baf/sod_scout.baf), spoken over her head
+// Place lines 8620-8630
+@8620 = ~Coast Way Crossing. Gulls, salt, and four hundred soldiers who all think they can whistle.~
+@8621 = ~Fresh deer sign by the stream. Somebody's been hunting here, and badly. Half the tracks end in a bush.~
+@8622 = ~Troll Claw Woods. Every broken branch here is the height of my head. Something big walks these paths.~
+@8623 = ~The Forest of Wyrms. Look at the scorch marks high up the trunks. I'd rather not meet whatever made those.~
+@8624 = ~Dead Man's Pass. No birds. Not one. That's the worst thing a scout can hear.~
+@8625 = ~Bloodbark Grove. The bark weeps red. My father would say leave the trees alone and they'll leave you alone.~
+@8626 = ~Boareskyr Bridge. Two ways across a river, and every soldier on both sides knows it. Keep low on the approach.~
+@8627 = ~The coalition camp. Too many cooks, not enough latrines. I'm going to sleep upwind.~
+@8628 = ~Dragonspear Castle. Black stone on a black hill. Whoever built it wanted to be seen from very far away.~
+@8629 = ~An underground river. If we follow the current, it goes somewhere. Water always does.~
+@8630 = ~This is... Avernus. (She grips her bow.) Stay close. I can't read anything here. Nothing at all.~
+// Creature warnings 8640-8647
+@8640 = ~Trolls! Fire or acid, or they'll get back up. My father lost a good knife learning that.~
+@8641 = ~Goblins ahead. Watch for the ones you don't see. The ones you see are only the bait.~
+@8642 = ~Ghouls. Don't let them touch you. Their claws freeze you where you stand.~
+@8643 = ~Skeletons. Arrows go right through the gaps. Somebody hit them with something heavy, please.~
+@8644 = ~Walking dead. Slow, but they never get tired. Don't let them corner us.~
+@8645 = ~A spirit! Ordinary arrows won't bite it. Whatever you do, don't let it touch you.~
+@8646 = ~Devils. Real ones. I used to think they were a story to keep children in bed.~
+@8647 = ~Imps! Small, quick, and they turn invisible. Listen for the giggling.~
+// Camp remarks 8660-8665, one per later outdoor rest
+@8660 = ~(Evelyn pulls her cloak tight.) The fires of the army stretch for a mile. From up on the ridge they look like a town. A town that moves every morning.~
+@8661 = ~(Evelyn whispers.) Someone in the next tent is snoring like a bear in spring. I'm going to count snores until I fall asleep.~
+@8662 = ~(Evelyn checks her fletching by the firelight.) Seven arrows left with good feathers. I'll trade a soldier for some goose feathers tomorrow. Or steal them. Diplomatically.~
+@8663 = ~(Evelyn looks up.) The stars are the same here as at home. That's a comfort. Mother's probably looking at the same ones, wondering why I haven't written.~
+@8664 = ~(Evelyn yawns.) My watch. Wake me if anything moves that isn't a soldier, a horse, or Voghiln.~
+@8665 = ~(Evelyn speaks softly.) Last camp before the end, I think. I want to remember this one. Even the bad stew.~
