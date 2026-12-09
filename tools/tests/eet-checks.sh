@@ -254,9 +254,10 @@ done
 # With component 1 installed its blocks sit on top of her script (mature_check.py checks them);
 # the checks below are about the component 0 talk blocks only, so those are left out of the copy
 # (the world comment blocks, EM#W..., are checked in their own section; the quest blocks, EM#Q...,
-# by story_check.py, the six talks C, EM#TalkC, by talks_check.py).
+# by story_check.py, the six talks C, EM#TalkC, by talks_check.py, the SoD march talk, EM#SoD..., in the
+# SoD section).
 EBAF="$T3/EM#EVELY.core.baf"
-/usr/bin/awk '/^IF/ { blk = "" } { blk = blk $0 "\n" } /^END/ { if (index(blk, "EM#Mature") == 0 && index(blk, "EM#Scene") == 0 && index(blk, "EM#W") == 0 && index(blk, "EM#Q") == 0 && index(blk, "EM#TalkE") == 0 && index(blk, "EM#TalkI") == 0 && index(blk, "EM#TalkG") == 0 && index(blk, "EM#TalkC") == 0 && index(blk, "SetGlobal(\"EM#Story") == 0) printf "%s\n", blk }' "$T3/EM#EVELY.baf" > "$EBAF"
+/usr/bin/awk '/^IF/ { blk = "" } { blk = blk $0 "\n" } /^END/ { if (index(blk, "EM#Mature") == 0 && index(blk, "EM#Scene") == 0 && index(blk, "EM#W") == 0 && index(blk, "EM#Q") == 0 && index(blk, "EM#TalkE") == 0 && index(blk, "EM#TalkI") == 0 && index(blk, "EM#TalkG") == 0 && index(blk, "EM#TalkC") == 0 && index(blk, "SetGlobal(\"EM#Story") == 0 && index(blk, "EM#SoD") == 0) printf "%s\n", blk }' "$T3/EM#EVELY.baf" > "$EBAF"
 # (WeiDU decompiles StartDialogueNoSet as StartDialogNoSet, so the checks match StartDialog.)
 # Every raise block (timer expired) and every start block carries the chapter
 # gates and every condition that makes it safe to talk.
@@ -529,6 +530,10 @@ for f in EM#EVELB ED#ELARB IS#ISOLB; do
 done
 # Vanilla BG1 companions' banter files (banters with them, bg1/dlg/vanilla_banters.d).
 for f in BIMOEN BJAHEI BKHALI BMINSC_ BKIVAN BCORAN BVICON BEDWIN_ BDYNAH BBRANW BAJANT BSAFAN BGARRI BXZAR BMONTA BKAGAI BTIAX BFALDO BSHART BALORA BELDOT; do
+  [ -f "$OV/$f.DLG" ] && cp "$OV/$f.DLG" "$T6/$f.DLG"
+done
+# SoD companions' join files (banters with them, bg1/dlg/sod_banters.d, v0.8.0).
+for f in JAHEIRAJ MINSCJ DORNJ NEERAJ BDCORWIJ BDGLINTJ BDVOGHIJ BDMKHIIJ; do
   [ -f "$OV/$f.DLG" ] && cp "$OV/$f.DLG" "$T6/$f.DLG"
 done
 if [ -f "$T6/EM#EVELB.DLG" ]; then
@@ -822,8 +827,8 @@ print(sum(1 for m in re.finditer(r"IF\s+(?:WEIGHT\s+#-?\d+\s*)?(?:/\*.*?\*/\s*)?
 PY
 )
 [ "$n" = 5 ] || fail "EM#EVELJ.DLG has $n march-talk start states (EM#SoDFlirt 1, chapter below 13), want 5"
-gate_blocks "$EBAF" 'SetGlobal("EM#SoDFlirt","GLOBAL",1)' "EM#EVELY.baf raise of the SoD march talk" 'GlobalLT("CHAPTER","GLOBAL",13)'
-gate_blocks "$EBAF" 'Global("EM#SoDFlirt","GLOBAL",1)' "EM#EVELY.baf start of the SoD march talk" 'GlobalGT("CHAPTER","GLOBAL",7)'
+gate_blocks "$T3/EM#EVELY.baf" 'SetGlobal("EM#SoDFlirt","GLOBAL",1)' "EM#EVELY.baf raise of the SoD march talk" 'GlobalLT("CHAPTER","GLOBAL",13)'
+gate_blocks "$T3/EM#EVELY.baf" 'Global("EM#SoDFlirt","GLOBAL",1)' "EM#EVELY.baf start of the SoD march talk" 'GlobalGT("CHAPTER","GLOBAL",7)'
 # Ten banters with the SoD companions, each once, in SoD's march only.
 cp "$OV/EM#EVELB.DLG" "$TS/" 2>/dev/null || fail "override/EM#EVELB.DLG is missing"
 for f in BDLIIA BDCAELAR BDBENCE BDHEPHER BDFSCOUT BDDUGRAF BDDELANC BDDEEP BDNEDERL BDDARNAS; do cp "$OV/$f.DLG" "$TS/" 2>/dev/null || fail "override/$f.DLG is missing"; done
