@@ -4,6 +4,7 @@
 // nothing when that companion's banter file is in the game and to a comment
 // opener / closer when it is not: a missing or renamed file just drops the pair.
 //
+// Imoen opens both of hers (banter 1 rewritten in v0.6.0: Evelyn is the lockpick now).
 // Eight companions have two banters (Imoen, Jaheira, Khalid, Minsc, Kivan, Coran,
 // Viconia, Edwin), nine have one (Dynaheir, Branwen, Ajantis, Safana, Garrick,
 // Xzar, Montaron, Kagain, Tiax). Evelyn's openings are appended to her banter
@@ -19,21 +20,23 @@
 
 %em_vb_o_BIMOEN%
 // ===== Imoen =====
-// --- Imoen 1 (Evelyn opens) ---
+// --- Imoen 1 (Imoen opens; v0.6.0: Evelyn is the party's lockpick now) ---
 CHAIN IF ~GlobalLT("CHAPTER","GLOBAL",8)
 Global("SOD_fromimport","GLOBAL",0)
-InParty("%em_imoen%")
-IsValidForPartyDialogue("%em_imoen%")
-See("%em_imoen%")
+InParty("EM#EVELY")
+IsValidForPartyDialogue("EM#EVELY")
+See("EM#EVELY")
 Global("EM#VImoen","GLOBAL",0)
-RealGlobalTimerExpired("EM#BTimer","GLOBAL")~ THEN ~EM#EVELB~ em_vb_imoen1
+RealGlobalTimerExpired("EM#BTimer","GLOBAL")~ THEN ~%em_dlg_BIMOEN%~ em_vb_imoen1
   @1500 DO ~IncrementGlobal("EM#VImoen","GLOBAL",1) RealSetGlobalTimer("EM#BTimer","GLOBAL",%em_banter_delay%)~
-  == ~%em_dlg_BIMOEN%~ @1501
-  == ~EM#EVELB~ @1502
-  == ~%em_dlg_BIMOEN%~ @1503
-  == ~EM#EVELB~ @1504
-  == ~%em_dlg_BIMOEN%~ @1505
-  == ~EM#EVELB~ @1506
+  == ~EM#EVELB~ @1501
+  == ~%em_dlg_BIMOEN%~ @1502
+  == ~EM#EVELB~ @1503
+  == ~%em_dlg_BIMOEN%~ @1504
+  == ~EM#EVELB~ @1505
+  == ~%em_dlg_BIMOEN%~ @1506
+  == ~EM#EVELB~ @1507
+  == ~%em_dlg_BIMOEN%~ @1508
 EXIT
 
 // --- Imoen 2 (Imoen opens, Chapter 3+) ---

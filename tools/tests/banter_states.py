@@ -156,24 +156,30 @@ for p, g, q in (("elara", "ED#ElaraFlirt", "EM#BQueueE"), ("isolde", "IS#Flirt",
 # the banter file (EET names), script name and who opens each banter (E = Evelyn in
 # EM#EVELB, C = the companion's own file). Banter 2 of a pair needs CHAPTER 3+.
 VANILLA = {
-    "Imoen": ("BIMOEN", "IMOEN2", "EC"), "Jaheira": ("BJAHEI", "JAHEIRA", "CE"),
-    "Khalid": ("BKHALI", "KHALID", "CE"), "Minsc": ("BMINSC_", "MINSC", "CE"),
-    "Kivan": ("BKIVAN", "KIVAN", "CE"), "Coran": ("BCORAN", "CORAN", "CE"),
-    "Viconia": ("BVICON", "VICONIA", "CE"), "Edwin": ("BEDWIN_", "EDWIN", "CE"),
+    "Imoen": ("BIMOEN", "IMOEN2", "CC"), "Jaheira": ("BJAHEI", "JAHEIRA", "CEC"),
+    "Khalid": ("BKHALI", "KHALID", "CE"), "Minsc": ("BMINSC_", "MINSC", "CEC"),
+    "Kivan": ("BKIVAN", "KIVAN", "CEE"), "Coran": ("BCORAN", "CORAN", "CEC"),
+    "Viconia": ("BVICON", "VICONIA", "CE"), "Edwin": ("BEDWIN_", "EDWIN", "CEC"),
     "Dynaheir": ("BDYNAH", "DYNAHEIR", "C"), "Branwen": ("BBRANW", "BRANWEN", "E"),
-    "Ajantis": ("BAJANT", "AJANTIS", "C"), "Safana": ("BSAFAN", "SAFANA", "E"),
+    "Ajantis": ("BAJANT", "AJANTIS", "C"), "Safana": ("BSAFAN", "SAFANA", "EC"),
     "Garrick": ("BGARRI", "GARRICK", "C"), "Xzar": ("BXZAR", "XZAR", "C"),
-    "Montaron": ("BMONTA", "MONTARON", "E"), "Kagain": ("BKAGAI", "KAGAIN", "C"),
+    "Montaron": ("BMONTA", "MONTARON", "EC"), "Kagain": ("BKAGAI", "KAGAIN", "C"),
     "Tiax": ("BTIAX", "TIAX", "E"),
+    # Scout dialogue (v0.6.0, bg1/dlg/scout_banters.d)
+    "Faldorn": ("BFALDO", "FALDORN", "CE"), "Sharteel": ("BSHART", "SHARTEEL", "CE"),
+    "Alora": ("BALORA", "ALORA", "C"), "Eldoth": ("BELDOT", "ELDOTH", "E"),
 }
+# Banter n (0-based) of a companion needs CHAPTER above GATE_V[n]: banter 2 Chapter 3+,
+# banter 3 (the Scout banters of v0.6.0) Chapter 4+.
+GATE_V = [None, 2, 3]
 for name, (vfile, dv, order) in VANILLA.items():
     if not any(k[0] == vfile for k in states) and not any(f"EM#V{name}" in v["trig"] for v in states.values()):
         continue  # the companion's banter file is not in the game: the pair is left out
     for n, who in enumerate(order):
         partner = dv if who == "E" else "EM#EVELY"
         wants = BASE + [f'IsValidForPartyDialogue("{partner}")', f'See("{partner}")', f'InParty("{partner}")', TIMER]
-        if n == 1:
-            wants.append('GlobalGT("CHAPTER","GLOBAL",2)')
+        if GATE_V[n] is not None:
+            wants.append(f'GlobalGT("CHAPTER","GLOBAL",{GATE_V[n]})')
         opening(f"EM#V{name}", n, "EM#EVELB" if who == "E" else vfile, wants, f"{name} banter {n + 1}")
 
 # The partner's mod is absent: no banter state, no reference to its banter file.

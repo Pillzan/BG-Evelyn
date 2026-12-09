@@ -414,6 +414,72 @@ if grep -E 'SAY[[:space:]]+~|REPLY[[:space:]]+~' "$REPO_DIR/EM_Evelyn/bg1/dlg/wo
   fail "world.d has text outside the .tra files"
 fi
 
+# --- Scout dialogue (v0.6.0) ---------------------------------------------------
+# bg1/baf/scout.baf is added below world.baf; its blocks are world blocks too (they name
+# EM#W... globals), so the checks above cover their gates. Here: the counts of each kind.
+grep -q '~EM_Evelyn/tra/english/bg1_scout_talk.tra~' "$REPO_DIR/EM_Evelyn/EM_Evelyn.tp2" ||
+  fail "the LANGUAGE block does not list bg1_scout_talk.tra"
+for f in scout_world scout_banters; do
+  if [ -f "$REPO_DIR/EM_Evelyn/bg1/dlg/$f.d" ] && grep -E 'SAY[[:space:]]+~|REPLY[[:space:]]+~' "$REPO_DIR/EM_Evelyn/bg1/dlg/$f.d"; then
+    fail "$f.d has text outside the .tra files"
+  fi
+done
+r=$(/usr/bin/awk '
+  function done_block() {
+    if (inblk && index(blk, "DisplayStringHead") > 0 && match(blk, /Global\("EM#WX[A-Za-z]+","GLOBAL",0\)/)) places++
+    inblk = 0; blk = ""
+  }
+  /^IF/ { done_block(); inblk = 1 }
+  inblk { blk = blk $0 "\n" }
+  /^END/ { done_block() }
+  END { printf "%d\n", places }' "$T3/EM#EVELY.baf")
+[ "$r" -ge 14 ] || fail "EM#EVELY.baf has only $r Scout place lines (EM#WX...), want 14"
+# Creature warnings (EM#WZ<Type>): seen enemy of a type, before any fight, own timer.
+# Camp remarks (EM#WCamp 0-7): later outdoor rests, after the first-rest line.
+r=$(/usr/bin/awk '
+  function done_block(   k) {
+    if (inblk && index(blk, "DisplayStringHead") > 0 && match(blk, /Global\("EM#WZ[A-Za-z]+","GLOBAL",0\)/)) {
+      warn++
+      if (index(blk, "See([ENEMY.0.") == 0 || index(blk, "CombatCounter(0)") == 0 || index(blk, "RealGlobalTimerExpired(\"EM#WZTimer\"") == 0) wbad++
+    }
+    if (inblk && index(blk, "DisplayStringHead") > 0 && match(blk, /Global\("EM#WCamp","GLOBAL",[0-7]\)/)) {
+      k = substr(blk, RSTART + 27, 1); seen[k] = 1
+      if (index(blk, "PartyRested()") == 0 || index(blk, "AreaType(OUTDOOR)") == 0 || index(blk, "Global(\"EM#WRestOut\",\"GLOBAL\",1)") == 0 || index(blk, "RealGlobalTimerExpired(\"EM#WCampTimer\"") == 0) cbad++
+    }
+    if (inblk && index(blk, "SetGlobal(\"EM#WTimerStarted2\",\"GLOBAL\",1)") > 0 && index(blk, "\"EM#WZTimer\"") > 0 && index(blk, "\"EM#WCampTimer\"") > 0) start = 1
+    inblk = 0; blk = ""
+  }
+  /^IF/ { done_block(); inblk = 1 }
+  inblk { blk = blk $0 "\n" }
+  /^END/ { done_block() }
+  END { for (k in seen) camp++; printf "%d %d %d %d %d\n", warn, wbad, camp, cbad, start }' "$T3/EM#EVELY.baf")
+set -- $r
+[ "$1" = 12 ] || fail "EM#EVELY.baf has $1 creature warnings (EM#WZ...), want 12"
+[ "$2" = 0 ] || fail "$2 creature warnings lack See([ENEMY.0.<race>]), CombatCounter(0) or the EM#WZTimer test"
+[ "$3" = 8 ] || fail "EM#EVELY.baf has $3 camp remarks (EM#WCamp 0-7), want 8"
+[ "$4" = 0 ] || fail "$4 camp remarks lack PartyRested(), AreaType(OUTDOOR), EM#WRestOut 1 or the EM#WCampTimer test"
+[ "$5" = 1 ] || fail "EM#EVELY.baf has no block that starts EM#WZTimer and EM#WCampTimer (EM#WTimerStarted2)"
+# Four small Scout dialogues: one start block, every state in EM#EVELJ, each sets its global to 2.
+/usr/bin/awk '
+  /^IF/ { b = "" }
+  { b = b $0 "\n" }
+  /^END/ { if (index(b, "StartDialog") && index(b, "Global(\"EM#WDCamp\",\"GLOBAL\",1)") && index(b, "Global(\"EM#WDRoute\",\"GLOBAL\",1)") && index(b, "Global(\"EM#WDCarnival\",\"GLOBAL\",1)") && index(b, "Global(\"EM#WDAmbush\",\"GLOBAL\",1)") && index(b, "IsValidForPartyDialogue(Player1)")) found = 1 }
+  END { exit !found }' "$T3/EM#EVELY.baf" || fail "EM#EVELY.baf has no Scout dialogue start block (StartDialog, the four EM#WD... 1, safe to talk)"
+# The ambush dialogue waits while her quest leads to the raiders' cave on the same road
+# (EM#Q 6 and 7); the camp dialogue never raises in a town-like outdoor area.
+/usr/bin/awk '
+  /^IF/ { b = "" }
+  { b = b $0 "\n" }
+  /^END/ {
+    if (index(b, "SetGlobal(\"EM#WDAmbush\",\"GLOBAL\",1)") && index(b, "GlobalLT(\"EM#Q\",\"GLOBAL\",6)") && index(b, "GlobalGT(\"EM#Q\",\"GLOBAL\",7)")) amb = 1
+    if (index(b, "SetGlobal(\"EM#WDCamp\",\"GLOBAL\",1)") && index(b, "!AreaCheck(\"BG4900\")") && index(b, "!AreaCheck(\"BG2300\")")) camp = 1
+  }
+  END { exit !(amb && camp) }' "$T3/EM#EVELY.baf" || fail "the ambush raise lacks the EM#Q gate, or the camp raise does not leave out BG4900 and BG2300"
+for g in WDCamp WDRoute WDCarnival WDAmbush; do
+  grep -q "SetGlobal(\"EM#$g\",\"GLOBAL\",2)" "$T3/EM#EVELJ.d" || fail "EM#EVELJ.d never sets EM#$g to 2"
+  grep -q "SetGlobal(\"EM#$g\",\"GLOBAL\",1)" "$T3/EM#EVELY.baf" || fail "EM#EVELY.baf never raises EM#$g"
+done
+
 # --- Banters with Elara and Isolde (Task 6) -------------------------------------
 # EM#EVELB is her banter file. The pieces that need Elara's or Isolde's banter
 # file (ED#ELARB, IS#ISOLB) exist only if that file is in the game: on bare EET
@@ -427,7 +493,7 @@ for f in EM#EVELB ED#ELARB IS#ISOLB; do
   [ -f "$OV/$f.DLG" ] && cp "$OV/$f.DLG" "$T6/$f.DLG"
 done
 # Vanilla BG1 companions' banter files (banters with them, bg1/dlg/vanilla_banters.d).
-for f in BIMOEN BJAHEI BKHALI BMINSC_ BKIVAN BCORAN BVICON BEDWIN_ BDYNAH BBRANW BAJANT BSAFAN BGARRI BXZAR BMONTA BKAGAI BTIAX; do
+for f in BIMOEN BJAHEI BKHALI BMINSC_ BKIVAN BCORAN BVICON BEDWIN_ BDYNAH BBRANW BAJANT BSAFAN BGARRI BXZAR BMONTA BKAGAI BTIAX BFALDO BSHART BALORA BELDOT; do
   [ -f "$OV/$f.DLG" ] && cp "$OV/$f.DLG" "$T6/$f.DLG"
 done
 if [ -f "$T6/EM#EVELB.DLG" ]; then
@@ -519,7 +585,7 @@ python3 -I "$REPO_DIR/tools/tests/mature_check.py" "$T3" "$MODE" "$T6" || FAILED
 # (and every Elara or Isolde chain on the same state) still reached.
 T7="$TMP/t7"
 mkdir -p "$T7/in"
-for n in TARNES BRAGE BASSIL NEB PRISM MULAHE TRANZI TAZOK DAVAEO KOVERA BELT SAREVO FALDOR DRUIDC FIREBE CHARLE MENDA1 DRIENN ALBERT OGRMA3 RIELTA RAMAZI BRIELB FLAM5 SHOAL ELMINS KARLAT; do
+for n in TARNES BRAGE BASSIL NEB PRISM MULAHE TRANZI TAZOK DAVAEO KOVERA BELT SAREVO FALDOR DRUIDC FIREBE CHARLE MENDA1 DRIENN ALBERT OGRMA3 RIELTA RAMAZI BRIELB FLAM5 SHOAL ELMINS KARLAT ALATOS; do
   r=$n; [ -f "$OV/${n}_.DLG" ] && r=${n}_
   if [ -f "$OV/$r.DLG" ]; then
     cp "$OV/$r.DLG" "$T7/in/ZZ$r.DLG"
@@ -545,8 +611,8 @@ python3 -I "$REPO_DIR/tools/tests/interjections_check.py" "$T7" || FAILED=1
 # Every interjection is an I_C_T2 from EM#EVELJ with the chapter gate (chapter-gate.sh style).
 IJD="$REPO_DIR/EM_Evelyn/bg1/dlg/interjections.d"
 if [ -f "$IJD" ]; then
-  [ "$(grep -c '^I_C_T2 ' "$IJD")" = 29 ] || fail "interjections.d does not hold exactly 29 I_C_T2 blocks"
-  [ "$(grep -c '== ~EM#EVELJ~ IF ~InParty("EM#EVELY") IsValidForPartyDialogue("EM#EVELY") GlobalLT("CHAPTER","GLOBAL",8) Global("SOD_fromimport","GLOBAL",0)~ THEN @' "$IJD")" = 29 ] \
+  [ "$(grep -c '^I_C_T2 ' "$IJD")" = 31 ] || fail "interjections.d does not hold exactly 31 I_C_T2 blocks"
+  [ "$(grep -c '== ~EM#EVELJ~ IF ~InParty("EM#EVELY") IsValidForPartyDialogue("EM#EVELY") GlobalLT("CHAPTER","GLOBAL",8) Global("SOD_fromimport","GLOBAL",0)~ THEN @' "$IJD")" = 31 ] \
     || fail "interjections.d: not every line carries InParty, IsValidForPartyDialogue and the chapter gates"
   if grep -E 'SAY[[:space:]]+~|THEN[[:space:]]+~' "$IJD" 2>/dev/null; then
     fail "interjections.d has text outside the .tra files"

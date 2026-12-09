@@ -14,6 +14,7 @@
 //                  Ajantis, Safana, Garrick, Xzar, Montaron, Kagain, Tiax once).
 //                  A companion whose banter file is not in the game is left
 //                  out by lib/platform.tpa (em_vb_o_ / em_vb_c_ comments).
+//   scout_banters.d  13 Scout banters (v0.6.0), the same guards.
 //
 // Install order on EET: Elara, Isolde, Evelyn, EET_end. If Elara's or Isolde's mod
 // is not installed (or comes later), the file of theirs is not there when this
@@ -47,3 +48,6 @@ ACTION_IF (FILE_EXISTS_IN_GAME ~ED#ELARB.DLG~ AND FILE_EXISTS_IN_GAME ~IS#ISOLB.
 END
 
 COMPILE EVALUATE_BUFFER ~EM_Evelyn/bg1/dlg/vanilla_banters.d~
+// Scout banters (v0.6.0): third banters with Minsc, Jaheira, Kivan, Coran, Edwin; second
+// with Safana and Montaron; Faldorn and Shar-Teel twice, Alora and Eldoth once.
+COMPILE EVALUATE_BUFFER ~EM_Evelyn/bg1/dlg/scout_banters.d~

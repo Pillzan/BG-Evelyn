@@ -46,6 +46,7 @@ EM#PELL.DLG
 # patched: SHOAL.DLG
 # patched: ELMINS.DLG
 # patched: KARLAT.DLG
+# patched: ALATOS.DLG
 # patched: BIMOEN.DLG
 # patched: BJAHEI.DLG
 # patched: BKHALI.DLG
@@ -63,6 +64,10 @@ EM#PELL.DLG
 # patched: BMONTA.DLG
 # patched: BKAGAI.DLG
 # patched: BTIAX.DLG
+# patched: BFALDO.DLG
+# patched: BSHART.DLG
+# patched: BALORA.DLG
+# patched: BELDOT.DLG
 
 # Story quest (v0.3.0): creatures, items and the shared raider script
 EM#JORAM.CRE

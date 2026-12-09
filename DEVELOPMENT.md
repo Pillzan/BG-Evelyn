@@ -2,7 +2,7 @@
 
 Technical notes for working on the mod. For players, see `README.md`; for other mods, `CROSSMOD.md`; for what is planned, `ROADMAP.md`. The story is in `Evelyn-Marlowe-Companion-Design.md`, the approved tone in `docs/dialogues.md`, the design of version 1 in `docs/superpowers/specs/`. The layout follows Elara's and Roderick's notes.
 
-The mod (`EM_Evelyn/EM_Evelyn.tp2`, version v0.5.0) has two components in one installer:
+The mod (`EM_Evelyn/EM_Evelyn.tp2`, version v0.6.0) has two components in one installer:
 
 - Component 0, `EM_Evelyn_EET` (`GAME_IS eet`, refused once `EET_end` is installed): everything below, except the 18+ part.
 - Component 1, `EM_Evelyn_Mature` (optional, needs component 0): two jokes, four scenes and four teasing banters. Its text, `EM_Evelyn/tra/english/bg1_mature.tra`, and its source document, `docs/dialogues_mature.md`, are local only: both are in `.gitignore` and are never committed or packaged. The component refuses to install when the tra file is missing (the file test comes first, so the refusal shows whether or not component 0 is installed). The repository and the zips stay SFW: no committed file names explicit words. `tools/tests/mature_leak.py` enforces it.
@@ -23,15 +23,15 @@ EM_Evelyn/
     banters.tpa          EM#EVELB, the banters with Elara and Isolde (guarded by their files) and with the vanilla companions
     mature.tpa           component 1: the inn list, em_mat_safe, mature.d, mature.baf
   bg1/dlg/               EM#EVELY.d (meeting, recruitment, EM#EVELJ), EM#EVELP.d, EM#EVELB.d, EM#PELL.d,
-                         talks.d, talk9.d, world.d, elara.d, isolde.d, trio.d, vanilla_banters.d,
+                         talks.d, talk9.d, world.d, scout_world.d, scout_banters.d, elara.d, isolde.d, trio.d, vanilla_banters.d,
                          interjections.d, mature.d, and the quest: story_evelyn.d, story_joram.d,
                          story_grath.d, story_pell.d, story_elara.d, story_isolde.d
-  bg1/baf/               EM#EVELY.baf, EM#EVELD.baf, EM#PELL.baf, spawn.baf, world.baf, mature.baf, and the
+  bg1/baf/               EM#EVELY.baf, EM#EVELD.baf, EM#PELL.baf, spawn.baf, world.baf, scout.baf, mature.baf, and the
                          quest: story.baf, story_pell.baf, EM#JORAM.baf, EM#GFOE.baf, EM#QFOE.baf,
                          EM#TESSA.baf, EM#QFIST.baf
   scout/                 EM#SCLAB.2DA (the kit's CLAB, 40 levels), LUEMS.2DA (its HLA table)
   tra/english/           setup, bg1_evelyn, bg1_scout, bg1_talks, bg1_banters, bg1_vbanters, bg1_interjections,
-                         bg1_world, bg1_story (+ local bg1_mature)
+                         bg1_world, bg1_scout_talk, bg1_story (+ local bg1_mature)
   portraits/             EM#EVELL/M/S.bmp, and the quest's EM#JORAL/S, EM#GRATL/S, EM#ALDOL/S, EM#PELLL/S
 portraits/               the four source PNGs of the quest NPCs (Joram, Grath, Aldo, Pell); not packaged
 tools/
@@ -119,12 +119,17 @@ All `GLOBAL`.
 | `EM#BTrio2` | The eight extra trio banters: 0 to 8 |
 | `EM#Story1`-`EM#Story8` | The eight story scenes with the party: 0 not yet, 1 ready, 2 played, 3 dropped (`party_story.baf`, `party_story.d`) |
 | `EM#BQueueE`, `EM#BQueueI` | 0/1, the queue banter with Elara or Isolde has played |
-| `EM#VImoen`, `EM#VJaheira`, ... | Banters played with each vanilla BG1 companion: 0 to 2 (0 to 1 for the nine with one banter) |
+| `EM#VImoen`, `EM#VJaheira`, ... | Banters played with each vanilla BG1 companion: 0 to 3 for Minsc, Jaheira, Kivan, Coran and Edwin; 0 to 2 for Imoen, Khalid, Viconia, Safana, Montaron, Faldorn (`EM#VFaldorn`) and Shar-Teel (`EM#VSharteel`); 0 to 1 for the rest, Alora (`EM#VAlora`) and Eldoth (`EM#VEldoth`) included |
 | `EM#BTimer` | Real-time delay between banters (`em_banter_delay`, 1200 s), shared by all |
 | `EM#I<Name>` | Interjection played (table above) |
 | `EM#W<Name>` | World one-liner played, 0/1 each (30, one per place or event, set only when the line plays) |
 | `EM#WD<Name>` | World dialogue (`Nashkel`, `Cloakwood`, `Baldur`, `Candle`, `Durlag`): 0 not yet, 1 ready, 2 done |
 | `EM#WTimer`, `EM#WTimerStarted` | Real-time gap between world comments (`em_w_gap`, 60 s; `em_w_gap2`, 120 s after a dialogue); `EM#WTimerStarted` 1 once the gap has been started on her first pass in the party |
+| `EM#WX<Name>` | Scout place line played, 0/1 each (14; v0.6.0) |
+| `EM#WZ<Type>` | Scout creature warning played, 0/1 each (12 types; v0.6.0) |
+| `EM#WCamp` | Scout camp remarks played, 0 to 8 (v0.6.0) |
+| `EM#WDCamp`, `EM#WDRoute`, `EM#WDCarnival`, `EM#WDAmbush` | Scout small dialogues: 0 not yet, 1 ready, 2 done (v0.6.0) |
+| `EM#WZTimer`, `EM#WCampTimer`, `EM#WTimerStarted2` | Real-time gaps between creature warnings (`em_ws_gap`, 60 s) and camp remarks (`em_wc_gap`, 7200 s); `EM#WTimerStarted2` 1 once both have been started |
 | `EM#Mature` | Component 1: 1 joke 1 ready, 2 done, 3 joke 2 ready, 4 done |
 | `EM#Scene1` to `EM#Scene4` | Component 1: 0 none, 1 ready, 2 played |
 | `EM#STease1` to `EM#STease4` | Component 1: the teasing banter after scene n has played, 0/1 |
@@ -142,9 +147,10 @@ All player-visible text is in `tra/english/*.tra`; none in `.tp2`, `.tpa`, `.d` 
 | `@4000-@4027` | `bg1_scout.tra` | the Scout kit: lower and mixed name, kit help text (4000 to 4002), then ability names and descriptions, name at 4010 + 2n, description at 4011 + 2n (in use: 4000 to 4027) |
 | `@300-@699` | `bg1_talks.tra` | talks 1 to 14 and the Chapter 7 talk (in use: 300 to 589; the Chapter 7 talk from 450) |
 | `@700-@999` | `bg1_banters.tra` | Elara 700 to 799, Isolde 800 to 899, trio and queue 900 to 999 (in use: 700 to 955) |
-| `@1000-@1199` | `bg1_interjections.tra` | the interjections (in use: 1000 to 1027) |
+| `@1000-@1199` | `bg1_interjections.tra` | the interjections (in use: 1000 to 1029) |
 | `@1200-@1499` | `bg1_world.tra` | world one-liners and the five world dialogues (in use: 1200 to 1345; dialogues from 1300) |
-| `@1500-@1999` | `bg1_vbanters.tra` | Banters with vanilla BG1 companions, 16 numbers each (in use: 1500 to 1889) |
+| `@1500-@1999` | `bg1_vbanters.tra` | Banters with vanilla BG1 companions, 16 numbers each (in use: 1500 to 1889; Imoen 1 is 1500 to 1508 since v0.6.0) |
+| `@6000-@6999` | `bg1_scout_talk.tra` | Scout dialogue (v0.6.0): place lines 6000 to 6013, creature warnings 6050 to 6061, camp remarks 6100 to 6107, small dialogues 6150 to 6185 (ten numbers each), banters 6250 to 6449 (16 numbers each) |
 | `@2000-@2999` | `bg1_story.tra` | the story quest (in use: 2000 to 2161; free from 2162) |
 | `@3000-@3099` | `bg1_group.tra` | the three talks about the group (in use: 3000 to 3026). The group plan named 2000-2099, which the story quest already holds. |
 | `@3100-@3499` | `bg1_group.tra` | pair banters (Elara 3100-3179, Isolde 3200-3279) and trio banters (3300-3419), 16 numbers each |
@@ -282,7 +288,7 @@ EM_MATURE=1 tools/tests/check-install.sh ~/Games/EET/bg2ee-evelyn tools/tests/ee
 
 Each takes minutes. `check-install.sh` leaves the folder as it found it. `eet-checks.sh` calls the Python checkers (`cre.py`, `cre_fx.py`, `talks_check.py`, `banter_states.py`, `interjections_check.py`, `mature_check.py`, `dlg_walk.py`, `mature_leak.py`, `scout_check.py`) on dialogue and scripts decompiled from the installed game, and `chapter-gate.sh` for the chapter gates. `scout_check.py` has six subcommands: `tables`, `clab`, `spells`, `kit` and `bows` read the installed game; `text REPO_DIR` reads the tra files and fails on any string that says "ranger" unless its number is in `RANGER_ALLOWED` (empty today; each entry is a reviewed decision). `bg1_mature.tra` is not checked. "Archer" stays where it describes her shooting (for example `@1679`, `@2023`, `@2037`, `@343`, `@346`, `@591`) and in Garrick's ballad `@1820`. Test hooks of `dev-install.sh`: `EM_MATURE=1` installs component 1, `EM_TEST_BAD_COMPONENT=N` checks failure reporting, `EM_TEST_SKIP_EET_END=1` leaves `EET_end` off (to read the state before it).
 
-Packaging: commit, then `tools/package.sh`. It builds `dist/EM_Evelyn-v0.5.0.zip` from `HEAD` only, so nothing untracked ships. `unzip -l` must show `bg1_story.tra` and the eight quest portrait BMPs (`EM#JORAL/S`, `EM#GRATL/S`, `EM#ALDOL/S`, `EM#PELLL/S`), and no top-level `portraits/*.png` sources, no `bg1_mature.tra`, no `dialogues_mature.md` and no `.pages` file.
+Packaging: commit, then `tools/package.sh`. It builds `dist/EM_Evelyn-v0.6.0.zip` from `HEAD` only, so nothing untracked ships. `unzip -l` must show `bg1_story.tra` and the eight quest portrait BMPs (`EM#JORAL/S`, `EM#GRATL/S`, `EM#ALDOL/S`, `EM#PELLL/S`), and no top-level `portraits/*.png` sources, no `bg1_mature.tra`, no `dialogues_mature.md` and no `.pages` file.
 
 ## In-game checklist
 
@@ -302,7 +308,8 @@ Install with `EM_MATURE=1 tools/dev-install.sh ~/Games/EET/bg2ee-evelyn`, so tha
 12. **Teases.** All need Chapter 3+, the once-global 0 and the partner(s) in the party, valid and in sight. Tease 1 (Evelyn teases Elara): `EM#BElara` above 1, `ED#ElaraFlirt` above 0, one of `IS#Flirt` / `EM#Flirt` above 0, `ED#ElaraFlirtEnd` not 2. Tease 2 (Evelyn teases Isolde): `EM#BIsolde` above 1, `IS#Flirt` above 0, one of `ED#ElaraFlirt` / `EM#Flirt` above 0, `IS#FlirtEnd` not 2. Tease 3 (Isolde and Elara tease Evelyn, both in the party): `EM#BTrio` above 0, `EM#Flirt` above 0, one of `ED#ElaraFlirt` / `IS#Flirt` above 0, `EM#FlirtEnd` not 2. Each plays once and nobody quarrels. With only one partner installed, only her tease plays.
 13. **Story scenes.** `EM#Story1` to `EM#Story8` set to 1 one at a time (with the matching chapter and area; scene 4 in a city, scene 5 in Candlekeep, 6 to 8 need Chapter 7). Play them with Evelyn and Elara, Evelyn and Isolde, and all three: each present partner speaks, each reply is answered, and the scene ends on Evelyn. Set `IS#Story<n>` to 2 first: the scene must drop to 3 instead.
 14. **Teasing, component 1.** `EM#Scene<n>` 2, `EM#STease<n>` 0, male protagonist, a partner in the party and in sight: tease n plays once, with a touch of envy only when that partner's flirt counter is above 0 and not ended.
-15. **Uninstall.** Uninstall `EET_end`, then Evelyn, then reinstall `EET_end`; `BGDIALOG.2DA`, `BGBANTER.2DA`, `BG3300.BCS` and the patched dialogues must be as before.
+15. **Scout dialogue (v0.6.0).** See "Scout dialogue in-game checklist" below.
+16. **Uninstall.** Uninstall `EET_end`, then Evelyn, then reinstall `EET_end`; `BGDIALOG.2DA`, `BGBANTER.2DA`, `BG3300.BCS` and the patched dialogues must be as before.
 
 ## World comments
 
@@ -310,7 +317,29 @@ Install with `EM_MATURE=1 tools/dev-install.sh ~/Games/EET/bg2ee-evelyn`, so tha
 
 ## Banters with vanilla BG1 companions
 
-`bg1/dlg/vanilla_banters.d`: 25 banters (two each with Imoen, Jaheira, Khalid, Minsc, Kivan, Coran, Viconia, Edwin; one each with Dynaheir, Branwen, Ajantis, Safana, Garrick, Xzar, Montaron, Kagain, Tiax). Evelyn's openings are appended to `EM#EVELB`, the companion's to its own BG1 banter file (BGBANTER.2DA; `BMINSC_` and `BEDWIN_` on EET). Counter `EM#V<Name>`; banter 2 needs `CHAPTER` above 2. `lib/platform.tpa` sets `em_vb_o_<FILE>` / `em_vb_c_<FILE>` to nothing when the file exists and to `/*` `*/` when not, so the companion's part is commented out of the .d and the pair is skipped without an error.
+`bg1/dlg/vanilla_banters.d`: 25 banters (Imoen opens both of hers since v0.6.0; two each with Imoen, Jaheira, Khalid, Minsc, Kivan, Coran, Viconia, Edwin; one each with Dynaheir, Branwen, Ajantis, Safana, Garrick, Xzar, Montaron, Kagain, Tiax). Evelyn's openings are appended to `EM#EVELB`, the companion's to its own BG1 banter file (BGBANTER.2DA; `BMINSC_` and `BEDWIN_` on EET). Counter `EM#V<Name>`; banter 2 needs `CHAPTER` above 2. `lib/platform.tpa` sets `em_vb_o_<FILE>` / `em_vb_c_<FILE>` to nothing when the file exists and to `/*` `*/` when not, so the companion's part is commented out of the .d and the pair is skipped without an error.
+
+## Scout dialogue (v0.6.0)
+
+Talk only: nothing here changes the game. The design is `docs/superpowers/specs/2026-12-09-evelyn-scout-dialogue-design.md`.
+
+- `bg1/baf/scout.baf` is added to the bottom of `EM#EVELY.BCS` after `world.baf` (`EXTEND_BOTTOM` in `lib/evelyn.tpa`). In order: the start of its two timers (`EM#WTimerStarted2`), 14 place lines (`EM#WX<Name>`, the areas in the file), the raise and start blocks of the four small dialogues, 12 creature warnings, 8 camp remarks. Place lines, dialogues and camp remarks follow the world comment rules (`em_w_safe`, `EM#WTimer`).
+- **Creature warnings** use `em_ws_safe` (in the party, BG1 gates, she is valid and awake, `CombatCounter(0)`) and `See([ENEMY.0.<RACE>])`, with their own timer `EM#WZTimer`. The player need not be free: no window opens. They come below every world block, which waits while an enemy is in sight. Types: wolf, ankheg, basilisk, gibberling, spider, ettercap, ogre, bear, wyvern, hobgoblin, carrion crawler, doppelganger.
+- **Camp remarks** need the first outdoor rest line (`EM#WRestOut` 1), `PartyRested()` outdoors and `EM#WCampTimer`, and play in order (`EM#WCamp` 0 to 8). `PartyRested()` is true for one pass, so a rest that falls in another line's gap plays nothing.
+- **Small dialogues** (`bg1/dlg/scout_world.d`, appended to `EM#EVELJ`): a camp (first night in an outdoor area that is not a town, Candlekeep or Ulgoth's Beard, Chapter 2+), a deer trail at Nashkel Pass `BG4300`, pickpockets at the Nashkel Carnival `BG4900`, an ambush site on Trade Way North `BG3800` (the South Beregost Road; it waits while her quest is at the raiders' cave, `EM#Q` 6 and 7).
+- **Banters** (`bg1/dlg/scout_banters.d`, compiled after `vanilla_banters.d`, the same guards): third banters with Minsc, Jaheira, Kivan, Coran and Edwin (counter 2, Chapter 4+), second with Safana and Montaron (Chapter 3+), two with Faldorn and two with Shar-Teel (`BFALDO`, `BSHART`), one with Alora and one with Eldoth (`BALORA`, `BELDOT`). Imoen's banter 1 is rewritten in `vanilla_banters.d`: Imoen opens, and Evelyn picks the lock.
+- **Interjections**: Alatos Thuibuld (`ALATOS`), state 0 (his greeting, `EM#IAlatos`; state 1 has replies gated on his reaction, so it is left alone) and state 10 (the burglary accepted, `EM#IAlatos2`). Black Lily, named in the design, is only the guild's fence and has no job to react to.
+
+### Scout dialogue in-game checklist
+
+Evelyn in the party, a BG1 save, console `CLUAConsole:SetGlobal("NAME","GLOBAL",N)`.
+
+1. **Place lines.** Walk into each of the 14 areas in `scout.baf` (for example Bear River `BG4600`, Gullykin `BG4000`): one line over her head, once.
+2. **Warnings.** Meet wolves on any road, or an ankheg in the farms: one line before the fight, never during it, once per type, never two within a minute.
+3. **Camp.** Rest outdoors twice: the first rest plays the old line, the second the first camp remark if two hours of real time have passed since she joined (or set `EM#WCamp` and wait for the timer).
+4. **Small dialogues.** Night in the wilds (Chapter 2+), Nashkel Pass, the Carnival, Trade Way North: each opens once and every reply ends it; the flirt replies are hidden with `EM#FlirtEnd` 2.
+5. **Banters.** Set `EM#V<Name>` to the banter's number (for example `EM#VMinsc` 2 with Chapter 4) and wait for `EM#BTimer` with both in sight. Faldorn, Shar-Teel, Alora and Eldoth from 0.
+6. **Alatos.** Visit the Thieves' Guild: her line after his greeting, and after accepting his job. His replies, including the hostile ones gated on his reaction, are unchanged; try once with low reputation.
 
 ## Story quest (v0.3.0): "Tracks the Wrong Way"
 

@@ -87,3 +87,11 @@
 
 // Karlat the assassin: icy
 @1027 = ~"Nothing personal." (She has the arrow nocked before he finishes the line.) It's always personal to the one with the arrow in them. You've said that so often you've stopped hearing it. (Quietly.) Say it to me once, and see how it sounds.~
+
+// ---- v0.6.0: @1028-@1029 ----
+
+// Alatos Thuibuld greets the party in the Thieves' Guild: she is a scout, not a guild thief
+@1028 = ~(Quietly.) I'd like it noted that I'm a scout. The lockpicks are for doors that won't listen, not for other people's pockets. ...He's smiling at me. Why is he smiling at me like that?~
+
+// The party takes Alatos's burglary job: unease, no joke
+@1029 = ~(Low, and not smiling.) We've just agreed to sneak into someone's house and rob three sisters. I'll open the doors, because I'd rather it was me than someone who enjoys it. But nobody gets hurt. Not one of them. Promise me.~

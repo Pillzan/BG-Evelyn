@@ -20,7 +20,7 @@
 
 BACKUP ~weidu_external/backup/EM_Evelyn~
 SUPPORT ~See README.md~
-VERSION ~v0.5.0~
+VERSION ~v0.6.0~
 
 AUTO_TRA ~EM_Evelyn/tra/%s~
 
@@ -36,6 +36,8 @@ LANGUAGE ~English~ ~english~
   ~EM_Evelyn/tra/english/bg1_vbanters.tra~
   ~EM_Evelyn/tra/english/bg1_interjections.tra~
   ~EM_Evelyn/tra/english/bg1_world.tra~
+  // Scout dialogue (v0.6.0)
+  ~EM_Evelyn/tra/english/bg1_scout_talk.tra~
   // Story quest (v0.3.0)
   ~EM_Evelyn/tra/english/bg1_story.tra~
 

@@ -4,14 +4,16 @@
 // first line is Evelyn's (EM#EVELB); "C opens" = the companion's own banter file.
 // Text only.
 
-// --- Imoen 1 (E opens) ---
-@1500 = ~Imoen, can you pick a lock? A real one, not a door that was only closed.~
-@1501 = ~Can I pick a lock? Evelyn, I've picked locks Gorion didn't know existed. Why? What's in it?~
-@1502 = ~A chest. And a note on it that says DO NOT OPEN. Which is just a request, really.~
-@1503 = ~Ha! I like you more every day. Let me get my picks. If it explodes it was your idea, though.~
-@1504 = ~My idea, and I'll shoot whatever goes boom.~
-@1505 = ~You can't shoot a trap, silly. (A pause.) ...Can you?~
-@1506 = ~I once shot a wasp's nest off a branch at sixty paces. A trap doesn't stand a chance.~
+// --- Imoen 1 (C opens; rewritten in v0.6.0: Evelyn is the lockpick now) ---
+@1500 = ~Evelyn! Evelyn. There's a chest back there with a note on it that says DO NOT OPEN. Which is really more of a suggestion, isn't it?~
+@1501 = ~And you want me to open it. Imoen, you can pick locks. I've watched you.~
+@1502 = ~I can! But you've got the clever scout fingers now, and I'd like to watch someone else get blown up for once. ...Not blown up. Gently singed.~
+@1503 = ~(She kneels by the chest, runs a fingertip along the seam, and stops.) There's a needle in the hasp. Poisoned, by the smell. Someone really didn't want this opened.~
+@1504 = ~Ooh. Can you get it out?~
+@1505 = ~Hush. (A small click.) There. Needle out, lock open. My father says a trap is only a snare for people: you look for whatever doesn't belong.~
+@1506 = ~That was amazing. All right, I'm the cheering section now. Hooray! What's in it?~
+@1507 = ~(She lifts the lid.) ...A sock. One sock. Somebody put a poisoned needle on a chest to guard one sock.~
+@1508 = ~Best. Treasure. Ever. I'm keeping it.~
 
 // --- Imoen 2 (C opens, Chapter 3+) ---
 @1516 = ~Evelyn, tell me about your brothers. The loud ones.~
