@@ -49,13 +49,15 @@ What is done, what comes next and what comes later. Every task that changes the 
 - [x] Dialogue reworded: "scout" where she was a ranger or an archer, in her introduction, the recruitment, her talks, banters and jokes.
 - [x] The kit is game-neutral and idempotent (`lib/scout.tpa`), so a later BG2:EE, SoA or ToB component can include it.
 
+### v0.6.0
+
+- [x] **Scout dialogue in BG1.** Talk only. Fourteen more place lines, warnings about twelve dangerous creature types before a fight, eight camp remarks, four small dialogues (a camp, a deer trail, the Carnival's pickpockets, an ambush site), thirteen banters (hunting with Minsc, Jaheira, Kivan and Faldorn; theft and killing for pay with Safana, Coran, Montaron, Edwin, Shar-Teel, Alora and Eldoth), Imoen's banter 1 rewritten so Evelyn picks the lock, and two interjections with Alatos in the Thieves' Guild. See `docs/superpowers/specs/2026-12-09-evelyn-scout-dialogue-design.md`.
+
 Not yet: any content after Baldur's Gate.
 
 ## Next
 
-- [ ] **Scout dialogue in BG1.** Her class shows in what she says: tracks and footprints, camps, ambushes, wildlife, hunting talk with Minsc, Jaheira and Kivan, humour about the city, and unease about theft.
-
-Nothing else is planned for Baldur's Gate. The next part is the one below.
+Nothing else is planned for Baldur's Gate. The next part is the one below. Possible later in BG1: banters with the Enhanced Edition companions (Neera, Rasaad, Dorn, Baeloth).
 
 ## Later
 

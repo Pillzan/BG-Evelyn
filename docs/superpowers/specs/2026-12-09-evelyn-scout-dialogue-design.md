@@ -1,6 +1,6 @@
 # Evelyn v0.6.0: Scout dialogue in BG1 – design
 
-Date: 2026-12-09. Status: waiting for the author's approval (builder check done). Builds on v0.5.0 (`2026-12-09-evelyn-scout-kit-design.md`).
+Date: 2026-12-09. Status: approved by the author, 2026-12-09. Built as v0.6.0; see the plan for the rulings made while building (global names `EM#WX`/`EM#WZ`, Alatos instead of Black Lily). Builds on v0.5.0 (`2026-12-09-evelyn-scout-kit-design.md`).
 
 ## Intent
 
@@ -54,8 +54,8 @@ Types (`RACE.IDS`): `WOLF`, `ANKHEG`, `BASILISK`, `GIBBERLING`, `SPIDER`, `ETTER
 
 Rules:
 - `See([ENEMY.0.<RACE>])`, `!ActuallyInCombat()`, she is in the party and awake, `CHAPTER` below 8, `SOD_fromimport` 0, no talk or talk 9 ready.
-- Its own once-global per type, `EM#WS<Type>`, set when the line plays.
-- Its own real-time timer `EM#WSTimer` (setting `em_ws_gap` in `lib/config.tpa`, about 60 s), so two warnings never come back to back. A warning does not use or restart `EM#WTimer`, so it never takes a place line's turn, and the reverse.
+- Its own once-global per type, `EM#WZ<Type>`, set when the line plays.
+- Its own real-time timer `EM#WZTimer` (setting `em_ws_gap` in `lib/config.tpa`, about 60 s), so two warnings never come back to back. A warning does not use or restart `EM#WTimer`, so it never takes a place line's turn, and the reverse.
 - The player need not be valid for dialogue (no window opens). She must be: `IsValidForPartyDialogue(Myself)`, which rules out asleep, dead, held or charmed.
 - Fights started by the enemy at once may beat the line. That is accepted: the line is a bonus, not a promise.
 
