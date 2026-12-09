@@ -3,13 +3,14 @@
 
 Usage: scout_check.py SUBCOMMAND GAME_DIR
 
-Subcommands: tables, clab, spells, kit, bows (later tasks fill the last four in).
+Subcommands: tables, clab, spells, kit, bows (later tasks fill the last two in).
 Only the game folder is read. A 2DA is taken from override/ when it is there,
 else extracted from the game's biffs into a temporary folder (WeiDU --biff-get).
 Prints "check: <reason>" for each failure and exits 1; exit 0 when all pass.
 """
 import os
 import shutil
+import struct
 import subprocess
 import sys
 import tempfile
@@ -75,9 +76,38 @@ def num(text):
     return int(text, 0)
 
 
+def need(g, name):
+    """The table NAME, or None after reporting that the game has none."""
+    t = g.table(name)
+    if t is None:
+        err("%s.2DA not found" % name)
+    return t
+
+
+def thief(rows, name):
+    """The THIEF row of a table's rows, or None after reporting that it has none."""
+    tr = find_rows(rows, "THIEF")
+    if not tr:
+        err("%s.2DA has no THIEF row" % name)
+        return None
+    return tr[0]
+
+
+def thief_col(header, name):
+    """Column number of THIEF in a header, or None after reporting that it has none."""
+    th = col_index(header, "THIEF")
+    if not th:
+        err("%s.2DA has no THIEF column" % name)
+        return None
+    return th[0]
+
+
 def check_tables(g):
     # KITLIST: one row, class 4, no unusable bits, own CLAB.
-    h, rows = g.table("KITLIST")
+    t = need(g, "KITLIST")
+    if t is None:
+        return
+    h, rows = t
     mine = [r for r in rows if r[1].upper() == KIT]
     if not mine:
         err("KITLIST.2DA has no %s row" % KIT)
@@ -95,7 +125,8 @@ def check_tables(g):
         err("KITLIST.2DA %s KITIDS %s is not 0x4000 + row %s" % (KIT, k["KITIDS"], k["IDX"]))
 
     # KITTABLE: not selectable at character creation (not by name, not by row number in any K_*.2DA).
-    kh, krows = g.table("KITTABLE")
+    t = need(g, "KITTABLE")
+    krows = t[1] if t else []
     if any(KIT in " ".join(r).upper() for r in krows):
         err("KITTABLE.2DA names %s" % KIT)
     for name in sorted({c.upper() for r in krows for c in r[1:] if c.upper().startswith("K_")}):
@@ -104,23 +135,31 @@ def check_tables(g):
             err("%s.2DA lists the %s row number %s" % (name, KIT, k["IDX"]))
 
     # LUABBR / LUEMS: own HLA table.
-    _, lrows = g.table("LUABBR")
-    ab = find_rows(lrows, KIT)
-    if len(ab) != 1 or ab[0][1:] != ["EMS"]:
-        err("LUABBR.2DA needs exactly one row '%s EMS', has %r" % (KIT, ab))
+    t = need(g, "LUABBR")
+    if t:
+        ab = find_rows(t[1], KIT)
+        if len(ab) != 1 or ab[0][1:] != ["EMS"]:
+            err("LUABBR.2DA needs exactly one row '%s EMS', has %r" % (KIT, ab))
     if g.path("LUEMS.2DA") is None:
         err("LUEMS.2DA is missing")
 
     # WEAPPROF: Scout column.
-    h, rows = g.table("WEAPPROF")
-    sc, th = col_index(h, KIT), col_index(h, "THIEF")
-    if len(sc) != 1:
+    t = need(g, "WEAPPROF")
+    h, rows = t if t else ([], [])
+    sc = col_index(h, KIT)
+    th = thief_col(h, "WEAPPROF") if t else None
+    if t and len(sc) != 1:
         err("WEAPPROF.2DA has %d %s columns" % (len(sc), KIT))
-    else:
-        sc, th = sc[0], th[0]
+    elif t and th is not None:
+        sc = sc[0]
         want = {90: 2, 91: 2, 96: 2, 95: 2, 105: 2, 104: 2, 103: 1, 102: 1, 115: 1, 106: 1,
                 107: 1, 114: 2, 113: 2, 112: 1, 111: 1}
-        idc = col_index(h, "ID")[0]
+        idc = col_index(h, "ID")
+        if not idc:
+            err("WEAPPROF.2DA has no ID column")
+            rows = []
+        else:
+            idc = idc[0]
         for r in rows:
             wid = int(r[idc])
             w = want.get(wid, int(r[th]))
@@ -128,28 +167,33 @@ def check_tables(g):
                 err("WEAPPROF.2DA row %s (%s) %s is %s, want %d" % (r[0], wid, KIT, r[sc], w))
 
     # BACKSTAB: x2 from level 1; level 0 as the Thief.
-    h, rows = g.table("BACKSTAB")
-    sr, tr = find_rows(rows, KIT), find_rows(rows, "THIEF")
-    if len(sr) != 1:
+    t = need(g, "BACKSTAB")
+    h, rows = t if t else ([], [])
+    sr = find_rows(rows, KIT)
+    tr = thief(rows, "BACKSTAB") if t else None
+    if t and len(sr) != 1:
         err("BACKSTAB.2DA has %d %s rows" % (len(sr), KIT))
     elif tr:
-        want = [tr[0][1]] + ["2"] * (len(tr[0]) - 2)
+        want = [tr[1]] + ["2"] * (len(tr) - 2)
         if sr[0][1:] != want:
             err("BACKSTAB.2DA %s row is %s, want level 0 as the Thief then all 2" % (KIT, " ".join(sr[0][1:])))
 
     # THIEFSKL: points as the Thief.
-    _, rows = g.table("THIEFSKL")
-    sr = find_rows(rows, KIT)
-    if len(sr) != 1 or sr[0][1:] != ["40", "25"]:
-        err("THIEFSKL.2DA needs exactly one row '%s 40 25', has %r" % (KIT, sr))
+    t = need(g, "THIEFSKL")
+    if t:
+        sr = find_rows(t[1], KIT)
+        if len(sr) != 1 or sr[0][1:] != ["40", "25"]:
+            err("THIEFSKL.2DA needs exactly one row '%s 40 25', has %r" % (KIT, sr))
 
     # THIEFSCL: as the Thief, but no Pick Pockets and no Set Traps.
-    h, rows = g.table("THIEFSCL")
-    sc, th = col_index(h, KIT), col_index(h, "THIEF")
-    if len(sc) != 1:
+    t = need(g, "THIEFSCL")
+    h, rows = t if t else ([], [])
+    sc = col_index(h, KIT)
+    th = thief_col(h, "THIEFSCL") if t else None
+    if t and len(sc) != 1:
         err("THIEFSCL.2DA has %d %s columns" % (len(sc), KIT))
-    else:
-        sc, th = sc[0], th[0]
+    elif t and th is not None:
+        sc = sc[0]
         for r in rows:
             w = "0" if r[0].upper() in ("PICK_POCKETS", "SET_TRAPS") else r[th]
             if r[sc] != w:
@@ -165,11 +209,14 @@ def check_tables(g):
             err("%s.2DA not found" % name)
             continue
         h, rows = t
-        sr, tr = find_rows(rows, KIT), find_rows(rows, "THIEF")
+        sr = find_rows(rows, KIT)
         if len(sr) != 1:
             err("%s.2DA has %d %s rows, want 1" % (name, len(sr), KIT))
             continue
-        want = list(tr[0][1:])
+        tr = thief(rows, name)
+        if tr is None:
+            continue
+        want = list(tr[1:])
         if name == "ALIGNMNT":  # not evil: the three evil columns are 0
             for i, c in enumerate(h):
                 if c.upper().endswith("_E"):
@@ -191,23 +238,175 @@ def check_tables(g):
                 err("%s.2DA not found" % name)
             continue
         h, rows = t
-        sc, th = col_index(h, KIT), col_index(h, "THIEF")
+        sc = col_index(h, KIT)
         if len(sc) != 1:
             err("%s.2DA has %d %s columns, want 1" % (name, len(sc), KIT))
             continue
+        th = thief_col(h, name)
+        if th is None:
+            continue
         for r in rows:
-            if r[sc[0]] != r[th[0]]:
-                err("%s.2DA %s %s is %s, the Thief's is %s" % (name, r[0], KIT, r[sc[0]], r[th[0]]))
+            if r[sc[0]] != r[th]:
+                err("%s.2DA %s %s is %s, the Thief's is %s" % (name, r[0], KIT, r[sc[0]], r[th]))
+
+
+# Levels at which the Scout's CLAB grants each ability (the draft's level progression).
+CLAB_WANT = {
+    "AP_EM#SC01": [1],
+    "GA_EM#SC02": [1, 9, 17, 25, 33],
+    "AP_EM#SC03": [4],
+    "GA_EM#SC04": [6, 14, 22, 30, 38],
+    "AP_EM#SC05": [10],
+    "GA_EM#SC06": [15],
+    "AP_EM#SC07": [20],
+}
+# The thief HLAs the Scout keeps (Evasion, Greater Evasion, Use Any Item, Avoid Death, Alchemy,
+# Scribe Scrolls) and the four it loses (Assassination, Set Spike/Time/Exploding Trap).
+HLA_KEEP = ["GA_SPCL913", "GA_SPCL914", "AP_SPCL915", "GA_SPCL917", "GA_SPCL918", "GA_SPCL919"]
+HLA_DROP = ["GA_SPCL910", "GA_SPCL911", "GA_SPCL912", "GA_SPCL916"]
+HLA_OWN = ["GA_EM#SC08", "GA_EM#SC09"]
+
+
+def check_clab(g):
+    t = need(g, "EM#SCLAB")
+    if t is None:
+        return
+    header, rows = t
+    at = {}  # ability -> levels
+    for r in rows:
+        for i, v in enumerate(r[1:]):
+            if v != "****" and v != "*":
+                at.setdefault(v.upper(), []).append(int(header[i]))
+    for ab, levels in CLAB_WANT.items():
+        got = sorted(at.get(ab.upper(), []))
+        if not got:
+            err("EM#SCLAB.2DA has no %s at level %d" % (ab, levels[0]))
+        elif got != levels:
+            err("EM#SCLAB.2DA has %s at levels %s, want %s" % (ab, got, levels))
+    for ab in at:
+        if ab == "GA_SPCL412":
+            err("EM#SCLAB.2DA still has GA_SPCL412 (Set Snare)")
+        elif ab not in {k.upper() for k in CLAB_WANT}:
+            err("EM#SCLAB.2DA has the unexpected ability %s" % ab)
+
+    # LUEMS: the allowed thief HLAs unchanged from LUTH0, plus the Scout's two.
+    own = need(g, "LUEMS")
+    th = need(g, "LUTH0")
+    if own is None or th is None:
+        return
+    oh, orows = own
+    hh, hrows = th
+    if oh != hh:
+        err("LUEMS.2DA columns %s differ from LUTH0.2DA's %s" % (oh, hh))
+        return
+    ab_col = [h.upper() for h in hh].index("ABILITY") + 1
+    have = {r[ab_col].upper(): r for r in orows if r[ab_col] != "*"}
+    vanilla = {r[ab_col].upper(): r for r in hrows if r[ab_col] != "*"}
+    for name in HLA_KEEP:
+        if name.upper() not in have:
+            err("LUEMS.2DA lacks %s" % name)
+        elif name.upper() in vanilla:
+            want = vanilla[name.upper()][1:]
+            if have[name.upper()][1:] != want:
+                err("LUEMS.2DA %s is %s, LUTH0.2DA has %s" % (name, have[name.upper()][1:], want))
+    for name in HLA_DROP:
+        if name.upper() in have:
+            err("LUEMS.2DA still has %s" % name)
+    for name in HLA_OWN:
+        if name.upper() not in have:
+            err("LUEMS.2DA lacks %s" % name)
+    allowed = {n.upper() for n in HLA_KEEP + HLA_OWN}
+    for name in have:
+        if name not in allowed and name not in {n.upper() for n in HLA_DROP}:
+            err("LUEMS.2DA has the unexpected ability %s" % name)
+    if len(have) != len(HLA_KEEP) + len(HLA_OWN):
+        err("LUEMS.2DA has %d abilities, want %d" % (len(have), len(HLA_KEEP) + len(HLA_OWN)))
+
+
+# Effects of each spell: (kind, seconds, [(opcode, parameter1, parameter2)]). Kind AP is permanent
+# (timing 9), GA is limited (timing 0, SECONDS long). AC is lower-is-better, so a bonus is negative;
+# attacks per round +1/2 is key 6 and +1 is key 1, both cumulative (type 0), so they add to Haste.
+SAVES = [33, 34, 35, 36, 37]
+SPELLS = {
+    "EM#SC01": ("AP", 0, [(91, 15, 0), (90, 10, 0), (59, 10, 0), (275, 10, 0)]),
+    "EM#SC02": ("GA", 18, [(126, 150, 5), (0, -2, 0)]),
+    "EM#SC03": ("AP", 0, [(91, 10, 0), (276, 15, 0), (36, 1, 0)]),
+    "EM#SC04": ("GA", 18, [(54, 3, 0), (73, 2, 0)]),
+    "EM#SC05": ("AP", 0, [(1, 6, 0), (0, -1, 0)]),
+    "EM#SC06": ("GA", 30, [(0, -3, 0)] + [(o, 3, 0) for o in SAVES] + [(86, 20, 0), (87, 20, 0), (88, 20, 0), (89, 20, 0)]),
+    "EM#SC07": ("AP", 0, [(1, 6, 0), (54, 1, 0), (0, -1, 0)]),
+    "EM#SC08": ("GA", 30, [(54, 2, 0), (1, 1, 0), (0, -2, 0)]),
+    "EM#SC09": ("GA", 30, [(292, 0, 1), (101, 0, 74)] + [(o, 4, 0) for o in SAVES]),
+}
+
+
+def read_spl(path):
+    """(header type, ability count, [(opcode, p1, p2, timing, duration)]) of an SPL V1 file."""
+    d = open(path, "rb").read()
+    if d[:8] != b"SPL V1  ":
+        return None
+    typ, = struct.unpack("<H", d[0x1c:0x1e])
+    abil_off, abil_n, fx_off = struct.unpack("<IHI", d[0x64:0x6e])
+    fx = []
+    for i in range((len(d) - fx_off) // 48):
+        e = d[fx_off + 48 * i:fx_off + 48 * i + 48]
+        op, tgt, pw, p1, p2, tm, rd, dur = struct.unpack("<HBBiiBBI", e[:18])
+        fx.append((op, p1, p2, tm, dur))
+    target = struct.unpack("<H", d[abil_off + 12:abil_off + 14])[0] if abil_n else None
+    strs = struct.unpack("<IIII", d[0x08:0x10] + d[0x50:0x58])  # name, identified name, description (both)
+    icons = (d[0x3a:0x42], d[abil_off + 4:abil_off + 12] if abil_n else b"")
+    return typ, abil_n, target, fx, strs, icons
+
+
+def check_spells(g):
+    for res, (kind, secs, want) in SPELLS.items():
+        p = g.path(res + ".SPL")
+        if p is None or not os.path.exists(p):
+            err("%s.SPL is missing" % res)
+            continue
+        spl = read_spl(p)
+        if spl is None:
+            err("%s.SPL is not an SPL V1 file" % res)
+            continue
+        typ, abil_n, target, fx, strs, icons = spl
+        n = int(res[-1])
+        if len(set((strs[0], strs[1]))) != 1 or strs[0] in (0xFFFFFFFF, 63992, 9999999):
+            err("%s.SPL name strrefs %d, %d are not its own text" % (res, strs[0], strs[1]))
+        if len(set((strs[2], strs[3]))) != 1 or strs[2] in (0xFFFFFFFF, 70400, 9999999):
+            err("%s.SPL description strrefs %d, %d are not its own text" % (res, strs[2], strs[3]))
+        for ic in icons:
+            if ic.rstrip(b"\0")[:2].upper() not in (b"SP",) or ic.rstrip(b"\0")[-1:].upper() not in (b"B", b"C"):
+                err("%s.SPL icon %r is not a vanilla spell icon" % (res, ic))
+        if typ != 4:
+            err("%s.SPL type is %d, want 4 (innate)" % (res, typ))
+        if abil_n != 1 or target != 5:
+            err("%s.SPL needs one ability aimed at the caster (5), has %d aimed at %s" % (res, abil_n, target))
+        timing = 9 if kind == "AP" else 0
+        for op, p1, p2 in want:
+            got = [e for e in fx if e[:3] == (op, p1, p2)]
+            if len(got) != 1:
+                err("%s.SPL has %d effects opcode %d (%d, %d), want 1" % (res, len(got), op, p1, p2))
+                continue
+            if got[0][3] != timing:
+                err("%s.SPL opcode %d has timing %d, want %d" % (res, op, got[0][3], timing))
+            if kind == "GA" and got[0][4] != secs:
+                err("%s.SPL opcode %d lasts %d s, want %d" % (res, op, got[0][4], secs))
+        if len(fx) != len(want):
+            err("%s.SPL has %d effects, want %d" % (res, len(fx), len(want)))
 
 
 def main(argv):
-    if len(argv) != 3 or argv[1] not in ("tables",):
+    if len(argv) != 3 or argv[1] not in ("tables", "clab", "spells"):
         print(__doc__, file=sys.stderr)
         return 2
     g = Game(argv[2])
     try:
         if argv[1] == "tables":
             check_tables(g)
+        elif argv[1] == "clab":
+            check_clab(g)
+        else:
+            check_spells(g)
     finally:
         g.close()
     return 1 if bad else 0

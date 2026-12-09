@@ -636,8 +636,10 @@ if grep -E 'SAY[[:space:]]+~|REPLY[[:space:]]+~' "$REPO_DIR/EM_Evelyn/bg1/dlg/pa
   fail "party_story.d has text outside the .tra files"
 fi
 
-# --- Hidden Scout kit: class tables (scout_check.py tables) ------------------------
+# --- Hidden Scout kit: class tables, abilities (scout_check.py tables, clab, spells) --
 python3 -I "$REPO_DIR/tools/tests/scout_check.py" tables "$GAME_DIR" || FAILED=1
+python3 -I "$REPO_DIR/tools/tests/scout_check.py" clab "$GAME_DIR" || FAILED=1
+python3 -I "$REPO_DIR/tools/tests/scout_check.py" spells "$GAME_DIR" || FAILED=1
 
 # --- Later tasks append checks here ---------------------------------------------
 

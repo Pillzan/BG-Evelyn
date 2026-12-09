@@ -125,22 +125,22 @@ COPY_EXISTING ~kitlist.2da~ ~override~
 BUT_ONLY
 
 ACTION_IF em_scout_row < 0 BEGIN
-  LAF em_scout_get_row STR_VAR file = ~clasweap~ RET row END
-  OUTER_SPRINT em_sc_clasweap ~EM#SCOUT %row%~
-  LAF em_scout_get_column INT_VAR mode = 1 STR_VAR file = ~weapprof~ RET column END
-  OUTER_SPRINT em_sc_weapprof ~EM#SCOUT %column%~
-  LAF em_scout_get_row STR_VAR file = ~abclasrq~ RET row END
-  OUTER_SPRINT em_sc_abclasrq ~EM#SCOUT %row%~
-  LAF em_scout_get_row STR_VAR file = ~abclsmod~ RET row END
-  OUTER_SPRINT em_sc_abclsmod ~EM#SCOUT %row%~
-  LAF em_scout_get_row STR_VAR file = ~abdcdsrq~ RET row END
-  OUTER_SPRINT em_sc_abdcdsrq ~EM#SCOUT %row%~
-  LAF em_scout_get_row STR_VAR file = ~abdcscrq~ RET row END
-  OUTER_SPRINT em_sc_abdcscrq ~EM#SCOUT %row%~
-  LAF em_scout_get_row INT_VAR mode = 2 STR_VAR file = ~alignmnt~ RET row END
-  OUTER_SPRINT em_sc_alignmnt ~EM#SCOUT %row%~
-  LAF em_scout_get_row STR_VAR file = ~dualclas~ RET row END
-  OUTER_SPRINT em_sc_dualclas ~EM#SCOUT %row%~
+  LAF em_scout_get_row STR_VAR file = ~clasweap~ RET em_sc_row = row END
+  OUTER_SPRINT em_sc_clasweap ~EM#SCOUT %em_sc_row%~
+  LAF em_scout_get_column INT_VAR mode = 1 STR_VAR file = ~weapprof~ RET em_sc_column = column END
+  OUTER_SPRINT em_sc_weapprof ~EM#SCOUT %em_sc_column%~
+  LAF em_scout_get_row STR_VAR file = ~abclasrq~ RET em_sc_row = row END
+  OUTER_SPRINT em_sc_abclasrq ~EM#SCOUT %em_sc_row%~
+  LAF em_scout_get_row STR_VAR file = ~abclsmod~ RET em_sc_row = row END
+  OUTER_SPRINT em_sc_abclsmod ~EM#SCOUT %em_sc_row%~
+  LAF em_scout_get_row STR_VAR file = ~abdcdsrq~ RET em_sc_row = row END
+  OUTER_SPRINT em_sc_abdcdsrq ~EM#SCOUT %em_sc_row%~
+  LAF em_scout_get_row STR_VAR file = ~abdcscrq~ RET em_sc_row = row END
+  OUTER_SPRINT em_sc_abdcscrq ~EM#SCOUT %em_sc_row%~
+  LAF em_scout_get_row INT_VAR mode = 2 STR_VAR file = ~alignmnt~ RET em_sc_row = row END
+  OUTER_SPRINT em_sc_alignmnt ~EM#SCOUT %em_sc_row%~
+  LAF em_scout_get_row STR_VAR file = ~dualclas~ RET em_sc_row = row END
+  OUTER_SPRINT em_sc_dualclas ~EM#SCOUT %em_sc_row%~
 
   ADD_KIT ~EM#SCOUT~
     ~%em_sc_clasweap%~
@@ -183,7 +183,127 @@ ACTION_IF em_scout_row < 0 BEGIN
 END
 OUTER_SET em_scout_kit = 0x4000 + em_scout_row
 
-// HLA table (Task 2 replaces its rows) and the abbreviation that points to it.
+// --- The abilities: nine innate spells (AP_ permanent, GA_ with a duration) -----------
+// Every spell is made from SPCL913 (Evasion, a thief HLA in every EE game): the effects and the
+// ability header are rebuilt, the rest of its header (flags, innate type) is what an AP_/GA_
+// spell needs. AC is lower-is-better, so a bonus is a negative opcode 0 value; saves, THAC0 and
+// damage are bonuses when positive. Attacks per round use opcode 1 type 0 (cumulative): key 6 is
+// +1/2, key 1 is +1, and effects add their attacks, so Haste and Improved Haste still stack.
+// The icons are vanilla (SPxxnnnB for the ability, SPxxnnnC for the spell).
+
+// (Both description fields, 0x50 and 0x54, are set: SPCL913 has its own text in 0x50.)
+// Start a spell: no effects, one ability aimed at the caster, innate, level 1, icon ICON.
+DEFINE_PATCH_FUNCTION em_sc_spl_base STR_VAR icon = ~~ BEGIN
+  READ_LONG 0x6a em_sc_fx_off
+  DELETE_BYTES em_sc_fx_off (BUFFER_LENGTH - em_sc_fx_off)
+  WRITE_SHORT 0x70 0                 // no casting effects
+  WRITE_SHORT 0x1c 4                 // type: innate
+  WRITE_LONG 0x34 1                  // level 1
+  WRITE_EVALUATED_ASCII 0x3a ~%icon%C~ #8
+  READ_LONG 0x64 em_sc_ab_off
+  WRITE_EVALUATED_ASCII (em_sc_ab_off + 4) ~%icon%B~ #8
+  WRITE_SHORT (em_sc_ab_off + 0x0c) 5 // target: the caster
+  WRITE_SHORT (em_sc_ab_off + 0x10) 1 // minimum level
+  WRITE_SHORT (em_sc_ab_off + 0x12) 0 // casting speed 0
+  WRITE_SHORT (em_sc_ab_off + 0x1e) 0 // effects: none yet
+  WRITE_SHORT (em_sc_ab_off + 0x20) 0
+END
+
+// One effect on the spell's ability. DURATION 0 with TIMING 9 is permanent; TIMING 0 lasts DURATION seconds.
+DEFINE_PATCH_FUNCTION em_sc_fx INT_VAR opcode = 0 parameter1 = 0 parameter2 = 0 timing = 0 duration = 0 BEGIN
+  LPF ADD_SPELL_EFFECT INT_VAR opcode target = 1 timing parameter1 parameter2 duration header = 1 STR_VAR resource = ~~ END
+END
+
+// The five saving throws (opcodes 33 to 37) by AMOUNT.
+DEFINE_PATCH_FUNCTION em_sc_saves INT_VAR amount = 0 timing = 0 duration = 0 BEGIN
+  FOR (em_sc_op = 33; em_sc_op < 38; ++em_sc_op) BEGIN
+    LPF em_sc_fx INT_VAR opcode = em_sc_op parameter1 = amount timing duration END
+  END
+END
+
+// EM#SC01 Wilderness Training: Find Traps +15, Open Locks +10, Move Silently +10, Hide in Shadows +10 (59, 90, 91, 275).
+COPY_EXISTING ~SPCL913.SPL~ ~override/EM#SC01.SPL~
+  LPF em_sc_spl_base STR_VAR icon = ~SPPR202~ END
+  SAY NAME1 @4010 SAY NAME2 @4010 SAY 0x50 @4011 SAY 0x54 @4011
+  LPF em_sc_fx INT_VAR opcode = 91  parameter1 = 15 timing = 9 END
+  LPF em_sc_fx INT_VAR opcode = 90  parameter1 = 10 timing = 9 END
+  LPF em_sc_fx INT_VAR opcode = 59  parameter1 = 10 timing = 9 END
+  LPF em_sc_fx INT_VAR opcode = 275 parameter1 = 10 timing = 9 END
+BUT_ONLY
+
+// EM#SC02 Quickstep: movement x1.5 (126, type 5, multiplies with Haste), AC +2, 18 s.
+COPY_EXISTING ~SPCL913.SPL~ ~override/EM#SC02.SPL~
+  LPF em_sc_spl_base STR_VAR icon = ~SPWI305~ END
+  SAY NAME1 @4012 SAY NAME2 @4012 SAY 0x50 @4013 SAY 0x54 @4013
+  LPF em_sc_fx INT_VAR opcode = 126 parameter1 = 150 parameter2 = 5 duration = 18 END
+  LPF em_sc_fx INT_VAR opcode = 0   parameter1 = 0 - 2 duration = 18 END
+BUT_ONLY
+
+// EM#SC03 Keen Senses: Find Traps +10, Detect Illusions +15 (276), save vs. breath +1 (36).
+COPY_EXISTING ~SPCL913.SPL~ ~override/EM#SC03.SPL~
+  LPF em_sc_spl_base STR_VAR icon = ~SPPR104~ END
+  SAY NAME1 @4014 SAY NAME2 @4014 SAY 0x50 @4015 SAY 0x54 @4015
+  LPF em_sc_fx INT_VAR opcode = 91  parameter1 = 10 timing = 9 END
+  LPF em_sc_fx INT_VAR opcode = 276 parameter1 = 15 timing = 9 END
+  LPF em_sc_fx INT_VAR opcode = 36  parameter1 = 1  timing = 9 END
+BUT_ONLY
+
+// EM#SC04 Precision Strike: THAC0 +3 (54), damage +2 (73, every weapon), 18 s.
+COPY_EXISTING ~SPCL913.SPL~ ~override/EM#SC04.SPL~
+  LPF em_sc_spl_base STR_VAR icon = ~SPPR101~ END
+  SAY NAME1 @4016 SAY NAME2 @4016 SAY 0x50 @4017 SAY 0x54 @4017
+  LPF em_sc_fx INT_VAR opcode = 54 parameter1 = 3 duration = 18 END
+  LPF em_sc_fx INT_VAR opcode = 73 parameter1 = 2 duration = 18 END
+BUT_ONLY
+
+// EM#SC05 Skirmisher: +1/2 attack per round (1, key 6, cumulative), AC +1.
+COPY_EXISTING ~SPCL913.SPL~ ~override/EM#SC05.SPL~
+  LPF em_sc_spl_base STR_VAR icon = ~SPCL414~ END
+  SAY NAME1 @4018 SAY NAME2 @4018 SAY 0x50 @4019 SAY 0x54 @4019
+  LPF em_sc_fx INT_VAR opcode = 1 parameter1 = 6 timing = 9 END
+  LPF em_sc_fx INT_VAR opcode = 0 parameter1 = 0 - 1 timing = 9 END
+BUT_ONLY
+
+// EM#SC06 Survivor's Instinct: AC +3, all saves +3, 20% resistance to crushing, slashing, piercing, missile (86 to 89), 30 s.
+COPY_EXISTING ~SPCL913.SPL~ ~override/EM#SC06.SPL~
+  LPF em_sc_spl_base STR_VAR icon = ~SPPR403~ END
+  SAY NAME1 @4020 SAY NAME2 @4020 SAY 0x50 @4021 SAY 0x54 @4021
+  LPF em_sc_fx INT_VAR opcode = 0 parameter1 = 0 - 3 duration = 30 END
+  LPF em_sc_saves INT_VAR amount = 3 duration = 30 END
+  LPF em_sc_fx INT_VAR opcode = 86 parameter1 = 20 duration = 30 END
+  LPF em_sc_fx INT_VAR opcode = 87 parameter1 = 20 duration = 30 END
+  LPF em_sc_fx INT_VAR opcode = 88 parameter1 = 20 duration = 30 END
+  LPF em_sc_fx INT_VAR opcode = 89 parameter1 = 20 duration = 30 END
+BUT_ONLY
+
+// EM#SC07 Veteran Scout: another +1/2 attack per round, THAC0 +1, AC +1.
+COPY_EXISTING ~SPCL913.SPL~ ~override/EM#SC07.SPL~
+  LPF em_sc_spl_base STR_VAR icon = ~SPPR405~ END
+  SAY NAME1 @4022 SAY NAME2 @4022 SAY 0x50 @4023 SAY 0x54 @4023
+  LPF em_sc_fx INT_VAR opcode = 1  parameter1 = 6 timing = 9 END
+  LPF em_sc_fx INT_VAR opcode = 54 parameter1 = 1 timing = 9 END
+  LPF em_sc_fx INT_VAR opcode = 0  parameter1 = 0 - 1 timing = 9 END
+BUT_ONLY
+
+// EM#SC08 Master Skirmisher (HLA): THAC0 +2, +1 attack per round (key 1), AC +2, 30 s.
+COPY_EXISTING ~SPCL913.SPL~ ~override/EM#SC08.SPL~
+  LPF em_sc_spl_base STR_VAR icon = ~SPWI224~ END
+  SAY NAME1 @4024 SAY NAME2 @4024 SAY 0x50 @4025 SAY 0x54 @4025
+  LPF em_sc_fx INT_VAR opcode = 54 parameter1 = 2 duration = 30 END
+  LPF em_sc_fx INT_VAR opcode = 1  parameter1 = 1 duration = 30 END
+  LPF em_sc_fx INT_VAR opcode = 0  parameter1 = 0 - 2 duration = 30 END
+BUT_ONLY
+
+// EM#SC09 Perfect Awareness (HLA): immune to backstab (292, stat value 1) and blindness (101, opcode 74), all saves +4, 30 s.
+COPY_EXISTING ~SPCL913.SPL~ ~override/EM#SC09.SPL~
+  LPF em_sc_spl_base STR_VAR icon = ~SPPR703~ END
+  SAY NAME1 @4026 SAY NAME2 @4026 SAY 0x50 @4027 SAY 0x54 @4027
+  LPF em_sc_fx INT_VAR opcode = 292 parameter2 = 1  duration = 30 END
+  LPF em_sc_fx INT_VAR opcode = 101 parameter2 = 74 duration = 30 END
+  LPF em_sc_saves INT_VAR amount = 4 duration = 30 END
+BUT_ONLY
+
+// HLA table (LUEMS: six of the ten thief HLAs plus EM#SC08 and EM#SC09) and the abbreviation that points to it.
 COPY ~EM_Evelyn/scout/LUEMS.2DA~ ~override/LUEMS.2DA~
 APPEND ~luabbr.2da~ ~EM#SCOUT EMS~ UNLESS ~EM#SCOUT~
 
@@ -191,10 +311,10 @@ APPEND ~luabbr.2da~ ~EM#SCOUT EMS~ UNLESS ~EM#SCOUT~
 LAF em_scout_add_row INT_VAR mode = 1 STR_VAR file = ~backstab~ END   // x2 from level 1
 LAF em_scout_add_row STR_VAR file = ~thiefskl~ input = ~40 25~ END
 LAF em_scout_add_column INT_VAR mode = 2 STR_VAR file = ~thiefscl~ END // no Pick Pockets, no Set Traps
-ACTION_FOR_EACH em_file IN ~clsrcreq~ ~clswpbon~ ~hpclass~ ~numwslot~ ~traplimt~ ~sneakatt~ ~crippstr~ BEGIN
-  LAF em_scout_add_row STR_VAR file = EVAL ~%em_file%~ END
+ACTION_FOR_EACH em_sc_file IN ~clsrcreq~ ~clswpbon~ ~hpclass~ ~numwslot~ ~traplimt~ ~sneakatt~ ~crippstr~ BEGIN
+  LAF em_scout_add_row STR_VAR file = EVAL ~%em_sc_file%~ END
 END
 // 25STWEAP.2DA (armor and shield styles) gets its column from ADD_KIT.
-ACTION_FOR_EACH em_file IN ~clascolr~ ~clasiskl~ ~clasthac~ ~bdstweap~ BEGIN
-  LAF em_scout_add_column STR_VAR file = EVAL ~%em_file%~ END
+ACTION_FOR_EACH em_sc_file IN ~clascolr~ ~clasiskl~ ~clasthac~ ~bdstweap~ BEGIN
+  LAF em_scout_add_column STR_VAR file = EVAL ~%em_sc_file%~ END
 END

@@ -17,3 +17,78 @@ Disadvantages:
 - May not use Pick Pockets or Set Traps.
 - May not specialize in heavy weapons.
 - May not be of evil alignment.~
+
+// Class abilities (EM#SC01 to EM#SC07) and the two unique high-level abilities (EM#SC08, EM#SC09).
+// Name at 4010 + 2n, description at 4011 + 2n.
+
+@4010 = ~Wilderness Training~
+@4011 = ~Years spent among hunters and travelers have taught the scout to read the land and its dangers.
+
+Permanent bonuses:
+- +15 Find Traps
+- +10 Open Locks
+- +10 Move Silently
+- +10 Hide in Shadows~
+
+@4012 = ~Quickstep~
+@4013 = ~The scout uses agile footwork and heightened awareness to escape danger or reposition during combat.
+
+- +50% movement speed
+- +2 bonus to Armor Class
+Duration: 3 rounds
+Gains an additional daily use every 8 levels.~
+
+@4014 = ~Keen Senses~
+@4015 = ~Years of hunting and watching the wilderness have sharpened the scout's eye for hidden dangers.
+
+Permanent bonuses:
+- +10 Find Traps
+- +15 Detect Illusions
+- +1 bonus to Saving Throws vs. Breath Weapons~
+
+@4016 = ~Precision Strike~
+@4017 = ~The scout studies an opponent's weaknesses and delivers carefully aimed attacks instead of relying on brute force.
+
+- +3 bonus to THAC0
+- +2 bonus to weapon damage, in melee and at range
+Duration: 3 rounds
+Gains an additional daily use every 8 levels.~
+
+@4018 = ~Skirmisher~
+@4019 = ~The scout combines quick attacks with defensive footwork.
+
+Permanent bonuses:
+- +1/2 attack per round
+- +1 bonus to Armor Class~
+
+@4020 = ~Survivor's Instinct~
+@4021 = ~Faced with overwhelming danger, the scout falls back on deeply ingrained instincts to withstand incoming blows.
+
+- +3 bonus to Armor Class
+- +3 bonus to all Saving Throws
+- 20% resistance to crushing, slashing, piercing and missile damage
+Duration: 5 rounds~
+
+@4022 = ~Veteran Scout~
+@4023 = ~The scout has become a seasoned adventurer who keeps a cool head and a steady aim under extreme pressure.
+
+Permanent bonuses:
+- an additional +1/2 attack per round
+- +1 bonus to THAC0
+- an additional +1 bonus to Armor Class~
+
+@4024 = ~Master Skirmisher~
+@4025 = ~The scout falls into a state of exceptional combat focus, mixing rapid attacks with precise movement.
+
+- +2 bonus to THAC0
+- +1 attack per round
+- +2 bonus to Armor Class
+Duration: 5 rounds~
+
+@4026 = ~Perfect Awareness~
+@4027 = ~The scout becomes keenly aware of the surroundings and answers danger by instinct.
+
+- Immunity to backstab
+- Immunity to blindness
+- +4 bonus to all Saving Throws
+Duration: 5 rounds~

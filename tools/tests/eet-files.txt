@@ -114,6 +114,15 @@ EM#PELLS.BMP
 # Scout kit (v0.5.0): class tables and the kit's own CLAB and HLA table
 EM#SCLAB.2DA
 LUEMS.2DA
+EM#SC01.SPL
+EM#SC02.SPL
+EM#SC03.SPL
+EM#SC04.SPL
+EM#SC05.SPL
+EM#SC06.SPL
+EM#SC07.SPL
+EM#SC08.SPL
+EM#SC09.SPL
 # patched: KITLIST.2DA
 # patched: KITTABLE.2DA
 # patched: WEAPPROF.2DA
