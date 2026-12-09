@@ -209,9 +209,13 @@ THEN
     DisplayStringHead(Myself,@6013)
 END
 
-// --- Small dialogues: raise (sets EM#WD<Name> 1 on the first visit) ---
-// Same safety as a place line and the shared timer; the raise sets a 3 s timer, so the
-// start block below fires on the next passes (as in world.baf).
+// --- Small dialogues ---
+// Each has three blocks: a raise (EM#WD<Name> 0 -> 1 on the first visit, with the same
+// safety as a place line; a 3 s timer lets the start block fire on the next passes), a
+// reset (1 -> 0 once the party has left the place before it played, so it is offered on
+// the next visit), and its own start, which repeats the place. The dialogue states in
+// scout_world.d repeat the place too, so a dialogue never opens away from where it
+// belongs, and two dialogues ready at once never take each other's turn.
 
 // Choosing a camp: the first night in an outdoor area that is not a town, Candlekeep,
 // Ulgoth's Beard, the Friendly Arm, Beregost, the temple, Gullykin, Nashkel, the
@@ -240,16 +244,77 @@ THEN
     RealSetGlobalTimer("EM#WTimer","GLOBAL",3)
 END
 
-// A deer trail: Nashkel Pass (Trade Way South).
+IF
+  InParty(Myself)
+  GlobalLT("CHAPTER","GLOBAL",8)
+  Global("SOD_fromimport","GLOBAL",0)
+  CombatCounter(0)
+  Global("EM#WDCamp","GLOBAL",1)
+  OR(2)
+    !TimeOfDay(NIGHT)
+    !AreaType(OUTDOOR)
+THEN
+  RESPONSE #100
+    SetGlobal("EM#WDCamp","GLOBAL",0)
+END
+
 IF
   %em_w_safe%
   RealGlobalTimerExpired("EM#WTimer","GLOBAL")
-  AreaCheck("%em_ar%4300")
+  GlobalGT("CHAPTER","GLOBAL",1)
+  TimeOfDay(NIGHT)
+  AreaType(OUTDOOR)
+  !AreaType(CITY)
+  !AreaCheck("%em_ar%2600")
+  !AreaCheck("%em_ar%2626")
+  !AreaCheck("%em_ar%1000")
+  !AreaCheck("%em_ar%2300")
+  !AreaCheck("%em_ar%3300")
+  !AreaCheck("%em_ar%3400")
+  !AreaCheck("%em_ar%4000")
+  !AreaCheck("%em_ar%4800")
+  !AreaCheck("%em_ar%4900")
+  !AreaCheck("%em_ar%0900")
+  Global("EM#WDCamp","GLOBAL",1)
+THEN
+  RESPONSE #100
+    RealSetGlobalTimer("EM#WTimer","GLOBAL",%em_w_gap2%)
+    StartDialogueNoSet(Player1)
+END
+
+// A deer trail: Peldvale.
+IF
+  %em_w_safe%
+  RealGlobalTimerExpired("EM#WTimer","GLOBAL")
+  AreaCheck("%em_ar%2400")
   Global("EM#WDRoute","GLOBAL",0)
 THEN
   RESPONSE #100
     SetGlobal("EM#WDRoute","GLOBAL",1)
     RealSetGlobalTimer("EM#WTimer","GLOBAL",3)
+END
+
+IF
+  InParty(Myself)
+  GlobalLT("CHAPTER","GLOBAL",8)
+  Global("SOD_fromimport","GLOBAL",0)
+  CombatCounter(0)
+  Global("EM#WDRoute","GLOBAL",1)
+  !AreaCheck("%em_ar%2400")
+THEN
+  RESPONSE #100
+    SetGlobal("EM#WDRoute","GLOBAL",0)
+END
+
+IF
+  %em_w_safe%
+  RealGlobalTimerExpired("EM#WTimer","GLOBAL")
+  AreaCheck("%em_ar%2400")
+  Global("EM#WDRoute","GLOBAL",1)
+THEN
+  RESPONSE #100
+    RealSetGlobalTimer("EM#WTimer","GLOBAL",%em_w_gap2%)
+    StartDialogueNoSet(Player1)
 END
 
 // Pickpockets: the Nashkel Carnival.
@@ -262,6 +327,29 @@ THEN
   RESPONSE #100
     SetGlobal("EM#WDCarnival","GLOBAL",1)
     RealSetGlobalTimer("EM#WTimer","GLOBAL",3)
+END
+
+IF
+  InParty(Myself)
+  GlobalLT("CHAPTER","GLOBAL",8)
+  Global("SOD_fromimport","GLOBAL",0)
+  CombatCounter(0)
+  Global("EM#WDCarnival","GLOBAL",1)
+  !AreaCheck("%em_ar%4900")
+THEN
+  RESPONSE #100
+    SetGlobal("EM#WDCarnival","GLOBAL",0)
+END
+
+IF
+  %em_w_safe%
+  RealGlobalTimerExpired("EM#WTimer","GLOBAL")
+  AreaCheck("%em_ar%4900")
+  Global("EM#WDCarnival","GLOBAL",1)
+THEN
+  RESPONSE #100
+    RealSetGlobalTimer("EM#WTimer","GLOBAL",%em_w_gap2%)
+    StartDialogueNoSet(Player1)
 END
 
 // An ambush site: Trade Way North (BG3800, also the South Beregost Road). Her quest's
@@ -281,16 +369,26 @@ THEN
     RealSetGlobalTimer("EM#WTimer","GLOBAL",3)
 END
 
-// --- Small dialogues: start (one block for the four; the state in scout_world.d is
-// picked by its own EM#WD<Name> 1). ---
+IF
+  InParty(Myself)
+  GlobalLT("CHAPTER","GLOBAL",8)
+  Global("SOD_fromimport","GLOBAL",0)
+  CombatCounter(0)
+  Global("EM#WDAmbush","GLOBAL",1)
+  !AreaCheck("%em_ar%3800")
+THEN
+  RESPONSE #100
+    SetGlobal("EM#WDAmbush","GLOBAL",0)
+END
+
 IF
   %em_w_safe%
   RealGlobalTimerExpired("EM#WTimer","GLOBAL")
-  OR(4)
-    Global("EM#WDCamp","GLOBAL",1)
-    Global("EM#WDRoute","GLOBAL",1)
-    Global("EM#WDCarnival","GLOBAL",1)
-    Global("EM#WDAmbush","GLOBAL",1)
+  AreaCheck("%em_ar%3800")
+  OR(2)
+    GlobalLT("EM#Q","GLOBAL",6)
+    GlobalGT("EM#Q","GLOBAL",7)
+  Global("EM#WDAmbush","GLOBAL",1)
 THEN
   RESPONSE #100
     RealSetGlobalTimer("EM#WTimer","GLOBAL",%em_w_gap2%)

@@ -87,7 +87,7 @@ Five places also have a short conversation: Nashkel, the Cloakwood, Baldur's Gat
 
 ## A scout's eyes
 
-Evelyn is a thief of the wilds, and it shows in what she says. Fourteen more places get a line about what she reads there: claw marks at Bear River, xvart footprints, owl pellets in Ulcaster, the doors of Gullykin. The first time she sees wolves, an ankheg, a basilisk, gibberlings, a spider, an ettercap, an ogre, a bear, a wyvern, hobgoblins, a carrion crawler or a doppelganger, she tells you how to deal with it, before the fight starts and never during it. After your first night in the open, later camps get eight remarks of hers, spread over the game. Four short conversations come up on the road: choosing a camp on your first night in the wilds, a deer trail at Nashkel Pass, pickpockets at the Nashkel Carnival, and an old ambush site on the Trade Way. None of it changes the game: it is all talk.
+Evelyn is a thief of the wilds, and it shows in what she says. Fourteen more places get a line about what she reads there: claw marks at Bear River, xvart footprints, owl pellets in Ulcaster, the doors of Gullykin. The first time she sees wolves, an ankheg, a basilisk, gibberlings, a spider, an ettercap, an ogre, a bear, a wyvern, hobgoblins, a carrion crawler or a doppelganger, she tells you how to deal with it, before the fight starts and never during it. After your first night in the open, later camps get eight remarks of hers, spread over the game. Four short conversations come up on the road: choosing a camp on your first night in the wilds, a deer trail in Peldvale, pickpockets at the Nashkel Carnival, and an old ambush site on the Trade Way. None of it changes the game: it is all talk.
 
 ## Evelyn and the original companions
 

@@ -3,6 +3,8 @@
 // five are started by world.baf: a raise block sets EM#WD<Name> to 1, a start block
 // runs StartDialogueNoSet(Player1) once it is safe to talk. Every reply sets
 // EM#WD<Name> to 2 (so it never plays twice) and restarts EM#WTimer (em_w_gap2).
+// Each start state repeats its place (night outdoors for the camp), as its start block
+// in scout.baf does, so it never opens anywhere else.
 //
 //   EM#WDCamp, EM#WDRoute, EM#WDCarnival, EM#WDAmbush: 0 not yet, 1 ready, 2 done
 //
@@ -13,7 +15,7 @@
 APPEND ~EM#EVELJ~
 
 // --- Choosing a camp: the hollow or the ridge ---
-IF ~Global("EM#WDCamp","GLOBAL",1) GlobalLT("CHAPTER","GLOBAL",8) Global("SOD_fromimport","GLOBAL",0)~ THEN BEGIN wd_camp
+IF ~Global("EM#WDCamp","GLOBAL",1) TimeOfDay(NIGHT) AreaType(OUTDOOR) !AreaType(CITY) GlobalLT("CHAPTER","GLOBAL",8) Global("SOD_fromimport","GLOBAL",0)~ THEN BEGIN wd_camp
   SAY @6150 = @6151
   IF ~!Global("EM#FlirtEnd","GLOBAL",2)~ THEN REPLY @6152 DO ~SetGlobal("EM#WDCamp","GLOBAL",2) RealSetGlobalTimer("EM#WTimer","GLOBAL",%em_w_gap2%)~ GOTO wd_camp_flirt
   IF ~~ THEN REPLY @6153 DO ~SetGlobal("EM#WDCamp","GLOBAL",2) RealSetGlobalTimer("EM#WTimer","GLOBAL",%em_w_gap2%)~ GOTO wd_camp_ridge
@@ -29,8 +31,8 @@ IF ~~ THEN BEGIN wd_camp_ridge
   IF ~~ THEN EXIT
 END
 
-// --- A deer trail at Nashkel Pass ---
-IF ~Global("EM#WDRoute","GLOBAL",1) GlobalLT("CHAPTER","GLOBAL",8) Global("SOD_fromimport","GLOBAL",0)~ THEN BEGIN wd_route
+// --- A deer trail in Peldvale ---
+IF ~Global("EM#WDRoute","GLOBAL",1) AreaCheck("%em_ar%2400") GlobalLT("CHAPTER","GLOBAL",8) Global("SOD_fromimport","GLOBAL",0)~ THEN BEGIN wd_route
   SAY @6160 = @6161
   IF ~!Global("EM#FlirtEnd","GLOBAL",2)~ THEN REPLY @6162 DO ~SetGlobal("EM#WDRoute","GLOBAL",2) RealSetGlobalTimer("EM#WTimer","GLOBAL",%em_w_gap2%)~ GOTO wd_route_flirt
   IF ~~ THEN REPLY @6163 DO ~SetGlobal("EM#WDRoute","GLOBAL",2) RealSetGlobalTimer("EM#WTimer","GLOBAL",%em_w_gap2%)~ GOTO wd_route_road
@@ -47,7 +49,7 @@ IF ~~ THEN BEGIN wd_route_road
 END
 
 // --- Pickpockets at the Nashkel Carnival: humour, then unease ---
-IF ~Global("EM#WDCarnival","GLOBAL",1) GlobalLT("CHAPTER","GLOBAL",8) Global("SOD_fromimport","GLOBAL",0)~ THEN BEGIN wd_carnival
+IF ~Global("EM#WDCarnival","GLOBAL",1) AreaCheck("%em_ar%4900") GlobalLT("CHAPTER","GLOBAL",8) Global("SOD_fromimport","GLOBAL",0)~ THEN BEGIN wd_carnival
   SAY @6170 = @6171
   IF ~~ THEN REPLY @6172 DO ~SetGlobal("EM#WDCarnival","GLOBAL",2) RealSetGlobalTimer("EM#WTimer","GLOBAL",%em_w_gap2%)~ GOTO wd_carnival_stop
   IF ~~ THEN REPLY @6173 DO ~SetGlobal("EM#WDCarnival","GLOBAL",2) RealSetGlobalTimer("EM#WTimer","GLOBAL",%em_w_gap2%)~ GOTO wd_carnival_leave
@@ -64,7 +66,7 @@ IF ~~ THEN BEGIN wd_carnival_leave
 END
 
 // --- An ambush site on the Trade Way ---
-IF ~Global("EM#WDAmbush","GLOBAL",1) GlobalLT("CHAPTER","GLOBAL",8) Global("SOD_fromimport","GLOBAL",0)~ THEN BEGIN wd_ambush
+IF ~Global("EM#WDAmbush","GLOBAL",1) AreaCheck("%em_ar%3800") GlobalLT("CHAPTER","GLOBAL",8) Global("SOD_fromimport","GLOBAL",0)~ THEN BEGIN wd_ambush
   SAY @6180 = @6181
   IF ~~ THEN REPLY @6182 DO ~SetGlobal("EM#WDAmbush","GLOBAL",2) RealSetGlobalTimer("EM#WTimer","GLOBAL",%em_w_gap2%)~ GOTO wd_ambush_near
   IF ~~ THEN REPLY @6183 DO ~SetGlobal("EM#WDAmbush","GLOBAL",2) RealSetGlobalTimer("EM#WTimer","GLOBAL",%em_w_gap2%)~ GOTO wd_ambush_coast
