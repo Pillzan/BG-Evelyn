@@ -213,8 +213,9 @@ END
 // Same safety as a place line and the shared timer; the raise sets a 3 s timer, so the
 // start block below fires on the next passes (as in world.baf).
 
-// Choosing a camp: the first night in an outdoor area that is not a town,
-// Candlekeep or Ulgoth's Beard, from Chapter 2.
+// Choosing a camp: the first night in an outdoor area that is not a town, Candlekeep,
+// Ulgoth's Beard, the Friendly Arm, Beregost, the temple, Gullykin, Nashkel, the
+// Carnival or Wyrm's Crossing (some of those are not flagged CITY), from Chapter 2.
 IF
   %em_w_safe%
   RealGlobalTimerExpired("EM#WTimer","GLOBAL")
@@ -225,6 +226,13 @@ IF
   !AreaCheck("%em_ar%2600")
   !AreaCheck("%em_ar%2626")
   !AreaCheck("%em_ar%1000")
+  !AreaCheck("%em_ar%2300")
+  !AreaCheck("%em_ar%3300")
+  !AreaCheck("%em_ar%3400")
+  !AreaCheck("%em_ar%4000")
+  !AreaCheck("%em_ar%4800")
+  !AreaCheck("%em_ar%4900")
+  !AreaCheck("%em_ar%0900")
   Global("EM#WDCamp","GLOBAL",0)
 THEN
   RESPONSE #100
@@ -256,11 +264,16 @@ THEN
     RealSetGlobalTimer("EM#WTimer","GLOBAL",3)
 END
 
-// An ambush site: Trade Way North (the badlands).
+// An ambush site: Trade Way North (BG3800, also the South Beregost Road). Her quest's
+// raider cave is off this road: the dialogue waits while the quest leads there (EM#Q 6
+// and 7), so she never reads someone else's ambush while hunting Joram's men.
 IF
   %em_w_safe%
   RealGlobalTimerExpired("EM#WTimer","GLOBAL")
   AreaCheck("%em_ar%3800")
+  OR(2)
+    GlobalLT("EM#Q","GLOBAL",6)
+    GlobalGT("EM#Q","GLOBAL",7)
   Global("EM#WDAmbush","GLOBAL",0)
 THEN
   RESPONSE #100

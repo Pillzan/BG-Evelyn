@@ -45,8 +45,8 @@ TARGETS = [
     ("OGRMA3", "0", "OgreMage"),
     ("RIELTA", "1", "Rieltar"),
     ("RAMAZI", "15", "Ramazith"),
-    # v0.6.0: Alatos at the Thieves' Guild (his greeting; the burglary accepted)
-    ("ALATOS", "1", "Alatos"), ("ALATOS", "10", "Alatos2"),
+    # v0.6.0: Alatos at the Thieves' Guild (his greeting, state 0, so state 1's reaction-gated replies keep Alatos's context; the burglary accepted)
+    ("ALATOS", "0", "Alatos"), ("ALATOS", "10", "Alatos2"),
     ("BRIELB", "5", "Brielbara"),
     ("FLAM5", "2", "Arrest"),
     ("SHOAL", "0", "Shoal"),

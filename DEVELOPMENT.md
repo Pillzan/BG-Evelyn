@@ -326,9 +326,9 @@ Talk only: nothing here changes the game. The design is `docs/superpowers/specs/
 - `bg1/baf/scout.baf` is added to the bottom of `EM#EVELY.BCS` after `world.baf` (`EXTEND_BOTTOM` in `lib/evelyn.tpa`). In order: the start of its two timers (`EM#WTimerStarted2`), 14 place lines (`EM#WX<Name>`, the areas in the file), the raise and start blocks of the four small dialogues, 12 creature warnings, 8 camp remarks. Place lines, dialogues and camp remarks follow the world comment rules (`em_w_safe`, `EM#WTimer`).
 - **Creature warnings** use `em_ws_safe` (in the party, BG1 gates, she is valid and awake, `CombatCounter(0)`) and `See([ENEMY.0.<RACE>])`, with their own timer `EM#WZTimer`. The player need not be free: no window opens. They come below every world block, which waits while an enemy is in sight. Types: wolf, ankheg, basilisk, gibberling, spider, ettercap, ogre, bear, wyvern, hobgoblin, carrion crawler, doppelganger.
 - **Camp remarks** need the first outdoor rest line (`EM#WRestOut` 1), `PartyRested()` outdoors and `EM#WCampTimer`, and play in order (`EM#WCamp` 0 to 8). `PartyRested()` is true for one pass, so a rest that falls in another line's gap plays nothing.
-- **Small dialogues** (`bg1/dlg/scout_world.d`, appended to `EM#EVELJ`): a camp (first night in an outdoor area that is not a town, Candlekeep or Ulgoth's Beard, Chapter 2+), a deer trail at Nashkel Pass `BG4300`, pickpockets at the Nashkel Carnival `BG4900`, an ambush site on Trade Way North `BG3800`.
+- **Small dialogues** (`bg1/dlg/scout_world.d`, appended to `EM#EVELJ`): a camp (first night in an outdoor area that is not a town, Candlekeep or Ulgoth's Beard, Chapter 2+), a deer trail at Nashkel Pass `BG4300`, pickpockets at the Nashkel Carnival `BG4900`, an ambush site on Trade Way North `BG3800` (the South Beregost Road; it waits while her quest is at the raiders' cave, `EM#Q` 6 and 7).
 - **Banters** (`bg1/dlg/scout_banters.d`, compiled after `vanilla_banters.d`, the same guards): third banters with Minsc, Jaheira, Kivan, Coran and Edwin (counter 2, Chapter 4+), second with Safana and Montaron (Chapter 3+), two with Faldorn and two with Shar-Teel (`BFALDO`, `BSHART`), one with Alora and one with Eldoth (`BALORA`, `BELDOT`). Imoen's banter 1 is rewritten in `vanilla_banters.d`: Imoen opens, and Evelyn picks the lock.
-- **Interjections**: Alatos Thuibuld (`ALATOS`), state 1 (his introduction, `EM#IAlatos`) and state 10 (the burglary accepted, `EM#IAlatos2`). Black Lily, named in the design, is only the guild's fence and has no job to react to.
+- **Interjections**: Alatos Thuibuld (`ALATOS`), state 0 (his greeting, `EM#IAlatos`; state 1 has replies gated on his reaction, so it is left alone) and state 10 (the burglary accepted, `EM#IAlatos2`). Black Lily, named in the design, is only the guild's fence and has no job to react to.
 
 ### Scout dialogue in-game checklist
 
@@ -339,7 +339,7 @@ Evelyn in the party, a BG1 save, console `CLUAConsole:SetGlobal("NAME","GLOBAL",
 3. **Camp.** Rest outdoors twice: the first rest plays the old line, the second the first camp remark if two hours of real time have passed since she joined (or set `EM#WCamp` and wait for the timer).
 4. **Small dialogues.** Night in the wilds (Chapter 2+), Nashkel Pass, the Carnival, Trade Way North: each opens once and every reply ends it; the flirt replies are hidden with `EM#FlirtEnd` 2.
 5. **Banters.** Set `EM#V<Name>` to the banter's number (for example `EM#VMinsc` 2 with Chapter 4) and wait for `EM#BTimer` with both in sight. Faldorn, Shar-Teel, Alora and Eldoth from 0.
-6. **Alatos.** Visit the Thieves' Guild: her line after his introduction, and after accepting his job. His original replies and the fight on the hostile replies are unchanged.
+6. **Alatos.** Visit the Thieves' Guild: her line after his greeting, and after accepting his job. His replies, including the hostile ones gated on his reaction, are unchanged; try once with low reputation.
 
 ## Story quest (v0.3.0): "Tracks the Wrong Way"
 

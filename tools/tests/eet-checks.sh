@@ -465,6 +465,16 @@ set -- $r
   { b = b $0 "\n" }
   /^END/ { if (index(b, "StartDialog") && index(b, "Global(\"EM#WDCamp\",\"GLOBAL\",1)") && index(b, "Global(\"EM#WDRoute\",\"GLOBAL\",1)") && index(b, "Global(\"EM#WDCarnival\",\"GLOBAL\",1)") && index(b, "Global(\"EM#WDAmbush\",\"GLOBAL\",1)") && index(b, "IsValidForPartyDialogue(Player1)")) found = 1 }
   END { exit !found }' "$T3/EM#EVELY.baf" || fail "EM#EVELY.baf has no Scout dialogue start block (StartDialog, the four EM#WD... 1, safe to talk)"
+# The ambush dialogue waits while her quest leads to the raiders' cave on the same road
+# (EM#Q 6 and 7); the camp dialogue never raises in a town-like outdoor area.
+/usr/bin/awk '
+  /^IF/ { b = "" }
+  { b = b $0 "\n" }
+  /^END/ {
+    if (index(b, "SetGlobal(\"EM#WDAmbush\",\"GLOBAL\",1)") && index(b, "GlobalLT(\"EM#Q\",\"GLOBAL\",6)") && index(b, "GlobalGT(\"EM#Q\",\"GLOBAL\",7)")) amb = 1
+    if (index(b, "SetGlobal(\"EM#WDCamp\",\"GLOBAL\",1)") && index(b, "!AreaCheck(\"BG4900\")") && index(b, "!AreaCheck(\"BG2300\")")) camp = 1
+  }
+  END { exit !(amb && camp) }' "$T3/EM#EVELY.baf" || fail "the ambush raise lacks the EM#Q gate, or the camp raise does not leave out BG4900 and BG2300"
 for g in WDCamp WDRoute WDCarnival WDAmbush; do
   grep -q "SetGlobal(\"EM#$g\",\"GLOBAL\",2)" "$T3/EM#EVELJ.d" || fail "EM#EVELJ.d never sets EM#$g to 2"
   grep -q "SetGlobal(\"EM#$g\",\"GLOBAL\",1)" "$T3/EM#EVELY.baf" || fail "EM#EVELY.baf never raises EM#$g"

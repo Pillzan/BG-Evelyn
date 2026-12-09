@@ -72,7 +72,7 @@ Like v0.2.0's five (`world.d`, appended to `EM#EVELJ`; a raise block on the firs
 | `EM#WDCamp` | first night (`TimeOfDay(NIGHT)`) in an outdoor wilderness area, Chapter 2+ | She picks a camp: the hollow out of the wind or the ridge with a view. She explains which and why, and teases the protagonist's choice |
 | `EM#WDRoute` | Nashkel Pass `BG4300`, first visit | She points out a deer trail that cuts the road's bend. Answer "lead the way" or "stay on the road"; she talks about it either way. No travel changes |
 | `EM#WDCarnival` | Nashkel Carnival `BG4900`, first visit | City life and theft: crowds, a pickpocket she spots at work, and her unease at being taken for one of them. Humour, then a serious beat |
-| `EM#WDAmbush` | Trade Way North `BG3800`, first visit | She reads an ambush site: trampled grass, a cold fire, a broken arrow. Somebody waited here for travellers, and not long ago |
+| `EM#WDAmbush` | Trade Way North `BG3800` (also the South Beregost Road), first visit outside quest steps 6 and 7 (`EM#Q`) | She reads an ambush site: trampled grass, a cold fire, a broken arrow. Somebody waited here for travellers, and not long ago |
 
 ### 5. Banters (13 new, 1 rewritten), `@6250-@6999`
 

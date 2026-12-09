@@ -345,6 +345,10 @@ def kind(b):
         return "story"
     if "EM#Mature" in t or "EM#Scene" in t:
         return "mature"
+    # A world comment block (EM#W...) sits at the bottom even when it only reads quest
+    # state (the Scout ambush dialogue waits on EM#Q, v0.6.0).
+    if re.search(r'"EM#W[A-Za-z0-9]*"', t):
+        return "other"
     if "EM#Q" in t:
         return "quest"
     return "other"
