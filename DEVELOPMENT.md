@@ -236,6 +236,35 @@ Evelyn is a Thief with a hidden kit, `EM#SCOUT`. The author's draft is `docs/sco
 
 Her CRE is read when she spawns, so a game where she has already appeared keeps her as an Archer. The README says to start a new game.
 
+### Scout in-game checklist
+
+Run this on a new EET game (`~/Games/EET/bg2ee-evelyn`) after installing as in the in-game checklist above. Recruit her in Beregost (`BG3300`).
+
+1. **Record screen at level 1.** The class line says Scout, HP 8, THAC0 20. Write down the Thief skill totals the screen shows. The stored points are Open Locks 20 and Find Traps 20; the engine adds the human race bonus (`SKILLRAC.2DA`), the Dexterity 18 bonus (`SKILLDEX.2DA`) and the kit effects (Find Traps +15, Open Locks +10, Move Silently +10, Hide in Shadows +10). Record what the screen shows, not an expected total.
+2. **Level 1 kit entries.** The mod writes the Wilderness Training effects and the Quickstep innate into her CRE. At level 1 she has exactly one Quickstep use. Find Traps shows the +15 kit bonus once, not twice, which confirms the engine did not also apply the level 1 CLAB on join.
+3. **Bows.** She can equip `EM#BOW` from the start. After the quest, or with `CLUAConsole:CreateItem("EM#BOW2")`, she can equip `EM#BOW2`.
+4. **Level-up choices.** Pick Pockets and Set Traps are not offered at level-up.
+5. **Abilities by level.** Set the level with `CLUAConsole:SetCurrentXP` to 4, 6, 10, 15, 20 and 30, and check each one:
+   - Level 4: Keen Senses.
+   - Level 6: Precision Strike, with extra uses at 14, 22, 30 and 38.
+   - Quickstep extra uses at 9, 17, 25 and 33.
+   - Level 10: Skirmisher.
+   - Level 15: Survivor's Instinct.
+   - Level 20: Veteran Scout.
+   - Level 20 and up: the HLA list has Master Skirmisher and Perfect Awareness, plus Use Any Item, Evasion, Greater Evasion, Avoid Death, Alchemy and Scribe Scrolls. It has no Assassination and no traps.
+6. **Backstab.** Backstab with a short sword at level 10 and again at level 20. The multiplier is x2 both times.
+7. **Other parts.** The kit is meant to work in SoD, SoA and ToB too, because one set of tables serves EET. She cannot be carried into those parts yet, so the SoD-to-SoA transfer check belongs to the port, not to this test.
+
+### Scout APR table
+
+Attacks per round, read from the record screen during the in-game test. The cells stay blank until the author measures them.
+
+| Level | Base | Improved Haste | Master Skirmisher + Improved Haste |
+|-------|------|----------------|------------------------------------|
+| 10    |      |                |                                    |
+| 20    |      |                |                                    |
+| 30    |      |                |                                    |
+
 ## Testing
 
 All scripts are POSIX shell or Python 3 (run with `-I`), in `tools/tests/`. Game folders are `~/Games/EET/bg2ee-evelyn` (EET, Elara, Isolde, `EET_end`) and `~/Games/EET/bg2ee-evelyn-bare` (EET and `EET_end` only); the story quest was built and tested on clones of them, `bg2ee-evelyn-story` and `bg2ee-evelyn-story-bare`. Never install into the other `bg2ee-*` folders.
