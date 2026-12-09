@@ -11,6 +11,20 @@
 //    EM#WCamp 0-8 (camp remarks played), EM#WD<Name> 0/1/2 per small dialogue,
 //    timers EM#WZTimer and EM#WCampTimer, started once by EM#WTimerStarted2.
 
+// The two new timers start once, on her first pass in the party (their own latch, so a
+// game where world.baf's EM#WTimerStarted is already 1 still starts them).
+IF
+  InParty(Myself)
+  GlobalLT("CHAPTER","GLOBAL",8)
+  Global("SOD_fromimport","GLOBAL",0)
+  Global("EM#WTimerStarted2","GLOBAL",0)
+THEN
+  RESPONSE #100
+    SetGlobal("EM#WTimerStarted2","GLOBAL",1)
+    RealSetGlobalTimer("EM#WZTimer","GLOBAL",%em_ws_gap%)
+    RealSetGlobalTimer("EM#WCampTimer","GLOBAL",%em_wc_gap%)
+END
+
 // --- Place one-liners ---
 
 // Upper Chionthar (the farms)
@@ -193,4 +207,288 @@ THEN
     SetGlobal("EM#WXGibber","GLOBAL",1)
     RealSetGlobalTimer("EM#WTimer","GLOBAL",%em_w_gap%)
     DisplayStringHead(Myself,@6013)
+END
+
+// --- Creature warnings ---
+// The first time she sees a hostile creature of a dangerous type and no fight has
+// started yet (em_ws_safe: CombatCounter(0), no window opens so the player need not be
+// free). One line per type per game, at most one per em_ws_gap seconds (EM#WZTimer).
+// They sit below the place lines, which wait while an enemy is in sight.
+
+IF
+  %em_ws_safe%
+  RealGlobalTimerExpired("EM#WZTimer","GLOBAL")
+  See([ENEMY.0.WOLF])
+  Global("EM#WZWolf","GLOBAL",0)
+THEN
+  RESPONSE #100
+    SetGlobal("EM#WZWolf","GLOBAL",1)
+    RealSetGlobalTimer("EM#WZTimer","GLOBAL",%em_ws_gap%)
+    DisplayStringHead(Myself,@6050)
+END
+
+IF
+  %em_ws_safe%
+  RealGlobalTimerExpired("EM#WZTimer","GLOBAL")
+  See([ENEMY.0.ANKHEG])
+  Global("EM#WZAnkheg","GLOBAL",0)
+THEN
+  RESPONSE #100
+    SetGlobal("EM#WZAnkheg","GLOBAL",1)
+    RealSetGlobalTimer("EM#WZTimer","GLOBAL",%em_ws_gap%)
+    DisplayStringHead(Myself,@6051)
+END
+
+IF
+  %em_ws_safe%
+  RealGlobalTimerExpired("EM#WZTimer","GLOBAL")
+  See([ENEMY.0.BASILISK])
+  Global("EM#WZBasilisk","GLOBAL",0)
+THEN
+  RESPONSE #100
+    SetGlobal("EM#WZBasilisk","GLOBAL",1)
+    RealSetGlobalTimer("EM#WZTimer","GLOBAL",%em_ws_gap%)
+    DisplayStringHead(Myself,@6052)
+END
+
+IF
+  %em_ws_safe%
+  RealGlobalTimerExpired("EM#WZTimer","GLOBAL")
+  See([ENEMY.0.GIBBERLING])
+  Global("EM#WZGibber","GLOBAL",0)
+THEN
+  RESPONSE #100
+    SetGlobal("EM#WZGibber","GLOBAL",1)
+    RealSetGlobalTimer("EM#WZTimer","GLOBAL",%em_ws_gap%)
+    DisplayStringHead(Myself,@6053)
+END
+
+IF
+  %em_ws_safe%
+  RealGlobalTimerExpired("EM#WZTimer","GLOBAL")
+  See([ENEMY.0.SPIDER])
+  Global("EM#WZSpider","GLOBAL",0)
+THEN
+  RESPONSE #100
+    SetGlobal("EM#WZSpider","GLOBAL",1)
+    RealSetGlobalTimer("EM#WZTimer","GLOBAL",%em_ws_gap%)
+    DisplayStringHead(Myself,@6054)
+END
+
+IF
+  %em_ws_safe%
+  RealGlobalTimerExpired("EM#WZTimer","GLOBAL")
+  See([ENEMY.0.ETTERCAP])
+  Global("EM#WZEttercap","GLOBAL",0)
+THEN
+  RESPONSE #100
+    SetGlobal("EM#WZEttercap","GLOBAL",1)
+    RealSetGlobalTimer("EM#WZTimer","GLOBAL",%em_ws_gap%)
+    DisplayStringHead(Myself,@6055)
+END
+
+IF
+  %em_ws_safe%
+  RealGlobalTimerExpired("EM#WZTimer","GLOBAL")
+  See([ENEMY.0.OGRE])
+  Global("EM#WZOgre","GLOBAL",0)
+THEN
+  RESPONSE #100
+    SetGlobal("EM#WZOgre","GLOBAL",1)
+    RealSetGlobalTimer("EM#WZTimer","GLOBAL",%em_ws_gap%)
+    DisplayStringHead(Myself,@6056)
+END
+
+IF
+  %em_ws_safe%
+  RealGlobalTimerExpired("EM#WZTimer","GLOBAL")
+  See([ENEMY.0.BEAR])
+  Global("EM#WZBear","GLOBAL",0)
+THEN
+  RESPONSE #100
+    SetGlobal("EM#WZBear","GLOBAL",1)
+    RealSetGlobalTimer("EM#WZTimer","GLOBAL",%em_ws_gap%)
+    DisplayStringHead(Myself,@6057)
+END
+
+IF
+  %em_ws_safe%
+  RealGlobalTimerExpired("EM#WZTimer","GLOBAL")
+  See([ENEMY.0.WYVERN])
+  Global("EM#WZWyvern","GLOBAL",0)
+THEN
+  RESPONSE #100
+    SetGlobal("EM#WZWyvern","GLOBAL",1)
+    RealSetGlobalTimer("EM#WZTimer","GLOBAL",%em_ws_gap%)
+    DisplayStringHead(Myself,@6058)
+END
+
+IF
+  %em_ws_safe%
+  RealGlobalTimerExpired("EM#WZTimer","GLOBAL")
+  See([ENEMY.0.HOBGOBLIN])
+  Global("EM#WZHobgob","GLOBAL",0)
+THEN
+  RESPONSE #100
+    SetGlobal("EM#WZHobgob","GLOBAL",1)
+    RealSetGlobalTimer("EM#WZTimer","GLOBAL",%em_ws_gap%)
+    DisplayStringHead(Myself,@6059)
+END
+
+IF
+  %em_ws_safe%
+  RealGlobalTimerExpired("EM#WZTimer","GLOBAL")
+  See([ENEMY.0.CARRIONCRAWLER])
+  Global("EM#WZCrawler","GLOBAL",0)
+THEN
+  RESPONSE #100
+    SetGlobal("EM#WZCrawler","GLOBAL",1)
+    RealSetGlobalTimer("EM#WZTimer","GLOBAL",%em_ws_gap%)
+    DisplayStringHead(Myself,@6060)
+END
+
+IF
+  %em_ws_safe%
+  RealGlobalTimerExpired("EM#WZTimer","GLOBAL")
+  See([ENEMY.0.DOPPLEGANGER])
+  Global("EM#WZDoppel","GLOBAL",0)
+THEN
+  RESPONSE #100
+    SetGlobal("EM#WZDoppel","GLOBAL",1)
+    RealSetGlobalTimer("EM#WZTimer","GLOBAL",%em_ws_gap%)
+    DisplayStringHead(Myself,@6061)
+END
+
+// --- Camp remarks ---
+// After the first outdoor rest (world.baf's EM#WRestOut line), each later outdoor rest
+// may play the next remark, in order, once each: EM#WCamp counts 0 to 8. Besides the
+// shared gap they need EM#WCampTimer (em_wc_gap seconds), so they spread over the game.
+// PartyRested() is true for one pass; a rest that misses the window plays nothing.
+
+IF
+  %em_w_safe%
+  RealGlobalTimerExpired("EM#WTimer","GLOBAL")
+  RealGlobalTimerExpired("EM#WCampTimer","GLOBAL")
+  PartyRested()
+  AreaType(OUTDOOR)
+  Global("EM#WRestOut","GLOBAL",1)
+  Global("EM#WCamp","GLOBAL",0)
+THEN
+  RESPONSE #100
+    SetGlobal("EM#WCamp","GLOBAL",1)
+    RealSetGlobalTimer("EM#WTimer","GLOBAL",%em_w_gap%)
+    RealSetGlobalTimer("EM#WCampTimer","GLOBAL",%em_wc_gap%)
+    DisplayStringHead(Myself,@6100)
+END
+
+IF
+  %em_w_safe%
+  RealGlobalTimerExpired("EM#WTimer","GLOBAL")
+  RealGlobalTimerExpired("EM#WCampTimer","GLOBAL")
+  PartyRested()
+  AreaType(OUTDOOR)
+  Global("EM#WRestOut","GLOBAL",1)
+  Global("EM#WCamp","GLOBAL",1)
+THEN
+  RESPONSE #100
+    SetGlobal("EM#WCamp","GLOBAL",2)
+    RealSetGlobalTimer("EM#WTimer","GLOBAL",%em_w_gap%)
+    RealSetGlobalTimer("EM#WCampTimer","GLOBAL",%em_wc_gap%)
+    DisplayStringHead(Myself,@6101)
+END
+
+IF
+  %em_w_safe%
+  RealGlobalTimerExpired("EM#WTimer","GLOBAL")
+  RealGlobalTimerExpired("EM#WCampTimer","GLOBAL")
+  PartyRested()
+  AreaType(OUTDOOR)
+  Global("EM#WRestOut","GLOBAL",1)
+  Global("EM#WCamp","GLOBAL",2)
+THEN
+  RESPONSE #100
+    SetGlobal("EM#WCamp","GLOBAL",3)
+    RealSetGlobalTimer("EM#WTimer","GLOBAL",%em_w_gap%)
+    RealSetGlobalTimer("EM#WCampTimer","GLOBAL",%em_wc_gap%)
+    DisplayStringHead(Myself,@6102)
+END
+
+IF
+  %em_w_safe%
+  RealGlobalTimerExpired("EM#WTimer","GLOBAL")
+  RealGlobalTimerExpired("EM#WCampTimer","GLOBAL")
+  PartyRested()
+  AreaType(OUTDOOR)
+  Global("EM#WRestOut","GLOBAL",1)
+  Global("EM#WCamp","GLOBAL",3)
+THEN
+  RESPONSE #100
+    SetGlobal("EM#WCamp","GLOBAL",4)
+    RealSetGlobalTimer("EM#WTimer","GLOBAL",%em_w_gap%)
+    RealSetGlobalTimer("EM#WCampTimer","GLOBAL",%em_wc_gap%)
+    DisplayStringHead(Myself,@6103)
+END
+
+IF
+  %em_w_safe%
+  RealGlobalTimerExpired("EM#WTimer","GLOBAL")
+  RealGlobalTimerExpired("EM#WCampTimer","GLOBAL")
+  PartyRested()
+  AreaType(OUTDOOR)
+  Global("EM#WRestOut","GLOBAL",1)
+  Global("EM#WCamp","GLOBAL",4)
+THEN
+  RESPONSE #100
+    SetGlobal("EM#WCamp","GLOBAL",5)
+    RealSetGlobalTimer("EM#WTimer","GLOBAL",%em_w_gap%)
+    RealSetGlobalTimer("EM#WCampTimer","GLOBAL",%em_wc_gap%)
+    DisplayStringHead(Myself,@6104)
+END
+
+IF
+  %em_w_safe%
+  RealGlobalTimerExpired("EM#WTimer","GLOBAL")
+  RealGlobalTimerExpired("EM#WCampTimer","GLOBAL")
+  PartyRested()
+  AreaType(OUTDOOR)
+  Global("EM#WRestOut","GLOBAL",1)
+  Global("EM#WCamp","GLOBAL",5)
+THEN
+  RESPONSE #100
+    SetGlobal("EM#WCamp","GLOBAL",6)
+    RealSetGlobalTimer("EM#WTimer","GLOBAL",%em_w_gap%)
+    RealSetGlobalTimer("EM#WCampTimer","GLOBAL",%em_wc_gap%)
+    DisplayStringHead(Myself,@6105)
+END
+
+IF
+  %em_w_safe%
+  RealGlobalTimerExpired("EM#WTimer","GLOBAL")
+  RealGlobalTimerExpired("EM#WCampTimer","GLOBAL")
+  PartyRested()
+  AreaType(OUTDOOR)
+  Global("EM#WRestOut","GLOBAL",1)
+  Global("EM#WCamp","GLOBAL",6)
+THEN
+  RESPONSE #100
+    SetGlobal("EM#WCamp","GLOBAL",7)
+    RealSetGlobalTimer("EM#WTimer","GLOBAL",%em_w_gap%)
+    RealSetGlobalTimer("EM#WCampTimer","GLOBAL",%em_wc_gap%)
+    DisplayStringHead(Myself,@6106)
+END
+
+IF
+  %em_w_safe%
+  RealGlobalTimerExpired("EM#WTimer","GLOBAL")
+  RealGlobalTimerExpired("EM#WCampTimer","GLOBAL")
+  PartyRested()
+  AreaType(OUTDOOR)
+  Global("EM#WRestOut","GLOBAL",1)
+  Global("EM#WCamp","GLOBAL",7)
+THEN
+  RESPONSE #100
+    SetGlobal("EM#WCamp","GLOBAL",8)
+    RealSetGlobalTimer("EM#WTimer","GLOBAL",%em_w_gap%)
+    RealSetGlobalTimer("EM#WCampTimer","GLOBAL",%em_wc_gap%)
+    DisplayStringHead(Myself,@6107)
 END

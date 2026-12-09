@@ -253,6 +253,10 @@ OUTER_SPRINT em_candlekeep_check ~OR(%em_ck_count%)%em_ck_list%~
 //   em_w_gap2  the same after a small dialogue (a little longer)
 OUTER_SET em_w_gap  = 60
 OUTER_SET em_w_gap2 = 120
+//   em_ws_gap  real-time seconds between two creature warnings (Scout dialogue, v0.6.0)
+//   em_wc_gap  real-time seconds between two camp remarks (about two hours of play)
+OUTER_SET em_ws_gap = 60
+OUTER_SET em_wc_gap = 7200
 
 // The BG1 inn floors (areas whose innkeeper sells rooms), for the first rest in an
 // inn. The list and how it was made are in lib/mature.tpa; it is repeated here so
@@ -306,6 +310,16 @@ Global("EM#Talk","GLOBAL",22)
 Global("EM#Talk","GLOBAL",24)
 Global("EM#Talk","GLOBAL",26)
 Global("EM#Talk","GLOBAL",28)~
+
+// Creature warnings (bg1/baf/scout.baf): she speaks over her head when she first sees a
+// dangerous enemy, before any fight. No window opens, so only she must be free: in the
+// party, the BG1 gates, awake and valid, and no fight yet (CombatCounter(0)).
+OUTER_SPRINT em_ws_safe ~InParty(Myself)
+GlobalLT("CHAPTER","GLOBAL",8)
+Global("SOD_fromimport","GLOBAL",0)
+IsValidForPartyDialogue(Myself)
+!StateCheck(Myself,STATE_SLEEPING)
+CombatCounter(0)~
 
 // The group-talk start blocks wait while a story scene is ready (talk 9 > story > flirt >
 // talk). The scenes exist only with Elara's or Isolde's join file (lib/party_story.tpa), and

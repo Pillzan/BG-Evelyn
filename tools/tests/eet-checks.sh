@@ -434,6 +434,31 @@ r=$(/usr/bin/awk '
   /^END/ { done_block() }
   END { printf "%d\n", places }' "$T3/EM#EVELY.baf")
 [ "$r" -ge 14 ] || fail "EM#EVELY.baf has only $r Scout place lines (EM#WX...), want 14"
+# Creature warnings (EM#WZ<Type>): seen enemy of a type, before any fight, own timer.
+# Camp remarks (EM#WCamp 0-7): later outdoor rests, after the first-rest line.
+r=$(/usr/bin/awk '
+  function done_block(   k) {
+    if (inblk && index(blk, "DisplayStringHead") > 0 && match(blk, /Global\("EM#WZ[A-Za-z]+","GLOBAL",0\)/)) {
+      warn++
+      if (index(blk, "See([ENEMY.0.") == 0 || index(blk, "CombatCounter(0)") == 0 || index(blk, "RealGlobalTimerExpired(\"EM#WZTimer\"") == 0) wbad++
+    }
+    if (inblk && index(blk, "DisplayStringHead") > 0 && match(blk, /Global\("EM#WCamp","GLOBAL",[0-7]\)/)) {
+      k = substr(blk, RSTART + 27, 1); seen[k] = 1
+      if (index(blk, "PartyRested()") == 0 || index(blk, "AreaType(OUTDOOR)") == 0 || index(blk, "Global(\"EM#WRestOut\",\"GLOBAL\",1)") == 0 || index(blk, "RealGlobalTimerExpired(\"EM#WCampTimer\"") == 0) cbad++
+    }
+    if (inblk && index(blk, "SetGlobal(\"EM#WTimerStarted2\",\"GLOBAL\",1)") > 0 && index(blk, "\"EM#WZTimer\"") > 0 && index(blk, "\"EM#WCampTimer\"") > 0) start = 1
+    inblk = 0; blk = ""
+  }
+  /^IF/ { done_block(); inblk = 1 }
+  inblk { blk = blk $0 "\n" }
+  /^END/ { done_block() }
+  END { for (k in seen) camp++; printf "%d %d %d %d %d\n", warn, wbad, camp, cbad, start }' "$T3/EM#EVELY.baf")
+set -- $r
+[ "$1" = 12 ] || fail "EM#EVELY.baf has $1 creature warnings (EM#WZ...), want 12"
+[ "$2" = 0 ] || fail "$2 creature warnings lack See([ENEMY.0.<race>]), CombatCounter(0) or the EM#WZTimer test"
+[ "$3" = 8 ] || fail "EM#EVELY.baf has $3 camp remarks (EM#WCamp 0-7), want 8"
+[ "$4" = 0 ] || fail "$4 camp remarks lack PartyRested(), AreaType(OUTDOOR), EM#WRestOut 1 or the EM#WCampTimer test"
+[ "$5" = 1 ] || fail "EM#EVELY.baf has no block that starts EM#WZTimer and EM#WCampTimer (EM#WTimerStarted2)"
 
 # --- Banters with Elara and Isolde (Task 6) -------------------------------------
 # EM#EVELB is her banter file. The pieces that need Elara's or Isolde's banter

@@ -21,3 +21,27 @@
 @6011 = ~Nothing grazes in this valley. Not a rabbit dropping, not a hoofprint. Animals know a place is wrong long before people do.~
 @6012 = ~Fire-leaf maples, a stream you can drink from, and deer sign everywhere. If you ever want to find me after all this, look somewhere like here.~
 @6013 = ~Torn turf, gnawed bones and a stink like a wet dog left in the sun. A gibberling pack came through, and not long ago. Arrows ready.~
+
+// --- Creature warnings (first sight of a hostile type, before the fight) ---
+@6050 = ~Wolves. One of them is limping, so they're hungry. Keep together; they always go for whoever falls behind.~
+@6051 = ~Ankheg! The ground's churned from below. Don't stand where it's soft, and aim for the joints, not the shell.~
+@6052 = ~Basilisk. Don't look at its eyes. Look at its feet; that's where it's going anyway.~
+@6053 = ~Gibberlings. Loud, stupid and never alone: where there's one there are twenty. Pick your ground before they pick it for you.~
+@6054 = ~Spider. Watch the strands above you, not only the thing with legs. They drop.~
+@6055 = ~That's an ettercap. It keeps spiders the way my father keeps dogs. Drop it first and the rest lose their nerve.~
+@6056 = ~Ogre. Big, slow to turn and very quick to swing. Stay out of its reach and let the arrows do the talking.~
+@6057 = ~A bear, and not a happy one. Nobody run. Never run from a bear; it thinks you're dinner when you run.~
+@6058 = ~Wyvern! Mind the tail more than the teeth; the sting is what kills. Spread out so it can't reach two of us at once.~
+@6059 = ~Hobgoblins, marching in step. There's a leader somewhere behind them. Find whoever is shouting and the rest will come apart.~
+@6060 = ~Carrion crawler. If those feelers touch you, you'll go stiff as a plank. Keep it at bow range, all of you, please.~
+@6061 = ~Wait. That one walks wrong. Same face, wrong feet: nobody shifts their weight like that. Doppelganger.~
+
+// --- Camp remarks (later outdoor rests, in order) ---
+@6100 = ~Good camp. Water close, our backs to the rock, and only one way in, past me. Sleep. I'll wake you if the owls go quiet.~
+@6101 = ~I put the fire downwind, so the smoke won't sit on your blankets. You're welcome. Nobody ever says it, so I say it for you.~
+@6102 = ~I'll take the last watch. It's the cold one, but you see the whole forest wake up, one bird at a time. Worth every shiver.~
+@6103 = ~A fox walked all the way round our camp in the night, close as that stone, and nobody woke. It took a crust and left us a footprint. Fair trade.~
+@6104 = ~Red sky in the west and the midges flying low. Dry tomorrow, rain the day after. Pack the oilcloth on top, not at the bottom.~
+@6105 = ~Listen. That's a nightjar. My mother says it's the forest snoring, and I've never been able to hear it any other way since.~
+@6106 = ~My father's rule: never camp where you'd have to run downhill in the dark. I used to think he was being dramatic. I don't any more.~
+@6107 = ~I've slept under the stars all my life, and it has never felt as safe as this. I think it's the company. Don't tell anyone I said so.~
