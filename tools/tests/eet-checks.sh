@@ -892,6 +892,19 @@ PY
 # Interjection answers: Elara's two and Isolde's two only with their mods.
 grep -rqs 'ED#E2J\|ED#ELARJ' "$REPO_DIR/EM_Evelyn/bg1/dlg/sod_interjections.d" && fail "sod_interjections.d names Elara's join file directly (it must come from lib/sod.tpa)"
 
+# --- Siege of Dragonspear, wave 4 (v0.8.0): scout senses in SoD ---------------------------------------
+# 11 place lines, 8 creature warnings, 6 camp remarks; every block gated to SoD's march (chapter 8-12).
+[ "$(grep -c 'SetGlobal("EM#SoDX[A-Z][A-Za-z]*","GLOBAL",1)' "$T3/EM#EVELY.baf")" -ge 11 ] || fail "EM#EVELY.BCS: fewer than 11 SoD place lines (EM#SoDX<Place>)"
+[ "$(grep -c 'SetGlobal("EM#SoDZ' "$T3/EM#EVELY.baf")" = 8 ] || fail "EM#EVELY.BCS: want 8 SoD creature warnings (EM#SoDZ<Type>)"
+[ "$(grep -c 'SetGlobal("EM#SoDCamp"' "$T3/EM#EVELY.baf")" = 6 ] || fail "EM#EVELY.BCS: want 6 SoD camp remarks (EM#SoDCamp)"
+for pre in EM#SoDX EM#SoDZ EM#SoDCamp; do
+  for g in 'GlobalLT("CHAPTER","GLOBAL",13)' 'GlobalGT("CHAPTER","GLOBAL",7)' 'CombatCounter(0)' 'InParty(Myself)'; do
+    gate_blocks "$T3/EM#EVELY.baf" "SetGlobal(\"$pre" "EM#EVELY.baf SoD scout blocks ($pre)" "$g"
+  done
+  /usr/bin/awk -v pre="SetGlobal(\"$pre" '/^IF/ { blk = "" } { blk = blk $0 "\n" } /^END/ { if (index(blk, pre) && (index(blk, "StartDialog") || index(blk, "Create") || index(blk, "Give") || index(blk, "Enemy()"))) bad++ } END { exit bad > 0 }' "$T3/EM#EVELY.baf" \
+    || fail "EM#EVELY.BCS: an SoD scout block ($pre) does more than speak and set its own globals"
+done
+
 # Twelve interjections, each once.
 for i in 1 2 3 4 5 6 7 8 9 10 11 12; do
   grep -qs "EM#SoDI$i\"" "$TS"/*.d || fail "no SoD interjection EM#SoDI$i in the decompiled SoD dialogues"

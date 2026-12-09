@@ -56,6 +56,7 @@ OUTER_SET    em_ws_gap       = 60      // real-time seconds between two creature
 OUTER_SET    em_wc_gap       = 7200    // real-time seconds between two camp remarks (about two hours of play)
 OUTER_SET    em_sod_flirt_delay = 900  // SoD (v0.8.0): from her first pass in the party on the march to her march talk
 OUTER_SET    em_sod_talk_delay  = 1800 // SoD (v0.8.0): between her six SoD talks with the player
+OUTER_SET    em_wcs_gap         = 3600 // SoD (v0.8.0): between two SoD camp remarks (SoD is shorter than BG1)
 
 // =============================================================================
 // Story quest "Tracks the Wrong Way" (v0.3.0): where the quest creatures stand

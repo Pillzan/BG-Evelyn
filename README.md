@@ -129,6 +129,7 @@ She follows you. If she is in the party when Sarevok falls, she stays in it.
 - **Interjections.** Twelve, in the big scenes of the campaign and in places where a scout has something to say.
 
 - **Six talks with you.** One for each stage of the campaign: the city after Sarevok, counting an army's boots, scouting for soldiers instead of sheep, the symbol on Boareskyr Bridge, what you want after the war, and what Caelar's story teaches about trust.
+- **A scout's eye.** She has something to say on first reaching eleven places of the campaign, warns you about trolls, goblins, undead and devils before a fight, and talks by the fire when you camp on the march.
 - **With Elara and Isolde.** If their mods are installed, six banters with each that follow the campaign from the parley to the last night, three with all three of them, and four scenes where they answer her.
 
 ## In the party

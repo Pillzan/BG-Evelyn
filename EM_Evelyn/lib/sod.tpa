@@ -189,6 +189,26 @@ ACTION_IF (FILE_EXISTS_IN_GAME ~ED#ELARB.DLG~ AND FILE_EXISTS_IN_GAME ~IS#ISOLB.
 END
 
 // -----------------------------------------------------------------------------
+// Wave 4: scout senses in SoD (bg1/baf/sod_scout.baf, at the bottom of her script).
+// -----------------------------------------------------------------------------
+OUTER_SPRINT em_ws_sod_safe ~InParty(Myself)
+GlobalGT("CHAPTER","GLOBAL",7)
+GlobalLT("CHAPTER","GLOBAL",13)
+IsValidForPartyDialogue(Myself)
+!StateCheck(Myself,STATE_SLEEPING)
+CombatCounter(0)~
+OUTER_SPRINT em_w_sod_safe ~%em_ws_sod_safe%
+!See([ENEMY])
+!Global("EM#SoDFlirt","GLOBAL",1)
+!Global("EM#SoDTalk","GLOBAL",1)
+!Global("EM#SoDTalk","GLOBAL",3)
+!Global("EM#SoDTalk","GLOBAL",5)
+!Global("EM#SoDTalk","GLOBAL",7)
+!Global("EM#SoDTalk","GLOBAL",9)
+!Global("EM#SoDTalk","GLOBAL",11)~
+EXTEND_BOTTOM ~EM#EVELY.BCS~ ~EM_Evelyn/bg1/baf/sod_scout.baf~ EVALUATE_BUFFER
+
+// -----------------------------------------------------------------------------
 // The end of SoD: how she and the player parted, and she leaves the party before
 // EET's move to SoA destroys it.
 // -----------------------------------------------------------------------------

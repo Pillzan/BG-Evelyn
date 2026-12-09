@@ -325,3 +325,33 @@
 // I10 BDDEEP 13 (Dead Man's Pass): Isolde answers
 @8966 = ~Before we go deeper, give me a moment for those wights. They were dwarves once. Someone loved them.~
 @8967 = ~(Evelyn lowers her voice.) Take your time. I'll watch the tunnel.~
+
+// 8620-8699  scout senses in SoD (bg1/baf/sod_scout.baf), spoken over her head
+// Place lines 8620-8630
+@8620 = ~Coast Way Crossing. Gulls, salt, and four hundred soldiers who all think they can whistle.~
+@8621 = ~Fresh deer sign by the stream. Somebody's been hunting here, and badly. Half the tracks end in a bush.~
+@8622 = ~Troll Claw Woods. Every broken branch here is the height of my head. Something big walks these paths.~
+@8623 = ~The Forest of Wyrms. Look at the scorch marks high up the trunks. I'd rather not meet whatever made those.~
+@8624 = ~Dead Man's Pass. No birds. Not one. That's the worst thing a scout can hear.~
+@8625 = ~Bloodbark Grove. The bark weeps red. My father would say leave the trees alone and they'll leave you alone.~
+@8626 = ~Boareskyr Bridge. Two ways across a river, and every soldier on both sides knows it. Keep low on the approach.~
+@8627 = ~The coalition camp. Too many cooks, not enough latrines. I'm going to sleep upwind.~
+@8628 = ~Dragonspear Castle. Black stone on a black hill. Whoever built it wanted to be seen from very far away.~
+@8629 = ~An underground river. If we follow the current, it goes somewhere. Water always does.~
+@8630 = ~This is... Avernus. (She grips her bow.) Stay close. I can't read anything here. Nothing at all.~
+// Creature warnings 8640-8647
+@8640 = ~Trolls! Fire or acid, or they'll get back up. My father lost a good knife learning that.~
+@8641 = ~Goblins ahead. Watch for the ones you don't see. The ones you see are only the bait.~
+@8642 = ~Ghouls. Don't let them touch you. Their claws freeze you where you stand.~
+@8643 = ~Skeletons. Arrows go right through the gaps. Somebody hit them with something heavy, please.~
+@8644 = ~Walking dead. Slow, but they never get tired. Don't let them corner us.~
+@8645 = ~A spirit! Ordinary arrows won't bite it. Whatever you do, don't let it touch you.~
+@8646 = ~Devils. Real ones. I used to think they were a story to keep children in bed.~
+@8647 = ~Imps! Small, quick, and they turn invisible. Listen for the giggling.~
+// Camp remarks 8660-8665, one per later outdoor rest
+@8660 = ~(Evelyn pulls her cloak tight.) The fires of the army stretch for a mile. From up on the ridge they look like a town. A town that moves every morning.~
+@8661 = ~(Evelyn whispers.) Someone in the next tent is snoring like a bear in spring. I'm going to count snores until I fall asleep.~
+@8662 = ~(Evelyn checks her fletching by the firelight.) Seven arrows left with good feathers. I'll trade a soldier for some goose feathers tomorrow. Or steal them. Diplomatically.~
+@8663 = ~(Evelyn looks up.) The stars are the same here as at home. That's a comfort. Mother's probably looking at the same ones, wondering why I haven't written.~
+@8664 = ~(Evelyn yawns.) My watch. Wake me if anything moves that isn't a soldier, a horse, or Voghiln.~
+@8665 = ~(Evelyn speaks softly.) Last camp before the end, I think. I want to remember this one. Even the bad stew.~

@@ -1,0 +1,359 @@
+// Evelyn's scout senses in Siege of Dragonspear (v0.8.0, wave 4): place lines,
+// creature warnings and camp remarks, as bg1/baf/scout.baf does for BG1. Added to
+// the bottom of EM#EVELY.BCS by lib/sod.tpa (EXTEND_BOTTOM, EVALUATE_BUFFER).
+// Text: tra/english/sod.tra (@8620-@8665). Talk only: every block only speaks
+// over her head (DisplayStringHead) and writes its own EM#SoDX globals.
+//
+//   EM#SoDX<Place>     place line played, 0/1 (11; the areas and names were read
+//                    from EET's worldmap.wmp)
+//   EM#SoDZ<Type>     creature warning played, 0/1 (8 types that BG1's warnings
+//                    do not use; RACE.IDS names)
+//   EM#SoDCamp        camp remarks played, 0 to 6
+//   EM#SoDXTimer       gap between place lines and camp remarks (%em_w_gap% s)
+//   EM#SoDZTimer      gap between creature warnings (%em_ws_gap% s)
+//   EM#SoDCampTimer   gap between camp remarks (%em_wcs_gap% s)
+// Timers are tested with !RealGlobalTimerNotExpired, which is true for a timer
+// never set, so no start latch is needed.
+//
+// em_w_sod_safe (lib/sod.tpa; the variable, not written with its percent signs
+// here because EVALUATE_BUFFER would expand it inside this comment): in the party, SoD's march (CHAPTER 8 to 12),
+// valid, awake, no combat, no enemy in sight, and no SoD talk or march talk ready.
+// em_ws_sod_safe: the same without the enemy and talk tests (a warning comes
+// when the enemy is seen, before the fight).
+
+// --- Place lines ---
+
+// Coast Way Crossing
+IF
+  %em_w_sod_safe%
+  !RealGlobalTimerNotExpired("EM#SoDXTimer","GLOBAL")
+  AreaCheck("BD1000")
+  Global("EM#SoDXCrossing","GLOBAL",0)
+THEN
+  RESPONSE #100
+    SetGlobal("EM#SoDXCrossing","GLOBAL",1)
+    RealSetGlobalTimer("EM#SoDXTimer","GLOBAL",%em_w_gap%)
+    DisplayStringHead(Myself,@8620)
+END
+
+// Coast Way Forest
+IF
+  %em_w_sod_safe%
+  !RealGlobalTimerNotExpired("EM#SoDXTimer","GLOBAL")
+  AreaCheck("BD7000")
+  Global("EM#SoDXCoastForest","GLOBAL",0)
+THEN
+  RESPONSE #100
+    SetGlobal("EM#SoDXCoastForest","GLOBAL",1)
+    RealSetGlobalTimer("EM#SoDXTimer","GLOBAL",%em_w_gap%)
+    DisplayStringHead(Myself,@8621)
+END
+
+// Troll Claw Woods
+IF
+  %em_w_sod_safe%
+  !RealGlobalTimerNotExpired("EM#SoDXTimer","GLOBAL")
+  AreaCheck("BD7100")
+  Global("EM#SoDXTrollClaw","GLOBAL",0)
+THEN
+  RESPONSE #100
+    SetGlobal("EM#SoDXTrollClaw","GLOBAL",1)
+    RealSetGlobalTimer("EM#SoDXTimer","GLOBAL",%em_w_gap%)
+    DisplayStringHead(Myself,@8622)
+END
+
+// Forest of Wyrms
+IF
+  %em_w_sod_safe%
+  !RealGlobalTimerNotExpired("EM#SoDXTimer","GLOBAL")
+  AreaCheck("BD7200")
+  Global("EM#SoDXWyrms","GLOBAL",0)
+THEN
+  RESPONSE #100
+    SetGlobal("EM#SoDXWyrms","GLOBAL",1)
+    RealSetGlobalTimer("EM#SoDXTimer","GLOBAL",%em_w_gap%)
+    DisplayStringHead(Myself,@8623)
+END
+
+// Dead Man's Pass
+IF
+  %em_w_sod_safe%
+  !RealGlobalTimerNotExpired("EM#SoDXTimer","GLOBAL")
+  AreaCheck("BD7300")
+  Global("EM#SoDXDeadMan","GLOBAL",0)
+THEN
+  RESPONSE #100
+    SetGlobal("EM#SoDXDeadMan","GLOBAL",1)
+    RealSetGlobalTimer("EM#SoDXTimer","GLOBAL",%em_w_gap%)
+    DisplayStringHead(Myself,@8624)
+END
+
+// Bloodbark Grove
+IF
+  %em_w_sod_safe%
+  !RealGlobalTimerNotExpired("EM#SoDXTimer","GLOBAL")
+  AreaCheck("BD7400")
+  Global("EM#SoDXBloodbark","GLOBAL",0)
+THEN
+  RESPONSE #100
+    SetGlobal("EM#SoDXBloodbark","GLOBAL",1)
+    RealSetGlobalTimer("EM#SoDXTimer","GLOBAL",%em_w_gap%)
+    DisplayStringHead(Myself,@8625)
+END
+
+// Boareskyr Bridge
+IF
+  %em_w_sod_safe%
+  !RealGlobalTimerNotExpired("EM#SoDXTimer","GLOBAL")
+  AreaCheck("BD2000")
+  Global("EM#SoDXBoareskyr","GLOBAL",0)
+THEN
+  RESPONSE #100
+    SetGlobal("EM#SoDXBoareskyr","GLOBAL",1)
+    RealSetGlobalTimer("EM#SoDXTimer","GLOBAL",%em_w_gap%)
+    DisplayStringHead(Myself,@8626)
+END
+
+// Coalition Camp
+IF
+  %em_w_sod_safe%
+  !RealGlobalTimerNotExpired("EM#SoDXTimer","GLOBAL")
+  AreaCheck("BD3000")
+  Global("EM#SoDXCoalition","GLOBAL",0)
+THEN
+  RESPONSE #100
+    SetGlobal("EM#SoDXCoalition","GLOBAL",1)
+    RealSetGlobalTimer("EM#SoDXTimer","GLOBAL",%em_w_gap%)
+    DisplayStringHead(Myself,@8627)
+END
+
+// Dragonspear Castle
+IF
+  %em_w_sod_safe%
+  !RealGlobalTimerNotExpired("EM#SoDXTimer","GLOBAL")
+  AreaCheck("BD4000")
+  Global("EM#SoDXDragonspear","GLOBAL",0)
+THEN
+  RESPONSE #100
+    SetGlobal("EM#SoDXDragonspear","GLOBAL",1)
+    RealSetGlobalTimer("EM#SoDXTimer","GLOBAL",%em_w_gap%)
+    DisplayStringHead(Myself,@8628)
+END
+
+// Underground River
+IF
+  %em_w_sod_safe%
+  !RealGlobalTimerNotExpired("EM#SoDXTimer","GLOBAL")
+  AreaCheck("BD5000")
+  Global("EM#SoDXRiver","GLOBAL",0)
+THEN
+  RESPONSE #100
+    SetGlobal("EM#SoDXRiver","GLOBAL",1)
+    RealSetGlobalTimer("EM#SoDXTimer","GLOBAL",%em_w_gap%)
+    DisplayStringHead(Myself,@8629)
+END
+
+// Avernus (the first Hells area)
+IF
+  %em_w_sod_safe%
+  !RealGlobalTimerNotExpired("EM#SoDXTimer","GLOBAL")
+  AreaCheck("BD4400")
+  Global("EM#SoDXAvernus","GLOBAL",0)
+THEN
+  RESPONSE #100
+    SetGlobal("EM#SoDXAvernus","GLOBAL",1)
+    RealSetGlobalTimer("EM#SoDXTimer","GLOBAL",%em_w_gap%)
+    DisplayStringHead(Myself,@8630)
+END
+
+// --- Creature warnings ---
+
+IF
+  %em_ws_sod_safe%
+  !RealGlobalTimerNotExpired("EM#SoDZTimer","GLOBAL")
+  See([ENEMY.0.TROLL])
+  Global("EM#SoDZTroll","GLOBAL",0)
+THEN
+  RESPONSE #100
+    SetGlobal("EM#SoDZTroll","GLOBAL",1)
+    RealSetGlobalTimer("EM#SoDZTimer","GLOBAL",%em_ws_gap%)
+    DisplayStringHead(Myself,@8640)
+END
+
+IF
+  %em_ws_sod_safe%
+  !RealGlobalTimerNotExpired("EM#SoDZTimer","GLOBAL")
+  See([ENEMY.0.GOBLIN])
+  Global("EM#SoDZGoblin","GLOBAL",0)
+THEN
+  RESPONSE #100
+    SetGlobal("EM#SoDZGoblin","GLOBAL",1)
+    RealSetGlobalTimer("EM#SoDZTimer","GLOBAL",%em_ws_gap%)
+    DisplayStringHead(Myself,@8641)
+END
+
+IF
+  %em_ws_sod_safe%
+  !RealGlobalTimerNotExpired("EM#SoDZTimer","GLOBAL")
+  See([ENEMY.0.GHOUL])
+  Global("EM#SoDZGhoul","GLOBAL",0)
+THEN
+  RESPONSE #100
+    SetGlobal("EM#SoDZGhoul","GLOBAL",1)
+    RealSetGlobalTimer("EM#SoDZTimer","GLOBAL",%em_ws_gap%)
+    DisplayStringHead(Myself,@8642)
+END
+
+IF
+  %em_ws_sod_safe%
+  !RealGlobalTimerNotExpired("EM#SoDZTimer","GLOBAL")
+  See([ENEMY.0.SKELETON])
+  Global("EM#SoDZSkeleton","GLOBAL",0)
+THEN
+  RESPONSE #100
+    SetGlobal("EM#SoDZSkeleton","GLOBAL",1)
+    RealSetGlobalTimer("EM#SoDZTimer","GLOBAL",%em_ws_gap%)
+    DisplayStringHead(Myself,@8643)
+END
+
+IF
+  %em_ws_sod_safe%
+  !RealGlobalTimerNotExpired("EM#SoDZTimer","GLOBAL")
+  See([ENEMY.0.ZOMBIE])
+  Global("EM#SoDZZombie","GLOBAL",0)
+THEN
+  RESPONSE #100
+    SetGlobal("EM#SoDZZombie","GLOBAL",1)
+    RealSetGlobalTimer("EM#SoDZTimer","GLOBAL",%em_ws_gap%)
+    DisplayStringHead(Myself,@8644)
+END
+
+IF
+  %em_ws_sod_safe%
+  !RealGlobalTimerNotExpired("EM#SoDZTimer","GLOBAL")
+  See([ENEMY.0.SPECTRE])
+  Global("EM#SoDZSpectre","GLOBAL",0)
+THEN
+  RESPONSE #100
+    SetGlobal("EM#SoDZSpectre","GLOBAL",1)
+    RealSetGlobalTimer("EM#SoDZTimer","GLOBAL",%em_ws_gap%)
+    DisplayStringHead(Myself,@8645)
+END
+
+IF
+  %em_ws_sod_safe%
+  !RealGlobalTimerNotExpired("EM#SoDZTimer","GLOBAL")
+  See([ENEMY.0.DEMONIC])
+  Global("EM#SoDZDevil","GLOBAL",0)
+THEN
+  RESPONSE #100
+    SetGlobal("EM#SoDZDevil","GLOBAL",1)
+    RealSetGlobalTimer("EM#SoDZTimer","GLOBAL",%em_ws_gap%)
+    DisplayStringHead(Myself,@8646)
+END
+
+IF
+  %em_ws_sod_safe%
+  !RealGlobalTimerNotExpired("EM#SoDZTimer","GLOBAL")
+  See([ENEMY.0.IMP])
+  Global("EM#SoDZImp","GLOBAL",0)
+THEN
+  RESPONSE #100
+    SetGlobal("EM#SoDZImp","GLOBAL",1)
+    RealSetGlobalTimer("EM#SoDZTimer","GLOBAL",%em_ws_gap%)
+    DisplayStringHead(Myself,@8647)
+END
+
+// --- Camp remarks ---
+// After an outdoor rest in SoD's march, the next remark in order, once each,
+// spaced by EM#SoDCampTimer. PartyRested() is true for one pass.
+
+IF
+  %em_w_sod_safe%
+  !RealGlobalTimerNotExpired("EM#SoDXTimer","GLOBAL")
+  !RealGlobalTimerNotExpired("EM#SoDCampTimer","GLOBAL")
+  PartyRested()
+  AreaType(OUTDOOR)
+  Global("EM#SoDCamp","GLOBAL",0)
+THEN
+  RESPONSE #100
+    SetGlobal("EM#SoDCamp","GLOBAL",1)
+    RealSetGlobalTimer("EM#SoDXTimer","GLOBAL",%em_w_gap%)
+    RealSetGlobalTimer("EM#SoDCampTimer","GLOBAL",%em_wcs_gap%)
+    DisplayStringHead(Myself,@8660)
+END
+
+IF
+  %em_w_sod_safe%
+  !RealGlobalTimerNotExpired("EM#SoDXTimer","GLOBAL")
+  !RealGlobalTimerNotExpired("EM#SoDCampTimer","GLOBAL")
+  PartyRested()
+  AreaType(OUTDOOR)
+  Global("EM#SoDCamp","GLOBAL",1)
+THEN
+  RESPONSE #100
+    SetGlobal("EM#SoDCamp","GLOBAL",2)
+    RealSetGlobalTimer("EM#SoDXTimer","GLOBAL",%em_w_gap%)
+    RealSetGlobalTimer("EM#SoDCampTimer","GLOBAL",%em_wcs_gap%)
+    DisplayStringHead(Myself,@8661)
+END
+
+IF
+  %em_w_sod_safe%
+  !RealGlobalTimerNotExpired("EM#SoDXTimer","GLOBAL")
+  !RealGlobalTimerNotExpired("EM#SoDCampTimer","GLOBAL")
+  PartyRested()
+  AreaType(OUTDOOR)
+  Global("EM#SoDCamp","GLOBAL",2)
+THEN
+  RESPONSE #100
+    SetGlobal("EM#SoDCamp","GLOBAL",3)
+    RealSetGlobalTimer("EM#SoDXTimer","GLOBAL",%em_w_gap%)
+    RealSetGlobalTimer("EM#SoDCampTimer","GLOBAL",%em_wcs_gap%)
+    DisplayStringHead(Myself,@8662)
+END
+
+IF
+  %em_w_sod_safe%
+  !RealGlobalTimerNotExpired("EM#SoDXTimer","GLOBAL")
+  !RealGlobalTimerNotExpired("EM#SoDCampTimer","GLOBAL")
+  PartyRested()
+  AreaType(OUTDOOR)
+  Global("EM#SoDCamp","GLOBAL",3)
+THEN
+  RESPONSE #100
+    SetGlobal("EM#SoDCamp","GLOBAL",4)
+    RealSetGlobalTimer("EM#SoDXTimer","GLOBAL",%em_w_gap%)
+    RealSetGlobalTimer("EM#SoDCampTimer","GLOBAL",%em_wcs_gap%)
+    DisplayStringHead(Myself,@8663)
+END
+
+IF
+  %em_w_sod_safe%
+  !RealGlobalTimerNotExpired("EM#SoDXTimer","GLOBAL")
+  !RealGlobalTimerNotExpired("EM#SoDCampTimer","GLOBAL")
+  PartyRested()
+  AreaType(OUTDOOR)
+  Global("EM#SoDCamp","GLOBAL",4)
+THEN
+  RESPONSE #100
+    SetGlobal("EM#SoDCamp","GLOBAL",5)
+    RealSetGlobalTimer("EM#SoDXTimer","GLOBAL",%em_w_gap%)
+    RealSetGlobalTimer("EM#SoDCampTimer","GLOBAL",%em_wcs_gap%)
+    DisplayStringHead(Myself,@8664)
+END
+
+IF
+  %em_w_sod_safe%
+  !RealGlobalTimerNotExpired("EM#SoDXTimer","GLOBAL")
+  !RealGlobalTimerNotExpired("EM#SoDCampTimer","GLOBAL")
+  PartyRested()
+  AreaType(OUTDOOR)
+  Global("EM#SoDCamp","GLOBAL",5)
+THEN
+  RESPONSE #100
+    SetGlobal("EM#SoDCamp","GLOBAL",6)
+    RealSetGlobalTimer("EM#SoDXTimer","GLOBAL",%em_w_gap%)
+    RealSetGlobalTimer("EM#SoDCampTimer","GLOBAL",%em_wcs_gap%)
+    DisplayStringHead(Myself,@8665)
+END
